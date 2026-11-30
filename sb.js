@@ -3,11 +3,11 @@
    A base de dados imita a da Claude: documentos guardados por caminho (ver supabase/esquema.sql). */
 (function () {
   "use strict";
-  var SB_URL = "COLOCAR_URL_DO_PROJETO";        // ex.: https://abcdefgh.supabase.co
-  var SB_KEY = "COLOCAR_CHAVE_PUBLICA";         // chave "publishable" ou "anon" (é pública, pode estar aqui)
+  var SB_URL = "https://pftadbudnhjomkiynyrj.supabase.co";
+  var SB_KEY = "sb_publishable_XDHYeBovXxIWF6ibVavdKg_2PTHqxLh"; // chave pública ("publishable"): pode estar no site
   var GAME_URL = location.origin + location.pathname.replace(/[^/]*$/, "");
 
-  var ok = !!(window.supabase && SB_URL.indexOf("http") === 0 && SB_KEY.indexOf("COLOCAR") < 0);
+  var ok = !!(window.supabase && SB_URL.indexOf("http") === 0 && SB_KEY.length > 20);
   var sb = ok ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
   var session = null, ready;
   ready = sb ? sb.auth.getSession().then(function (r) { session = r && r.data ? r.data.session : null; return session; }).catch(function () { return null; }) : Promise.resolve(null);
