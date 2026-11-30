@@ -6,8 +6,9 @@ const { JSDOM } = require('jsdom');
 
 function carregar(ficheiroHtml) {
   const html = fs.readFileSync(ficheiroHtml, 'utf8');
-  const m = html.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/);
-  let js = m[1];
+  // o jogo é o maior <script> do ficheiro (os outros só carregam bibliotecas)
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  let js = scripts.sort((a, b) => b.length - a.length)[0];
   // expõe o que o simulador precisa, mesmo antes da linha window.__MK do jogo
   const expor = 'window.__SIM={setG:function(x){G=x;},getG:function(){return G;},newGame:newGame,mkItem:mkItem,mkMythic:mkMythic,mkLegend:mkLegend,' +
     'heroStats:heroStats,power:power,enemy:enemy,fight:fight,clBoss:clBoss,clFight:clFight,CLGOD:CLGOD,CLGK:CLGK,CLNEED:CLNEED,CLMIN:CLMIN,SLOTS:SLOTS,setEN:function(v){EN=v;}};\n';
