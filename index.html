@@ -1773,7 +1773,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "tab":TAB=d.t;SELM=null;if(TAB==="eremita"||TAB==="forja"){FMODE=TAB==="eremita"?"eremita":"ferreiro";TAB="forja";}if(TAB==="holmgang"||TAB==="ranking")rankLoad();if(TAB==="cla"){CLAN.list=null;CLAN.t=0;}closeModal();render();window.scrollTo(0,0);break;
  case "cav":CR.av=d.v;render();break;
  case "csex":CR.sex=d.v;CR.av=d.v+"1";render();break;
- case "create":var nm=(CR.nome||"").trim();if(!nm){toast(L("Escreve um nome para o teu kriger.","Write a name for your kriger."));return;}newGame(nm,CR.av);ACT=true;boost15();boost20();boost3();save();rankPush();render();break;
+ case "create":var nm=(CR.nome||"").trim();if(!nm){toast(L("Escreve um nome para o teu kriger.","Write a name for your kriger."));return;}newGame(nm,CR.av);ACT=true;boost15();boost20();boost3();boost4();save();rankPush();render();break;
  case "reg":REG=+d.r;render();break;
  case "raid":startRaid(+d.r,+d.i);break;
  case "tomb":askTomb(+d.r);break;
