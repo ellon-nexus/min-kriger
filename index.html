@@ -549,7 +549,7 @@ var RUNES={fehu:["Fehu","Fehu","+5% prata nas missões","+5% silver from mission
 var RKEYS=Object.keys(RUNES);
 /* materiais (packs até 999): servem para a forja ou para vender */
 /* ===== FASE BETA: para testar mais depressa. Pôr BETA=false quando o jogo for publicado. ===== */
-var BETA=true,BX=BETA?2:1;
+var BETA=false,BX=1; /* 30-11-2026: nova fase de testes — começa-se no nível 15 com pontos e prata (boost15/20/3), mas prata, Pedras do Sol, energia e experiência funcionam como no jogo final */
 function bprice(p){return BETA?0:p;}
 /* Pedras do Sol: na fase de testes os botões funcionam mas não gastam pedras */
 function solOk(n){return BETA||(G.sol||0)>=n;}
@@ -1097,7 +1097,7 @@ function resetMe(){var keep=G.bag.filter(function(it){return it.t!=="eq";}),o=G,
  G.nobeta=1;BETA=false;BX=1;G.hp=hpMax();
  msg({k:"gift",ic:"ᛟ",ti:L("Um novo começo","A new beginning"),win:true,log:[],rw:[L("Entregaste o teu equipamento a RDSA e partes de novo de Hrafnvik, só com uma faca de caça e uma túnica de lã. Os materiais, as runas e o resto do armazém vieram contigo. A partir de agora jogas como qualquer kriger, sem as ajudas da fase de testes.","You handed your gear to RDSA and set out from Hrafnvik again with just a hunting knife and a wool tunic. Your materials, runes and the rest of your storage came with you. From now on you play like any kriger, without the test-phase help.")]});
  save();rankPush();render();}
-function betaSync(){var b=!(G&&G.nobeta);if(b!==BETA){BETA=b;BX=BETA?2:1;}}
+function betaSync(){BETA=false;BX=1;}
 /* prendas que ficaram à espera de espaço no armazém: o jogo volta a tentar sozinho de 30 em 30 segundos, sem avisos */
 var GTK=0;function giftTick(){if(!RANK.uid||!G||!SYNCED)return;var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
 function godClaim(){if(!RANK.db||RANK.uid!==GOD_TO||!G)return;G.gifts=G.gifts||{};if(G.gifts[GOD_ID]&&G.gifts[GOD_ID2])return;
