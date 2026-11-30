@@ -626,12 +626,14 @@ function unlockUps(ups){ups.forEach(function(l){Object.keys(UNL).forEach(functio
   msg({k:"gift",ic:u[2],ti:L("Desbloqueado: ","Unlocked: ")+N(u[1]),win:true,log:[],rw:[N(u[5]),N(u[6])]});G.tutQ=(G.tutQ||[]).concat(k);});});}
 /* bênção de boas-vindas da fase beta: 100 de prata, a pulseira dos testadores e 20 pontos */
 function boostBeta(){if(!G||G.boostB)return;G.boostB=now();G.ouro=(G.ouro||0)+100;G.pts=(G.pts||0)+20;var it=mkMythic(50,"safira",6),m_=giveItem(it);G.boost4=now();
- msg({k:"gift",ic:"ᛟ",ti:L("Bênção de boas-vindas da fase beta","Beta welcome blessing"),win:true,log:[],ben:1,puls:m_?0:it.id,rw:[L("Por seres um dos primeiros krigers de Hrafnvik, o Rei Sigvald deu-te:","For being one of the first krigers of Hrafnvik, Rei Sigvald gave you:"),"+100 "+t("ouro"),"+20 "+L("pontos de atributo (distribui-os na página do Kriger)","attribute points (spend them on the Kriger page)"),qspan(it)+(m_?" ("+m_+")":""),L("Pulseira especial dos testadores do jogo: pode usar-se em qualquer nível.","Special bracelet for the testers of the game: can be worn at any level.")]});
- msg({k:"gift",ic:"ᛉ",ti:L("Bem-vindo a Hrafnvik","Welcome to Hrafnvik"),win:true,log:[],wel:1,rw:[L("Kriger, sê bem-vindo à aldeia de Hrafnvik. Saíste de casa com uma faca de caça e uma túnica de lã: agora é contigo.","Kriger, welcome to the village of Hrafnvik. You left home with a hunting knife and a wool tunic: now it's up to you."),
-  L("Faz missões na Taberna para ganhar prata, experiência e equipamento. A cada nível que subires, abre-se uma parte nova da aldeia: a Forja no nível 2, o Comércio no 3, os Duelos no 4, as Runas no 5, as Masmorras no 6 e o Drakkar no 7.","Do missions at the Tavern to earn silver, experience and gear. Each level you gain opens a new part of the village: the Forge at level 2, Trade at 3, Duels at 4, Runes at 5, Dungeons at 6 and the Drakkar at 7."),
-  L("Passa pela Taberna: o taberneiro tem trabalho para ti.","Stop by the Tavern: the innkeeper has work for you."),
-  '<span class="row" style="justify-content:center;margin-top:8px"><button class="btn red" data-a="tab" data-t="saques">'+L("Ir à Taberna","Go to the Tavern")+"</button></span>"]});
- G.tutQ=["bencao","boasvindas"];G.tutTav=1;}
+ msg({k:"gift",ic:"ᛉ",ti:L("Bem-vindo a Hrafnvik","Welcome to Hrafnvik"),win:true,log:[],wel:1,ben:1,puls:m_?0:it.id,rw:[
+  L("Kriger, sê bem-vindo à aldeia de Hrafnvik. Saíste de casa com uma faca de caça e uma túnica de lã: agora é contigo.","Kriger, welcome to the village of Hrafnvik. You left home with a hunting knife and a wool tunic: now it's up to you."),
+  "<b>"+L("Bênção de boas-vindas da fase beta","Beta welcome blessing")+"</b> · "+L("por seres um dos primeiros krigers, recebes:","for being one of the first krigers, you receive:"),
+  "+100 "+t("ouro"),"+20 "+L("pontos de atributo (distribui-os na página do Kriger)","attribute points (spend them on the Kriger page)"),
+  qspan(it)+(m_?" ("+m_+")":"")+" · "+L("pulseira dos testadores, pode usar-se em qualquer nível","testers' bracelet, can be worn at any level"),
+  L("Faz missões na Taberna para ganhar prata, experiência e equipamento. A cada nível abre-se uma parte nova da aldeia: a Forja no nível 2, o Comércio no 3, os Duelos no 4, as Runas no 5, as Masmorras no 6 e o Drakkar no 7.","Do missions at the Tavern to earn silver, experience and gear. Each level opens a new part of the village: the Forge at level 2, Trade at 3, Duels at 4, Runes at 5, Dungeons at 6 and the Drakkar at 7."),
+  L("O taberneiro tem trabalho para ti.","The innkeeper has work for you.")]});
+ G.tutQ=["boasvindas"];G.tutTav=1;}
 /* mostra o tutorial pendente quando não há luta nem janela aberta */
 function tutTick(){if(!G||!G.tutQ||!G.tutQ.length||$("battle")||$("modal")||PENDB||DR)return;var k=G.tutQ.shift();save();
  if(k==="bencao"||k==="boasvindas"){var w=G.msgs.filter(function(m){return k==="bencao"?m.ben:m.wel;})[0];TAB=k==="boasvindas"?"saques":"mensagens";render();if(w)openMsg(w.id);return;} /* as boas-vindas abrem por cima da Taberna: ao fechar, o jogador já lá está */

@@ -21,7 +21,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Fora da Claude só se joga com conta (Supabase, `sb.js`). Sem sessão aparece o ecrã de entrada (`gate()` no arranque do `index.html`).
 - Projeto Supabase `pftadbudnhjomkiynyrj`; tabela `docs` (ver `supabase/esquema.sql`). A chave em `sb.js` é a pública.
 - Fase de testes (temporada 2, `SEASON=2`): `BETA=false` (tudo custa). Gravações de temporadas anteriores são ignoradas fora da Claude.
-- Começa-se no nível 1. Bênção de boas-vindas da fase beta (`boostBeta`): +100 de prata, +20 pontos e a pulseira Lágrima de Rán, nas Mensagens.
+- Começa-se no nível 1. Ao criar o kriger abre uma só mensagem, "Bem-vindo a Hrafnvik" (`boostBeta`), por cima da Taberna: boas-vindas, a bênção da fase beta (+100 de prata, +20 pontos, pulseira Lágrima de Rán) e o botão Equipar a pulseira.
 - Desbloqueios por nível (`UNL`): Forja 2, Comércio 3, Duelos 4, Runas 5, Masmorras 6, Drakkar 7, Clã 10. Ao subir, aparece uma mensagem e o jogo abre a página nova com uma explicação (`tutTick`).
 - Os primeiros níveis são mais rápidos (`need`): fator 0,2 no nível 1 que sobe 0,06 por nível até 1 no nível 15.
 
