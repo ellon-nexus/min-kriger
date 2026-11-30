@@ -17,6 +17,11 @@ O jogo nasceu como página da Claude (artifact `c08c6db4-a6d6-44f8-8ef3-43623e9a
 contas/login (`window.claude`), gravação na nuvem, ranking e clãs (base de dados do artifact: `ranking`, `clans`).
 Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas quatro coisas por um serviço próprio (ex.: Supabase), com login por email/Google e migração do progresso dos jogadores atuais.
 
+## Contas (30-11-2026)
+- Fora da Claude só se joga com conta (Supabase, `sb.js`). Sem sessão aparece o ecrã de entrada (`gate()` no arranque do `index.html`).
+- Projeto Supabase `pftadbudnhjomkiynyrj`; tabela `docs` (ver `supabase/esquema.sql`). A chave em `sb.js` é a pública.
+- Fase de testes: `BETA=false` (tudo custa); os jogadores novos recebem nível 15, 97 pontos, 5 040 de prata e a pulseira Lágrima de Rán. A Bênção de Njörd já não é dada.
+
 ## Regras de trabalho
 - Fazer alterações pequenas e testadas; nunca reescrever o ficheiro inteiro de memória.
 - Testar no telemóvel (360–430 px) e no PC antes de publicar. No telemóvel o armazém mostra 2 páginas de 5 colunas.

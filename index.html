@@ -501,6 +501,11 @@ main>.busy p{display:none}
  .hwho{flex:1 1 calc(100% - 64px)!important;min-width:0}.hnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .hset .lang{flex-direction:row!important}
 }
+
+/* 30-11-2026: ecrã de entrada (é preciso conta para jogar) */
+.gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 14px;text-align:center}
+.gatelogo{width:min(380px,80vw);height:auto}.gatesub{color:var(--ink);text-shadow:0 2px 4px #000;margin:6px 0 16px}
+.gatebox{max-width:440px;width:100%}.gatebox p{margin:4px 0 14px;line-height:1.5}.gatebox a.btn{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -1713,7 +1718,7 @@ function openProf(id){if(id==="me"){TAB="kriger";render();return;}var r=(RANK.ro
 var CR={nome:"",sex:"m",av:"m1"};
 function vCreate(){var h='<div class="create"><div style="text-align:center;margin:22px 0 6px"><div class="logo" style="text-align:center"><img src="img/ui/logo.webp" alt="Min Kriger" style="width:min(380px,80vw);height:auto"></div><div class="muted">'+L("Sai da aldeia, entra no bosque e torna-te uma lenda.","Leave the village, enter the woods and become a legend.")+'</div></div><div class="card"><h2>'+L("Escolhe o teu kriger","Choose your kriger")+'</h2><div class="opts" style="justify-content:center;margin-bottom:14px"><button class="opt '+(CR.sex==="m"?"on":"")+'" data-a="csex" data-v="m">'+L("Guerreiro","Warrior")+'</button><button class="opt '+(CR.sex==="f"?"on":"")+'" data-a="csex" data-v="f">'+L("Guerreira","Shieldmaiden")+'</button></div><div class="cards">';
  AVS[CR.sex].forEach(function(a){h+=card({nm:CR.nome||"Kriger",lvl:1,img:avSrc(a),q:4,pick:true,on:CR.av===a,attr:' data-a="cav" data-v="'+a+'"'});});
- h+='</div><div style="max-width:420px;margin:18px auto 0"><input type="text" id="crn" maxlength="20" value="'+esc(CR.nome)+'" placeholder="'+L("Nome do kriger (Eirik, Ragnhild…)","Kriger name (Eirik, Ragnhild…)")+'"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-a="create">'+L("Começar a jogar","Start playing")+'</button><p class="small" style="text-align:center;margin:8px 0 0"><a href="registo.html" style="color:var(--gold)">'+L("Criar conta e Termos e Condições","Create account and Terms")+"</a>"+(!window.claude&&window.MKSB&&MKSB.on?' · <a data-a="conta" style="color:var(--gold);cursor:pointer;text-decoration:underline">'+L("Já tenho conta: entrar","I have an account: sign in")+"</a>":"")+"</p>"+'<div class="lang"><button data-a="lang" data-l="pt" class="'+(EN?"":"on")+'">PT</button> <button data-a="lang" data-l="en" class="'+(EN?"on":"")+'">EN</button></div></div><p class="small muted" style="text-align:center">'+L("Sem pagamentos: tudo no jogo se ganha a jogar.","No payments: everything in the game is earned by playing.")+"</p></div></div>";return h;}
+ h+='</div><div style="max-width:420px;margin:18px auto 0"><input type="text" id="crn" maxlength="20" value="'+esc(CR.nome)+'" placeholder="'+L("Nome do kriger (Eirik, Ragnhild…)","Kriger name (Eirik, Ragnhild…)")+'"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-a="create">'+L("Começar a jogar","Start playing")+'</button><p class="small" style="text-align:center;margin:8px 0 0"><a href="registo.html" style="color:var(--gold)">'+L("Criar conta e Termos e Condições","Create account and Terms")+"</a>"+(!window.claude&&window.MKSB&&MKSB.on&&!MKSB.session()?' · <a data-a="conta" style="color:var(--gold);cursor:pointer;text-decoration:underline">'+L("Já tenho conta: entrar","I have an account: sign in")+"</a>":"")+"</p>"+'<div class="lang"><button data-a="lang" data-l="pt" class="'+(EN?"":"on")+'">PT</button> <button data-a="lang" data-l="en" class="'+(EN?"on":"")+'">EN</button></div></div><p class="small muted" style="text-align:center">'+L("Sem pagamentos: tudo no jogo se ganha a jogar.","No payments: everything in the game is earned by playing.")+"</p></div></div>";return h;}
 
 var BGS={saque:"portonpc",porto:"portonpc",aldeia:"aldeia",kriger:"porto",saques:"taberna",tumulos:"gruta",holmgang:"porto",mensagens:"salao",forja:"portonpc",mercador:"portonpc",sagas:"salao",ranking:"salao",cla:"salao"};
 /* aldeia pela hora do jogador. Inverno: dia 8h–17h30, pôr do sol 17h30–19h30, noite 19h30–7h, amanhecer 7h–8h.
@@ -1844,14 +1849,23 @@ case "clnew":clCreate();break;case "clapply":clApply(d.k);break;case "clcancel":
 
 /* ============ arranque ============ */
 try{EN=localStorage.getItem(LS+"-lang")==="en";}catch(e){}
-G=migrate(lsGet());
-if(G&&!(window.claude&&claude.use)){boost15();boost20();boost3();} /* sem conta: aplica já */
+/* 30-11-2026: fora da Claude só se joga com conta iniciada (Supabase) */
+function boot(){G=migrate(lsGet());
 render();
 setInterval(function(){if(!G)return;var wasBusy=!!G.act,ch=tick();if(ch&&!$("modal")&&!DR)render();timers();chkB();},1000);
 setInterval(function(){if(dirty&&G)save();},20000);
 document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();}});
 window.addEventListener("focus",function(){if(G&&SYNCED)pull();});
-setTimeout(cloud,0);
+setTimeout(cloud,0);}
+function gate(off){document.body.setAttribute("data-bg","porto");
+ var h='<div class="gate"><img class="gatelogo" src="img/ui/logo.webp" alt="Min Kriger"><p class="gatesub">'+L("Sai da aldeia, entra no bosque e torna-te uma lenda.","Leave the village, enter the woods and become a legend.")+'</p><div class="card gatebox">'
+  +(off?'<p>'+L("Não consegui ligar ao servidor do jogo. Verifica a ligação à internet e tenta outra vez daqui a pouco.","Could not reach the game server. Check your connection and try again shortly.")+'</p><div class="row" style="justify-content:center"><button class="btn red" onclick="location.reload()">'+L("Tentar outra vez","Try again")+'</button></div>'
+  :'<p>'+L("Para jogar precisas de uma conta. É grátis e o teu kriger fica guardado na nuvem.","You need an account to play. It's free and your kriger is saved in the cloud.")+'</p><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn red" id="gatein">'+L("Entrar","Sign in")+'</button><a class="btn" href="registo.html">'+L("Criar conta","Create account")+'</a></div>')
+  +'</div></div>';
+ document.body.innerHTML=h;var b=document.getElementById("gatein");if(b)b.onclick=function(){MKSB.openLogin({force:true});};}
+if(window.claude&&claude.use)boot();
+else if(window.MKSB&&MKSB.on)MKSB.ready.then(function(s){if(s)boot();else gate();});
+else gate(true);
 window.__MK={get G(){return G;},heroStats:heroStats,fight:fight,enemy:enemy,need:need,mkItem:mkItem,power:power,bagAdd:bagAdd,addStack:addStack,tick:tick};
 })();
 </script>

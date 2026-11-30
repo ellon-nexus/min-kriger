@@ -63,7 +63,8 @@
     ".mksb .lk{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}.mksb a{color:#e0b45a;cursor:pointer}";
   function el(h) { var d = document.createElement("div"); d.innerHTML = h; return d.firstChild; }
   function close() { var m = document.getElementById("mksb"); if (m) m.remove(); }
-  function openLogin() {
+  function openLogin(opt) {
+    opt = opt || {};
     if (!sb) { alert(L("As contas ainda não estão ligadas neste endereço.", "Accounts are not connected on this address yet.")); return; }
     close();
     if (!document.getElementById("mksb-css")) { var st = document.createElement("style"); st.id = "mksb-css"; st.textContent = CSS; document.head.appendChild(st); }
@@ -73,14 +74,14 @@
         '<p style="text-align:center;font-size:14px;color:#b3a184">' + L("O teu progresso é guardado na nuvem.", "Your progress is saved in the cloud.") + '</p>' +
         '<button id="mksb-out" class="sec">' + L("Terminar sessão", "Sign out") + '</button><button id="mksb-x">' + L("Fechar", "Close") + '</button></div></div>');
       document.body.appendChild(m);
-      m.querySelector("#mksb-out").onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+      m.querySelector("#mksb-out").onclick = function () { sb.auth.signOut().then(function () { try { localStorage.removeItem("minkriger-v1"); } catch (e) {} location.reload(); }); /* o kriger fica na conta; este aparelho fica limpo para outra pessoa */ };
     } else {
       m = el('<div class="mksb" id="mksb"><div class="bx"><h2>' + L("Entrar", "Sign in") + '</h2>' +
         '<label for="mksb-e">Email</label><input id="mksb-e" type="email" autocomplete="email">' +
         '<label for="mksb-p">' + L("Palavra-passe", "Password") + '</label><input id="mksb-p" type="password" autocomplete="current-password">' +
         '<button id="mksb-in">' + L("Entrar", "Sign in") + '</button><div class="msg" id="mksb-m"></div>' +
         '<div class="lk"><a href="registo.html">' + L("Criar conta", "Create account") + '</a><a id="mksb-f">' + L("Esqueci-me da palavra-passe", "Forgot password") + '</a></div>' +
-        '<button id="mksb-x" class="sec">' + L("Jogar sem conta", "Play without an account") + '</button></div></div>');
+        (opt.force ? '' : '<button id="mksb-x" class="sec">' + L("Fechar", "Close") + '</button>') + '</div></div>');
       document.body.appendChild(m);
       var msg = function (t, good) { var e = m.querySelector("#mksb-m"); e.textContent = t; e.className = "msg " + (good ? "ok" : "err"); };
       m.querySelector("#mksb-in").onclick = function () {
@@ -100,8 +101,8 @@
         });
       };
     }
-    m.querySelector("#mksb-x").onclick = close;
-    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    var bx = m.querySelector("#mksb-x"); if (bx) bx.onclick = close;
+    if (!opt.force) m.addEventListener("click", function (e) { if (e.target === m) close(); });
   }
 
   function signUp(email, password, meta) {
