@@ -54,3 +54,7 @@ create or replace function public.docs_touch() returns trigger language plpgsql 
 begin new.updated_at := now(); return new; end $$;
 drop trigger if exists docs_touch on public.docs;
 create trigger docs_touch before update on public.docs for each row execute function public.docs_touch();
+
+-- permissões da tabela (os projetos novos não as dão sozinhos; as regras acima continuam a mandar)
+grant select on public.docs to anon, authenticated;
+grant insert, update, delete on public.docs to authenticated;
