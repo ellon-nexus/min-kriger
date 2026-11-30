@@ -1,0 +1,9 @@
+{
+  "name": "minkriger-simulador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de equilíbrio das guerras de clã do Min Kriger",
+  "main": "simular.js",
+  "scripts": { "simular": "node simular.js" },
+  "dependencies": { "jsdom": "^24.0.0" }
+}

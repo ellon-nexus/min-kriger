@@ -1,0 +1,24 @@
+# Min Kriger — instruções para a Claude
+
+O dono do jogo é tratado por **Mestre**. Responder sempre em **português de Portugal**.
+
+## O que é
+Jogo de browser viking, inspirado no género do Gladiatus, sem pagamentos. O jogador é o **kriger**. A moeda é a **prata**; as **Pedras do Sol** são a moeda rara.
+Áreas: Aldeia, Kriger (atributos, equipamento, armazém), Taberna (missões), Masmorras, Holmgang (1 contra 1), Clã (guerras contra deuses), Mensagens, Porto (Mercador Asbjørn, Ferreiro Hallgrim, Eremita Ørn), Ranking, Guia.
+
+## Ficheiros
+- `index.html` — o jogo inteiro (HTML + CSS + um único `<script>`). Textos em PT e EN com `L("pt","en")`.
+- `registo.html` — página de registo e Termos (ainda sem servidor).
+- `img/` — imagens (webp). Os caminhos no código são relativos, por exemplo `img/cl/g1.webp`.
+- `simulador/` — simulador de equilíbrio das guerras de clã. Carrega o `index.html` verdadeiro num browser falso (jsdom), por isso segue sempre as regras do jogo. `cd simulador && npm install && node simular.js --help`.
+
+## Estado da migração (30-11-2026)
+O jogo nasceu como página da Claude (artifact `c08c6db4-a6d6-44f8-8ef3-43623e9aac81`). Lá, quatro coisas dependem da Claude e deixam de funcionar fora dela:
+contas/login (`window.claude`), gravação na nuvem, ranking e clãs (base de dados do artifact: `ranking`, `clans`).
+Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas quatro coisas por um serviço próprio (ex.: Supabase), com login por email/Google e migração do progresso dos jogadores atuais.
+
+## Regras de trabalho
+- Fazer alterações pequenas e testadas; nunca reescrever o ficheiro inteiro de memória.
+- Testar no telemóvel (360–430 px) e no PC antes de publicar. No telemóvel o armazém mostra 2 páginas de 5 colunas.
+- Equilíbrio: usar o simulador em vez de palpites. Os deuses do clã estão afinados para ~10 krigers do nível do deus (Caranguejo nível 37 com lendário +5, até Odin nível 160 com mítico +10).
+- O jogo não tem nível máximo. Sem pagamentos com dinheiro real.
