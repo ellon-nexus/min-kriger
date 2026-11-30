@@ -62,7 +62,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <div class="err" id="ec"></div>
    <button id="go" type="submit">Criar conta</button>
   </form>
-  <div class="note" id="msg">Os registos abrem quando o Min Kriger tiver o seu próprio servidor. Até lá, esta página serve para ver como vai ser o registo: nada do que escreveres aqui é enviado ou guardado.</div>
+  <div class="note" id="msg">Depois de criares a conta, recebes um email para a confirmar. O teu progresso passa a ficar guardado na conta.</div>
   <a class="back" href="index.html">← Voltar ao jogo</a>
  </div>
 
@@ -123,6 +123,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p>O jogo usa apenas armazenamento estritamente necessário para funcionar (manter a sessão iniciada e guardar o progresso no teu navegador). Não usamos cookies de publicidade nem de seguimento. Se um dia usarmos cookies não essenciais, pedimos primeiro o teu consentimento.</p>
  </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sb.js?v=1"></script>
 <script>
 (function(){
  var $=function(i){return document.getElementById(i);};
@@ -136,8 +138,16 @@ button:disabled{opacity:.5;cursor:not-allowed}
   $("ec").textContent=$("age").checked&&$("tc").checked?"":(ok=false,"Tens de confirmar a idade e aceitar os Termos e a Política de Privacidade.");
   return ok;}
  $("f").addEventListener("submit",function(ev){ev.preventDefault();if(!check())return;
-  $("msg").innerHTML='<span class="ok">Tudo certo com o formulário.</span> Quando os registos abrirem, vais receber um email para confirmar a conta antes de poderes jogar. Por agora nada foi enviado nem guardado.';
-  $("p").value="";$("p2").value="";});
+  if(!window.MKSB||!MKSB.on){$("msg").innerHTML='<span class="ok">Tudo certo com o formulário.</span> Os registos ainda não estão abertos neste endereço: nada foi enviado nem guardado.';$("p").value="";$("p2").value="";return;}
+  $("go").disabled=true;$("msg").textContent="A criar a conta…";
+  MKSB.signUp($("e").value.trim(),$("p").value,{username:$("u").value.trim(),newsletter:$("nl").checked,terms:new Date().toISOString()}).then(function(r){$("go").disabled=false;
+   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?"Já existe uma conta com esse email. Entra no jogo com ele.":/password/i.test(r.error.message)?"A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.":"Não consegui criar a conta agora. Tenta outra vez daqui a pouco.")+"</span>";return;}
+   $("p").value="";$("p2").value="";$("f").style.display="none";
+   $("msg").innerHTML='<span class="ok">Conta criada!</span> Enviámos-te um email para <b>'+$("e").value.trim().replace(/[<>&]/g,"")+'</b>. Carrega no link desse email para confirmares a conta e depois entra no jogo com o 👤 no canto de cima.';});});
+ /* mudar a palavra-passe (link do email "esqueci-me") */
+ if(location.hash==="#nova"&&window.MKSB&&MKSB.on){var c=$("reg");c.innerHTML='<h1>Nova palavra-passe</h1><label for="np">Palavra-passe nova</label><input id="np" type="password" autocomplete="new-password"><button id="npb">Guardar</button><div class="note" id="npm">Pelo menos 8 caracteres, com letras e números.</div><a class="back" href="index.html">← Voltar ao jogo</a>';
+  $("npb").onclick=function(){var v=$("np").value;if(!(v.length>=8&&/[a-z]/i.test(v)&&/\d/.test(v))){$("npm").textContent="A palavra-passe precisa de pelo menos 8 caracteres, com letras e números.";return;}
+   MKSB.ready.then(function(){return MKSB.updatePassword(v);}).then(function(r){$("npm").innerHTML=r.error?'<span style="color:var(--red)">O link já não é válido. Pede outro em «Esqueci-me da palavra-passe».</span>':'<span class="ok">Palavra-passe mudada.</span> Já podes voltar ao jogo.';});};}
 })();
 </script>
 </body>
