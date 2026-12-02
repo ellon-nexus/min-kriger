@@ -930,7 +930,7 @@ function finishAct(){var a=G.act;if(a.k==="saq"){finishSaq(a);return;}if(a.k==="
    if(!bossd){if(dd>=1&&Math.random()<.5){var lg=mkLegend(G.lvl,nextLegend()),gl=giveItem(lg);rw.push(qspan(lg)+(gl?" ("+gl+")":""));}else if(Math.random()<.35*BX){var itd=lootItem(ld,[30,35,24,11,0,0]),gi=giveItem(itd);rw.push(qspan(itd)+(gi?" ("+gi+")":""));}rw=rw.concat(dgExtra(.12));if(Math.random()<.004)rw.push(giveSol(1));if(dd>=4&&Math.random()<MYTH_P)mythDrop(rw);
     g.f[dd]=a.f+1;g.nx[dd]=null;title=L("Piso vencido: ","Floor cleared: ")+N(DGN[dd])+" "+(a.f+1)+"/"+NF(dd);}
    else{var qd=rollQ([0,20,50,30,0,0]),firstd=!g.won[dd];if(firstd){qd=4;g.won[dd]=now();G.firstBoss[dd]=G.firstBoss[dd]||now();saga(G.nome+L(" derrotou "," defeated ")+N(RD.boss.n)+L(" na masmorra "," in the dungeon ")+N(DGN[dd])+".");saga(N(RD.boss.n)+": "+N(RD.boss.s),1);}
-    var itb=firstd||dd===0?mkLegend(G.lvl,nextLegend()):mkItem(pick(SLOTS),ld,qd,rollF()),gb=giveItem(itb);if(firstd)saga(G.nome+L(" ganhou o item lendário "," won the legendary item ")+iname(itb)+".");rw.push(qspan(itb)+(gb?" ("+gb+")":""));
+    var itb=firstd?mkLegend(G.lvl,nextLegend()):mkItem(pick(SLOTS),ld,qd,rollF()),gb=giveItem(itb);if(firstd)saga(G.nome+L(" ganhou o item lendário "," won the legendary item ")+iname(itb)+".");rw.push(qspan(itb)+(gb?" ("+gb+")":""));
     if(dd>=4)mythDrop(rw); /* chefes das duas últimas masmorras: mítico garantido */
     rw=rw.concat(dgExtra(.3));if(Math.random()<.25)rw.push(giveSol(ri(1,2)));
     G.bosses[dd]=(G.bosses[dd]||0)+1;g.f[dd]=0;g.nx[dd]=null;title=L("Chefe derrotado: ","Boss defeated: ")+E.nm;
