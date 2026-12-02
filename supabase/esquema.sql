@@ -68,3 +68,17 @@ drop policy if exists "suporte_criar" on public.docs;
 create policy "suporte_criar" on public.docs for insert to authenticated
   with check (col = 'suporte' and owner = auth.uid() and path like 'suporte/' || auth.uid()::text || '\_%'
               and length(data::text) < 6000);
+
+-- Recomendações (2-12-2026): refs/<uid de quem recomendou>_<uid do recomendado>, criado pelo recomendado ao chegar ao nível 10.
+-- Uma recomendação por jogador, ninguém se recomenda a si próprio, e o recomendado tem de estar no nível 10 no ranking.
+create unique index if not exists docs_refs_um_por_jogador on public.docs ((split_part(path,'_',2))) where col = 'refs';
+drop policy if exists "refs_ler" on public.docs;
+create policy "refs_ler" on public.docs for select to authenticated
+  using (col = 'refs' and (path like 'refs/' || auth.uid()::text || '\_%' or path like 'refs/%\_' || auth.uid()::text));
+drop policy if exists "refs_criar" on public.docs;
+create policy "refs_criar" on public.docs for insert to authenticated
+  with check (col = 'refs' and owner = auth.uid()
+    and path like 'refs/%\_' || auth.uid()::text
+    and split_part(substr(path, 6), '_', 1) <> auth.uid()::text
+    and exists (select 1 from public.docs r where r.path = 'ranking/' || auth.uid()::text and r.lvl >= 10)
+    and length(data::text) < 500);

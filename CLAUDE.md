@@ -35,3 +35,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - No fim do Guia há um formulário de Suporte. Cada pedido fica em `docs` com `col='suporte'`, caminho `suporte/<uid>_<hora>`; o jogador só vê os seus.
 - Para ver os pedidos: `select path, data from docs where col='suporte' order by updated_at desc`.
 - Para responder: acrescentar `{"x":"texto","t":<ms>}` a `data->'resp'` (e `data.st='resolvido'` se for o caso). A resposta chega ao jogador como mensagem (`supLoad`).
+
+## Recomendações (2-12-2026)
+- Ao criar o kriger há o campo opcional «Quem te recomendou?» (nome de um kriger do ranking). Fica em `G.ref={uid,nm}`.
+- Ao chegar ao nível 10, o recomendado grava `refs/<uid de quem recomendou>_<uid dele>` e ganha 5 Pedras do Sol; quem recomendou encontra o documento (`refTick`, de 5 em 5 min) e ganha 5. Regras na tabela `docs`: uma recomendação por jogador, sem auto-recomendação, nível 10 no ranking.
