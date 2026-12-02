@@ -775,10 +775,10 @@ function tot(){var tr=G.tr||{},a={for:G.attr.for+(tr.for||0),des:G.attr.des+(tr.
  SLOTS.forEach(function(s){var it=G.eq[s];if(!it)return;Object.keys(it.b||{}).forEach(function(k){a[k]+=ibon(it,k);});it.sp.forEach(function(k){sp[k]=(sp[k]||0)+1;});it.r.forEach(function(r){if(r)ru[r.k]=(ru[r.k]||0)+r.l;});});
  return {a:a,sp:sp,ru:ru};}
 /* 02-12-2026: Destreza e Inteligência passam a pesar tanto como Força e Vigor (afinado com o simulador).
-   apFrac: parte dos pontos do kriger postos nesse atributo (0 a 1), para o efeito não depender do nível. */
+   apFrac: peso desse atributo no total dos quatro (com equipamento e treino), de 0 a 1, para o efeito não depender do nível. */
 var AP={dc:.25,dg:.15,dd:0,sd:.0125,sp:.45};
-function apFrac(v,l){return clamp((v-5)/(3*Math.max(1,l-1)+5),0,1);}
-function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab,fd=apFrac(a.des,G.lvl),fs=apFrac(a.sab,G.lvl);
+function apFrac(v,a){var t=a.for+a.des+a.vig+a.sab;return t>0?clamp(v/t,0,1):0;}
+function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab,fd=apFrac(a.des,a),fs=apFrac(a.sab,a);
  var rb=function(k,per){return (ru[k]||0)*per;};
  var w=G.eq.arma,d=w?idmg(w):[1,3],dm=(1+a.for/40+a.des*AP.dd+a.sab*AP.sd)*(1+.08*(sp.furia||0)+rb("thurisaz",.04));
  var def=0;SLOTS.forEach(function(s){var it=G.eq[s];if(it&&it.a)def+=idef(it);});def*=1+rb("algiz",.04);

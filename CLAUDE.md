@@ -42,5 +42,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Limpeza: contas paradas no nível 10–11 e sem atividade há 6 meses são apagadas todos os dias às 4h17 (função `public.limpar_contas_inativas`, pg_cron) e o email fica bloqueado (`public.emails_bloqueados`, só o sha256; gatilho em `auth.users`).
 
 ## Atributos e poder (2-12-2026)
-- Destreza e Inteligência pesam tanto como Força e Vigor (`AP` e `apFrac` antes de `heroStats`): Destreza dá crítico e esquiva extra, Inteligência fura a defesa (`pen`) e aumenta o dano. O efeito depende da parte dos pontos posta no atributo, não do nível. Monstros e deuses não mudaram.
+- Destreza e Inteligência pesam tanto como Força e Vigor (`AP` e `apFrac` antes de `heroStats`): Destreza dá crítico e esquiva extra, Inteligência fura a defesa (`pen`) e aumenta o dano. O efeito depende do peso do atributo no total dos quatro (com equipamento e treino), não do nível. Monstros e deuses não mudaram.
 - O poder (`power`) compara o kriger com um monstro de referência do mesmo nível (`powRef`): quanto aguenta e quanto fere. A escala é a antiga. Afinado com simulações de 10 distribuições de pontos nos níveis 20, 60 e 120.
