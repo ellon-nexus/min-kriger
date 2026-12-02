@@ -305,7 +305,7 @@ body[data-bg=taberna]{--bgimg:url(img/bg/taberna_fundo.webp)}
  .hcur{flex-direction:column;gap:4px;align-items:flex-end}.chip{font-size:13px;padding:2px 8px 2px 5px}
  .hset .lang button{padding:2px 5px;font-size:11px}
  .actw{order:5;flex:1 1 100%;padding:5px 8px}.aic{font-size:20px}.aquick .btn{padding:4px 8px}
- .nv{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 4px calc(4px + env(safe-area-inset-bottom));border-top:2px solid var(--bronze2);box-shadow:0 -6px 16px rgba(0,0,0,.6);background:linear-gradient(#2a2016,#140e0a);transform:translateZ(0);-webkit-transform:translateZ(0)}
+ .nv{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 4px calc(4px + env(safe-area-inset-bottom));border-top:2px solid var(--bronze2);box-shadow:0 -6px 16px rgba(0,0,0,.6);background:linear-gradient(#2a2016,#140e0a)}
  .nv::-webkit-scrollbar{display:none}
  .nv button{flex:0 0 auto;min-width:66px;flex-direction:column;gap:3px;padding:7px 6px 5px;font-size:10.5px;border-bottom:0;border-top:3px solid transparent}
  .nv button.on{border-top-color:var(--gold);background:linear-gradient(rgba(224,180,90,.16),transparent)}
@@ -509,7 +509,9 @@ main>.busy p{display:none}
 .gatebox{max-width:440px;width:100%}.gatebox p{margin:4px 0 14px;line-height:1.5}.gatebox a.btn{text-decoration:none;display:inline-flex;align-items:center}
 
 /* 30-11-2026: partes do jogo que abrem com o nível */
-.nv button.lk{opacity:.55}.nlk{font:700 10px/1 Alegreya,serif;color:#d8c6a0;margin-left:2px;white-space:nowrap}
+.nv button.lk{opacity:.55}
+/* iPhone (Safari e Chrome): ícones com filter dentro de uma barra com scroll horizontal são desenhados fora do sítio (amontoados à esquerda). No telemóvel, o menu não usa filter nem opacity nos ícones. */
+@media(max-width:760px){.nv .ni,.nv .ni img,.nv button.on .ni,.nv button:not(.on) .ni img{filter:none!important}.nv button.lk{opacity:1;color:#7d6c55}}.nlk{font:700 10px/1 Alegreya,serif;color:#d8c6a0;margin-left:2px;white-space:nowrap}
 .nv button.pulse{color:var(--gold);animation:tpulse 1.4s ease-in-out infinite}
 @keyframes tpulse{0%,100%{box-shadow:inset 0 -3px 0 var(--gold),0 0 0 rgba(224,180,90,0)}50%{box-shadow:inset 0 -3px 0 var(--gold),0 0 18px rgba(224,180,90,.75)}}
 .pnpc.lk{filter:grayscale(.85) brightness(.7)}
