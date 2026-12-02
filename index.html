@@ -503,6 +503,14 @@ main>.busy p{display:none}
  .hset .lang{flex-direction:row!important}
 }
 
+/* 02-12-2026: faixa do evento Caçadores de Erros */
+.evb{flex:0 0 auto;align-self:center;min-width:0;margin-left:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 10px;border:1px solid var(--gold);border-radius:8px;background:linear-gradient(135deg,#5a1a12,#8a2a16 50%,#5a1a12);color:#ffe6a8;cursor:pointer;box-shadow:0 0 8px rgba(224,160,70,.35);animation:evg 2.4s ease-in-out infinite}
+@media(max-width:760px){.evb{order:4;flex:1 1 0;max-width:none}}
+.evb .evt{font:700 14px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.evb .evn{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@keyframes evg{50%{box-shadow:0 0 16px rgba(255,190,90,.7)}}
+.modal .box{position:relative}.evx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:1px solid var(--bronze2);border-radius:50%;background:#1b1d1e;color:var(--gold);font-size:16px;line-height:30px;cursor:pointer}
+.evl{margin:4px 0 12px;padding-left:20px;line-height:1.7}.evl .soli{width:18px;height:18px;vertical-align:-4px}
 /* 30-11-2026: ecrã de entrada (é preciso conta para jogar) */
 .gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 14px;text-align:center}
 .gatelogo{width:min(380px,80vw);height:auto}.gatesub{color:var(--ink);text-shadow:0 2px 4px #000;margin:6px 0 16px}
@@ -1127,7 +1135,7 @@ function drawPortrait(cv,av,helmIt){}
 /* ============ gravação ============ */
 function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||"null");}catch(e){return null;}}
 var saveT=null;
-var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1};
+var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,evento:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1};
 function prog(g){return (g.lvl||1)*1e9+(g.xp||0)*10+(g.wins||0);}
 function wins(a,b){if(!b)return true;if(!a)return false;if(a.pt&&b.pt)return a.pt>b.pt;return prog(a)>prog(b);}
 function save(){if(!G)return;G.t=now();if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
@@ -1297,13 +1305,22 @@ function actLabel(){var a=G.act;if(!a)return "";if(a.k==="saq")return N(SAQV[a.v
 function actWidget(){if(busy()){var a=G.act,ic=a.k==="saq"?'<img src="img/npc/drakkar.webp" alt="" style="border-radius:4px">':a.k==="train"?"🏋":'<img src="img/ui/nav_'+(a.k==="dg"?"tumulos":"saques")+'.webp?v=1" alt="">',lab=a.k==="saq"?L("No saque","Raiding"):a.k==="train"?L("A treinar","Training"):a.k==="dg"?L("Na masmorra","In the dungeon"):L("Em missão","On a mission"),p=clamp((now()-a.start)/(a.end-a.start)*100,0,100);
   return '<div class="actw busyw"><span class="aic">'+ic+'</span><div class="abody"><div class="atop"><b>'+lab+'</b><span class="cd" data-end="'+a.end+'"></span></div><div class="aname">'+esc(actLabel())+'</div><div class="aprog"><i data-prog="'+a.start+","+a.end+'" style="width:'+p+'%"></i></div></div></div>';}
  return '<div class="actw idle"><span class="aic"><img src="img/ui/nav_aldeia.webp?v=1" alt=""></span><div class="abody"><div class="atop"><b>'+L("Na aldeia","In the village")+'</b></div><div class="aname">'+L("Pronto para partir","Ready to set out")+'</div></div><div class="aquick"><button class="btn sm" data-a="tab" data-t="saques"><img src="img/ui/nav_saques.webp?v=1" class="qi" alt=""> '+L("Missão","Mission")+'</button><button class="btn ghost sm" data-a="tab" data-t="tumulos"><img src="img/ui/nav_tumulos.webp?v=1" class="qi" alt=""> '+L("Masmorra","Dungeon")+"</button></div></div>";}
+/* 02-12-2026: evento Caçadores de Erros — faixa no topo que abre uma janela com a explicação */
+function evBan(){return '<button class="evb" data-a="evento" title="'+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Caçadores de Erros","Bug Hunters")+"</span></button>";}
+function openEvento(){var sol='<img src=img/it/sol.webp class=soli>';
+ modal('<button class="evx" data-a="close" title="'+L("Fechar","Close")+'">✕</button><h2 style="padding-right:36px">ᛟ '+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'</h2>'
+ +"<p>"+L("O Min Kriger está em fase de testes e ainda tem erros escondidos: coisas que não funcionam, contas mal feitas, textos trocados, páginas que ficam mal no telemóvel. O Rei Sigvald recompensa cada kriger que encontre um.","Min Kriger is in testing and still has hidden bugs: things that don't work, wrong numbers, mixed-up texts, pages that look bad on the phone. Rei Sigvald rewards every kriger who finds one.")+"</p>"
+ +'<h3>'+L("Recompensa por cada erro","Reward for each bug")+'</h3><ul class="evl">'
+ +"<li>1 "+N(SEAL)+"</li><li>1 "+N(EMBR)+"</li><li>"+sol+" 5 "+L("Pedras do Sol","Sun Stones")+"</li><li>"+L("1 runa comum ao acaso","1 random common rune")+"</li><li>"+L("10 de cada recurso: ","10 of each material: ")+Object.keys(MATS).map(function(k){return N(MATS[k]);}).join(", ")+"</li></ul>"
+ +'<h3>'+L("Como participar","How to take part")+"</h3><p>"+L("Quando encontrares um erro, informa o criador do jogo, Ellonson: diz o que estavas a fazer, o que aconteceu e, se puderes, manda uma captura de ecrã. Cada erro novo confirmado vale uma recompensa, que chega às tuas Mensagens.","When you find a bug, tell the game's creator, Ellonson: say what you were doing, what happened and, if you can, send a screenshot. Each new confirmed bug earns a reward, delivered to your Messages.")+"</p>"
+ +'<div class="row" style="justify-content:center"><button class="btn" data-a="close">'+L("Fechar","Close")+"</button></div>");}
 function topbar(){var mx=hpMax(),hpP=Math.round(G.hp/mx*100),nd=G.lvl>=MAXL?1:need(G.lvl),xpP=G.lvl>=MAXL?100:Math.floor(G.xp/nd*100);
  var unread=G.msgs.filter(function(m){return !m.read;}).length,tabs=["aldeia","kriger","saques","tumulos","holmgang","cla","mensagens","porto","ranking","sagas"],badge={kriger:G.pts||0,mensagens:unread,cla:clBadge()};
  return '<header class="hdr"><div class="hrow"><span class="logo hlogo" data-a="tab" data-t="aldeia" title="Min Kriger"><img src="img/ui/logo.webp" alt="Min Kriger"></span>'
  +'<div class="hwho" data-a="tab" data-t="kriger" title="'+L("Ver o kriger","See the kriger")+'"><div class="hav"><img src="'+avSrc(G.av,gearOf())+'" alt=""><span class="hlv">'+G.lvl+"</span>"+'<button class="havchg" data-a="avchg" title="'+L("Mudar o retrato","Change portrait")+'">✎</button>'+'</div><div class="hbars"><div class="hnm">'+esc(G.nome)+'</div><div class="bar hp"><i id="hpb" style="width:'+hpP+'%"></i><span id="hpt">'+t("vida")+" "+F(G.hp)+" / "+F(mx)+'</span></div><div class="bar xp"><i style="width:'+xpP+'%"></i><span>'+(G.lvl>=MAXL?L("Nível máximo","Max level"):"XP "+F(G.xp)+" / "+F(nd))+"</span></div></div></div>"
  +actWidget()
  +'<div class="hcur"><span class="chip" title="'+t("ouro")+'"><span class="coin"></span>'+F(G.ouro)+'</span><span class="chip sol" title="'+L("Pedras do Sol","Sun Stones")+'"><img src="img/it/sol.webp" alt="">'+F(G.sol||0)+'</span><span class="chip en" title="'+L("Energia","Energy")+'" data-a="tab" data-t="saques"><img src="img/ui/energia.webp" alt="">'+Math.round(energy())+"%</span></div>"
- +'<div class="hset"><div class="lang"><button data-a="lang" data-l="pt" class="'+(EN?"":"on")+'">PT</button><button data-a="lang" data-l="en" class="'+(EN?"on":"")+'">EN</button><button data-a="snd" title="'+L("Som","Sound")+'">'+(SND?"🔊":"🔇")+'</button>'+(!window.claude&&window.MKSB&&MKSB.on?'<button data-a="conta" class="'+(CLOUD?"on":"")+'" title="'+(CLOUD?L("A tua conta","Your account"):L("Entrar na conta","Sign in"))+'">👤</button>':"")+'</div><div class="sync" id="sync"'+(!window.claude&&window.MKSB&&MKSB.on?' data-a="conta" style="cursor:pointer;text-decoration:underline" title="'+L("Conta","Account")+'"':"")+'>'+(CLOUD?t("nuvem"):(!window.claude&&window.MKSB&&MKSB.on?L("Entrar na conta","Sign in"):t("local")))+"</div></div></div>"
+ +'<div class="hset"><div class="lang"><button data-a="lang" data-l="pt" class="'+(EN?"":"on")+'">PT</button><button data-a="lang" data-l="en" class="'+(EN?"on":"")+'">EN</button><button data-a="snd" title="'+L("Som","Sound")+'">'+(SND?"🔊":"🔇")+'</button>'+(!window.claude&&window.MKSB&&MKSB.on?'<button data-a="conta" class="'+(CLOUD?"on":"")+'" title="'+(CLOUD?L("A tua conta","Your account"):L("Entrar na conta","Sign in"))+'">👤</button>':"")+'</div><div class="sync" id="sync"'+(!window.claude&&window.MKSB&&MKSB.on?' data-a="conta" style="cursor:pointer;text-decoration:underline" title="'+L("Conta","Account")+'"':"")+'>'+(CLOUD?t("nuvem"):(!window.claude&&window.MKSB&&MKSB.on?L("Entrar na conta","Sign in"):t("local")))+"</div></div>"+evBan()+"</div>"
  +'<nav class="nv">'+tabs.map(function(k){var lk=UNL[k]&&!unl(k);return '<button data-a="tab" data-t="'+k+'" class="'+(TAB===k||(k==="porto"&&PORTO[TAB])?"on":"")+(lk?" lk":"")+(k==="saques"&&G.tutTav?" pulse":"")+'"'+(lk?' title="'+L("Abre no nível ","Opens at level ")+UNL[k][0]+'"':"")+'><span class="ni"><img src="img/ui/nav_'+k+'.webp?v=1" alt="" onerror="this.replaceWith(document.createTextNode(\''+TICO[k]+'\'))"></span><span class="nl">'+t(k)+"</span>"+(UNL[k]&&!unl(k)?'<span class="nlk">🔒'+UNL[k][0]+"</span>":badge[k]?'<span class="nb">'+(badge[k]>99?"99+":badge[k])+"</span>":"")+"</button>";}).join("")+"</nav></header>";}
 /* Telemóvel: o menu do rodapé vive fora do cabeçalho (que é sticky). No iPhone (Safari e Chrome) um position:fixed dentro de um
    antepassado sticky fica mal colocado e deixa ícones "fantasma" ao fazer scroll. O menu passa a ser um só elemento fixo no body,
@@ -1846,6 +1863,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  var a=b.dataset.a,d=b.dataset;if(!PASSIVE[a]){if(HOLD){toast(L("A carregar o progresso da conta…","Loading account progress…"));return;}ACT=true;}
  switch(a){
  case "close":closeModal();render();break;
+ case "evento":openEvento();break;
  case "snd":SND=!SND;try{localStorage.setItem(LS+"-snd",SND?"1":"0");}catch(x){}if(SND)sfx("rune");render();break;
  case "lang":EN=d.l==="en";try{localStorage.setItem(LS+"-lang",d.l);}catch(x){}document.documentElement.lang=EN?"en":"pt-PT";HGCUR=null;render();break;
  case "tab":TAB=d.t;SELM=null;if(TAB==="eremita"||TAB==="forja"){FMODE=TAB==="eremita"?"eremita":"ferreiro";TAB="forja";}if(TAB==="holmgang"||TAB==="ranking")rankLoad();if(TAB==="cla"){CLAN.list=null;CLAN.t=0;}closeModal();render();window.scrollTo(0,0);break;
