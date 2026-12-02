@@ -58,3 +58,13 @@ create trigger docs_touch before update on public.docs for each row execute func
 -- permissões da tabela (os projetos novos não as dão sozinhos; as regras acima continuam a mandar)
 grant select on public.docs to anon, authenticated;
 grant insert, update, delete on public.docs to authenticated;
+
+-- Suporte (2-12-2026): cada jogador cria pedidos em suporte/<uid>_<hora> e só vê os seus.
+-- As respostas da equipa são escritas com a chave de serviço (painel do Supabase ou a Claude), no campo data.resp.
+drop policy if exists "suporte_ler" on public.docs;
+create policy "suporte_ler" on public.docs for select to authenticated
+  using (col = 'suporte' and owner = auth.uid());
+drop policy if exists "suporte_criar" on public.docs;
+create policy "suporte_criar" on public.docs for insert to authenticated
+  with check (col = 'suporte' and owner = auth.uid() and path like 'suporte/' || auth.uid()::text || '\_%'
+              and length(data::text) < 6000);

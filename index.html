@@ -1167,7 +1167,7 @@ var VERK=null,VERT=0;
 function verTick(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0)return;var n=Date.now();if(n-VERT<300000)return;VERT=n;
  fetch(location.pathname+"?v="+n,{method:"HEAD",cache:"no-store"}).then(function(r){var k=r.headers.get("etag")||r.headers.get("last-modified");if(!k)return;
   if(VERK===null){VERK=k;return;}if(k!==VERK){VERK=k;try{save();}catch(e){}toast(L("Há uma versão nova do jogo. A atualizar…","There is a new version of the game. Updating…"));setTimeout(function(){location.reload();},1800);}}).catch(function(){});}
-function giftTick(){verTick();if(!RANK.uid||!G||!SYNCED)return;var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
+function giftTick(){verTick();if(!RANK.uid||!G||!SYNCED)return;if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
 function godClaim(){if(!RANK.db||RANK.uid!==GOD_TO||!G)return;G.gifts=G.gifts||{};if(G.gifts[GOD_ID]&&G.gifts[GOD_ID2])return;
  RANK.db.doc("ranking/"+GOD_FROM).get().then(function(d){var x=d&&d.exists?d.data():null,g=x&&x.gift;if(!g||(g.id!==GOD_ID&&g.id!==GOD_ID2)||g.to!==GOD_TO||!Array.isArray(g.items)||!G||G.gifts[g.id])return;
   if(G.godGotId!==g.id){G.godGotId=g.id;G.godGot=g.id===GOD_ID?(G.godGot||[]):[];}var got=G.godGot||[],rw=[],g2=g.id===GOD_ID2;g.items.forEach(function(it,i){if(got.indexOf(i)>=0||!it||it.t!=="eq")return;var cp=JSON.parse(JSON.stringify(it));cp.id=G.nid++;if(bagAdd(cp)){got.push(i);rw.push(qspan(cp));}});G.godGot=got;
@@ -1631,7 +1631,29 @@ var FAQ=[
  [["Fase de testes","Test phase"],[
   [["O que muda na fase de testes?","What changes in the test phase?"],["Para testarmos mais depressa: a experiência, a prata e as hipóteses de cair itens são o dobro; a forja e o Eremita têm mais 5% de sucesso; as lojas não cobram nada; a energia não desce e o hidromel é grátis; e podes mudar o retrato no botão verde ✎. Quando o jogo for publicado, tudo volta ao normal.","To test faster: experience, silver and item drop chances are doubled; the forge and the Hermit have +5% success; shops charge nothing; energy does not go down and mead is free; and you can change your portrait with the green ✎ button. When the game is published, everything goes back to normal."]]]]];
 var FAQOPEN=0;
-function vSagas(){return npcBox("escalda")+'<div class="card"><h2>'+t("sagas")+'</h2><div class="regs">'+FAQ.map(function(c,i){return '<button data-a="faqc" data-i="'+i+'" class="'+(FAQOPEN===i?"on":"")+'">'+N(c[0])+"</button>";}).join("")+"</div>"+FAQ[FAQOPEN][1].map(function(q){return '<details class="faq"><summary>'+esc(N(q[0]))+"</summary><p>"+esc(N(q[1]))+"</p></details>";}).join("")+"</div>";}
+/* ===== Suporte (2-12-2026): os jogadores escrevem à equipa a partir do Guia.
+   Cada pedido é um documento suporte/<uid>_<hora> que só o próprio lê; as respostas da equipa entram em data.resp
+   e chegam ao jogador como mensagem. ===== */
+var SUP={list:null,t:0,busy:false},SUPT=[["erro","Erro no jogo","Bug"],["duvida","Dúvida","Question"],["conta","Conta e acesso","Account"],["ideia","Sugestão","Suggestion"]];
+function supLoad(force){if(!RANK.db||!RANK.uid||!G)return;var n=now();if(!force&&n-SUP.t<60000)return;SUP.t=n;
+ RANK.db.collection("suporte").get().then(function(q){var l=q.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x;}).filter(function(x){return String(x.id).indexOf(RANK.uid)===0;}).sort(function(a,b){return (b.t||0)-(a.t||0);});
+  SUP.list=l;G.supSeen=G.supSeen||{};var nv=false;l.forEach(function(x){var r=(x.resp||[]).length,sn=G.supSeen[x.id]||0;if(r>sn){G.supSeen[x.id]=r;nv=true;
+   msg({k:"sup",ic:"✉",ti:L("Resposta do suporte","Support reply"),win:true,log:[],rw:[esc(String((x.resp[r-1]||{}).x||"")).replace(/\n/g,"<br>"),'<span class="small muted">'+L("Sobre: ","About: ")+esc(String(x.txt||"").slice(0,80))+"</span>"]});}});
+  if(nv){save();}if(TAB==="sagas")render();}).catch(function(){SUP.list=SUP.list||[];});}
+function supSend(){if(!RANK.db||!RANK.uid)return toast(L("Precisas de ter a sessão iniciada.","You need to be signed in."));if(SUP.busy)return;
+ var tp=($("suptp")&&$("suptp").value)||"erro",tx=(($("suptx")&&$("suptx").value)||"").trim();
+ if(tx.length<10)return toast(L("Descreve um pouco melhor (pelo menos 10 letras).","Describe it a bit more (at least 10 letters)."));
+ var d=dayKey(now());G.supDay=G.supDay&&G.supDay.d===d?G.supDay:{d:d,n:0};if(G.supDay.n>=5)return toast(L("Já enviaste 5 pedidos hoje. Volta amanhã.","You already sent 5 requests today. Come back tomorrow."));
+ var id=RANK.uid+"_"+now(),info={lvl:G.lvl,tab:TAB,ecra:innerWidth+"x"+innerHeight,nav:String(navigator.userAgent).slice(0,160),lang:EN?"en":"pt"};
+ var doc={t:now(),nm:String(G.nome).slice(0,24),tipo:tp,txt:tx.slice(0,1500),info:info,st:"aberto",resp:[]};SUP.busy=true;render();
+ RANK.db.doc("suporte/"+id).set(doc).then(function(){SUP.busy=false;G.supDay.n++;doc.id=id;SUP.list=[doc].concat(SUP.list||[]);save();toast(L("Pedido enviado. A resposta chega às tuas Mensagens.","Request sent. The reply will arrive in your Messages."));render();})
+  .catch(function(){SUP.busy=false;toast(L("Não consegui enviar agora. Tenta outra vez daqui a pouco.","Could not send right now. Try again shortly."));render();});}
+function supBox(){if(!RANK.db||!RANK.uid)return "";supLoad();var h='<div class="card" id="suporte"><h2>'+L("Suporte","Support")+'</h2><p class="small muted">'+L("Encontraste um erro, tens uma dúvida ou um problema com a conta? Escreve aqui. O teu nível, a página onde estás e o tipo de telemóvel ou computador seguem com o pedido, para ser mais fácil perceber o problema. A resposta chega às tuas Mensagens.","Found a bug, have a question or an account problem? Write here. Your level, the page you are on and your device type are sent with the request, to make the problem easier to understand. The reply arrives in your Messages.")+"</p>";
+ h+='<div class="clform" style="flex-direction:column;align-items:stretch"><select id="suptp">'+SUPT.map(function(x){return '<option value="'+x[0]+'">'+(EN?x[2]:x[1])+"</option>";}).join("")+'</select><textarea id="suptx" rows="5" maxlength="1500" placeholder="'+L("O que aconteceu? Onde estavas e o que fizeste antes?","What happened? Where were you and what did you do before?")+'" style="background:#1a120c;color:var(--ink,#eadfc8);border:1px solid #5a4630;border-radius:6px;padding:9px;font:inherit;resize:vertical"></textarea><button class="btn" data-a="supsend" '+(SUP.busy?"disabled":"")+">"+(SUP.busy?L("A enviar…","Sending…"):L("Enviar pedido","Send request"))+"</button></div>";
+ var l=SUP.list||[];if(l.length){h+="<h3>"+L("Os teus pedidos","Your requests")+"</h3>"+l.slice(0,10).map(function(x){var tp=SUPT.filter(function(z){return z[0]===x.tipo;})[0]||SUPT[0],rs=x.resp||[];
+  return '<details class="faq"><summary>'+(rs.length?"✉ ":"")+esc(EN?tp[2]:tp[1])+" · "+esc(String(x.txt||"").slice(0,60))+'<span class="small muted"> · '+(x.st==="resolvido"?L("resolvido","solved"):rs.length?L("respondido","answered"):L("à espera","waiting"))+"</span></summary><p>"+esc(String(x.txt||"")).replace(/\n/g,"<br>")+"</p>"+rs.map(function(r){return '<p style="border-left:3px solid var(--gold);padding-left:8px"><b>'+L("Equipa","Team")+":</b> "+esc(String(r.x||"")).replace(/\n/g,"<br>")+"</p>";}).join("")+"</details>";}).join("");}
+ return h+"</div>";}
+function vSagas(){return npcBox("escalda")+'<div class="card"><h2>'+t("sagas")+'</h2><div class="regs">'+FAQ.map(function(c,i){return '<button data-a="faqc" data-i="'+i+'" class="'+(FAQOPEN===i?"on":"")+'">'+N(c[0])+"</button>";}).join("")+"</div>"+FAQ[FAQOPEN][1].map(function(q){return '<details class="faq"><summary>'+esc(N(q[0]))+"</summary><p>"+esc(N(q[1]))+"</p></details>";}).join("")+"</div>"+supBox();}
 var RKMODE="lvl";
 /* ============ Clã (27-11-2026) ============
    Doc partilhado clans/{id}: nm, jarl, jarlNm, min (poder mínimo), cap, mem{uid:{nm,lvl,pw,t}}, app{uid:{nm,lvl,pw,t}},
@@ -1899,7 +1921,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "seloff":SELM=null;render();break;
  case "selsell":sellSel();break;
  case "sellall":askSell(+d.id,true);break;
- case "skol":skol();break;
+ case "skol":skol();break;case "supsend":supSend();break;
  case "dgcd":(function(){var dd=+d.r;ask(L("Tentar já?","Try now?"),L("Gastar 1 Pedra do Sol para não esperares e poderes voltar já a este piso?","Spend 1 Sun Stone to skip the wait and retry this floor now?")+solFree(),L("Tentar já","Try now"),function(){if(!solPay(1))return;DG().cd[dd]=0;save();render();});})();break;
  case "avchg":modal('<h2>'+L("Mudar o retrato","Change portrait")+'</h2>'+betaNote()+'<div class="cards">'+AV4.map(function(a){return card({nm:G.nome,lvl:G.lvl,img:avSrc(a,gearOf()),q:4,pick:true,on:G.av===a,attr:' data-a="avset" data-v="'+a+'"'});}).join("")+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-a="close">'+L("Fechar","Close")+"</button></div>");break;
  case "avset":G.av=d.v;if(G.sex!=null)G.sex=d.v[0];closeModal();save();rankPush&&rankPush();render();break;

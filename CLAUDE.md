@@ -30,3 +30,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Testar no telemóvel (360–430 px) e no PC antes de publicar. No telemóvel o armazém mostra 2 páginas de 5 colunas.
 - Equilíbrio: usar o simulador em vez de palpites. Os deuses do clã estão afinados para ~10 krigers do nível do deus (Caranguejo nível 37 com lendário +5, até Odin nível 160 com mítico +10).
 - O jogo não tem nível máximo. Sem pagamentos com dinheiro real.
+
+## Suporte (2-12-2026)
+- No fim do Guia há um formulário de Suporte. Cada pedido fica em `docs` com `col='suporte'`, caminho `suporte/<uid>_<hora>`; o jogador só vê os seus.
+- Para ver os pedidos: `select path, data from docs where col='suporte' order by updated_at desc`.
+- Para responder: acrescentar `{"x":"texto","t":<ms>}` a `data->'resp'` (e `data.st='resolvido'` se for o caso). A resposta chega ao jogador como mensagem (`supLoad`).
