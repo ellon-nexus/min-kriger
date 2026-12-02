@@ -553,7 +553,7 @@ function wkId(t){return Math.floor((t-Date.UTC(2026,0,5))/604800000);}
 var MAXL=9999;
 var QN=[["Comum","Common"],["Bom","Good"],["Raro","Rare"],["Épico","Epic"],["Lendário","Legendary"],["Mítico","Mythic"]];
 var ATTR={for:["Força","Strength"],des:["Destreza","Dexterity"],vig:["Vigor","Vigour"],sab:["Inteligência","Intelligence"]};
-var ATTRD={for:["Mais dano com a arma","More weapon damage"],des:["Ataca primeiro, crítico e esquiva","Strikes first, crits and dodges"],vig:["Mais vida e regeneração","More health and regeneration"],sab:["Lê a luta: fura a defesa do adversário","Reads the fight: pierces the enemy's defence"]};
+var ATTRD={for:["Mais dano com a arma","More weapon damage"],des:["Ataca primeiro, crítico e esquiva","Strikes first, crits and dodges"],vig:["Mais vida e regeneração","More health and regeneration"],sab:["Lê a luta: fura a defesa do adversário e aumenta o dano","Reads the fight: pierces the enemy's defence and raises damage"]};
 var SLOTS=["elmo","armadura","luvas","botas","arma","escudo","colar","anel","pulseira"];
 var SLN={elmo:["Elmo","Helmet"],armadura:["Armadura","Armour"],luvas:["Luvas","Gloves"],botas:["Botas","Boots"],arma:["Arma","Weapon"],escudo:["Escudo","Shield"],colar:["Colar","Necklace"],anel:["Anel","Ring"],pulseira:["Pulseira","Bracelet"]};
 var SIC={elmo:"🪖",armadura:"🧥",luvas:"🧤",botas:"🥾",arma:"⚔",escudo:"🛡",colar:"📿",anel:"💍",pulseira:"⭕"};
@@ -774,14 +774,24 @@ function lootItem(l,w){return mkItem(pick(SLOTS),clamp(l+ri(-1,1),1,MAXL),rollQ(
 function tot(){var tr=G.tr||{},a={for:G.attr.for+(tr.for||0),des:G.attr.des+(tr.des||0),vig:G.attr.vig+(tr.vig||0),sab:G.attr.sab+(tr.sab||0)},sp={},ru={};
  SLOTS.forEach(function(s){var it=G.eq[s];if(!it)return;Object.keys(it.b||{}).forEach(function(k){a[k]+=ibon(it,k);});it.sp.forEach(function(k){sp[k]=(sp[k]||0)+1;});it.r.forEach(function(r){if(r)ru[r.k]=(ru[r.k]||0)+r.l;});});
  return {a:a,sp:sp,ru:ru};}
-function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab;
+/* 02-12-2026: Destreza e Inteligência passam a pesar tanto como Força e Vigor (afinado com o simulador).
+   apFrac: parte dos pontos do kriger postos nesse atributo (0 a 1), para o efeito não depender do nível. */
+var AP={dc:.25,dg:.15,dd:0,sd:.0125,sp:.45};
+function apFrac(v,l){return clamp((v-5)/(3*Math.max(1,l-1)+5),0,1);}
+function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab,fd=apFrac(a.des,G.lvl),fs=apFrac(a.sab,G.lvl);
  var rb=function(k,per){return (ru[k]||0)*per;};
- var w=G.eq.arma,d=w?idmg(w):[1,3],dm=(1+a.for/40)*(1+.08*(sp.furia||0)+rb("thurisaz",.04));
+ var w=G.eq.arma,d=w?idmg(w):[1,3],dm=(1+a.for/40+a.des*AP.dd+a.sab*AP.sd)*(1+.08*(sp.furia||0)+rb("thurisaz",.04));
  var def=0;SLOTS.forEach(function(s){var it=G.eq[s];if(it&&it.a)def+=idef(it);});def*=1+rb("algiz",.04);
  var hp=(40+a.vig*10+G.lvl*6)*(1+.08*(sp.muralha||0)+rb("uruz",.04));
- return {nm:G.nome,lvl:G.lvl,hp:Math.round(hp),d:[Math.round(d[0]*dm),Math.round(d[1]*dm)],arm:Math.round(def),des:a.des,sab:sab,crit:.04*(sp.golpe||0)+rb("sowilo",.02),blk:G.eq.escudo?Math.min(.22,.06+G.eq.escudo.n*.02+G.eq.escudo.q*.012):0,vamp:.06*(sp.vamp||0),
+ return {nm:G.nome,lvl:G.lvl,hp:Math.round(hp),d:[Math.round(d[0]*dm),Math.round(d[1]*dm)],arm:Math.round(def),des:a.des,sab:sab,crit:.04*(sp.golpe||0)+rb("sowilo",.02)+AP.dc*fd,dodge:AP.dg*fd,pen:AP.sp*fs,blk:G.eq.escudo?Math.min(.22,.06+G.eq.escudo.n*.02+G.eq.escudo.q*.012):0,vamp:.06*(sp.vamp||0),
   hpP:.08*(sp.muralha||0)+rb("uruz",.04),dP:.08*(sp.furia||0)+rb("thurisaz",.04),defP:rb("algiz",.04),ouro:.1*(sp.ouro||0)+rb("fehu",.05),xpb:.08*(sp.xp||0),dr:Math.min(.5,rb("raidho",.04)),a:a};}
-function power(s){return Math.round(s.hp/4+(s.d[0]+s.d[1])*1.5+s.arm/2+s.des+s.sab);}
+/* 02-12-2026: o poder mede a força real na luta. Compara o kriger (ou monstro) com um adversário de referência do mesmo nível:
+   quanto aguenta e quanto fere, com crítico, esquiva, bloqueio, defesa e furar a defesa. Escala igual à antiga (o adversário de referência vale o mesmo que valia). */
+function powBase(s){return s.hp/4+(s.d[0]+s.d[1])*1.5+s.arm/2+s.des+s.sab;}
+var PWREF={};function powRef(l){return PWREF[l]||(PWREF[l]=enemy("ref",l,1,null,true));}
+function pwHit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5),
+ eff=(Y.arm||0)*(1-X.sab/(X.sab+60))*(1-(X.pen||0)),dm=(X.d[0]+X.d[1])/2*100/(100+eff)-eff*.02;return Math.max(1,dm)*(1+ce)*(1-de)*(1-(Y.blk||0));}
+function power(s){var l=Math.max(1,+s.lvl||1),R=powRef(l);return Math.round(powBase(R)*Math.sqrt((s.hp/pwHit(R,s))*(pwHit(s,R)/R.hp)));}
 function regenPerMin(){return heroStats().hp/60*(1+tot().a.vig/300);} /* cheia em ~1 hora */
 
 /* ============ combate ============ */
@@ -790,11 +800,11 @@ function enemy(name,l,mult,mech,fixed){mult=mult||1;var v=fixed?1:rnd(.95,1.05),
  return {nm:name,lvl:l,hp:Math.round((34+l*15)*gh*mult*v),d:[Math.round((1.5+l*1.7)*gd*mult),Math.round((3.5+l*2.6)*gd*mult)],arm:Math.round(l*4.2*ga*mult),des:Math.round((4+l*1.55)*Math.sqrt(mult)),sab:Math.round(2+l*.9),crit:0,vamp:0,mech:mech||null};}
 function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hpA:A.hp,hb=B.hp,r,first=A.des>=B.des?0:1,berserk=false,dealtA=0;
  function hit(X,Y,round,isA){
-  var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit,.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25,.02,.4);
+  var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit,.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5);
   if(Math.random()<de)return {dmg:0,miss:1};
   if(Y.blk&&Math.random()<Y.blk)return {dmg:0,blk:1};
   var dm=rnd(X.d[0],X.d[1]);if(!isA&&B.mech==="furia"&&berserk)dm*=1.3;
-  var eff=Y.arm*(1-X.sab/(X.sab+60));dm=dm*100/(100+eff)-eff*.02;
+  var eff=Y.arm*(1-X.sab/(X.sab+60))*(1-(X.pen||0));dm=dm*100/(100+eff)-eff*.02;
   /* sem barreira de nível: o dano depende só dos atributos e do equipamento */
   var c=Math.random()<ce;if(c)dm*=2;
   if(isA&&B.mech==="escudo"&&round%3===0)dm*=.5;
@@ -970,7 +980,7 @@ var GHOSTN=["Eirik","Ragnhild","Bjørn","Sigrid","Halvar","Astrid","Leif","Gunnh
 function ghosts(){var out=[],seed=Math.floor(now()/600000);for(var i=0;i<3;i++){var l=clamp(G.lvl+[-1,0,2][i],1,MAXL),nm=GHOSTN[(seed*7+i*5+G.lvl)%GHOSTN.length],e=enemy(nm,l,[.85,.95,1.05][i]);e.ghost=1;e.av=(["m","f"][(seed+i)%2])+(1+(seed*3+i)%4);e.honra=Math.round(G.honra+[-60,0,60][i]);e.id="g"+i;out.push(e);}return out;}
 function hgList(){var me=RANK.uid,rows=(RANK.rows||[]).filter(function(r){return r.id!==me&&r.snap&&Math.abs((r.lvl||1)-G.lvl)<=5;});
  rows.sort(function(a,b){return Math.abs(a.lvl-G.lvl)-Math.abs(b.lvl-G.lvl);});
- var out=rows.slice(0,3).map(function(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,vamp:s.vamp||0,honra:r.honra||1000,id:r.id};});
+ var out=rows.slice(0,3).map(function(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,vamp:s.vamp||0,dodge:s.dodge||0,pen:s.pen||0,honra:r.honra||1000,id:r.id};});
  var g=ghosts();while(out.length<3)out.push(g[out.length]);return out;}
 function doHolm(i){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar ninguém.","You cannot challenge anyone yet."));return;}if(busy()){toast(L("O teu kriger está fora da aldeia.","Your kriger is away from the village."));return;}
  var o=HGCUR&&HGCUR[i];if(!o)return;var H=heroStats(),res=fight(H,o),rw=[],ups=[];res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
@@ -1251,7 +1261,7 @@ function refTick(){if(!RANK.db||!RANK.uid||!G||!SYNCED)return;var n=now();if(n-R
    msg({k:"gift",ic:"ᛟ",ti:L("Prémio de recomendação","Referral reward"),win:true,log:[],rw:[esc(String(x.nm||"?"))+L(", que recomendaste, chegou ao nível 10. Recebes 5 Pedras do Sol. Obrigado por trazeres mais krigers a Hrafnvik!",", whom you recommended, reached level 10. You get 5 Sun Stones. Thanks for bringing more krigers to Hrafnvik!"),'<span class="q4"><img src=img/it/sol.webp class=soli> +5 '+L("Pedras do Sol","Sun Stones")+"</span>"]});});if(nv){save();render();}}).catch(function(){});}
 function rankPush(){if(!RANK.db||!RANK.uid||!G)return;var s=heroStats();
  RANK.db.doc("ranking/"+RANK.uid).set({nm:String(G.nome).slice(0,20),lvl:G.lvl,honra:G.honra,hw:G.hw,wk:G.wk,chefes:Object.keys(G.bosses).reduce(function(a,k){return a+G.bosses[k];},0),
-  snap:{hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,vamp:s.vamp},av:G.av,g:gearOf(),eq:SLOTS.map(function(k){var it=G.eq[k];return it?[k,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),hgW:G.hgW||0,gift:G.giftOut||null,ts:now()}).catch(function(){});}
+  snap:{hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,vamp:s.vamp,dodge:s.dodge,pen:s.pen},av:G.av,g:gearOf(),eq:SLOTS.map(function(k){var it=G.eq[k];return it?[k,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),hgW:G.hgW||0,gift:G.giftOut||null,ts:now()}).catch(function(){});}
 function rankLoad(){RANK.at=now();if(!RANK.db){RANK.rows=[];RANK.err=L("O ranking precisa de sessão iniciada na conta.","The ranking needs you to be signed in.");return;}
  RANK.db.collection("ranking").orderBy("lvl","desc").limit(300).get().then(function(q){RANK.rows=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,av:typeof x.av==="string"?x.av:"m1",g:Array.isArray(x.g)?x.g:null,nm:String(x.nm||"?").slice(0,20),lvl:+x.lvl||1,honra:+x.honra||1000,hw:x.wk===wkId(now())?(+x.hw||0):0,chefes:+x.chefes||0,snap:x.snap||null,eq:Array.isArray(x.eq)?x.eq.slice(0,SLOTS.length):[],hgW:+x.hgW||0};});RANK.err="";if(TAB==="ranking"||TAB==="holmgang")render();})
  .catch(function(){RANK.rows=[];RANK.err=L("Não consegui ler o ranking agora.","Could not read the ranking right now.");if(TAB==="ranking")render();});}
@@ -1644,7 +1654,7 @@ var FAQ=[
   [["Onde saem os míticos?","Where do mythics drop?"],["São muito raros: 0,5% em cada missão vencida e em cada dia do Mercador e da Banca do Sol. Nas duas últimas masmorras podem sair em qualquer piso, e o chefe dá sempre um mítico. Os itens saem sempre entre +0 e +2; para subir mais, só na Forja.","They are very rare: 0.5% on each mission won and on each day at the Merchant and the Sun Stall. In the last two dungeons they can drop on any floor, and the boss always gives a mythic. Items always drop between +0 and +2; to go higher, use the Forge."]],
   [["Como melhoro uma peça?","How do I improve a piece?"],["Na Forja, com prata e materiais. Cada nível (+1 a +10) aumenta os valores, mas pode falhar e partir a peça. Peças lendárias e míticas falham mais. Só se forjam peças que estão no armazém: tira primeiro a peça que tens equipada.","At the Forge, with silver and materials. Each level (+1 to +10) raises the values, but it can fail and break the piece. Legendary and mythic pieces fail more. Only pieces in storage can be forged: unequip first."]],
   [["Selo de Thor e Pedra do Ferreiro?","Thor's seal and Smith's stone?"],["São raros e só se gastam se os ligares na Forja. O Selo protege a peça se a forja falhar. A Pedra do Ferreiro reduz para metade a hipótese de falhar.","They are rare and only used if you switch them on at the Forge. The seal protects the piece if the forge fails. The Smith's stone halves the chance to fail."]],
-  [["Para que servem as runas?","What are runes for?"],["__RG__","__RG__"]]]],
+  [["Como devo distribuir os pontos? O que é o poder?","How should I spend points? What is power?"],["Todos os atributos contam. Força dá dano, Vigor dá vida, Destreza dá crítico, esquiva e ataque primeiro, e Inteligência fura a defesa do adversário e aumenta o dano. Não há um caminho único: repartir os pontos é tão forte como concentrá-los, mas pôr tudo num só atributo costuma sair mal. O poder mostra a força real do kriger na luta, contando tudo isto e o equipamento.","Every attribute counts. Strength gives damage, Vigour gives health, Dexterity gives crits, dodges and striking first, and Intelligence pierces the enemy's defence and raises damage. There is no single path: spreading points is as strong as focusing them, but putting everything into one attribute usually goes badly. Power shows the kriger's real strength in a fight, counting all of this and the gear."]],[["Para que servem as runas?","What are runes for?"],["__RG__","__RG__"]]]],
  [["Saques de drakkar","Drakkar raids"],[
    [["O que são os saques de drakkar?","What are drakkar raids?"],["No Porto, carrega no teu drakkar e escolhe 1, 2, 4 ou 8 horas. O kriger parte a saquear a costa enquanto não estás a jogar e fica ocupado até voltar. Traz prata, e o saque de 8 horas traz também 1 Pedra do Sol. Rende menos por hora do que as missões, mas trabalha sozinho.","In the Harbour, click your drakkar and choose 1, 2, 4 or 8 hours. The kriger sails off to raid the coast while you are not playing and stays busy until he returns. He brings back silver, and the 8-hour raid also brings 1 Sun Stone. It earns less per hour than missions, but works by itself."]]]],
   [["Pedra do Sol","Sun Stone"],[
@@ -1695,7 +1705,7 @@ var CLGK=[[42.1,63.8],[56.1,71.1],[42.9,77.8],[54,97.4],[69.6,99.1],[93.6,87.1],
 var CLNEED=[3,3,4,4,5,5,6,6,7,7,8,8,9,10,12],CLMIN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; /* 29-11-2026: sem mínimo de krigers, a pedido do Mestre */
 function clBoss(g){var k=CLGK[g],E=enemy(clGodN(g),CLGOD[g][2],1,null,true);E.hp=Math.round(E.hp*k[0]);E.d=[Math.round(E.d[0]*k[1]),Math.round(E.d[1]*k[1])];E.des=Math.round(E.des*1.3);return E;}
 function clGodN(g){return EN?CLGOD[g][1]:CLGOD[g][0];}
-function clSnap(){var s=heroStats();return {hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp};}
+function clSnap(){var s=heroStats();return {hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen};}
 function clPw(){return power(heroStats());}
 function clMe(){return {nm:String(G.nome).slice(0,20),lvl:G.lvl,pw:clPw(),t:now()};}
 function clIsJarl(){return CLAN.doc&&CLAN.doc.jarl===RANK.uid;}
@@ -1742,11 +1752,11 @@ function clFight(war){var ids=Object.keys(war.acc||{});if(!ids.length)return {wi
  var R0=Math.random;Math.random=clSeed(war.id);try{
  /* 29-11-2026: como nas masmorras — os krigers lutam um a um contra o adversário, do mais fraco ao mais forte; a vida do adversário não volta a encher */
  var g=war.g,E=clBoss(g);var hb=E.hp,log=[],ev=[];
- var M=ids.map(function(u){var a=war.acc[u],s=a.s||{};return {u:u,nm:a.nm,lvl:+a.lvl||1,av:a.av||"",hp:+s.hp||1,max:+s.hp||1,d:s.d||[1,2],arm:+s.arm||0,des:+s.des||0,sab:+s.sab||0,crit:+s.crit||0,blk:+s.blk||0,vamp:+s.vamp||0};});
+ var M=ids.map(function(u){var a=war.acc[u],s=a.s||{};return {u:u,nm:a.nm,lvl:+a.lvl||1,av:a.av||"",hp:+s.hp||1,max:+s.hp||1,d:s.d||[1,2],arm:+s.arm||0,des:+s.des||0,sab:+s.sab||0,crit:+s.crit||0,blk:+s.blk||0,vamp:+s.vamp||0,dodge:+s.dodge||0,pen:+s.pen||0};});
  M.forEach(function(m){m.pw=power(m);});M.sort(function(a,b){return a.pw-b.pw;});
- function hit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25,.02,.4);
+ function hit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5);
   if(Math.random()<de)return {dmg:0,miss:1};if(Y.blk&&Math.random()<Y.blk)return {dmg:0,blk:1};
-  var dm=rnd(X.d[0],X.d[1]),eff=Y.arm*(1-X.sab/(X.sab+60));dm=dm*100/(100+eff)-eff*.02;var c=Math.random()<ce;if(c)dm*=2;return {dmg:Math.max(0,Math.round(dm)),c:c};}
+  var dm=rnd(X.d[0],X.d[1]),eff=Y.arm*(1-X.sab/(X.sab+60))*(1-(X.pen||0));dm=dm*100/(100+eff)-eff*.02;var c=Math.random()<ce;if(c)dm*=2;return {dmg:Math.max(0,Math.round(dm)),c:c};}
  function hpL(v){return " · "+F(Math.max(0,Math.round(v)))+" "+L("de vida","health");}
  M.forEach(function(m,i){if(hb<=0)return;var dealt=0;
   ev.push({c:"big",big:1,sw:{nm:m.nm,l:m.lvl,av:m.av,mx:m.max,i:i+1,n:M.length},ha:m.max,hb:Math.max(0,Math.round(hb)),x:(i+1)+"/"+M.length+" · "+m.nm+L(" avança contra "," steps up against ")+E.nm+"."});
@@ -1857,7 +1867,7 @@ function vRank(){/* o ranking volta a ser lido de 2 em 2 minutos, para se verem 
  return h+"</tbody></table>"+(RANK.err?'<p class="muted small">'+esc(RANK.err)+"</p>":"")+'<p class="small muted">'+L("A honra da semana recomeça à segunda-feira.","Weekly honour resets on Monday.")+"</p></div>";}
 function openProf(id){if(id==="me"){TAB="kriger";render();return;}var r=(RANK.rows||[]).filter(function(x){return x.id===id;})[0];if(!r)return;var s=r.snap||{hp:0,d:[0,0],arm:0,des:0,sab:0,crit:0};
  var eq=(r.eq||[]).map(function(e){var k=e[0];if(SLOTS.indexOf(k)<0||!BASE[k])return "";var it={t:"eq",s:k,n:clamp(+e[1]||0,0,BASE[k].length-1),q:clamp(+e[2]||0,0,5),f:clamp(+e[3]||0,0,10),u:UNIQ[e[4]]?e[4]:"",st:STS[e[5]]?e[5]:"",b:{},r:[]};return '<div class="fp bq'+it.q+'" title="'+esc(iname(it)+" · "+N(QN[it.q]))+'" style="cursor:default'+(TALL[k]?";height:80px":"")+'">'+icoHtml(it,TALL[k]?72:40)+"<i>+"+it.f+"</i></div>";}).join("");
- var h='<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap;justify-content:center">'+card({nm:r.nm,lvl:r.lvl,img:avSrc(r.av,r.g),q:4,sub:"Kriger · "+t("honra")+" "+F(r.honra),rows:[[t("vida"),F(s.hp)],[L("Dano","Damage"),s.d[0]+"–"+s.d[1]],[L("Defesa","Defence"),F(s.arm)],[L("Poder","Power"),F(power({hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab}))]]})
+ var h='<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap;justify-content:center">'+card({nm:r.nm,lvl:r.lvl,img:avSrc(r.av,r.g),q:4,sub:"Kriger · "+t("honra")+" "+F(r.honra),rows:[[t("vida"),F(s.hp)],[L("Dano","Damage"),s.d[0]+"–"+s.d[1]],[L("Defesa","Defence"),F(s.arm)],[L("Poder","Power"),F(power({lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,dodge:s.dodge||0,pen:s.pen||0}))]]})
   +'<div style="min-width:220px;max-width:320px"><table class="trt"><tr><td>'+t("nivel")+"</td><td style='text-align:right'>"+r.lvl+"</td></tr><tr><td>"+t("honra")+"</td><td style='text-align:right'>"+F(r.honra)+"</td></tr><tr><td>"+L("Honra da semana","Weekly honour")+"</td><td style='text-align:right'>"+F(r.hw)+"</td></tr><tr><td>"+L("Holmgangs ganhos","Holmgangs won")+"</td><td style='text-align:right'>"+F(r.hgW)+"</td></tr><tr><td>"+L("Chefes derrotados","Bosses defeated")+"</td><td style='text-align:right'>"+F(r.chefes)+"</td></tr><tr><td>"+N(ATTR.des)+"</td><td style='text-align:right'>"+F(s.des)+"</td></tr><tr><td>"+N(ATTR.sab)+"</td><td style='text-align:right'>"+F(s.sab)+"</td></tr></table>"
   +(eq?'<h3 style="margin-top:10px">'+L("Equipamento","Equipment")+'</h3><div class="fpick" style="justify-content:flex-start">'+eq+"</div>":'<p class="small muted">'+L("O equipamento aparece quando este kriger voltar a jogar.","Equipment shows once this kriger plays again.")+"</p>")+"</div></div>";
  modal(h+'<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-a="close">'+L("Fechar","Close")+"</button></div>");}
