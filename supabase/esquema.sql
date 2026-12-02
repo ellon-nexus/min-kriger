@@ -82,3 +82,7 @@ create policy "refs_criar" on public.docs for insert to authenticated
     and split_part(substr(path, 6), '_', 1) <> auth.uid()::text
     and exists (select 1 from public.docs r where r.path = 'ranking/' || auth.uid()::text and r.lvl >= 10)
     and length(data::text) < 500);
+
+-- Limpeza de contas (2-12-2026): contas paradas no nível 10–11 e sem atividade há 6 meses são apagadas todos os dias às 4h17 (pg_cron),
+-- e o email (guardado só como sha256) fica em public.emails_bloqueados; o gatilho recusar_email_bloqueado impede nova conta com ele.
+-- Ver a migração "limpeza_contas_e_emails_bloqueados" no projeto Supabase para o código completo.

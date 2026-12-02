@@ -88,7 +88,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h3>4. Conteúdo do jogo</h3>
   <p>Os itens, a prata, as Pedras do Sol e o resto do conteúdo do jogo não têm valor em dinheiro, não pertencem aos jogadores e não podem ser trocados por dinheiro real. O jogo não tem compras com dinheiro real.</p>
   <h3>5. Suspensão e encerramento</h3>
-  <p>Podemos avisar, suspender ou apagar contas que violem estas regras. Sempre que possível, explicamos o motivo. Podes apagar a tua conta a qualquer momento, nas definições ou pelo contacto acima.</p>
+  <p>Contas que fiquem paradas no nível 10 ou 11 e sem atividade durante 6 meses são apagadas automaticamente, e o email usado deixa de poder criar conta. Podemos avisar, suspender ou apagar contas que violem estas regras. Sempre que possível, explicamos o motivo. Podes apagar a tua conta a qualquer momento, nas definições ou pelo contacto acima.</p>
   <h3>6. Alterações ao jogo e aos Termos</h3>
   <p>O jogo está em desenvolvimento e pode mudar, ser reequilibrado ou ficar indisponível temporariamente. Se mudarmos estes Termos de forma importante, avisamos no jogo antes de as mudanças se aplicarem.</p>
   <h3>7. Responsabilidade</h3>
@@ -141,7 +141,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   if(!window.MKSB||!MKSB.on){$("msg").innerHTML='<span class="ok">Tudo certo com o formulário.</span> Os registos ainda não estão abertos neste endereço: nada foi enviado nem guardado.';$("p").value="";$("p2").value="";return;}
   $("go").disabled=true;$("msg").textContent="A criar a conta…";
   MKSB.signUp($("e").value.trim(),$("p").value,{username:$("u").value.trim(),newsletter:$("nl").checked,terms:new Date().toISOString()}).then(function(r){$("go").disabled=false;
-   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?"Já existe uma conta com esse email. Entra no jogo com ele.":/password/i.test(r.error.message)?"A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.":"Não consegui criar a conta agora. Tenta outra vez daqui a pouco.")+"</span>";return;}
+   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?"Já existe uma conta com esse email. Entra no jogo com ele.":/password/i.test(r.error.message)?"A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.":/database error saving new user|email_bloqueado/i.test(r.error.message)?"Este email pertenceu a uma conta eliminada por inatividade e já não pode ser usado. Usa outro email.":/rate limit|too many/i.test(r.error.message)?"Foram criadas muitas contas há pouco. Tenta outra vez daqui a uma hora.":"Não consegui criar a conta agora ("+String(r.error.message).replace(/[<>&]/g,"")+"). Tenta outra vez daqui a pouco.")+"</span>";return;}
    $("p").value="";$("p2").value="";$("f").style.display="none";
    $("msg").innerHTML='<span class="ok">Conta criada!</span> Enviámos-te um email para <b>'+$("e").value.trim().replace(/[<>&]/g,"")+'</b>. Carrega no link desse email para confirmares a conta e depois entra no jogo com o 👤 no canto de cima.';});});
  /* mudar a palavra-passe (link do email "esqueci-me") */

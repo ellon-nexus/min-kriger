@@ -38,4 +38,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Recomendações (2-12-2026)
 - Ao criar o kriger há o campo opcional «Quem te recomendou?» (nome de um kriger do ranking). Fica em `G.ref={uid,nm}`.
-- Ao chegar ao nível 10, o recomendado grava `refs/<uid de quem recomendou>_<uid dele>` e ganha 5 Pedras do Sol; quem recomendou encontra o documento (`refTick`, de 5 em 5 min) e ganha 5. Regras na tabela `docs`: uma recomendação por jogador, sem auto-recomendação, nível 10 no ranking.
+- Ao chegar ao nível 10, o recomendado grava `refs/<uid de quem recomendou>_<uid dele>` e ganha 5 Pedras do Sol; quem recomendou encontra o documento (`refTick`, de 5 em 5 min) e ganha 5. Regras na tabela `docs`: uma recomendação por jogador, sem auto-recomendação, nível 10 no ranking. Cada kriger só recebe prémio por 3 recomendações (`REF_MAX`).
+- Limpeza: contas paradas no nível 10–11 e sem atividade há 6 meses são apagadas todos os dias às 4h17 (função `public.limpar_contas_inativas`, pg_cron) e o email fica bloqueado (`public.emails_bloqueados`, só o sha256; gatilho em `auth.users`).
