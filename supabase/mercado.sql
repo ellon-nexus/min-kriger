@@ -123,3 +123,7 @@ create policy "supimg_criar" on public.docs for insert to authenticated
   with check (col = 'supimg' and owner = auth.uid() and path like 'supimg/' || auth.uid()::text || '\_%'
     and length(data::text) < 400000
     and exists (select 1 from public.docs p where p.path = 'suporte/' || regexp_replace(substr(docs.path, 8), '_[0-9]+$', '') and p.owner = auth.uid()));
+
+-- Avisos a correr no topo do jogo (4-12-2026): um só documento, avisos/geral, que todos leem e só a equipa muda (pelo SQL).
+drop policy if exists "avisos_ler" on public.docs;
+create policy "avisos_ler" on public.docs for select using (col = 'avisos');

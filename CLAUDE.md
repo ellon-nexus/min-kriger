@@ -54,3 +54,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Atributos: o número principal junta pontos de nível e comprados/treinados; o verde é só do equipamento.
 - Cores das runas pelo nível (`RQ`): 1 cinzento, 2 verde, 3 azul, 4 roxo, 5 laranja.
 - Forja: Pedra do Ferreiro e Selo de Thor como interruptores explicados (`fxBox`). Mesa das runas: lista «Podes fundir» com «Pôr na mesa» (`rput3`), legenda 1-2-3-resultado, guia fechado por defeito (`G.rgOpen`).
+- Aviso a correr no topo (`avisoHtml`): documento `avisos/geral` com `{"pt","en","ate":<ms>,"id"}`; o jogo lê de 3 em 3 min. Mudar só pelo SQL (o jogador pode fechar com ✕, fica em `G.avisoX`). Exemplo: `insert into docs(path,col,data) values('avisos/geral','avisos','{"id":"a1","pt":"Atualização às 16h","en":"Update at 4 pm","ate":1796400000000}') on conflict(path) do update set data=excluded.data;`
