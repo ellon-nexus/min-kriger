@@ -522,6 +522,8 @@ main>.busy p{display:none}
 .evb{flex:0 0 auto;align-self:center;min-width:0;margin-left:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 10px;border:1px solid var(--gold);border-radius:8px;background:linear-gradient(135deg,#5a1a12,#8a2a16 50%,#5a1a12);color:#ffe6a8;cursor:pointer;box-shadow:0 0 8px rgba(224,160,70,.35);animation:evg 2.4s ease-in-out infinite}
 @media(max-width:760px){.evb{order:4;flex:1 1 0;max-width:none}}
 .evb .evt{font:700 14px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.evb.evy{background:linear-gradient(135deg,#0f3a22,#7a1410 55%,#0f3a22);border-color:#e9c46a}
+@media(max-width:760px){.evb+.evb{margin-left:6px}}
 .evb .evn{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @keyframes evg{50%{box-shadow:0 0 16px rgba(255,190,90,.7)}}
 .modal .box{position:relative}.evx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:1px solid var(--bronze2);border-radius:50%;background:#1b1d1e;color:var(--gold);font-size:16px;line-height:30px;cursor:pointer}
@@ -819,7 +821,7 @@ function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab,fd=apFrac(a
  var def=0;SLOTS.forEach(function(s){var it=G.eq[s];if(it&&it.a)def+=idef(it);});def*=1+rb("algiz",.04);
  var hp=(40+a.vig*10+G.lvl*6)*(1+.08*(sp.muralha||0)+rb("uruz",.04));
  return {nm:G.nome,lvl:G.lvl,hp:Math.round(hp),d:[Math.round(d[0]*dm),Math.round(d[1]*dm)],arm:Math.round(def),des:a.des,sab:sab,crit:.04*(sp.golpe||0)+rb("sowilo",.02)+AP.dc*fd,dodge:AP.dg*fd,pen:AP.sp*fs,blk:G.eq.escudo?Math.min(.22,.06+G.eq.escudo.n*.02+G.eq.escudo.q*.012):0,vamp:.06*(sp.vamp||0),
-  hpP:.08*(sp.muralha||0)+rb("uruz",.04),dP:.08*(sp.furia||0)+rb("thurisaz",.04),defP:rb("algiz",.04),ouro:.1*(sp.ouro||0)+rb("fehu",.05),xpb:.08*(sp.xp||0),dr:Math.min(.5,rb("raidho",.04)),a:a};}
+  hpP:.08*(sp.muralha||0)+rb("uruz",.04),dP:.08*(sp.furia||0)+rb("thurisaz",.04),defP:rb("algiz",.04),ouro:.1*(sp.ouro||0)+rb("fehu",.05)+(yuleOn()?.1:0),xpb:.08*(sp.xp||0),dr:Math.min(.5,rb("raidho",.04)),a:a};}
 /* 02-12-2026: o poder mede a força real na luta. Compara o kriger (ou monstro) com um adversário de referência do mesmo nível:
    quanto aguenta e quanto fere, com crítico, esquiva, bloqueio, defesa e furar a defesa. Escala igual à antiga (o adversário de referência vale o mesmo que valia). */
 function powBase(s){return s.hp/4+(s.d[0]+s.d[1])*1.5+s.arm/2+s.des+s.sab;}
@@ -1497,7 +1499,18 @@ function actWidget(){if(busy()){var a=G.act,ic=a.k==="saq"?'<img src="img/npc/dr
   return '<div class="actw busyw"><span class="aic">'+ic+'</span><div class="abody"><div class="atop"><b>'+lab+'</b><span class="cd" data-end="'+a.end+'"></span></div><div class="aname">'+esc(actLabel())+'</div><div class="aprog"><i data-prog="'+a.start+","+a.end+'" style="width:'+p+'%"></i></div></div>'+(a.k!=="saq"&&a.k!=="train"&&solOk(1)?'<div class="aquick"><button class="btn ghost sm" data-a="speed" title="'+L("Acabar já · 1 Pedra do Sol","Finish now · 1 Sun Stone")+'">'+L("Acabar já","Finish now")+' · 1 <img src=img/it/sol.webp class=soli></button></div>':"")+'</div>';}
  return '<div class="actw idle"><span class="aic"><img src="img/ui/nav_aldeia.webp?v=1" alt=""></span><div class="abody"><div class="atop"><b>'+L("Na aldeia","In the village")+'</b></div><div class="aname">'+L("Pronto para partir","Ready to set out")+'</div></div><div class="aquick"><button class="btn sm" data-a="tab" data-t="saques"><img src="img/ui/nav_saques.webp?v=1" class="qi" alt=""> '+L("Missão","Mission")+'</button><button class="btn ghost sm" data-a="tab" data-t="tumulos"><img src="img/ui/nav_tumulos.webp?v=1" class="qi" alt=""> '+L("Masmorra","Dungeon")+"</button></div></div>";}
 /* 02-12-2026: evento Caçadores de Erros — faixa no topo que abre uma janela com a explicação */
-function evBan(){return '<button class="evb" data-a="evento" title="'+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Caçadores de Erros","Bug Hunters")+"</span></button>";}
+function evBan(){return '<button class="evb" data-a="evento" title="'+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Caçadores de Erros","Bug Hunters")+"</span></button>"+(yuleOn()?'<button class="evb evy" data-a="evnatal" title="'+L("Evento de Natal","Christmas event")+'"><span class="evt">🎄 '+L("Evento","Event")+'</span><span class="evn">'+L("Natal","Christmas")+"</span></button>":"");}
+/* 04-12-2026: evento de Natal — botão ao lado do evento dos erros; explica a Masmorra de Yule e o bónus de prata */
+function openNatal(){modal('<button class="evx" data-a="close" title="'+L("Fechar","Close")+'">✕</button><h2 style="padding-right:36px">🎄 '+L("Evento de Natal","Christmas event")+'</h2>'
+ +'<img src="img/bg/yule.webp" alt="" style="width:100%;border-radius:8px;border:1px solid var(--bronze2);margin-bottom:8px">'
+ +"<p>"+L("Na noite mais longa do ano, os monstros de Yule saem da neve. Até 6 de janeiro, Hrafnvik celebra o solstício.","On the longest night of the year, the Yule monsters come out of the snow. Until 6 January, Hrafnvik celebrates the solstice.")+"</p>"
+ +'<h3>'+L("Masmorra de Yule","Yule Dungeon")+'</h3><ul class="evl">'
+ +"<li>"+L("Fica nas Masmorras, ao lado da masmorra atual.","It is in the Dungeons, next to your current dungeon.")+"</li>"
+ +"<li>"+L("10 monstros de Yule, do nível 10 ao 180, um de cada vez. Vence um para chegares ao seguinte. Quem vencer o décimo conquista a masmorra.","10 Yule monsters, from level 10 to 180, one at a time. Defeat one to reach the next. Whoever defeats the tenth conquers the dungeon.")+"</li>"
+ +"<li>"+L("Cada vitória tem 70% de hipótese de dar uma peça do Conjunto de Yule, lendária ou mítica (1 em cada 10).","Every win has a 70% chance of a Yule set piece, legendary or mythic (1 in 10).")+"</li>"
+ +"<li>"+L("A espera de 1 hora é partilhada com as masmorras normais.","The 1-hour wait is shared with the normal dungeons.")+"</li></ul>"
+ +'<h3>'+L("Prenda do solstício","Solstice gift")+'</h3><ul class="evl"><li>'+L("+10% de prata em tudo o que ganhares, enquanto durar o evento.","+10% silver on everything you earn, while the event lasts.")+"</li></ul>"
+ +'<div class="row" style="justify-content:center">'+(G.lvl>=6?'<button class="btn red" data-a="evyule">'+L("Ir à Masmorra de Yule","Go to the Yule Dungeon")+"</button>":'<span class="small muted">'+L("As masmorras abrem no nível 6.","Dungeons open at level 6.")+"</span>")+"</div>");}
 function openEvento(){var sol='<img src=img/it/sol.webp class=soli>';
  modal('<button class="evx" data-a="close" title="'+L("Fechar","Close")+'">✕</button><h2 style="padding-right:36px">ᛟ '+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'</h2>'
  +"<p>"+L("O Min Kriger está em fase de testes e ainda tem erros escondidos: coisas que não funcionam, contas mal feitas, textos trocados, páginas que ficam mal no telemóvel. O Rei Sigvald recompensa cada kriger que encontre um.","Min Kriger is in testing and still has hidden bugs: things that don't work, wrong numbers, mixed-up texts, pages that look bad on the phone. Rei Sigvald rewards every kriger who finds one.")+"</p>"
@@ -2166,6 +2179,8 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "selsell":sellSel();break;
  case "sellall":askSell(+d.id,true);break;
  case "skol":skol();break;case "supsend":supSend();break;
+ case "evnatal":openNatal();break;
+ case "evyule":closeModal();TAB="tumulos";YV=true;render();window.scrollTo(0,0);break;
  case "notesok":G.notesV=NOTES_V;save();closeModal();render();break;
  case "avisox":if(AVISO.d){G.avisoX=AVISO.d.id;save();render();}break;
  case "mktab":MK.tab=d.t;MK.sel=null;render();break;
