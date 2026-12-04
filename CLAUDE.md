@@ -46,7 +46,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - O poder (`power`) compara o kriger com um monstro de referência do mesmo nível (`powRef`): quanto aguenta e quanto fere. A escala é a antiga. Afinado com simulações de 10 distribuições de pontos nos níveis 20, 60 e 120.
 
 ## Atualização de 4-12-2026 (mercado negro e outros)
-- Mercado negro (Porto, NPC «Sombra»; `vNegro`, `mk*`): nível 20, sem taxa, prata e/ou Pedras do Sol, anúncios de 3 dias, até 10 por jogador. No Supabase: tabela `public.mercado` e funções `mk_vender`, `mk_comprar`, `mk_cancelar`, `mk_fechar` (`supabase/mercado.sql`). O jogo recolhe vendas, devoluções e compras em `mkSettle` (`G.mkGot` evita receber duas vezes; `G.mkPend` é uma compra a meio). A Lágrima de Rán não se vende. A imagem do Sombra (`img/npc/negro.webp`) é provisória.
+- Mercado negro (Porto, NPC «Sombra»; `vNegro`, `mk*`): nível 20, sem taxa, prata e/ou Pedras do Sol, anúncios de 3 dias, até 10 por jogador. No Supabase: tabela `public.mercado` e funções `mk_vender`, `mk_comprar`, `mk_cancelar`, `mk_fechar` (`supabase/mercado.sql`). O jogo recolhe vendas, devoluções e compras em `mkSettle` (`G.mkGot` evita receber duas vezes; `G.mkPend` é uma compra a meio). A Lágrima de Rán não se vende. Imagem do Sombra: `img/npc/negro.webp`.
 - Suporte: botão ✉ no topo, mensagem a todos (`supNews`) e até 3 capturas por pedido, guardadas em `supimg/<pedido>_<n>` (JPEG até 1280 px). Ver: `select path, data->>'img' from docs where col='supimg'`.
 - Pulseira dos testadores fixa a 40 em cada atributo (`BETA_B`, `fixBeta` acerta as antigas).
 - Mudar de nome por 5 Pedras do Sol (`renameBox`, ação `rename`), na janela do retrato; nome único no ranking.
