@@ -290,6 +290,8 @@ body[data-bg=taberna]{--bgimg:url(img/bg/taberna_fundo.webp)}
 .rcap{display:flex;justify-content:space-around;font-size:12px;color:#b3a184;margin:-4px 6% 6px}.rcap span{flex:1;text-align:center}
 .aviso{position:relative;overflow:hidden;background:linear-gradient(90deg,#5a1a12,#8a2a18,#5a1a12);border-bottom:1px solid #c9873a;color:#ffe6b0;font-size:14px;height:26px;line-height:26px}.aviso .avtr{display:flex;width:max-content;animation:avrun 22s linear infinite}.aviso .avtr span{padding:0 60px;white-space:nowrap}.aviso button{position:absolute;right:0;top:0;height:26px;width:28px;background:#5a1a12;border:0;color:#ffe6b0;cursor:pointer}
 @keyframes avrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.aviso .avtr{animation:none}}
+.yulec{background-size:cover;background-position:center}.yulec .dglore{background:rgba(0,0,0,.45)}
+.notes{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding-right:4px}.note{display:flex;gap:10px;align-items:flex-start;background:rgba(0,0,0,.25);border:1px solid rgba(176,138,74,.35);border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.4}.note .nic{font-size:22px;flex:none;width:28px;text-align:center}.note b{color:var(--gold)}
 .rnbox{margin:12px auto 0;max-width:420px;border-top:1px solid rgba(176,138,74,.35);padding-top:8px}.rnbox h3{margin:4px 0 6px}
 .pwswap{margin:6px 0 2px;font-size:15px}.pwswap .up{color:#6fd36f}.pwswap .dn{color:#ff6a5a}
 .rgbox{background:rgba(0,0,0,.28);border:1px solid rgba(176,138,74,.45);border-radius:8px;padding:8px 12px;margin:4px 0 10px}.rguide{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45}.rguide li{margin:4px 0}.rguide b{color:var(--gold)}
@@ -769,13 +771,25 @@ var UNIQ={safira:{my:1,any:1,s:"pulseira",n:["Lágrima de Rán","Rán's Tear"],i
  valq_anel:["anel",["Anel da Valquíria","Valkyrie's Ring"],"valq_anel.webp",["Duas asas abraçam uma safira, com runas gravadas por dentro. Quem o usa não teme a morte, porque sabe para onde vai.","Two wings embrace a sapphire, with runes carved inside. Its wearer does not fear death, for they know where they are going."],1],
  valq_pulseira:["pulseira",["Bracelete da Valquíria","Valkyrie's Armlet"],"valq_pulseira.webp",["Prata e ouro com asas de cada lado e uma safira que brilha como a aurora. Fica leve como uma pena no braço de um guerreiro digno.","Silver and gold with wings on each side and a sapphire that glows like the aurora. It feels light as a feather on a worthy warrior's arm."],1]};
  Object.keys(A).forEach(function(k){var a=A[k];UNIQ[k]={s:a[0],n:a[1],img:I+a[2],d:a[3]};if(a[4])UNIQ[k].my=1;});})();
+/* 04-12-2026: Conjunto de Yule (só cai na Masmorra de Yule; ev=1 tira-o dos lendários e míticos ao acaso) */
+(function(){var I="img/it/st_yule_",A={
+ yule_elmo:["elmo",["Gorro-Elmo de Yule","Yule Cap-Helm"],"elmo.webp",["Um elmo viking com gorro de lã vermelha e chifres. Na noite mais longa, até os guerreiros mais duros se vestem a rigor.","A Viking helm with a red wool cap and horns. On the longest night, even the hardest warriors dress for the feast."]],
+ yule_armadura:["armadura",["Armadura do Pai Natal Viking","Viking Yule Father's Armour"],"armadura_t.webp",["Escamas vermelhas, pelo branco e sinos de prata. Dizem que Jólfaðir a usava quando saía de trenó pelas aldeias.","Red scales, white fur and silver bells. They say Jólfaðir wore it when he rode his sleigh through the villages."]],
+ yule_luvas:["luvas",["Manoplas de Yule","Yule Gauntlets"],"luvas.webp",["Couro vermelho, garras de ferro e sininhos nos punhos. Cada golpe soa como uma festa.","Red leather, iron claws and little bells on the cuffs. Every blow rings like a feast."]],
+ yule_botas:["botas",["Botas do Trenó","Sleigh Boots"],"botas.webp",["Botas de pelo com cabeças de rena nas caneleiras. Quem as calça nunca se perde na neve.","Fur boots with reindeer heads on the shins. Whoever wears them never gets lost in the snow."]],
+ yule_arma:["arma",["Espada Árvore de Natal","Yule Tree Sword"],"arma_t.webp",["Uma lâmina de aço verde em forma de pinheiro, com bolas e uma estrela de ouro na ponta. Corta como gelo.","A green steel blade shaped like a fir tree, with baubles and a golden star at the tip. It cuts like ice."]],
+ yule_escudo:["escudo",["Escudo da Coroa de Azevinho","Holly Wreath Shield"],"escudo.webp",["O bode de Yule pintado no centro e uma coroa de azevinho à volta. Protege a casa e quem lá dorme.","The Yule goat painted in the centre and a holly wreath around it. It guards the house and those who sleep there."]],
+ yule_colar:["colar",["Colar da Estrela de Yule","Yule Star Necklace"],"colar.webp",["Uma estrela de ouro com um rubi, que brilha mais quando a noite é mais longa.","A golden star with a ruby, which shines brighter the longer the night."]],
+ yule_anel:["anel",["Anel do Azevinho","Holly Ring"],"anel.webp",["Ouro entrançado, folhas de azevinho e três rubis. Dá sorte a quem o usa no solstício.","Braided gold, holly leaves and three rubies. It brings luck to whoever wears it at the solstice."]],
+ yule_pulseira:["pulseira",["Bracelete das Renas","Reindeer Armlet"],"pulseira.webp",["Duas renas de prata frente a frente. Uma tem o nariz vermelho, e ninguém sabe porquê.","Two silver reindeer face to face. One has a red nose, and nobody knows why."]]};
+ Object.keys(A).forEach(function(k){var a=A[k];UNIQ[k]={s:a[0],n:a[1],img:I+a[2],d:a[3],ev:1};});})();
 UNIQ.safira.my=1;
 /* conjuntos comuns a épicos: o Urso e o Corvo (desenhos que entram na escolha ao acaso do aspeto das peças comuns, boas, raras e épicas) */
 var STS={urso:{n:["Conjunto do Urso","Bear Clan set"],d:["Pele de urso, couro gasto e ferro martelado: equipamento de caçadores do norte.","Bear fur, worn leather and hammered iron: gear of the northern hunters."],sl:{elmo:["Elmo do Urso","Bear Helm"],armadura:["Pelagem do Urso","Bear Pelt Armour"],luvas:["Garras do Urso","Bear Claw Gloves"],botas:["Botas do Urso","Bear Boots"],arma:["Machado do Urso","Bear Axe"],escudo:["Escudo da Pata de Urso","Bear Paw Shield"],colar:["Colar de garras de urso","Bear Claw Necklace"],anel:["Anel do Urso","Bear Ring"],pulseira:["Pulseira de pele de urso","Bear Fur Bracelet"]}},
  corvo:{n:["Conjunto do Corvo","Raven set"],d:["Couro preto, ferro escurecido e penas de corvo: equipamento dos batedores de Odin.","Black leather, blackened iron and raven feathers: gear of Odin's scouts."],sl:{elmo:["Elmo do Corvo","Raven Helm"],armadura:["Cota de Penas do Corvo","Raven Feather Coat"],luvas:["Luvas do Corvo","Raven Gloves"],botas:["Botas do Corvo","Raven Boots"],arma:["Espada do Corvo","Raven Sword"],escudo:["Escudo do Corvo","Raven Shield"],colar:["Colar do crânio de corvo","Raven Skull Necklace"],anel:["Anel do Corvo","Raven Ring"],pulseira:["Pulseira do Corvo","Raven Bracelet"]}}};
 /* míticos: 0,5% nas missões e nas lojas; também nas duas últimas masmorras. Os itens nunca saem acima de +2 */
 var MYTH_P=.005;
-function mythPool(){return Object.keys(UNIQ).filter(function(k){return UNIQ[k].my;});}
+function mythPool(){return Object.keys(UNIQ).filter(function(k){return !UNIQ[k].ev&&UNIQ[k].my;});}
 function rndMythic(l){return mkMythic(l,pick(mythPool()),rollF());}
 function mythDrop(rw){var mi=rndMythic(G.lvl),gm=giveItem(mi);rw.push(qspan(mi)+(gm?" ("+gm+")":""));saga(G.nome+L(" encontrou o item mítico "," found the mythic item ")+iname(mi)+".");}
 function mkLegend(l,key){key=key||"matador";var U=UNIQ[key],it=mkItem(U.s,l,3,0);it.q=4;it.u=key;delete it.st;delete it.v;it.n=BASE[U.s].length-1;var v=1.3;if(it.d)it.d=[Math.round(it.d[0]*v),Math.round(it.d[1]*v)];if(it.a)it.a=Math.round(it.a*v);it.b={};
@@ -788,7 +802,7 @@ function boost5(){if(!G||G.boost5)return false;var ks=Object.keys(MATS),ok=true;
  G.boost5=now();var got=[];ks.forEach(function(k){var n=addStack("mat",k,100);got.push("+"+n+" "+N(MATS[k]));});G.ouro+=20000;
  msg({k:"gift",ic:"🌊",ti:L("A Bênção de Njörd","Njörd's Blessing"),win:true,log:[],rw:[L("Esta noite o mar esteve calmo como nunca. De manhã, a praia de Hrafnvik amanheceu coberta de destroços de um navio mercante: ferro, peles, madeira, dentes, âmbar e um cofre cheio de moedas. Os velhos dizem que foi Njörd, o senhor dos ventos e da riqueza do mar, a agradecer aos krigers que protegem a aldeia.","Last night the sea was calmer than ever. By morning, Hrafnvik's beach was covered with the wreck of a merchant ship: iron, furs, wood, fangs, amber and a chest full of coins. The elders say it was Njörd, lord of the winds and the sea's riches, thanking the krigers who guard the village."),"+20 000 "+t("ouro")].concat(got)});save();return true;}
 function boost4(){if(!G||G.boost4)return false;var it=betaB(mkMythic(50,"safira",6));if(!freeSpot(it)){toast(L("Liberta um espaço no armazém para receberes o presente do Rei.","Free a storage slot to receive the King\'s gift."));return false;}G.boost4=now();var m=giveItem(it);msg({k:"gift",ic:"ᛟ",ti:L("Presente do Rei: Lágrima de Rán","The King's gift: Rán's Tear"),win:true,log:[],rw:[L("O Rei Sigvald deu a cada testador do jogo uma pulseira mítica, tirada do mar por pescadores de Hrafnvik.","Rei Sigvald gave every kriger a mythic bracelet, pulled from the sea by Hrafnvik's fishermen."),qspan(it)+(m?" ("+m+")":""),L("Pulseira especial dos testadores do jogo: pode usar-se em qualquer nível.","Special bracelet for the testers of the game: can be worn at any level.")]});save();return true;}
-function nextLegend(){G.legGot=G.legGot||[];G.bag.concat(SLOTS.map(function(k){return G.eq[k];})).forEach(function(x){if(x&&x.u&&G.legGot.indexOf(x.u)<0)G.legGot.push(x.u);});var all=Object.keys(UNIQ).filter(function(k){return !UNIQ[k].my;}),left=all.filter(function(k){return G.legGot.indexOf(k)<0;});var k=pick(left.length?left:all);G.legGot.push(k);return k;}
+function nextLegend(){G.legGot=G.legGot||[];G.bag.concat(SLOTS.map(function(k){return G.eq[k];})).forEach(function(x){if(x&&x.u&&G.legGot.indexOf(x.u)<0)G.legGot.push(x.u);});var all=Object.keys(UNIQ).filter(function(k){return !UNIQ[k].ev&&!UNIQ[k].my;}),left=all.filter(function(k){return G.legGot.indexOf(k)<0;});var k=pick(left.length?left:all);G.legGot.push(k);return k;}
 function lootItem(l,w){return mkItem(pick(SLOTS),clamp(l+ri(-1,1),1,MAXL),rollQ(w),rollF());}
 
 /* ============ kriger ============ */
@@ -947,7 +961,7 @@ function vTreino(){var tr=G.tr||{},b=busy(),h='<div class="card"><h2>'+L("Treino
  h+='<table class="trt">';["for","des","vig","sab"].forEach(function(k){h+="<tr><td>"+N(ATTR[k])+'<br><span class="small muted">'+"+"+(tr[k]||0)+L(" treinado"," trained")+"</span></td><td>"+TRAIN.map(function(T,o){return '<button class="btn ghost sm" data-a="train" data-k="'+k+'" data-o="'+o+'" '+(b?"disabled":"")+">"+(T[0]/60)+"h · +"+T[1]+"</button>";}).join("")+'<button class="btn sm" data-a="trbuy" data-k="'+k+'" '+(G.ouro<trPt((tr[k]||0)+1)?"disabled":"")+">+1 · "+F(trPt((tr[k]||0)+1))+' <span class="coin"></span></button></td></tr>';});
  return h+"</table></div>";}
 function finishAct(){var a=G.act;if(a.k==="saq"){finishSaq(a);return;}if(a.k==="train"){G.act=null;G.tr=G.tr||{for:0,des:0,vig:0,sab:0};G.tr[a.attr]=(G.tr[a.attr]||0)+a.n;msg({k:"train",ic:"ᛏ",ti:L("Treino acabado: +","Training done: +")+a.n+" "+N(ATTR[a.attr]),win:true,log:[],rw:["+"+a.n+" "+N(ATTR[a.attr])]});sfx("bell");toast("ᛏ "+L("Treino acabado: +","Training done: +")+a.n+" "+N(ATTR[a.attr]));save();return;}
- G.act=null;var H=heroStats(),R=REGIONS[a.r],res,E,rw=[],title,ups=[];
+ G.act=null;var H=heroStats(),R=REGIONS[a.r],res,E,rw=[],title,ups=[];if(a.k==="yule"){finishYule(a,H);save();return;}
  if(a.k==="mis"){var mm=a.m,tgm=misTg(mm);E=misFoe(mm);res=fight(H,E);wound(res);G.tav=null;
   if(res.win){dqHit("raid");dqHit("kill",mm.r+"_"+mm.i);if(mm.g>=2)dqHit("misB");dqHit("gold",null,mm.ouro);G.wins++;G.ouro+=mm.ouro;rw.push("+"+F(mm.ouro)+" "+t("ouro"));var xm=gainXP(mm.xp);rw.push("+"+xm.x+" XP");ups=xm.ups;
    rw=rw.concat(dropMats(tgm[2],mm.l,1+mm.g*.3));
@@ -1184,7 +1198,7 @@ function dayKey(t){var d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)
 function nextMidnight(){var d=new Date();d.setHours(24,0,0,0);return d.getTime();}
 function shop(){var n=now(),k=dayKey(n);if(!G.shop||G.shop.day!==k){G.shop={t:n,day:k,items:[]};for(var i=0;i<8;i++)G.shop.items.push(mkItem(pick(SLOTS),clamp(G.lvl+ri(-1,2),1,MAXL),rollQ([50,32,14,4,0,0]),rollF()));
  /* muito raro (1% por dia, a partir do nível 30): uma peça lendária, bem mais cara */
- if(Math.random()<MYTH_P)G.shop.items.push(rndMythic(G.lvl));if(G.lvl>=30&&Math.random()<.01)G.shop.items.push(mkLegend(G.lvl,pick(Object.keys(UNIQ).filter(function(k){return !UNIQ[k].my;}))));dirty=true;}return G.shop;}
+ if(Math.random()<MYTH_P)G.shop.items.push(rndMythic(G.lvl));if(G.lvl>=30&&Math.random()<.01)G.shop.items.push(mkLegend(G.lvl,pick(Object.keys(UNIQ).filter(function(k){return !UNIQ[k].ev&&!UNIQ[k].my;}))));dirty=true;}return G.shop;}
 function buy(i){var s=shop(),it=s.items[i];if(!it)return;var p=bprice(shopPrice(it));if(G.ouro<p){toast(L("Prata insuficiente.","Not enough silver."));return;}if(!freeSpot(it)){toast(L("Armazém cheio.","Storage full."));return;}G.ouro-=p;s.items.splice(i,1);bagAdd(it);save();render();}
 function matPrice(k){return MATS[k][3]*4;}
 /* recursos do dia: 1 a 4 lotes ao acaso (todos os materiais com a mesma hipótese), de 1 a 4 unidades */
@@ -1304,7 +1318,22 @@ var AVISO={d:null,t:0};
 function avisoLoad(){if(!RANK.db||now()-AVISO.t<180000)return;AVISO.t=now();RANK.db.doc("avisos/geral").get().then(function(s){var d=s&&s.exists?s.data():null,old=JSON.stringify(AVISO.d);AVISO.d=d;if(JSON.stringify(d)!==old)render();}).catch(function(){});}
 function avisoHtml(){var d=AVISO.d;if(!d||!(d.pt||d.en)||(d.ate&&now()>d.ate)||(G&&G.avisoX===d.id))return "";var tx=esc(EN?(d.en||d.pt):(d.pt||d.en));
  return '<div class="aviso"><div class="avtr"><span>📣 '+tx+'</span><span aria-hidden="true">📣 '+tx+'</span></div><button data-a="avisox" title="'+L("Fechar","Close")+'">✕</button></div>';}
-function giftTick(){verTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;refTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
+/* ============ ficha da atualização (04-12-2026) ============
+   Quem entra pela primeira vez depois de uma versão nova vê esta ficha e tem de carregar em «Li tudo». Para a próxima: mudar NOTES_V e o texto. */
+var NOTES_V="2026-12-04";
+var NOTES=[
+ ["⚖",["Mercado negro","Black market"],["No Porto, o Sombra abriu o mercado negro: a partir do nível 20 podes vender e comprar equipamento, runas, pedras, selos, cinzéis e materiais a outros krigers, por prata, Pedras do Sol ou as duas. Sem taxas. Cada anúncio fica 3 dias; se ninguém comprar, o item volta sozinho.","At the Harbour, Shade opened the black market: from level 20 you can sell and buy gear, runes, stones, seals, chisels and materials with other krigers, for silver, Sun Stones or both. No fees. Each listing lasts 3 days; if nobody buys, the item comes back on its own."]],
+ ["🎄",["Masmorra de Yule (evento de Natal)","Yule Dungeon (Christmas event)"],["De 20 de dezembro a 6 de janeiro, ao lado das masmorras: 10 monstros de Yule, do nível 10 ao 180. Cada vitória pode dar uma peça do Conjunto de Yule, lendária ou, com sorte, mítica. Uma luta por hora. Já podes espreitar os monstros.","From 20 December to 6 January, next to the dungeons: 10 Yule monsters, from level 10 to 180. Every win can give a Yule set piece, legendary or, with luck, mythic. One fight per hour. You can already take a look at the monsters."]],
+ ["✉",["Suporte no topo do ecrã","Support at the top of the screen"],["Toca no ✉ para reportar erros, tirar dúvidas ou dar ideias. Podes juntar até 3 capturas de ecrã. A resposta chega às Mensagens.","Tap ✉ to report bugs, ask questions or share ideas. You can attach up to 3 screenshots. The reply arrives in Messages."]],
+ ["✎",["Mudar de nome","Change your name"],["Na janela do retrato podes mudar o nome do teu kriger por 5 Pedras do Sol.","In the portrait window you can change your kriger's name for 5 Sun Stones."]],
+ ["⚔",["Poder","Power"],["Subir de nível já não faz baixar o poder. Antes de equipares uma peça, o jogo mostra o poder que vais ter e avisa se a peça atual tem runas ou forja que ficam nela.","Levelling up no longer lowers your power. Before you equip a piece, the game shows the power you will have and warns you if your current piece has runes or forge levels that stay with it."]],
+ ["ᚱ",["Atributos","Attributes"],["Cada atributo mostra agora um só número com os pontos de nível e os comprados. O número verde ao lado é o que vem do equipamento.","Each attribute now shows one number with level points and bought points together. The green number next to it comes from your gear."]],
+ ["ᛟ",["Runas, forja e mesa das runas","Runes, forge and rune table"],["As runas têm a cor do nível (cinzento, verde, azul, roxo, laranja). Na forja, a Pedra do Ferreiro e o Selo de Thor estão explicados e mostram o que mudam. Na mesa das runas, a lista «Podes fundir» põe 3 runas iguais na mesa com um toque.","Runes now have the colour of their level (grey, green, blue, purple, orange). At the forge, the Smith's stone and Thor's seal are explained and show what they change. At the rune table, the «You can fuse» list puts 3 identical runes on the table with one tap."]],
+ ["💍",["Lágrima de Rán","Rán's Tear"],["A pulseira dos testadores passa a ser igual para todos: 40 em cada atributo.","The testers' bracelet is now the same for everyone: 40 in each attribute."]],
+ ["📣",["Avisos","Notices"],["Os avisos importantes, como atualizações, passam a correr numa faixa no topo do ecrã.","Important notices, like updates, now scroll in a band at the top of the screen."]]];
+function notesHtml(){return '<h2>📜 '+L("Novidades de Hrafnvik","News from Hrafnvik")+'</h2><p class="small muted" style="text-align:center;margin-top:-6px">'+L("Atualização de 4 de dezembro","Update of 4 December")+'</p><div class="notes">'+NOTES.map(function(n){return '<div class="note"><span class="nic">'+n[0]+'</span><div><b>'+N(n[1])+"</b><br>"+esc(N(n[2]))+"</div></div>";}).join("")+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="notesok">'+L("Li tudo, vamos lá!","Read it all, let's go!")+"</button></div>";}
+function notesTick(){if(!G||G.notesV===NOTES_V||$("modal"))return;modal(notesHtml());}
+function giftTick(){verTick();notesTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;refTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
 function godClaim(){if(!RANK.db||RANK.uid!==GOD_TO||!G)return;G.gifts=G.gifts||{};if(G.gifts[GOD_ID]&&G.gifts[GOD_ID2])return;
  RANK.db.doc("ranking/"+GOD_FROM).get().then(function(d){var x=d&&d.exists?d.data():null,g=x&&x.gift;if(!g||(g.id!==GOD_ID&&g.id!==GOD_ID2)||g.to!==GOD_TO||!Array.isArray(g.items)||!G||G.gifts[g.id])return;
   if(G.godGotId!==g.id){G.godGotId=g.id;G.godGot=g.id===GOD_ID?(G.godGot||[]):[];}var got=G.godGot||[],rw=[],g2=g.id===GOD_ID2;g.items.forEach(function(it,i){if(got.indexOf(i)>=0||!it||it.t!=="eq")return;var cp=JSON.parse(JSON.stringify(it));cp.id=G.nid++;if(bagAdd(cp)){got.push(i);rw.push(qspan(cp));}});G.godGot=got;
@@ -1612,7 +1641,7 @@ function startDg(d){tick();if(busy()){toast(L("O teu kriger ainda não voltou.",
  if(now()<g.cd[d]){toast(L("A masmorra está bloqueada. Volta mais tarde.","The dungeon is blocked. Come back later."));return;}
  if(G.hp<hpMax()*.1){toast(L("Estás muito ferido. Descansa ou bebe uma poção.","You are badly hurt. Rest or drink a potion."));return;}
  var f=g.f[d],x=dgNext(d);G.act={k:"dg",d:d,f:f,i:x.boss?null:x.i,start:now(),end:now()};sfx("horn");finishAct();render();} /* masmorras: luta imediata, 1 tentativa por hora (ganhe ou perca) */
-function vTumulos(){if(DG().won.every(Boolean)&&!(G.act&&G.act.k==="dg"&&busy()))return busyBox()+'<div class="card"><h2>'+t("tumulos")+'</h2><div class="dglore"><p>'+L("Nenhuma nova masmorra descoberta.","No new dungeon discovered.")+"</p></div></div>";var b=busy(),g=DG(),h=busyBox()+'<div class="card"><h2>'+t("tumulos")+'</h2>'+(function(){var c=dgCur();return '<div class="dglore"><p>'+esc(N(DGLORE[c]))+"</p></div>";})()+'<div class="cards">';
+function vTumulos(){if(YV)return vYule();if(DG().won.every(Boolean)&&!(G.act&&G.act.k==="dg"&&busy()))return busyBox()+'<div class="card"><h2>'+t("tumulos")+'</h2><div class="dglore"><p>'+L("Nenhuma nova masmorra descoberta.","No new dungeon discovered.")+'</p></div><div class="cards">'+yuleCard()+"</div></div>";var b=busy(),g=DG(),h=busyBox()+'<div class="card"><h2>'+t("tumulos")+'</h2>'+(function(){var c=dgCur();return '<div class="dglore"><p>'+esc(N(DGLORE[c]))+"</p></div>";})()+'<div class="cards">';
  var cur=dgCur();
  REGIONS.forEach(function(R_,d){if(d!==cur)return;var open=dgOpen(d),f=g.f[d],cd=now()<g.cd[d];
   h+='<div class="cwrap'+(open?"":" dglock")+'" style="width:206px">'+card({nm:(d+1)+". "+N(DGN[d]),img:bossSrc(d),q:4,sub:L("Chefe: ","Boss: ")+N(R_.boss.n),rows:[[L("Piso","Floor"),open?(f+1)+" / "+NF(d):"—"]]})+'<div class="dgbar"><i style="width:'+(f/NF(d)*100)+'%"></i></div>';
@@ -1620,7 +1649,43 @@ function vTumulos(){if(DG().won.every(Boolean)&&!(G.act&&G.act.k==="dg"&&busy())
   else if(cd)h+='<p class="small">'+L("Bloqueada: ","Blocked: ")+'<span class="cd" data-end="'+g.cd[d]+'"></span></p><button class="btn sm" data-a="dgcd" data-r="'+d+'" '+(solOk(1)?"":"disabled")+'><img src=img/it/sol.webp class=soli> '+L("Tentar já · 1 Pedra do Sol","Try now · 1 Sun Stone")+"</button>";
   else{var x=dgNext(d);h+='<div style="flex-direction:column"><p class="small" style="margin:0 0 4px">'+(x.boss?L("Chefe","Boss"):L("Piso ","Floor ")+(f+1))+": "+esc(x.E.nm)+" · "+L("poder ","power ")+F(power(x.E))+'</p><button class="btn red" data-a="dg" data-r="'+d+'" '+(b?"disabled":"")+">"+(x.boss?L("Enfrentar o chefe","Face the boss"):L("Descer ao piso ","Go down to floor ")+(f+1))+"</button></div>";}
   h+="</div>";});
- return h+"</div></div>";}
+ return h+yuleCard()+"</div></div>";}
+/* ============ Masmorra de Yule (evento de Natal, 04-12-2026) ============
+   10 monstros (níveis 10, 20, 40 … 180), só aqui. Vencer um abre o seguinte; os já vencidos podem repetir-se.
+   1 tentativa por hora (ganhe ou perca). Cada vitória: 70% de uma peça do Conjunto de Yule (10% mítica, senão lendária), ao nível do kriger. */
+var YULE_START=new Date(2026,11,20).getTime(),YULE_END=new Date(2027,0,7).getTime(),YULE_CD=3600000,YULE_DROP=.7,YULE_MY=.1,YV=false;
+var YMON=[[["Nisse Rancoroso","Spiteful Nisse"],10,"h"],[["Julebukk, o Bode de Yule","Julebukk the Yule Goat"],20,"a"],[["Jólasveinn, o Ladrão da Noite","Jólasveinn the Night Thief"],40,"h"],[["Jólakötturinn, o Gato de Yule","Jólakötturinn the Yule Cat"],60,"a"],[["Leppalúði","Leppalúði"],80,"m"],[["Rena da Noite Eterna","Reindeer of the Endless Night"],100,"a"],[["Krampus","Krampus"],120,"m"],[["Jólfaðir, o Pai Natal Viking","Jólfaðir the Viking Yule Father"],140,"h"],[["Jötunn do Solstício","Solstice Jötunn"],160,"m"],[["O Caçador da Caçada Selvagem","The Wild Hunt Leader"],180,"h"]];
+var YKEYS=["yule_elmo","yule_armadura","yule_luvas","yule_botas","yule_arma","yule_escudo","yule_colar","yule_anel","yule_pulseira"];
+function YU(){if(!G.yule)G.yule={won:[],cd:0};return G.yule;}
+function yuleOn(){var n=now();return n>=YULE_START&&n<YULE_END;}
+function yuleOpen(i){return i===0||!!YU().won[i-1];}
+/* força afinada no simulador: um kriger do nível do monstro com peças raras +2 ganha cerca de metade das vezes (com épicas, mais) */
+var YMULT=[2.6,2.5,2.6,2.4,2.5,2.4,2.4,2.3,2.3,2.3];
+function yuleFoe(i){var m=YMON[i];return enemy(N(m[0]),m[1],YMULT[i],null,1);}
+function yuleImg(i){return "img/yule/m"+(i+1)+".webp";}
+function yuleItem(){var k=pick(YKEYS);return Math.random()<YULE_MY?mkMythic(G.lvl,k,0):mkLegend(G.lvl,k);}
+function askYule(i){if(!yuleOn())return toast(L("A Masmorra de Yule está fechada.","The Yule Dungeon is closed."));var E=yuleFoe(i);
+ ask(L("Enfrentar?","Fight?"),"<b>"+esc(E.nm)+"</b> · "+t("nivel")+" "+YMON[i][1]+"<br>"+L("Poder do adversário: ","Enemy power: ")+"<b>"+F(power(E))+"</b> · "+L("o teu: ","yours: ")+"<b>"+F(power(heroStats()))+"</b><br>"+L("A luta é imediata. Ganhes ou percas, só podes voltar à Masmorra de Yule daqui a 1 hora.","The fight is immediate. Win or lose, you can only come back to the Yule Dungeon in 1 hour."),L("Enfrentar","Fight"),function(){startYule(i);},true);}
+function startYule(i){tick();if(busy())return toast(L("O teu kriger ainda não voltou.","Your kriger is not back yet."));if(!yuleOn()||!yuleOpen(i))return;var y=YU();
+ if(now()<y.cd)return toast(L("Ainda não podes voltar. Espera um pouco.","You can't go back yet. Wait a little."));if(G.hp<hpMax()*.1)return toast(L("Estás muito ferido. Descansa ou bebe uma poção.","You are badly hurt. Rest or drink a potion."));
+ G.act={k:"yule",i:i,start:now(),end:now()};sfx("horn");finishAct();render();}
+function finishYule(a,H){var i=a.i,m=YMON[i],y=YU(),E=yuleFoe(i),res=fight(H,E),rw=[],ups=[],title;wound(res);y.cd=now()+YULE_CD;
+ if(res.win){var gd=goldFor(m[1],2.5);G.ouro+=gd;rw.push("+"+gd+" "+t("ouro"));var xd=gainXP(xpFor(m[1],2.5));rw.push("+"+xd.x+" XP");ups=xd.ups;rw=rw.concat(dropMats(m[2],m[1],2));
+  if(Math.random()<YULE_DROP){var it=yuleItem(),gi=giveItem(it);rw.push(qspan(it)+(gi?" ("+gi+")":""));if(it.q>=5)saga(G.nome+L(" encontrou o item mítico "," found the mythic item ")+iname(it)+L(" na Masmorra de Yule."," in the Yule Dungeon."));}
+  if(!y.won[i]){y.won[i]=now();saga(G.nome+L(" derrotou "," defeated ")+E.nm+L(" na Masmorra de Yule."," in the Yule Dungeon."));if(i<9)rw.push('<span style="color:var(--gold)">'+L("Abriu-se o monstro seguinte: ","The next monster is open: ")+esc(N(YMON[i+1][0]))+"</span>");}
+  title=L("Vitória em Yule: ","Yule victory: ")+E.nm;}
+ else{title=L("Derrota em Yule: ","Yule defeat: ")+E.nm;rw.push(L("Podes tentar outra vez daqui a 1 hora.","You can try again in 1 hour."));}
+ bat({k:"tomb",ic:"🎄",ti:title,win:res.win,log:res.log,rw:rw,ups:ups,vs:E.nm+" ("+t("nivel")+" "+E.lvl+")",lost:res.lost,bt:btInfo(E,yuleImg(i),m[2],H)});PENDB=G.bats[0].id;}
+function yuleCard(){var on=yuleOn(),y=YU(),nw=y.won.filter(Boolean).length;
+ return '<div class="cwrap" style="width:206px">'+card({nm:"🎄 "+L("Masmorra de Yule","Yule Dungeon"),img:yuleImg(9),q:5,sub:L("Evento de Natal","Christmas event"),rows:[[L("Vencidos","Defeated"),nw+" / 10"]]})
+  +(on?'<button class="btn red" data-a="yulego">'+L("Entrar","Enter")+"</button>":now()<YULE_START?'<p class="small">'+L("Abre a 20 de dezembro","Opens on 20 December")+'</p><button class="btn ghost sm" data-a="yulego">'+L("Ver os monstros","See the monsters")+"</button>":'<p class="small muted">'+L("O evento acabou. Volta no próximo Natal!","The event is over. Come back next Christmas!")+"</p>")+"</div>";}
+function vYule(){var y=YU(),b=busy(),on=yuleOn(),cd=now()<y.cd,h=busyBox()+'<div class="card yulec" style="background-image:linear-gradient(rgba(10,14,22,.55),rgba(10,14,22,.85)),url(img/bg/yule.webp)"><h2>🎄 '+L("Masmorra de Yule","Yule Dungeon")+'</h2><div class="row" style="justify-content:center"><button class="btn ghost sm" data-a="yuleback">← '+t("tumulos")+"</button></div>";
+ h+='<div class="dglore"><p>'+L("Na noite mais longa do ano, os monstros de Yule saem da neve. Vence cada um para abrires o seguinte. Cada vitória tem 70% de hipótese de dar uma peça do Conjunto de Yule, e 1 em cada 10 sai mítica. Só podes lutar aqui uma vez por hora.","On the longest night of the year, the Yule monsters come out of the snow. Defeat each one to open the next. Every win has a 70% chance of a Yule set piece, and 1 in 10 is mythic. You can fight here once an hour.")+'</p><p class="small muted">'+L("Evento de 20 de dezembro a 6 de janeiro.","Event from 20 December to 6 January.")+"</p></div>";
+ if(on&&cd)h+='<p style="text-align:center">'+L("Próxima luta: ","Next fight: ")+'<span class="cd" data-end="'+y.cd+'"></span> <button class="btn sm" data-a="yulecd" '+(solOk(1)?"":"disabled")+'><img src=img/it/sol.webp class=soli> '+L("Tentar já · 1 Pedra do Sol","Try now · 1 Sun Stone")+"</button></p>";
+ h+='<div class="cards">'+YMON.map(function(m,i){var op=yuleOpen(i),won=!!y.won[i];
+  return '<div class="cwrap'+(op?"":" dglock")+'" style="width:170px">'+card({nm:(i+1)+". "+N(m[0]),img:yuleImg(i),q:i===9?5:4,sub:t("nivel")+" "+m[1],rows:[[L("Estado","Status"),won?"✔ "+L("vencido","defeated"):op?L("aberto","open"):"🔒"]]})
+   +(op&&on?'<button class="btn sm'+(won?" ghost":" red")+'" data-a="yule" data-i="'+i+'"'+(b||cd?" disabled":"")+">"+(won?L("Repetir","Fight again"):L("Enfrentar","Fight"))+"</button>":"")+"</div>";}).join("")+"</div></div>";
+ return h;}
 
 /* ============ cena de batalha ============ */
 var PENDB=null,BT=null;
@@ -1653,7 +1718,7 @@ function btSkip(){if(!BT)return;clearTimeout(BT.t);while(BT.i<BT.m.log.length)bt
 function closeBattle(){if(BT)clearTimeout(BT.t);BT=null;var o=$("battle");if(o)o.remove();}
 function chkB(){if(PENDB&&G&&!$("battle")){var id=PENDB;PENDB=null;closeModal();showBattle(id);}}
 /* Banca do Sol: uma rara e uma épica; a partir do nível 30, muito raramente (5% por dia) também uma lendária */
-function solShop(){var s=shop();if(!s.sol){s.sol=[mkItem(pick(SLOTS),clamp(G.lvl+1,1,MAXL),2,rollF()),mkItem(pick(SLOTS),clamp(G.lvl+2,1,MAXL),3,rollF())];if(Math.random()<MYTH_P)s.sol.push(rndMythic(G.lvl));if(G.lvl>=30&&Math.random()<.05)s.sol.push(mkLegend(G.lvl,pick(Object.keys(UNIQ).filter(function(k){return !UNIQ[k].my;}))));s.seal=Math.random()<SEAL_SHOP?1:0;s.embr=Math.random()<EMBR_SHOP?1:0;s.chis=Math.random()<CHIS_SHOP?1:0;dirty=true;}if(s.chis==null){s.chis=Math.random()<CHIS_SHOP?1:0;dirty=true;}return s.sol;}
+function solShop(){var s=shop();if(!s.sol){s.sol=[mkItem(pick(SLOTS),clamp(G.lvl+1,1,MAXL),2,rollF()),mkItem(pick(SLOTS),clamp(G.lvl+2,1,MAXL),3,rollF())];if(Math.random()<MYTH_P)s.sol.push(rndMythic(G.lvl));if(G.lvl>=30&&Math.random()<.05)s.sol.push(mkLegend(G.lvl,pick(Object.keys(UNIQ).filter(function(k){return !UNIQ[k].ev&&!UNIQ[k].my;}))));s.seal=Math.random()<SEAL_SHOP?1:0;s.embr=Math.random()<EMBR_SHOP?1:0;s.chis=Math.random()<CHIS_SHOP?1:0;dirty=true;}if(s.chis==null){s.chis=Math.random()<CHIS_SHOP?1:0;dirty=true;}return s.sol;}
 function shopPrice(it){return ival(it)*(it.q>=5?60:it.q>=4?25:4);}
 function solPrice(it){return BETA?0:(it.q>=5?30:it.q>=4?15:it.q>=3?4:2);}
 function vHolm(){if(!HGCUR)HGCUR=hgList();var cd=now()<G.hgT,b=busy(),h='<div class="card"><h2>Holmgang</h2><p class="small muted" style="text-align:center">'+L("Duelo 1 contra 1 contra a cópia gravada de outro kriger de nível parecido. Os dois lutam com a vida cheia e, no fim, ficas com a vida que tinhas antes. Um desafio a cada 10 minutos.","1-on-1 duel against the saved copy of another kriger of similar level. Both fight at full health and afterwards you keep the health you had before. One challenge every 10 minutes.")+(cd?" "+L("Próximo desafio: ","Next challenge: ")+'<span class="cd" data-end="'+G.hgT+'"></span>':"")+'</p><div class="targets">';
@@ -2073,7 +2138,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "csex":CR.sex=d.v;CR.av=d.v+"1";render();break;
  case "create":var nm=(CR.nome||"").trim();if(!nm){toast(L("Escreve um nome para o teu kriger.","Write a name for your kriger."));return;}
  if((CR.ref||"").trim()&&!CR.refOk){refFind(CR.ref,function(r){if(!r){toast(L("Não encontrei nenhum kriger com o nome «","I found no kriger named «")+esc(CR.ref.trim())+L("». Confirma o nome ou deixa em branco.","». Check the name or leave it blank."));return;}CR.refOk=r;$("crref")&&($("crref").value=r.nm);var b_=document.querySelector("[data-a=create]");if(b_)b_.click();});return;}
- newGame(nm,CR.av);if(CR.refOk){G.ref=CR.refOk;G.refT=now();}ACT=true;boostBeta();save();rankPush();render();tutTick();break;
+ newGame(nm,CR.av);G.notesV=NOTES_V;if(CR.refOk){G.ref=CR.refOk;G.refT=now();}ACT=true;boostBeta();save();rankPush();render();tutTick();break;
  case "reg":REG=+d.r;render();break;
  case "raid":startRaid(+d.r,+d.i);break;
  case "tomb":askTomb(+d.r);break;
@@ -2097,6 +2162,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "selsell":sellSel();break;
  case "sellall":askSell(+d.id,true);break;
  case "skol":skol();break;case "supsend":supSend();break;
+ case "notesok":G.notesV=NOTES_V;save();closeModal();render();break;
  case "avisox":if(AVISO.d){G.avisoX=AVISO.d.id;save();render();}break;
  case "mktab":MK.tab=d.t;MK.sel=null;render();break;
  case "mkref":mkLoad(true);break;
@@ -2131,6 +2197,10 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "dqget":dqClaim(+d.i);break;
  case "mis":askMis(+d.k);break;
  case "misroll":ask(L("Outras missões?","Other missions?"),L("Gastar 1 Pedra do Sol para o taberneiro trazer três missões novas?","Spend 1 Sun Stone for three new missions?")+solFree(),L("Trocar","Swap"),function(){if(busy()||!solPay(1))return;G.tav=null;tav();save();render();});break;
+ case "yule":askYule(+d.i);break;
+ case "yulego":YV=true;render();window.scrollTo(0,0);break;
+ case "yuleback":YV=false;render();break;
+ case "yulecd":ask(L("Tentar já?","Try now?"),L("Gastar 1 Pedra do Sol para lutar já na Masmorra de Yule?","Spend 1 Sun Stone to fight in the Yule Dungeon now?")+solFree(),L("Tentar já","Try now"),function(){if(!solPay(1))return;YU().cd=0;save();render();});break;
  case "dg":askDg(+d.r);break;
  case "speed":ask(L("Acabar já?","Finish now?"),L("Gastar 1 Pedra do Sol para o kriger voltar já?","Spend 1 Sun Stone so the kriger returns now?")+solFree(),L("Acabar já","Finish now"),function(){if(!busy()||!solPay(1))return;G.act.end=now();tick();save();render();});break;
  case "solroll":ask(L("Renovar a mercadoria?","Restock the shop?"),L("Gastar 1 Pedra do Sol para o mercador trazer mercadoria nova (incluindo a Banca do Sol)?","Spend 1 Sun Stone for new stock (including the Sun stall)?")+solFree(),L("Renovar","Restock"),function(){if(!solPay(1))return;G.shop=null;shop();solShop();save();render();});break;
