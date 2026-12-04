@@ -1030,6 +1030,7 @@ function mkOn(){return !!(window.MKSB&&MKSB.mk&&RANK.uid&&G&&SYNCED);}
 function mkOk(it){return it&&((it.t==="eq"&&it.u!=="safira")||it.t==="rune"||it.t==="seal"||it.t==="embr"||it.t==="chis"||it.t==="mat");}
 function mkCat(t_){return t_==="eq"?"eq":t_==="rune"?"rune":t_==="mat"?"mat":"pedras";}
 function mkPrice(x){var o=[];if(+x.preco_prata)o.push(F(+x.preco_prata)+' <span class="coin"></span>');if(+x.preco_sol)o.push(F(+x.preco_sol)+' <img src=img/it/sol.webp class=soli>');return o.join(" + ");}
+function qn(it){return it&&it.t!=="eq"&&it.n>1?" ×"+it.n:"";}
 function mkItemOf(x){var it=JSON.parse(JSON.stringify(x.item||{}));if(it.t!=="eq")it.n=+x.n||1;return it;}
 function mkFits(it){if(it.t==="eq")return !!freeSpot(it);var b=JSON.stringify(G.bag),nid=G.nid,got=addStack(it.t,it.k,it.n,it.l);G.bag=JSON.parse(b);G.nid=nid;return got>=it.n;}
 function mkGive(it){if(it.t==="eq"){var c=JSON.parse(JSON.stringify(it));delete c.x;delete c.y;c.id=G.nid++;if(!bagAdd(c))G.ouro+=ival(c);}else addStack(it.t,it.k,it.n,it.l);}
@@ -1041,10 +1042,10 @@ function mkLoad(force){if(!mkOn()||MK.busy)return;if(!force&&MK.list&&now()-MK.t
 function mkSettle(){var me=RANK.uid,got=G.mkGot=G.mkGot||{},ch=false,n=now();
  (MK.mine||[]).forEach(function(x){var id=x.id,exp=x.estado==="ativo"&&new Date(x.expira).getTime()<=n;
   if(x.vendedor===me&&x.estado==="vendido"&&!x.pago){if(!got["p"+id]){got["p"+id]=1;G.ouro+=+x.preco_prata||0;G.sol=(G.sol||0)+(+x.preco_sol||0);
-    msg({k:"gift",ic:"⚖",ti:L("Vendeste no mercado negro","You sold at the black market"),win:true,log:[],rw:[esc(iname(mkItemOf(x)))+(x.n>1?" ×"+x.n:"")+L(" foi comprado por "," was bought by ")+esc(x.cnome||"?")+".","+"+mkPrice(x)]});ch=true;}
+    msg({k:"gift",ic:"⚖",ti:L("Vendeste no mercado negro","You sold at the black market"),win:true,log:[],rw:[esc(iname(mkItemOf(x)))+qn(mkItemOf(x))+L(" foi comprado por "," was bought by ")+esc(x.cnome||"?")+".","+"+mkPrice(x)]});ch=true;}
    MKSB.mk.rpc("mk_fechar",{p_id:id,p_o:"pago"}).catch(function(){});}
   if(x.vendedor===me&&!x.recolhido&&(x.estado==="cancelado"||exp)){if(!got["r"+id]){var it=mkItemOf(x);if(mkFits(it)){got["r"+id]=1;mkGive(it);ch=true;
-     if(exp)msg({k:"gift",ic:"⚖",ti:L("Ninguém comprou","Nobody bought it"),win:true,log:[],rw:[esc(iname(it))+(it.n>1?" ×"+it.n:"")+L(" voltou ao teu armazém: passaram os 3 dias do anúncio."," came back to your storage: the 3-day listing ended.")]});}}
+     if(exp)msg({k:"gift",ic:"⚖",ti:L("Ninguém comprou","Nobody bought it"),win:true,log:[],rw:[esc(iname(it))+qn(it)+L(" voltou ao teu armazém: passaram os 3 dias do anúncio."," came back to your storage: the 3-day listing ended.")]});}}
    if(got["r"+id])MKSB.mk.rpc("mk_fechar",{p_id:id,p_o:"recolhido"}).catch(function(){});}
   if(x.comprador===me&&x.estado==="vendido"&&!x.entregue){if(!got["e"+id]){var ib=mkItemOf(x);if(mkFits(ib)){got["e"+id]=1;mkGive(ib);ch=true;if(G.mkPend&&G.mkPend.id===id)G.mkPend=null;}}
    if(got["e"+id])MKSB.mk.rpc("mk_fechar",{p_id:id,p_o:"entregue"}).catch(function(){});}});
@@ -1056,7 +1057,7 @@ function mkTick(){mkNews();if(!mkOn()||G.lvl<MKLVL&&!(G.mkGot&&Object.keys(G.mkG
 function mkBuy(x){if(!mkOn())return;if(G.lvl<MKLVL)return toast(mkErr("nivel"));var p=+x.preco_prata||0,s=+x.preco_sol||0;
  if(G.ouro<p)return toast(L("Não tens prata suficiente.","Not enough silver."));if(s&&(G.sol||0)<s)return toast(L("Não tens Pedras do Sol suficientes.","Not enough Sun Stones."));
  var it=mkItemOf(x);if(!mkFits(it))return toast(L("Liberta espaço no armazém primeiro.","Free some storage space first."));
- ask(L("Comprar?","Buy?"),L("Comprar ","Buy ")+"<b>"+esc(iname(it))+(it.n>1?" ×"+it.n:"")+"</b>"+L(" a "," from ")+esc(x.vnome||"?")+L(" por "," for ")+mkPrice(x)+"?",L("Comprar","Buy"),function(){
+ ask(L("Comprar?","Buy?"),L("Comprar ","Buy ")+"<b>"+esc(iname(it))+qn(it)+"</b>"+L(" a "," from ")+esc(x.vnome||"?")+L(" por "," for ")+mkPrice(x)+"?",L("Comprar","Buy"),function(){
   if(MK.busy)return;G.ouro-=p;G.sol=(G.sol||0)-s;G.mkPend={id:x.id,p:p,s:s,t:now()};save();MK.busy=true;render();
   MKSB.mk.rpc("mk_comprar",{p_id:x.id}).then(function(){MK.busy=false;G.mkGot=G.mkGot||{};if(!G.mkGot["e"+x.id]){G.mkGot["e"+x.id]=1;mkGive(it);}G.mkPend=null;save();sfx("coin");
     toast(L("Comprado! Está no teu armazém.","Bought! It is in your storage."));MKSB.mk.rpc("mk_fechar",{p_id:x.id,p_o:"entregue"}).catch(function(){});mkLoad(true);render();})
@@ -1075,7 +1076,7 @@ function mkSell(){var w=findItem(MK.sel);if(!w||w.eq)return toast(L("Escolhe um 
 function mkCancel(id){ask(L("Tirar da venda?","Take off sale?"),L("O item volta ao teu armazém.","The item goes back to your storage."),L("Tirar","Take off"),function(){if(MK.busy)return;MK.busy=true;render();
  MKSB.mk.rpc("mk_cancelar",{p_id:id}).then(function(ok){MK.busy=false;if(!ok)toast(L("Já foi vendido ou já não estava à venda.","It was already sold or no longer listed."));mkLoad(true);}).catch(function(e){MK.busy=false;toast(mkErr(e));render();});});}
 function mkRow(x,act){var it=mkItemOf(x),q=it.t==="eq"?it.q:it.t==="rune"?RQ(it.l):0;
- return '<div class="mkrow"><button class="mkico bq'+q+'" data-a="mkinfo" data-id="'+x.id+'">'+icoHtml(it,48)+'</button><div class="mkn"><b class="q'+q+'">'+esc(iname(it))+"</b>"+(it.n>1?" ×"+it.n:"")+'<div class="small muted">'+(it.t==="eq"?t("nivel")+" "+(it.l||1)+" · ":"")+esc(x.vnome||"?")+'</div><div class="mkp">'+mkPrice(x)+"</div></div>"+act+"</div>";}
+ return '<div class="mkrow"><button class="mkico bq'+q+'" data-a="mkinfo" data-id="'+x.id+'">'+icoHtml(it,48)+'</button><div class="mkn"><b class="q'+q+'">'+esc(iname(it))+"</b>"+qn(it)+'<div class="small muted">'+(it.t==="eq"?t("nivel")+" "+(it.l||1)+" · ":"")+esc(x.vnome||"?")+'</div><div class="mkp">'+mkPrice(x)+"</div></div>"+act+"</div>";}
 function vNegro(){var h=portoBar()+'<div class="card"><h2>'+L("Mercado negro","Black market")+"</h2>"+npcBox("negro");
  if(!mkOn())return h+'<p class="muted" style="text-align:center">'+L("O mercado negro precisa da tua conta ligada.","The black market needs your account signed in.")+"</p></div>";
  mkLoad();var tabs=[["comprar",L("Comprar","Buy")],["vender",L("Vender","Sell")],["minhas",L("As minhas vendas","My sales")]];
@@ -1090,9 +1091,9 @@ function vNegro(){var h=portoBar()+'<div class="card"><h2>'+L("Mercado negro","B
    return mkRow(x,own?'<span class="small muted">'+L("É teu","Yours")+"</span>":'<button class="btn sm" data-a="mkbuy" data-id="'+x.id+'"'+(can&&!MK.busy?"":" disabled")+">"+L("Comprar","Buy")+"</button>");}).join("")+"</div>":'<p class="muted" style="text-align:center">'+L("Não há nada à venda agora. Volta mais tarde.","Nothing for sale right now. Come back later.")+"</p>";}
  else if(MK.tab==="vender"){var bag=G.bag.filter(mkOk);
   h+='<p class="small muted" style="text-align:center">'+L("Escolhe um item do armazém, põe o preço e fica à venda 3 dias. Recebes a prata ou as Pedras do Sol quando alguém comprar. Até ","Pick an item from storage, set the price and it stays for sale 3 days. You get the silver or Sun Stones when someone buys. Up to ")+MKMAX+L(" itens à venda ao mesmo tempo."," items for sale at once.")+"</p>";
-  h+=bag.length?'<div class="mkpick">'+bag.map(function(it){var q=it.t==="eq"?it.q:it.t==="rune"?RQ(it.l):0;return '<button class="mkico bq'+q+(MK.sel===it.id?" on":"")+'" data-a="mksel" data-id="'+it.id+'" title="'+esc(iname(it))+'">'+icoHtml(it,48)+(it.n>1?"<i>×"+it.n+"</i>":"")+"</button>";}).join("")+"</div>":'<p class="muted" style="text-align:center">'+L("Não tens nada que se possa vender aqui.","You have nothing that can be sold here.")+"</p>";
+  h+=bag.length?'<div class="mkpick">'+bag.map(function(it){var q=it.t==="eq"?it.q:it.t==="rune"?RQ(it.l):0;return '<button class="mkico bq'+q+(MK.sel===it.id?" on":"")+'" data-a="mksel" data-id="'+it.id+'" title="'+esc(iname(it))+'">'+icoHtml(it,48)+(it.t!=="eq"&&it.n>1?"<i>×"+it.n+"</i>":"")+"</button>";}).join("")+"</div>":'<p class="muted" style="text-align:center">'+L("Não tens nada que se possa vender aqui.","You have nothing that can be sold here.")+"</p>";
   var w=MK.sel!=null?findItem(MK.sel):null,si=w&&!w.eq&&mkOk(w.it)?w.it:null;
-  if(si){var q2=si.t==="eq"?si.q:si.t==="rune"?RQ(si.l):0;h+='<div class="mkform"><p><b class="q'+q2+'">'+esc(iname(si))+"</b>"+(si.n>1?" ("+L("tens ","you have ")+si.n+")":"")+'</p><p class="small">'+idesc(si).map(esc).join(" · ")+"</p>"
+  if(si){var q2=si.t==="eq"?si.q:si.t==="rune"?RQ(si.l):0;h+='<div class="mkform"><p><b class="q'+q2+'">'+esc(iname(si))+"</b>"+(si.t!=="eq"&&si.n>1?" ("+L("tens ","you have ")+si.n+")":"")+'</p><p class="small">'+idesc(si).map(esc).join(" · ")+"</p>"
    +(si.t!=="eq"?'<label>'+L("Quantidade","Quantity")+' <input type="number" id="mkn" min="1" max="'+si.n+'" value="'+si.n+'"></label>':"")
    +'<label><span class="coin"></span> '+L("Prata","Silver")+' <input type="number" id="mkp" min="0" value="0"></label><label><img src=img/it/sol.webp class=soli> '+L("Pedras do Sol","Sun Stones")+' <input type="number" id="mks" min="0" value="0"></label>'
    +'<button class="btn" data-a="mksell"'+(MK.busy?" disabled":"")+">"+L("Pôr à venda","List for sale")+"</button></div>";}}
@@ -2192,7 +2193,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "mksel":MK.sel=+d.id;render();break;
  case "mksell":mkSell();break;
  case "mkcancel":mkCancel(+d.id);break;
- case "mkinfo":var y_=(MK.list||[]).concat(MK.mine||[]).filter(function(x){return x.id===+d.id;})[0];if(y_){var it_=mkItemOf(y_);modal('<h2 class="q'+(it_.t==="eq"?it_.q:it_.t==="rune"?RQ(it_.l):0)+'">'+esc(iname(it_))+(it_.n>1?" ×"+it_.n:"")+'</h2><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div>'+icoHtml(it_,96)+'</div><p>'+idesc(it_).map(esc).join("<br>")+"</p></div>"+cmpTxt(it_)+'<p>'+L("Vendedor: ","Seller: ")+esc(y_.vnome||"?")+"<br>"+L("Preço: ","Price: ")+mkPrice(y_)+'</p><div class="row"><button class="btn ghost" data-a="close">'+L("Fechar","Close")+"</button></div>");}break;
+ case "mkinfo":var y_=(MK.list||[]).concat(MK.mine||[]).filter(function(x){return x.id===+d.id;})[0];if(y_){var it_=mkItemOf(y_);modal('<h2 class="q'+(it_.t==="eq"?it_.q:it_.t==="rune"?RQ(it_.l):0)+'">'+esc(iname(it_))+qn(it_)+'</h2><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div>'+icoHtml(it_,96)+'</div><p>'+idesc(it_).map(esc).join("<br>")+"</p></div>"+cmpTxt(it_)+'<p>'+L("Vendedor: ","Seller: ")+esc(y_.vnome||"?")+"<br>"+L("Preço: ","Price: ")+mkPrice(y_)+'</p><div class="row"><button class="btn ghost" data-a="close">'+L("Fechar","Close")+"</button></div>");}break;
  case "supgo":TAB="sagas";closeModal();render();setTimeout(function(){var e=$("suporte");if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},60);break;
  case "supdel":var tx_=$("suptx")&&$("suptx").value;SUP.imgs=(SUP.imgs||[]).filter(function(u,i){return i!==+d.i;});render();if(tx_&&$("suptx"))$("suptx").value=tx_;break;
  case "dgcd":(function(){var dd=+d.r;ask(L("Tentar já?","Try now?"),L("Gastar 1 Pedra do Sol para não esperares e poderes voltar já a este piso?","Spend 1 Sun Stone to skip the wait and retry this floor now?")+solFree(),L("Tentar já","Try now"),function(){if(!solPay(1))return;DG().cd[dd]=0;YU().cd=0;save();render();});})();break;
