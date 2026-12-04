@@ -812,7 +812,10 @@ function powBase(s){return s.hp/4+(s.d[0]+s.d[1])*1.5+s.arm/2+s.des+s.sab;}
 var PWREF={};function powRef(l){return PWREF[l]||(PWREF[l]=enemy("ref",l,1,null,true));}
 function pwHit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5),
  eff=(Y.arm||0)*(1-X.sab/(X.sab+60))*(1-(X.pen||0)),dm=(X.d[0]+X.d[1])/2*100/(100+eff)-eff*.02;return Math.max(1,dm)*(1+ce)*(1-de)*(1-(Y.blk||0));}
-function power(s){var l=Math.max(1,+s.lvl||1),R=powRef(l);return Math.round(powBase(R)*Math.sqrt((s.hp/pwHit(R,s))*(pwHit(s,R)/R.hp)));}
+/* 04-12-2026: os adversários de referência são sempre os mesmos (níveis 20, 60 e 120), para o poder não descer ao subir de nível sem mudar nada.
+   O expoente 0,66 deixa a escala parecida com a antiga. */
+var PW_REF=[20,60,120],PW_C=166,PW_E=.66;
+function power(s){var lg=0;PW_REF.forEach(function(l){var R=powRef(l);lg+=Math.log(Math.max(1e-9,(s.hp/pwHit(R,s))*pwHit(s,R)));});var raw=Math.sqrt(Math.exp(lg/PW_REF.length));return Math.round(PW_C*Math.pow(raw,PW_E));}
 function regenPerMin(){return heroStats().hp/60*(1+tot().a.vig/300);} /* cheia em ~1 hora */
 
 /* ============ combate ============ */

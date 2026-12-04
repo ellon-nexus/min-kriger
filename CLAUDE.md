@@ -43,7 +43,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Atributos e poder (2-12-2026)
 - Destreza e Inteligência pesam tanto como Força e Vigor (`AP` e `apFrac` antes de `heroStats`): Destreza dá crítico e esquiva extra, Inteligência fura a defesa (`pen`) e aumenta o dano. O efeito depende do peso do atributo no total dos quatro (com equipamento e treino), não do nível. Monstros e deuses não mudaram.
-- O poder (`power`) compara o kriger com um monstro de referência do mesmo nível (`powRef`): quanto aguenta e quanto fere. A escala é a antiga. Afinado com simulações de 10 distribuições de pontos nos níveis 20, 60 e 120.
+- O poder (`power`) compara o kriger com três monstros de referência fixos (níveis 20, 60 e 120, `PW_REF`): quanto aguenta e quanto fere. Como as referências não mudam com o nível, subir de nível nunca baixa o poder (4-12-2026). Afinado com simulações de 10 distribuições de pontos nos níveis 20, 60 e 120.
 
 ## Atualização de 4-12-2026 (mercado negro e outros)
 - Mercado negro (Porto, NPC «Sombra»; `vNegro`, `mk*`): nível 20, sem taxa, prata e/ou Pedras do Sol, anúncios de 3 dias, até 10 por jogador. No Supabase: tabela `public.mercado` e funções `mk_vender`, `mk_comprar`, `mk_cancelar`, `mk_fechar` (`supabase/mercado.sql`). O jogo recolhe vendas, devoluções e compras em `mkSettle` (`G.mkGot` evita receber duas vezes; `G.mkPend` é uma compra a meio). A Lágrima de Rán não se vende. Imagem do Sombra: `img/npc/negro.webp`.
