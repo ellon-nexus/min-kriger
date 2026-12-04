@@ -111,5 +111,12 @@
   }
   function updatePassword(p) { return sb ? sb.auth.updateUser({ password: p }) : Promise.resolve({ error: { message: "offline" } }); }
 
-  window.MKSB = { on: !!sb, ready: ready, use: use, openLogin: openLogin, signUp: signUp, updatePassword: updatePassword, session: function () { return session; } };
+  /* ---------- mercado negro (4-12-2026): tabela public.mercado e funções mk_* (ver supabase/mercado.sql) ---------- */
+  var MK = {
+    rpc: function (fn, args) { return sb.rpc(fn, args || {}).then(chk); },
+    ativos: function () { return sb.from("mercado").select("*").eq("estado", "ativo").gt("expira", new Date().toISOString()).order("criado", { ascending: false }).limit(300).then(chk); },
+    meus: function (uid) { return sb.from("mercado").select("*").or("vendedor.eq." + uid + ",comprador.eq." + uid).order("criado", { ascending: false }).limit(200).then(chk); }
+  };
+
+  window.MKSB = { on: !!sb, ready: ready, use: use, openLogin: openLogin, signUp: signUp, updatePassword: updatePassword, session: function () { return session; }, mk: sb ? MK : null };
 })();
