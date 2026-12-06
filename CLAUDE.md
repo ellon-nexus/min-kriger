@@ -59,3 +59,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Evento de Natal no topo (`evBan`, botão «Evento Natal» ao lado do dos erros, `openNatal`): explica a Masmorra de Yule e dá +10% de prata enquanto `yuleOn()` (em `heroStats().ouro`).
 - Ficha de novidades (`NOTES_V`, `NOTES`, `notesTick`): aparece a quem entra pela primeira vez depois da versão nova, até carregar «Li tudo». Para a próxima atualização: mudar `NOTES_V` e o texto.
 - Sem feridas (4-12-2026): `wound` repõe sempre a vida cheia, ganhe ou perca. As poções ficam sem uso por agora; as poções continuam no jogo; o Mestre quer mais tarde poções de força, vida ou defesa que duram X horas.
+
+## Atualização de 6-12-2026 (nível dos itens e missões SS)
+- Nível dos itens: as peças que caem saem no máximo 3 níveis acima do kriger (`DROP_UP`, `dropL`, usado em `lootItem` e nas grutas antigas). Só se equipa até ao próprio nível (`lvlOk` em `equip`; mensagem «Não tens nível para usar este equipamento»). A Lágrima de Rán (`u:"safira"`) é exceção e continua sem se poder vender. As peças já equipadas ficam. As lojas do Porto (`shop`, `solShop`) vendem só até ao nível do kriger.
+- Missões SS (grau 5 em `GR`, peso 0,5 em `GRW`): a Sombra, espelho exato do kriger no momento da luta (`misFoe` com `m.sh`), luta com `fight(...,{coin:1})` = cara ou coroa (~50%). Prémio: o dobro da prata e XP de uma S (calculado ao nível da S), `SS_PTS`=3 pontos de atributo, `SS_ITEM`=20% de peça (`SS_MYTH`=20% mítica, senão lendária). Imagem: o retrato do jogador, escuro e virado (`.bsh`).
+- Ficha de novidades `NOTES_V="2026-12-06"`.
