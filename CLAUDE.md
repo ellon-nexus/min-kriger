@@ -82,5 +82,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Registo do clã (`x.log`, `clLog`, últimas 40): entradas, saídas, expulsões, Hersir, Jarl novo, guerras marcadas, resultados e doações ao drakkar.
 - Herói da guerra: `clFight` devolve `hero` (quem fez mais dano); fica em `x.last.hero`, ⭐ ao lado do nome e +3 Pedras do Sol (`CL_HERO_SOL`, `G.clhero`).
 - «visto: hoje/ontem/há N dias» por membro (`clAgo(clSeen())`).
-- `render()` guarda o que está escrito nos campos do clã (`KEEP_IN`).
+- `render()` guarda o que está escrito nos campos do clã (`KEEP_IN`), e as atualizações automáticas (`clanLoad`, `clMut`, `rankLoad`, `clanList`) usam `softRender`, que espera o jogador acabar de escrever (`typing`, `RPEND`).
 - Ideia 5 (estandarte do clã) fica para quando o Mestre estiver no PC.
