@@ -78,7 +78,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Página do clã (7-12-2026, publicada)
 - Alþingi, o chat do clã (`CHAT`, `chatLoad`, `chatSend`, `chatPaint`; caixa `#alpbox`, campo `#alpin`, Enter envia): docs `clachat/<id do clã>/<hora>_<uid>` = `{u,nm,x,t}`, últimas 50, até 200 letras, 3 s entre mensagens. Lê de 12 em 12 s na página do clã e de 3 em 3 min fora dela (mensagens novas contam no número do separador Clã, `G.chatSeen`). `render()` guarda o texto escrito em `#alpin`. `supabase/alpingi.sql` já aplicado (função `e_membro_do_cla`, políticas só para membros, pg_cron `limpar_alpingi` às 4h37 apaga mensagens com mais de 14 dias).
 - Membros do clã com a posição no ranking por nível (`rkPos`).
-- Mural (`x.mural`, `clMural`) no topo do clã e mensagem de boas-vindas (`x.wel`, `clWel`), ambos escritos pelo Jarl ou Hersir; quem é aceite recebe a mensagem de boas-vindas ao abrir o jogo.
+- Mural (`x.mural`, `clMural`) no topo do clã e mensagem de boas-vindas (`x.wel`, `clWel`), até 500 letras com mudanças de linha (`CL_TXT`, `clTxt`), ambos escritos pelo Jarl ou Hersir; quem é aceite recebe a mensagem de boas-vindas ao abrir o jogo.
 - Registo do clã (`x.log`, `clLog`, últimas 40): entradas, saídas, expulsões, Hersir, Jarl novo, guerras marcadas, resultados e doações ao drakkar.
 - Herói da guerra: `clFight` devolve `hero` (quem fez mais dano); fica em `x.last.hero`, ⭐ ao lado do nome e +3 Pedras do Sol (`CL_HERO_SOL`, `G.clhero`).
 - «visto: hoje/ontem/há N dias» por membro (`clAgo(clSeen())`).
