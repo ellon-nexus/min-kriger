@@ -73,3 +73,13 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Abreviatura do clã (`x.tag`, 4 letras A-Z, única; `clTagNorm`, `clTagErr`, `clSetTag`): pedida ao fundar, o Jarl muda-a na página do clã. Cada membro guarda-a em `G.claTag` e envia-a ao ranking (`ct`). No ranking a 4.ª coluna passou de Nível (repetido) para Clã; o perfil também mostra o clã. Ragnarök = RGNK (já gravado no Supabase). Ao publicar preenchi `ct` nos documentos do ranking dos membros atuais.
 - Ranking dos clãs: separador «Clãs» no ranking (`RKMODE="clas"`), ordenado por deuses vencidos, depois poder somado dos membros (campos `won`, `pw`, `ship` em `clanList`).
 - Mercado negro: procurar por peça (`MK.s`, select `mkfs`) e nível mínimo (`MK.lmin`, input `mkfl`; atenção: `mks` é o campo das Pedras do Sol na venda); com qualquer destes, só aparece equipamento.
+
+## Página do clã (7-12-2026, publicada)
+- Alþingi, o chat do clã (`CHAT`, `chatLoad`, `chatSend`, `chatPaint`; caixa `#alpbox`, campo `#alpin`, Enter envia): docs `clachat/<id do clã>/<hora>_<uid>` = `{u,nm,x,t}`, últimas 50, até 200 letras, 3 s entre mensagens. Lê de 12 em 12 s na página do clã e de 3 em 3 min fora dela (mensagens novas contam no número do separador Clã, `G.chatSeen`). `render()` guarda o texto escrito em `#alpin`. `supabase/alpingi.sql` já aplicado (função `e_membro_do_cla`, políticas só para membros, pg_cron `limpar_alpingi` às 4h37 apaga mensagens com mais de 14 dias).
+- Membros do clã com a posição no ranking por nível (`rkPos`).
+- Mural (`x.mural`, `clMural`) no topo do clã e mensagem de boas-vindas (`x.wel`, `clWel`), ambos escritos pelo Jarl ou Hersir; quem é aceite recebe a mensagem de boas-vindas ao abrir o jogo.
+- Registo do clã (`x.log`, `clLog`, últimas 40): entradas, saídas, expulsões, Hersir, Jarl novo, guerras marcadas, resultados e doações ao drakkar.
+- Herói da guerra: `clFight` devolve `hero` (quem fez mais dano); fica em `x.last.hero`, ⭐ ao lado do nome e +3 Pedras do Sol (`CL_HERO_SOL`, `G.clhero`).
+- «visto: hoje/ontem/há N dias» por membro (`clAgo(clSeen())`).
+- `render()` guarda o que está escrito nos campos do clã (`KEEP_IN`).
+- Ideia 5 (estandarte do clã) fica para quando o Mestre estiver no PC.
