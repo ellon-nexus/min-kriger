@@ -85,3 +85,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - «visto: hoje/ontem/há N dias» por membro (`clAgo(clSeen())`).
 - `render()` guarda o que está escrito nos campos do clã (`KEEP_IN`), e as atualizações automáticas (`clanLoad`, `clMut`, `rankLoad`, `clanList`) usam `softRender`, que espera o jogador acabar de escrever (`typing`, `RPEND`).
 - Ideia 5 (estandarte do clã) fica para quando o Mestre estiver no PC.
+
+## Separadores do clã (7-12-2026, publicado)
+- Clã com 3 separadores (`CLSUB`, ação `clsub`; ao entrar no Clã volta sempre a «Início»):
+  - Início: mural (ou, se não houver, a mensagem de boas-vindas), ranking do clã (por nível, com «geral #N» e «visto»), Hersir, candidaturas, definições, mural/boas-vindas, registo, sair.
+  - Alþingi: só o chat (caixa maior; o número de mensagens novas aparece no botão; `G.chatSeen` só conta neste separador).
+  - Drakkar e guerras: drakkar e doações, marcar guerra, adversários, última guerra e a classificação de dano de cada um (`x.last.dmg`, gravado a partir de `clFight().dmg`).
