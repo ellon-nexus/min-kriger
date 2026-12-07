@@ -1304,8 +1304,11 @@ function wins(a,b){if(!b)return true;if(!a)return false;if(a.pt&&b.pt)return a.p
 function save(){if(!G)return;G.t=now();if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
 function adopt(cg){G=migrate(cg);if(!G)return;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}closeModal();render();toast(L("Progresso da conta carregado.","Account progress loaded."));}
 function hold(){HOLD=true;clearTimeout(hold.t);hold.t=setTimeout(function(){HOLD=false;},6000);}
-function pull(){if(!CLOUD)return Promise.resolve(false);return CLOUD.get().then(function(s){var d=s&&s.exists?s.data():null,cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;if(cg&&wins(cg,G)){adopt(cg);return true;}return false;});}
-function cloudSave(){if(!CLOUD||!G||!SYNCED)return;pull().then(function(took){if(took||!G)return;return CLOUD.set({g:JSON.stringify(G),t:G.t,pt:G.pt||0});}).then(function(){setSync(true);}).catch(function(){setSync(false);});rankPush();}
+/* 07-12-2026: SYNCT = hora (G.t) da última gravação que este aparelho leu ou escreveu na nuvem. Se a nuvem tem outra, outro aparelho gravou entretanto: este adota-a em vez de a apagar com uma cópia velha (era assim que missões começadas no telemóvel desapareciam depois de se mexer no jogo noutro aparelho). */
+var SYNCT=0;
+function pull(){if(!CLOUD)return Promise.resolve(false);return CLOUD.get().then(function(s){var d=s&&s.exists?s.data():null,cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;var dt=d?+d.t||0:0;
+ if(cg&&((SYNCT&&dt&&dt!==SYNCT)||wins(cg,G))){SYNCT=dt;adopt(cg);return true;}return false;});}
+function cloudSave(){if(!CLOUD||!G||!SYNCED)return;pull().then(function(took){if(took||!G)return;var gt=G.t;return CLOUD.set({g:JSON.stringify(G),t:gt,pt:G.pt||0}).then(function(){SYNCT=gt;});}).then(function(){setSync(true);}).catch(function(){setSync(false);});rankPush();}
 function setSync(ok){var e=$("sync");if(e)e.textContent=ok?t("nuvem"):t("local");}
 /* «prenda dos deuses»: o Mestre (Ellonson) entrega 4 peças a RDSA. A conta do Mestre tira-as do armazém e publica-as no seu documento do ranking; a conta de RDSA vai lá buscá-las uma vez */
 var GOD_FROM="u_8HBEFeyc3cph_GUMnGUzoA",GOD_TO="u_yi75J7YpomySrjtygIzKcQ",GOD_ID="deuses1",GOD_WANT=[["valq_armadura",6],["lobo_elmo",6],["serp_escudo",6],["serp_arma",4]];
@@ -1384,7 +1387,7 @@ function applyGifts(){/* 30-11-2026: a Bênção de Njörd (20 000 de prata e 10
 function cloud(){var CU=window.claude&&claude.use?function(n){return claude.use(n);}:(window.MKSB&&MKSB.on?MKSB.use:null);if(!CU)return;hold(); /* 30-11-2026: fora da Claude, as contas e a base de dados vêm do Supabase (sb.js) */
  Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;return;}
   return user.id().then(function(id){RANK.db=db;RANK.uid=id;var ref=db.collection("data/users/"+id).doc("min-kriger");
-   return ref.get().then(function(s){var d=s&&s.exists?s.data():null;CLOUD=ref;
+   return ref.get().then(function(s){var d=s&&s.exists?s.data():null;CLOUD=ref;SYNCT=d?+d.t||0:0;
     if(d&&d.g){var cg=null;try{cg=JSON.parse(d.g);}catch(e){}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;if(cg&&wins(cg,G)){if(G)adopt(cg);else{G=migrate(cg);try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}render();}}}
     SYNCED=true;HOLD=false;setSync(true);applyGifts();if(G)cloudSave();rankLoad();});});}).catch(function(){HOLD=false;setSync(false);});}
 /* gravações da primeira versão: prata passa a ouro, cota a armadura, materiais e runas vão para a mochila */
@@ -2343,12 +2346,15 @@ case "clnew":clCreate();break;case "clapply":clApply(d.k);break;case "clcancel":
 /* ============ arranque ============ */
 try{EN=localStorage.getItem(LS+"-lang")==="en";}catch(e){}
 /* 30-11-2026: fora da Claude só se joga com conta iniciada (Supabase) */
+/* 07-12-2026: no telemóvel, ao desbloquear, a barra de baixo podia ficar fora do sítio: obriga o browser a redesenhá-la e mostra o separador aberto */
+function navFix(){var n=document.querySelector(".nv");if(!n)return;n.style.transform="translateZ(0)";void n.offsetHeight;requestAnimationFrame(function(){n.style.transform="";var on=n.querySelector("button.on");if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-(n.clientWidth-on.offsetWidth)/2);});}
 function boot(){G=migrate(lsGet());
 render();
 setInterval(function(){if(!G)return;var wasBusy=!!G.act,ch=tick();if(ch&&!$("modal")&&!DR)render();timers();chkB();tutTick();},1000);
 setInterval(function(){if(dirty&&G)save();},20000);
-document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();}});
-window.addEventListener("focus",function(){if(G&&SYNCED)pull();});
+document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();navFix();setTimeout(navFix,400);}});
+window.addEventListener("pageshow",function(){navFix();setTimeout(navFix,400);});window.addEventListener("resize",function(){clearTimeout(navFix.t);navFix.t=setTimeout(navFix,150);});
+window.addEventListener("focus",function(){if(G&&SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}});
 setTimeout(cloud,0);}
 function gate(off){document.body.setAttribute("data-bg","porto");
  var h='<div class="gate"><img class="gatelogo" src="img/ui/logo.webp" alt="Min Kriger"><p class="gatesub">'+L("Sai da aldeia, entra no bosque e torna-te uma lenda.","Leave the village, enter the woods and become a legend.")+'</p><div class="card gatebox">'

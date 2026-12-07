@@ -91,3 +91,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
   - Início: mural (ou, se não houver, a mensagem de boas-vindas), ranking do clã (por nível, com «geral #N» e «visto»), Hersir, candidaturas, definições, mural/boas-vindas, registo, sair.
   - Alþingi: só o chat (caixa maior; o número de mensagens novas aparece no botão; `G.chatSeen` só conta neste separador).
   - Drakkar e guerras: drakkar e doações, marcar guerra, adversários, última guerra e a classificação de dano de cada um (`x.last.dmg`, gravado a partir de `clFight().dmg`).
+
+## Sincronização entre aparelhos (7-12-2026)
+- `SYNCT` = hora (`G.t`) da última gravação que este aparelho leu ou escreveu na nuvem. Em `pull()`, se a nuvem tem outra hora, outro aparelho gravou entretanto e este adota-a (não a apaga com uma cópia velha). Antes, um aparelho parado (ex.: PC) que recebesse um clique gravava por cima e as missões começadas no telemóvel desapareciam.
+- O evento `focus` também segura os cliques (`hold()`) até a nuvem responder.
+- `navFix()` redesenha a barra de baixo ao voltar ao jogo (`visibilitychange`, `pageshow`, `resize`).
