@@ -96,3 +96,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `SYNCT` = hora (`G.t`) da última gravação que este aparelho leu ou escreveu na nuvem. Em `pull()`, se a nuvem tem outra hora, outro aparelho gravou entretanto e este adota-a (não a apaga com uma cópia velha). Antes, um aparelho parado (ex.: PC) que recebesse um clique gravava por cima e as missões começadas no telemóvel desapareciam.
 - O evento `focus` também segura os cliques (`hold()`) até a nuvem responder.
 - `navFix()` redesenha a barra de baixo ao voltar ao jogo (`visibilitychange`, `pageshow`, `resize`).
+- `MYT` guarda as horas das gravações feitas por este aparelho: uma leitura que apanha a nossa própria escrita a meio não conta como «outro aparelho».
+- A lista da taberna grava-se logo depois de criada (`tav.sv`); antes, se o telemóvel fechasse a página antes dos 20 s, as missões oferecidas mudavam.
+- Registo de sincronização em `localStorage` `mk_dbg` (`dbg()`: adoções da nuvem, versão nova); vai em `info.dbg` nos pedidos de suporte.

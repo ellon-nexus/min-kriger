@@ -1305,10 +1305,12 @@ function save(){if(!G)return;G.t=now();if(ACT){G.pt=now();ACT=false;}dirty=false
 function adopt(cg){G=migrate(cg);if(!G)return;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}closeModal();render();toast(L("Progresso da conta carregado.","Account progress loaded."));}
 function hold(){HOLD=true;clearTimeout(hold.t);hold.t=setTimeout(function(){HOLD=false;},6000);}
 /* 07-12-2026: SYNCT = hora (G.t) da última gravação que este aparelho leu ou escreveu na nuvem. Se a nuvem tem outra, outro aparelho gravou entretanto: este adota-a em vez de a apagar com uma cópia velha (era assim que missões começadas no telemóvel desapareciam depois de se mexer no jogo noutro aparelho). */
-var SYNCT=0;
+var SYNCT=0,MYT={};
+/* registo curto do que a sincronização fez neste aparelho (vai junto nos pedidos de suporte) */
+function dbg(ev){try{var a=JSON.parse(localStorage.getItem("mk_dbg")||"[]");a.push([new Date().toISOString().slice(5,19),ev]);localStorage.setItem("mk_dbg",JSON.stringify(a.slice(-25)));}catch(e){}}
 function pull(){if(!CLOUD)return Promise.resolve(false);return CLOUD.get().then(function(s){var d=s&&s.exists?s.data():null,cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;var dt=d?+d.t||0:0;
- if(cg&&((SYNCT&&dt&&dt!==SYNCT)||wins(cg,G))){SYNCT=dt;adopt(cg);return true;}return false;});}
-function cloudSave(){if(!CLOUD||!G||!SYNCED)return;pull().then(function(took){if(took||!G)return;var gt=G.t;return CLOUD.set({g:JSON.stringify(G),t:gt,pt:G.pt||0}).then(function(){SYNCT=gt;});}).then(function(){setSync(true);}).catch(function(){setSync(false);});rankPush();}
+ var other=SYNCT&&dt&&dt!==SYNCT&&!MYT[dt];if(cg&&(other||wins(cg,G))){dbg((other?"outro aparelho":"nuvem mais recente")+" · local:"+(G&&G.act?G.act.k:"-")+" nuvem:"+(cg.act?cg.act.k:"-"));SYNCT=dt;adopt(cg);return true;}return false;});}
+function cloudSave(){if(!CLOUD||!G||!SYNCED)return;pull().then(function(took){if(took||!G)return;var gt=G.t;MYT[gt]=1;return CLOUD.set({g:JSON.stringify(G),t:gt,pt:G.pt||0}).then(function(){SYNCT=gt;});}).then(function(){setSync(true);}).catch(function(){setSync(false);});rankPush();}
 function setSync(ok){var e=$("sync");if(e)e.textContent=ok?t("nuvem"):t("local");}
 /* «prenda dos deuses»: o Mestre (Ellonson) entrega 4 peças a RDSA. A conta do Mestre tira-as do armazém e publica-as no seu documento do ranking; a conta de RDSA vai lá buscá-las uma vez */
 var GOD_FROM="u_8HBEFeyc3cph_GUMnGUzoA",GOD_TO="u_yi75J7YpomySrjtygIzKcQ",GOD_ID="deuses1",GOD_WANT=[["valq_armadura",6],["lobo_elmo",6],["serp_escudo",6],["serp_arma",4]];
@@ -1332,7 +1334,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 function verTick(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0)return;var n=Date.now();if(n-VERT<300000)return;VERT=n;
  fetch(location.pathname+"?v="+n,{method:"HEAD",cache:"no-store"}).then(function(r){var k=r.headers.get("etag")||r.headers.get("last-modified");if(!k)return;
-  if(VERK===null){VERK=k;return;}if(k!==VERK){VERK=k;try{save();}catch(e){}toast(L("Há uma versão nova do jogo. A atualizar…","There is a new version of the game. Updating…"));setTimeout(function(){location.reload();},1800);}}).catch(function(){});}
+  if(VERK===null){VERK=k;return;}if(k!==VERK){VERK=k;try{save();}catch(e){}dbg("versão nova · act:"+(G&&G.act?G.act.k:"-"));toast(L("Há uma versão nova do jogo. A atualizar…","There is a new version of the game. Updating…"));setTimeout(function(){location.reload();},1800);}}).catch(function(){});}
 function runeTut(){if(!G||G.runeTut||!G.bag.some(function(x){return x.t==="rune";}))return;G.runeTut=now();
  msg({k:"gift",ic:"ᚱ",ti:L("Encontraste uma runa!","You found a rune!"),win:true,log:[],rw:[L("Ørn, o Eremita, explica-te o que é:","Ørn the Hermit explains what it is:"),runeGuide()]});save();}
 /* 04-12-2026: aviso a correr no topo (ex.: «Atualização às 16h»). Fica em docs avisos/geral: {pt, en, ate (ms), id}. Muda-se no Supabase, sem publicar o jogo. */
@@ -1388,7 +1390,7 @@ function cloud(){var CU=window.claude&&claude.use?function(n){return claude.use(
  Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;return;}
   return user.id().then(function(id){RANK.db=db;RANK.uid=id;var ref=db.collection("data/users/"+id).doc("min-kriger");
    return ref.get().then(function(s){var d=s&&s.exists?s.data():null;CLOUD=ref;SYNCT=d?+d.t||0:0;
-    if(d&&d.g){var cg=null;try{cg=JSON.parse(d.g);}catch(e){}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;if(cg&&wins(cg,G)){if(G)adopt(cg);else{G=migrate(cg);try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}render();}}}
+    if(d&&d.g){var cg=null;try{cg=JSON.parse(d.g);}catch(e){}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;if(cg&&wins(cg,G)){dbg("arranque: nuvem · local:"+(G&&G.act?G.act.k:"-")+" nuvem:"+(cg.act?cg.act.k:"-"));if(G)adopt(cg);else{G=migrate(cg);try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}render();}}}
     SYNCED=true;HOLD=false;setSync(true);applyGifts();if(G)cloudSave();rankLoad();});});}).catch(function(){HOLD=false;setSync(false);});}
 /* gravações da primeira versão: prata passa a ouro, cota a armadura, materiais e runas vão para a mochila */
 function padSock(g){(g.bag||[]).concat(Object.keys(g.eq||{}).map(function(k){return g.eq[k];})).forEach(function(it){if(it&&it.t==="eq"){it.r=it.r||[];while(it.r.length<QSOCK[it.q])it.r.push(null);}});}
@@ -1617,7 +1619,7 @@ function mkMission(g){var l=clamp(G.lvl+GOFF[g],1,MAXL),r=regFor(l),m={g:g,l:l,r
  if(won.length&&Math.random()<.15){var d=won[wpick(won.map(function(i){return i+1;}))];m.r=d;m.dg=1;if(Math.random()<.3){m.boss=1;m.i=-1;}else m.i=ri(0,3);m.nt=ri(0,3);}
  return m;}
 function tav(){if(G.tav&&G.tav.lv!=null&&G.tav.lv!==G.lvl&&!(G.act&&G.act.k==="mis"&&busy()))G.tav=null; /* subiu de nível: o taberneiro traz missões do nível novo */
- if(!G.tav||!G.tav.list||G.tav.list.length!==3){var w=GRW.slice(),gs=[];for(var k=0;k<3;k++){var g=wpick(w);w[g]=0;gs.push(g);}gs.sort(function(){return Math.random()-.5;});G.tav={lv:G.lvl,list:gs.map(mkMission)};var seen={},tg={};G.tav.list.forEach(function(m){var n_=0;while(!m.dg&&!m.sh&&tg[m.r+'_'+m.i]&&n_<20){m.i=ri(0,REGIONS[m.r].t.length-1);n_++;}tg[m.r+'_'+m.i]=1;n_=0;while(seen[misName(m)]&&n_<20){m.nt=ri(0,7);n_++;}seen[misName(m)]=1;});dirty=true;}return G.tav;}
+ if(!G.tav||!G.tav.list||G.tav.list.length!==3){var w=GRW.slice(),gs=[];for(var k=0;k<3;k++){var g=wpick(w);w[g]=0;gs.push(g);}gs.sort(function(){return Math.random()-.5;});G.tav={lv:G.lvl,list:gs.map(mkMission)};var seen={},tg={};G.tav.list.forEach(function(m){var n_=0;while(!m.dg&&!m.sh&&tg[m.r+'_'+m.i]&&n_<20){m.i=ri(0,REGIONS[m.r].t.length-1);n_++;}tg[m.r+'_'+m.i]=1;n_=0;while(seen[misName(m)]&&n_<20){m.nt=ri(0,7);n_++;}seen[misName(m)]=1;});dirty=true;clearTimeout(tav.sv);tav.sv=setTimeout(function(){if(G&&dirty)save();},300);}return G.tav;}
 var MISB=[["{B} volta a atacar","{B} strikes again"],["O regresso de {B}","The return of {B}"],["{B} não ficou no fundo","{B} did not stay down"],["Rumores de {B}","Rumours of {B}"]],MISD=[["Fugitivo de {D}","Escaped from {D}"],["Algo saiu de {D}","Something came out of {D}"],["Ecos de {D}","Echoes of {D}"],["A ameaça de {D}","The threat of {D}"]];
 function misTg(m){if(m.sh)return [L("Sombra de ","Shadow of ")+G.nome,L("Sombra de ","Shadow of ")+G.nome,"h","👤"];var R_=REGIONS[m.r];if(m.boss)return [R_.boss.n[0].split(",")[0],R_.boss.n[1].split(",")[0],"h","💀"];return R_.t[m.i];}
 var MISS=[["A tua Sombra","Your Shadow"],["O espelho de Hel","Hel's mirror"],["Frente a frente contigo","Face to face with yourself"],["O outro lado do lago","The other side of the lake"]];
@@ -1909,7 +1911,7 @@ function supSend(){if(!RANK.db||!RANK.uid)return toast(L("Precisas de ter a sess
  var tp=($("suptp")&&$("suptp").value)||"erro",tx=(($("suptx")&&$("suptx").value)||"").trim();
  if(tx.length<10)return toast(L("Descreve um pouco melhor (pelo menos 10 letras).","Describe it a bit more (at least 10 letters)."));
  var d=dayKey(now());G.supDay=G.supDay&&G.supDay.d===d?G.supDay:{d:d,n:0};if(G.supDay.n>=5)return toast(L("Já enviaste 5 pedidos hoje. Volta amanhã.","You already sent 5 requests today. Come back tomorrow."));
- var id=RANK.uid+"_"+now(),info={lvl:G.lvl,tab:TAB,ecra:innerWidth+"x"+innerHeight,nav:String(navigator.userAgent).slice(0,160),lang:EN?"en":"pt"};
+ var id=RANK.uid+"_"+now(),info={dbg:(function(){try{return JSON.parse(localStorage.getItem("mk_dbg")||"[]").slice(-12);}catch(e){return [];}})(),lvl:G.lvl,tab:TAB,ecra:innerWidth+"x"+innerHeight,nav:String(navigator.userAgent).slice(0,160),lang:EN?"en":"pt"};
  var imgs=(SUP.imgs||[]).slice(0,SUP_MAXIMG),doc={t:now(),nm:String(G.nome).slice(0,24),tipo:tp,txt:tx.slice(0,1500),info:info,st:"aberto",resp:[],imgs:imgs.length};SUP.busy=true;render();
  RANK.db.doc("suporte/"+id).set(doc).then(function(){return Promise.all(imgs.map(function(u,i){return RANK.db.doc("supimg/"+id+"_"+i).set({img:u,t:now()});}));}).then(function(){SUP.busy=false;SUP.imgs=[];if($("suptx"))$("suptx").value="";G.supDay.n++;doc.id=id;SUP.list=[doc].concat(SUP.list||[]);save();toast(L("Pedido enviado. A resposta chega às tuas Mensagens.","Request sent. The reply will arrive in your Messages."));render();})
   .catch(function(){SUP.busy=false;toast(L("Não consegui enviar agora. Tenta outra vez daqui a pouco.","Could not send right now. Try again shortly."));render();});}
