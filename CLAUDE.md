@@ -72,6 +72,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Nível da peça à vista (`lvTag`) na janela da peça, na caixa do rato e nas lojas; vermelho se o kriger ainda não o tem.
 - Abreviatura do clã (`x.tag`, 4 letras A-Z, única; `clTagNorm`, `clTagErr`, `clSetTag`): pedida ao fundar, o Jarl muda-a na página do clã. Cada membro guarda-a em `G.claTag` e envia-a ao ranking (`ct`). No ranking a 4.ª coluna passou de Nível (repetido) para Clã; o perfil também mostra o clã. Ragnarök = RGNK (já gravado no Supabase). Ao publicar preenchi `ct` nos documentos do ranking dos membros atuais.
 - A abreviatura no ranking e no perfil vem da lista dos clãs (`rkTag`, campo `mids` em `clanList`), não do `ct` gravado por cada jogador, para não haver atrasos.
+- Ranking (7-12-2026): dois separadores, Jogadores (Nível, Honra, Semana; Poder no fim menos na Semana, `rkPw` a partir da ficha `snap`) e Clãs; os Chefes saíram.
 - Ranking dos clãs: separador «Clãs» no ranking (`RKMODE="clas"`), ordenado por deuses vencidos, depois poder somado dos membros (campos `won`, `pw`, `ship` em `clanList`).
 - Mercado negro: procurar por peça (`MK.s`, select `mkfs`) e nível mínimo (`MK.lmin`, input `mkfl`; atenção: `mks` é o campo das Pedras do Sol na venda); com qualquer destes, só aparece equipamento.
 
