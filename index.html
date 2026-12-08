@@ -1808,7 +1808,7 @@ function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Yo
 function finishSaq(a){G.act=null;var h=a.h||1,rw=[],go=saqGold(h),si=Math.max(0,SAQT.findIndex(function(T){return T[1]===h;})),l=SAQL[si]||SAQL[0],lv=Math.floor(G.lvl/10);
  G.ouro+=go;rw.push("+"+F(go)+" "+t("ouro"));var xs=gainXP(xpFor(G.lvl,h));rw.push("+"+xs.x+" XP");
  function g(k,a_,b_){var n=ri(a_,b_)*h+lv,got=addStack("mat",k,n);if(got)rw.push("+"+got+" "+N(MATS[k]));} /* recursos crescem com as horas */
- g("madeira",2,3);g("ferro",1,3);g("peles",1,2);
+ g("madeira",2,3);g("ferro",1,3);g("peles",1,2);if(Math.random()<.6)g("dentes",1,2); /* dentes: marfim de morsa e presas trocadas nos portos do norte */
  if(l.am&&Math.random()<l.am){var am=addStack("mat","ambar",h>=8?2:1);if(am)rw.push("+"+am+" "+N(MATS.ambar));}
  if(l.ru&&Math.random()<l.ru)rw.push(rune());
  if(l.it&&Math.random()<l.it){var it=lootItem(G.lvl,h>=8?[30,35,24,11,0,0]:[45,32,16,7,0,0]),gm=giveItem(it);rw.push(qspan(it)+(gm?" ("+gm+")":""));}
