@@ -26,6 +26,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Os primeiros níveis são mais rápidos (`need`): fator 0,2 no nível 1 que sobe 0,06 por nível até 1 no nível 15.
 
 ## Regras de trabalho
+- Pacote de atualização de 8-12-2026: tudo o que se fizer neste dia sai junto numa só publicação, quando o Mestre disser. Não publicar cada ideia sozinha. Até agora: Yule no retrato, lendários das masmorras a 10%/15%, 7 krigers novos e grelha de retratos.
 - Fazer alterações pequenas e testadas; nunca reescrever o ficheiro inteiro de memória.
 - Testar no telemóvel (360–430 px) e no PC antes de publicar. No telemóvel o armazém mostra 2 páginas de 5 colunas.
 - Equilíbrio: usar o simulador em vez de palpites. Os deuses do clã estão afinados para ~10 krigers do nível do deus (Caranguejo nível 37 com lendário +5, até Odin nível 160 com mítico +10).
