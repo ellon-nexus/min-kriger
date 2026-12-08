@@ -99,3 +99,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `MYT` guarda as horas das gravações feitas por este aparelho: uma leitura que apanha a nossa própria escrita a meio não conta como «outro aparelho».
 - A lista da taberna grava-se logo depois de criada (`tav.sv`); antes, se o telemóvel fechasse a página antes dos 20 s, as missões oferecidas mudavam.
 - Registo de sincronização em `localStorage` `mk_dbg` (`dbg()`: adoções da nuvem, versão nova); vai em `info.dbg` nos pedidos de suporte.
+
+## Retratos com o conjunto de Yule (8-12-2026, preparado)
+- Elmo e armadura de Yule no retrato: código `y` em `gcode`; camadas `img/av/{id}_Ay.webp` (armadura) e `{id}_Hy.webp` (elmo), matrizes `AVM[id].y`. Feitas no ChatGPT (2×2 por kriger: armadura, elmo, os dois) e cortadas com `/home/claude/mk/tools/buildyule.py` (originais em `/home/claude/mk/art/yule/`).
+- Espada de Yule: 3.º valor de `gearOf()` = "y"; `avComp` desenha `img/av/w_yule.webp` (recorte da espada) encostada ao ombro direito. Funciona com qualquer elmo e armadura.
+- Como gerar imagens no ChatGPT a partir daqui: no browser integrado, carregar as referências com JS (Image com crossOrigin a partir do GitHub Pages → canvas → File → input[type=file] + DataTransfer), escrever com `document.execCommand('insertText')`, carregar no botão «Enviar»; para trazer a imagem, desenhá-la num canvas e devolver o base64 (o resultado grande fica num ficheiro de /tmp/claude-tool-results; `mk/tools/grab.py` extrai-o).
