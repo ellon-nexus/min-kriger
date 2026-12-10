@@ -130,3 +130,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Problema: a D (1 a 3 min) rendia mais por minuto do que as outras quando calhava 1 min (nível 40: D de 1 min ~75 prata/min, S ~46). Os jogadores faziam só D e C.
 - Agora prata e XP = taxa por minuto × minutos da missão (`GRATE`: D 0,30 · C 0,34 · B 0,38 · A 0,43 · S 0,53 · SS 1,06), em `mkMission`. `GGOLD`/`GXP` ficaram sem uso nas missões. A energia já era 2 por minuto (`misCost`), por isso por energia é igual.
 - Resultado (nível 40, prata/min média): D 20 · C 28 · B 35 · A 44 · S 61; a melhor D (28) já não passa a média da C.
+- XP por nível (10-12-2026, publicado sem aviso): a partir do nível 10, `need` pede mais XP: +10% no 10, +20% no 11… +50% a partir do 14 (pedido do Mestre: os jogadores subiam depressa demais). Ex.: nível 20 passa de 3983 para 5975 XP; nível 40 de 13 124 para 19 686.
+- Bênção dos erros ao Fringer (10-12-2026), por ter reparado que as missões D curtas compensavam mais.
