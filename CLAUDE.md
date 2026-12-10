@@ -138,6 +138,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - O que cai segue o escalão: `giveItem` passa tudo por `tierCap` (desce para o escalão do kriger; 5% `TIER_NEXT` de vir uma do escalão seguinte; lendário vira `mkLegend`, mítico `rndMythic`). Presentes usam `giveItem(it,1)`. Lojas (`shop`, `solShop`) só geram até `qMax`.
 - Exceções: peças de evento (`UNIQ[u].ev`, Yule) e a Lágrima de Rán (`evItem`). A Lágrima saiu do `mythPool` (deixa de cair como mítico).
 - Proteção (`tierFix`, `G.tierV`, ao abrir o jogo): peças vestidas acima do escalão ficam `gf` (continuam a contar) e `rf`; as do armazém acima do escalão ficam `rf`. Mensagem «As tuas peças estão protegidas». Despir ou trocar uma peça `gf` pergunta antes (`gfAsk`, `GFOK`); ao sair do corpo perde `gf`.
-- Reembolso: `ival` × `RF_MULT` (Raro 3, Épico 4, Lendário 6, Mítico 8) para peças `rf`. O mercado negro tira `gf`/`rf` ao pôr à venda.
+- Reembolso: `ival` × `RF_MULT` (Raro 3, Épico 4, Lendário 6, Mítico 8) para peças `rf`. As peças `rf`/`gf` não vão para o mercado negro (`mkOk`; aviso na página Vender); só se vendem ao Mercador.
 - Nenhuma peça nova fica com nível abaixo do que a raridade pede: `tierCap` sobe o nível da peça para `QLV[q]` (ex.: a peça lendária «de reserva» que cai a um kriger de nível 30 é de nível 36). As peças antigas protegidas ficam como estão.
 - Simulei masmorras 1 e 2 nos níveis 22–34 com épicos +2: continuam a ganhar-se (89–100%), por isso os monstros não mudaram. Guia: pergunta «Que raridades posso usar?».
