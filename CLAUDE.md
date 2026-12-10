@@ -146,3 +146,10 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Holmgang (10-12-2026, publicado sem aviso)
 - `hgList` escolhe 3 adversários ao acaso entre os de ±5 níveis (antes eram sempre os 3 mais próximos e repetiam); o último adversário (`G.hgLast`, gravado em `doHolm`) não volta logo se houver mais de 3. Pedido de suporte do «vou-te montar». Os 5 pedidos de suporte foram respondidos e marcados como resolvidos.
 - Guia revisto (10-12-2026): chefe das masmorras (lendário só a partir do 36), míticos (nível 71, sem percentagens), missões (rendem mais por minuto quanto mais difíceis), Holmgang (adversários ao acaso), Mercador (lendário na Banca do Sol a partir do 36, mítico do 71, peças protegidas valem mais), raridades (peças protegidas). A secção «Fase de testes» só aparece com `BETA=true`.
+
+## Recursos refinados (10-12-2026, preparado, ficha `NOTES_V="2026-12-10b"`)
+- Problema: os krigers do nível 33–40 tinham 1800–2800 de ferro/peles; cada missão dava ~13 recursos, fosse uma D de 2 min ou uma S.
+- Refinar no Ferreiro (`refBox`, `refine`, ação `refine`, CSS `.refl/.refr`): 100 (`RMAT_N`) Ferro→Aço nórdico (`aco`), Peles→Couro curtido (`couro`), Madeira→Teixo seco (`teixo`), Dentes→Marfim polido (`marfim`), mais `refFee()` = 50 + 3×nível de prata por refinado. Estão em `MATS` (valor = 100× o recurso normal); `BMATS` é a lista dos recursos normais (usada nas bênçãos, em vez de `Object.keys(MATS)`).
+- Forja: `forgeCost` devolve `rk`/`rn` (`refNeed`): lendários 1 refinado do +1 ao +5, 2 do +6 ao +8, 3 no +9 e +10 (17 até +10); míticos o dobro. O refinado é o do 1.º material da peça (`RMAT[FMATS[s][0]]`: armas/armaduras/elmos/luvas/botas aço ou couro, escudo teixo, joias marfim).
+- Missões: `dropMats(...,sc)` com `sc = minutos/8` nas missões da Taberna (D ~3 recursos, S ~33; ~2 por minuto). Masmorras, saques e grutas iguais.
+- Ícones `img/it/mat_{aco,couro,teixo,marfim}.webp` feitos a partir dos ícones dos recursos normais (recolor + brilho), provisórios: não havia browser para o ChatGPT. Guia: pergunta «Recursos refinados?» na secção Equipamento e forja.
