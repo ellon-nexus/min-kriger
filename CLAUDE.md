@@ -121,3 +121,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Saques: o Mestre pediu para tirar os ícones por baixo das horas e o texto do espólio (poluição visual); a página do drakkar mostra só a fala da tripulação e os botões com a duração. As recompensas (sem valores) ficam só no Guia.
 - Botão «📖 Saber mais no Guia» no fim de cada página (`GMAP`: separador → [secção do `FAQ`, pergunta a abrir], `guideBtn`, ação `toguia`, `FAQQ` abre e centra a pergunta). Guia com secção nova «Clã» (o que é, Jarl/Hersir, guerras, mudar de clã, drakkar do clã, Alþingi/mural/registo) e a pergunta «O mercado negro?» na secção 8. Ao acrescentar páginas novas, pôr a entrada em `GMAP`.
 - Saques também trazem dentes às vezes (60%).
+
+## Raridade dos materiais da forja (10-12-2026, por publicar)
+- Ordem pedida pelo Mestre: Selo de Thor o mais raro, depois a Pedra do Ferreiro, o Cinzel do Eremita o mais comum.
+- Masmorras (`dgExtra`): cinzel 6%, pedra 4%, selo 2% (antes 3,5/5/5). Missões (`extraDrops`): cinzel 4%, pedra 2,5%, selo 0,6% (antes 2,5/2/0,6). Grutas antigas: cinzel 3% (antes 1,5) e 6% nos monstros (antes 4). Missões do dia, guerras do clã e lojas sem mudança.
