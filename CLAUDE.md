@@ -145,3 +145,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Holmgang (10-12-2026, publicado sem aviso)
 - `hgList` escolhe 3 adversários ao acaso entre os de ±5 níveis (antes eram sempre os 3 mais próximos e repetiam); o último adversário (`G.hgLast`, gravado em `doHolm`) não volta logo se houver mais de 3. Pedido de suporte do «vou-te montar». Os 5 pedidos de suporte foram respondidos e marcados como resolvidos.
+- Guia revisto (10-12-2026): chefe das masmorras (lendário só a partir do 36), míticos (nível 71, sem percentagens), missões (rendem mais por minuto quanto mais difíceis), Holmgang (adversários ao acaso), Mercador (lendário na Banca do Sol a partir do 36, mítico do 71, peças protegidas valem mais), raridades (peças protegidas). A secção «Fase de testes» só aparece com `BETA=true`.
