@@ -132,3 +132,11 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Resultado (nível 40, prata/min média): D 20 · C 28 · B 35 · A 44 · S 61; a melhor D (28) já não passa a média da C.
 - XP por nível (10-12-2026, publicado sem aviso): a partir do nível 10, `need` pede mais XP: +10% no 10, +20% no 11… +50% a partir do 14 (pedido do Mestre: os jogadores subiam depressa demais). Ex.: nível 20 passa de 3983 para 5975 XP; nível 40 de 13 124 para 19 686.
 - Bênção dos erros ao Fringer (10-12-2026), por ter reparado que as missões D curtas compensavam mais.
+
+## Escalões de raridade (10-12-2026, preparado, ficha `NOTES_V="2026-12-10"`)
+- Cada raridade pede um nível (`QLV`): Comum e Bom 1, Raro 11, Épico 21, Lendário 36, Mítico 71 (`qMax`, `tierOk`, `tierMsg`). `equip` recusa com «Precisas do nível X para usar peças …». `lvTag` mostra a raridade a vermelho e «protegida».
+- O que cai segue o escalão: `giveItem` passa tudo por `tierCap` (desce para o escalão do kriger; 5% `TIER_NEXT` de vir uma do escalão seguinte; lendário vira `mkLegend`, mítico `rndMythic`). Presentes usam `giveItem(it,1)`. Lojas (`shop`, `solShop`) só geram até `qMax`.
+- Exceções: peças de evento (`UNIQ[u].ev`, Yule) e a Lágrima de Rán (`evItem`). A Lágrima saiu do `mythPool` (deixa de cair como mítico).
+- Proteção (`tierFix`, `G.tierV`, ao abrir o jogo): peças vestidas acima do escalão ficam `gf` (continuam a contar) e `rf`; as do armazém acima do escalão ficam `rf`. Mensagem «As tuas peças estão protegidas». Despir ou trocar uma peça `gf` pergunta antes (`gfAsk`, `GFOK`); ao sair do corpo perde `gf`.
+- Reembolso: `ival` × `RF_MULT` (Raro 3, Épico 4, Lendário 6, Mítico 8) para peças `rf`. O mercado negro tira `gf`/`rf` ao pôr à venda.
+- Simulei masmorras 1 e 2 nos níveis 22–34 com épicos +2: continuam a ganhar-se (89–100%), por isso os monstros não mudaram. Guia: pergunta «Que raridades posso usar?».
