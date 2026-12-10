@@ -142,3 +142,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Nenhuma peça nova fica com nível abaixo do que a raridade pede: `tierCap` sobe o nível da peça para `QLV[q]` (ex.: a peça lendária «de reserva» que cai a um kriger de nível 30 é de nível 36). As peças antigas protegidas ficam como estão.
 - Ao publicar (10-12-2026, 11h): as 5 peças do Ellonson à venda acima do nível dele (anúncios 29, 30, 32, 33, 34) foram canceladas no Supabase com `rf:1` e voltam ao armazém por `mkSettle`; mensagem em `GIFTS` (`mkrf1`). As Manoplas de Yule (28) ficaram à venda.
 - Simulei masmorras 1 e 2 nos níveis 22–34 com épicos +2: continuam a ganhar-se (89–100%), por isso os monstros não mudaram. Guia: pergunta «Que raridades posso usar?».
+
+## Holmgang (10-12-2026, publicado sem aviso)
+- `hgList` escolhe 3 adversários ao acaso entre os de ±5 níveis (antes eram sempre os 3 mais próximos e repetiam); o último adversário (`G.hgLast`, gravado em `doHolm`) não volta logo se houver mais de 3. Pedido de suporte do «vou-te montar». Os 5 pedidos de suporte foram respondidos e marcados como resolvidos.
