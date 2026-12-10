@@ -133,7 +133,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - XP por nível (10-12-2026, publicado sem aviso): a partir do nível 10, `need` pede mais XP: +10% no 10, +20% no 11… +50% a partir do 14 (pedido do Mestre: os jogadores subiam depressa demais). Ex.: nível 20 passa de 3983 para 5975 XP; nível 40 de 13 124 para 19 686.
 - Bênção dos erros ao Fringer (10-12-2026), por ter reparado que as missões D curtas compensavam mais.
 
-## Escalões de raridade (10-12-2026, preparado, ficha `NOTES_V="2026-12-10"`)
+## Raridade por nível (10-12-2026; o Mestre não gosta da palavra «escalões», não a usar nos textos do jogo, preparado, ficha `NOTES_V="2026-12-10"`)
 - Cada raridade pede um nível (`QLV`): Comum e Bom 1, Raro 11, Épico 21, Lendário 36, Mítico 71 (`qMax`, `tierOk`, `tierMsg`). `equip` recusa com «Precisas do nível X para usar peças …». `lvTag` mostra a raridade a vermelho e «protegida».
 - O que cai segue o escalão: `giveItem` passa tudo por `tierCap` (desce para o escalão do kriger; 5% `TIER_NEXT` de vir uma do escalão seguinte; lendário vira `mkLegend`, mítico `rndMythic`). Presentes usam `giveItem(it,1)`. Lojas (`shop`, `solShop`) só geram até `qMax`.
 - Exceções: peças de evento (`UNIQ[u].ev`, Yule) e a Lágrima de Rán (`evItem`). A Lágrima saiu do `mythPool` (deixa de cair como mítico).
