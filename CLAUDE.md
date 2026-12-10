@@ -125,3 +125,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Raridade dos materiais da forja (10-12-2026, publicado sem aviso)
 - Ordem pedida pelo Mestre: Selo de Thor o mais raro, depois a Pedra do Ferreiro, o Cinzel do Eremita o mais comum.
 - Masmorras (`dgExtra`): cinzel 6%, pedra 4%, selo 2% (antes 3,5/5/5). Missões (`extraDrops`): cinzel 4%, pedra 2,5%, selo 0,6% (antes 2,5/2/0,6). Grutas antigas: cinzel 3% (antes 1,5) e 6% nos monstros (antes 4). Missões do dia, guerras do clã e lojas sem mudança.
+
+## Missões: rendimento por minuto (10-12-2026, preparado)
+- Problema: a D (1 a 3 min) rendia mais por minuto do que as outras quando calhava 1 min (nível 40: D de 1 min ~75 prata/min, S ~46). Os jogadores faziam só D e C.
+- Agora prata e XP = taxa por minuto × minutos da missão (`GRATE`: D 0,30 · C 0,34 · B 0,38 · A 0,43 · S 0,53 · SS 1,06), em `mkMission`. `GGOLD`/`GXP` ficaram sem uso nas missões. A energia já era 2 por minuto (`misCost`), por isso por energia é igual.
+- Resultado (nível 40, prata/min média): D 20 · C 28 · B 35 · A 44 · S 61; a melhor D (28) já não passa a média da C.
