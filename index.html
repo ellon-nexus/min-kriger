@@ -639,7 +639,7 @@ var T={aldeia:["Aldeia","Village","ᛟ"],kriger:["Kriger","Kriger","ᛏ"],saques
 function t(k){var v=T[k];return v?N(v):k;}
 
 /* ============ curvas ============ */
-function need(l){return Math.max(5,Math.round((20*Math.pow(l,1.75)+10*l)*Math.min(1,.2+.06*(l-1))));} /* 30-11-2026: os primeiros níveis são mais rápidos (nível 6 em ~14 missões); a partir do nível 15 fica como antes */
+function need(l){return Math.max(5,Math.round((20*Math.pow(l,1.75)+10*l)*Math.min(1,.2+.06*(l-1))*(l<10?1:Math.min(1.5,1+.1*(l-9)))));} /* 10-12-2026: a partir do nível 10 cada nível pede mais XP (+10% no 10, +20% no 11… +50% a partir do 14) */ /* 30-11-2026: os primeiros níveis são mais rápidos (nível 6 em ~14 missões); a partir do nível 15 fica como antes */
 function xpBase(l){return 10+l*3.5;}
 function raidMin(r,i){return 5+i;}           /* minutos de cada saque */
 var ROOM_MIN=10,BOSS_MIN=15,BOSS_CD=6*3600000,HG_CD=10*60000;
