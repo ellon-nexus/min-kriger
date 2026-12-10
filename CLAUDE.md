@@ -146,3 +146,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Holmgang (10-12-2026, publicado sem aviso)
 - `hgList` escolhe 3 adversários ao acaso entre os de ±5 níveis (antes eram sempre os 3 mais próximos e repetiam); o último adversário (`G.hgLast`, gravado em `doHolm`) não volta logo se houver mais de 3. Pedido de suporte do «vou-te montar». Os 5 pedidos de suporte foram respondidos e marcados como resolvidos.
 - Guia revisto (10-12-2026): chefe das masmorras (lendário só a partir do 36), míticos (nível 71, sem percentagens), missões (rendem mais por minuto quanto mais difíceis), Holmgang (adversários ao acaso), Mercador (lendário na Banca do Sol a partir do 36, mítico do 71, peças protegidas valem mais), raridades (peças protegidas). A secção «Fase de testes» só aparece com `BETA=true`.
+
+## Por fazer: recursos refinados (10-12-2026, ramo local `refinados`, NÃO publicado)
+- Já feito e testado no ramo `refinados` (commit 0d1a66d): refinar no Ferreiro 100→1 (Aço nórdico, Couro curtido, Teixo seco, Marfim polido), lendários/míticos pedem refinados na forja (17 até +10, míticos o dobro), recursos das missões pelos minutos, Guia e ficha `2026-12-10b`. Detalhes no CLAUDE.md desse ramo.
+- O Mestre quer trabalhar o assunto das forjas com calma no dia 11-12 no PC: refazer os 4 ícones no ChatGPT (os atuais são provisórios, recoloridos) e rever a ideia antes de publicar. Para continuar: `git checkout main && git merge refinados`.
