@@ -1136,11 +1136,13 @@ function vNegro(){var h=portoBar()+'<div class="card"><h2>'+L("Mercado negro","B
 var GHOSTN=["Eirik","Ragnhild","Bjørn","Sigrid","Halvar","Astrid","Leif","Gunnhild","Ketil","Thyra","Orm","Freydis","Arne","Solveig","Grim"],HGCUR=null;
 function ghosts(){var out=[],seed=Math.floor(now()/600000);for(var i=0;i<3;i++){var l=clamp(G.lvl+[-1,0,2][i],1,MAXL),nm=GHOSTN[(seed*7+i*5+G.lvl)%GHOSTN.length],e=enemy(nm,l,[.85,.95,1.05][i]);e.ghost=1;e.av=(["m","f"][(seed+i)%2])+(1+(seed*3+i)%4);e.honra=Math.round(G.honra+[-60,0,60][i]);e.id="g"+i;out.push(e);}return out;}
 function hgList(){var me=RANK.uid,rows=(RANK.rows||[]).filter(function(r){return r.id!==me&&r.snap&&Math.abs((r.lvl||1)-G.lvl)<=5;});
- rows.sort(function(a,b){return Math.abs(a.lvl-G.lvl)-Math.abs(b.lvl-G.lvl);});
+ /* adversários ao acaso entre os de nível parecido (antes eram sempre os 3 mais próximos, por isso repetiam); o último não volta logo a seguir se houver outros */
+ rows=rows.map(function(r){return [Math.random(),r];}).sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];});
+ if(rows.length>3&&G.hgLast)rows.sort(function(a,b){return (a.id===G.hgLast)-(b.id===G.hgLast);});
  var out=rows.slice(0,3).map(function(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,vamp:s.vamp||0,dodge:s.dodge||0,pen:s.pen||0,honra:r.honra||1000,id:r.id};});
  var g=ghosts();while(out.length<3)out.push(g[out.length]);return out;}
 function doHolm(i){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar ninguém.","You cannot challenge anyone yet."));return;}if(busy()){toast(L("O teu kriger está fora da aldeia.","Your kriger is away from the village."));return;}
- var o=HGCUR&&HGCUR[i];if(!o)return;var H=heroStats(),res=fight(H,o),rw=[],ups=[];res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
+ var o=HGCUR&&HGCUR[i];if(!o)return;if(o.id)G.hgLast=o.id;var H=heroStats(),res=fight(H,o),rw=[],ups=[];res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
  var exp=1/(1+Math.pow(10,(o.honra-G.honra)/400)),d=Math.round(24*((res.win?1:0)-exp));G.honra+=d;G.hgT=now()+HG_CD;
  if(res.win){dqHit("hg");G.hw+=Math.max(0,d);G.hgW++;var go=goldFor(o.lvl,1.5);G.ouro+=go;var xp=gainXP(Math.round(xpFor(o.lvl,.6)));ups=xp.ups;rw.push("+"+d+" "+t("honra"),"+"+go+" "+t("ouro"),"+"+xp.x+" XP");
   if(G.hgW===1||G.hgW%100===0)saga(G.nome+L(" venceu o holmgang n.º "," won holmgang no. ")+G.hgW+L(" contra "," against ")+o.nm+".");}
