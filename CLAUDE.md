@@ -168,3 +168,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Já não se vendem no Mercador, não caem nas missões/masmorras e o kriger novo não começa com 2. Saiu da Aldeia a frase «A vida volta sozinha… As poções aceleram» e o botão «Beber uma poção»; textos do Mercador e do Guia sem poções.
 - `potGone()` (corre em `giftTick` depois de `tierFix`, uma vez, `G.potV`): tira as poções do armazém e paga o preço do Mercador (pequena 30, grande 80) com mensagem. Havia 279 poções em 21 jogadores.
 - `POTS`, `drink`, `iname`/`icon` ficam no código para mensagens antigas e para as poções de X horas que o Mestre quer um dia.
+
+## Equipamento novo (11-12-2026, por publicar, aprovado pelo Mestre)
+- Ferro Negro (lendário): `UNIQ.ferro_armadura`, `ferro_elmo`, `ferro_escudo` (imagens `img/it/u_ferro_*`). Mítico: `UNIQ.fende` (Fende-Montanhas, machado duplo, `u_fende_t.webp`). Estilo realista pedido pelo Mestre (fugir do estilo fantasia das valquírias).
+- Desenhos novos de peças normais, cada um só numa raridade (`DSG`, campo `it.ds`, em `mkItem`/`itSrc`/`iname`): Espada Ulfberht (épica, `arma7_t`), Lança de Caça (rara, `arma8_t`), Botas de Guarda (épicas, `botas4`), Bracelete dos Lobos (rara, `pulseira4`).
+- Retrato: código `n` em `gcode` (`ferro_*`), camadas `img/av/{id}_An.webp` e `_Hn.webp` e `AVM[id].n` para os 15 krigers. Feitas no ChatGPT (2×2: armadura, elmo, os dois, base) com `mk/tools/buildn.py` / `buildn_bl.py` (o `_bl` usa o painel de baixo para o elmo; usado em f1, f4, f7). Originais em `mk/art/ferro/`.
