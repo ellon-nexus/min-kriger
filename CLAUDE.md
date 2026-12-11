@@ -199,3 +199,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Yule: `YMULT` resolvido com a mesma regra e o kriger típico (`/tmp/chk90.js`).
 - Missões: a força cresce com o nível, `misK(l)=5,5·(1+(l/45)^2,15)` em vez de `MISK`: D e B ganham-se quase sempre; a S ~60–98% para um kriger bem equipado.
 - Deuses do clã, Holmgang, saques do drakkar e grutas antigas não mudaram.
+
+## Materiais da forja +0,2% (11-12-2026, pedido do Mestre)
+- Masmorras (`dgExtra`): cinzel 6,2%, pedra 4,2%, selo 2,2%. Missões (`extraDrops`): cinzel 4,2%, pedra 2,7%, selo 0,8%. Publicado com o pacote da dificuldade, sem aviso.
