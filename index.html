@@ -612,6 +612,7 @@ function solFree(){return BETA?' <span class="small muted">('+L("fase de testes:
 function betaNote(){return BETA?'<p class="betan">🧪 '+L("Fase de testes: aqui não pagas nada. No jogo final isto custa prata.","Test phase: you pay nothing here. In the final game this costs silver.")+"</p>":"";}
 var MATS={ferro:["Ferro","Iron","⛓",3],peles:["Peles","Furs","🐾",2],madeira:["Madeira","Wood","🪵",1],dentes:["Dentes","Fangs","🦷",2],ambar:["Âmbar","Amber","🟠",25],aco:["Aço nórdico","Nordic steel","⚙",300],couro:["Couro curtido","Tanned leather","🟫",200],teixo:["Teixo seco","Seasoned yew","🌲",100],marfim:["Marfim polido","Polished ivory","🦴",200]};
 /* 10-12-2026: recursos refinados no Ferreiro (100 do recurso normal → 1 refinado, mais prata); as peças lendárias e míticas pedem-nos na forja. Os jogadores acumulavam milhares de recursos normais. */
+var RSLOT={elmo:"aco",arma:"aco",pulseira:"aco",armadura:"couro",luvas:"couro",botas:"couro",escudo:"teixo",colar:"marfim",anel:"marfim"}; /* refinado que cada peça lendária/mítica pede na forja (11-12-2026: o couro também tem de servir) */
 var BMATS=["ferro","peles","madeira","dentes","ambar"],RMAT={ferro:"aco",peles:"couro",madeira:"teixo",dentes:"marfim"},RMAT_N=100;
 function refFee(){return 50+G.lvl*3;}
 function refNeed(it){if(!it||it.q<4)return 0;var f=it.f;return (f<5?1:f<8?2:3)*(it.q>=5?2:1);}
@@ -1160,7 +1161,7 @@ function doHolm(i){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar nin
 /* ============ forja ============ */
 /* peças grandes pedem mais material, peças pequenas menos */
 var SLOTMAT={armadura:1.3,arma:1.2,elmo:.9,escudo:1,luvas:.6,botas:.6,pulseira:.5,colar:1,anel:1};
-function forgeCost(it){var f=it.f,m=FMATS[it.s];return {ouro:Math.round((8+it.l*2.5)*Math.pow(f+1,1.45)),m1:m[0],n1:Math.max(1,Math.round((2+f*1.5+it.l/8)*(SLOTMAT[it.s]||1))),m2:m[1],n2:m[1]==="ambar"?1+Math.floor(f/3):Math.round(1+f+it.l/10),rk:RMAT[m[0]],rn:refNeed(it)};}
+function forgeCost(it){var f=it.f,m=FMATS[it.s];return {ouro:Math.round((8+it.l*2.5)*Math.pow(f+1,1.45)),m1:m[0],n1:Math.max(1,Math.round((2+f*1.5+it.l/8)*(SLOTMAT[it.s]||1))),m2:m[1],n2:m[1]==="ambar"?1+Math.floor(f/3):Math.round(1+f+it.l/10),rk:RSLOT[it.s]||RMAT[m[0]],rn:refNeed(it)};}
 function canForge(c){return G.ouro>=c.ouro&&countOf("mat",c.m1)>=c.n1&&countOf("mat",c.m2)>=c.n2&&(!c.rn||countOf("mat",c.rk)>=c.rn);}
 function refBox(){var fee=refFee(),h='<h3 style="margin-top:6px">'+L("Refinar recursos","Refine materials")+'</h3><p class="small muted" style="text-align:center">'+L("As peças lendárias e míticas pedem recursos refinados na forja. Junta ","Legendary and mythic pieces need refined materials at the forge. Bring ")+RMAT_N+L(" de um recurso e eu faço 1 refinado, por "," of a material and I make 1 refined, for ")+F(fee)+" "+t("ouro")+L(" cada."," each.")+'</p><div class="refl">';
  Object.keys(RMAT).forEach(function(b){var k=RMAT[b],have=countOf("mat",b),mx=Math.min(Math.floor(have/RMAT_N),Math.floor(G.ouro/fee));
