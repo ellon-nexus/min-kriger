@@ -163,3 +163,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `DGB[d]=[1.º piso, último piso antes do chefe, chefe]` multiplica a força dos monstros em `dgFoe` (`dgBoost`, interpolado pelos pisos). Afinado (`/tmp/chk57.js`) para que um kriger típico (raridade máxima do nível, forja +3, 4 pontos/nível, treino 1,4×nível em cada atributo, Lágrima de Rán +8) com ~2/3 do nível dos monstros ganhe ~50%.
 - Nível para 50% no chefe: M1 10, M2 21, M3 28, M4 42, M5 50, M6 69, M7 (Hel) 85 (antes 1, 7, 12, 21, 31, 36, 74). M6 e M7 com +20% a pedido do Mestre (11-12-2026).
 - Masmorras já vencidas ficam vencidas; quem está a meio apanha os pisos novos (decisão do Mestre).
+
+## Poções retiradas (11-12-2026, por publicar, pedido do Mestre)
+- Já não se vendem no Mercador, não caem nas missões/masmorras e o kriger novo não começa com 2. Saiu da Aldeia a frase «A vida volta sozinha… As poções aceleram» e o botão «Beber uma poção»; textos do Mercador e do Guia sem poções.
+- `potGone()` (corre em `giftTick` depois de `tierFix`, uma vez, `G.potV`): tira as poções do armazém e paga o preço do Mercador (pequena 30, grande 80) com mensagem. Havia 279 poções em 21 jogadores.
+- `POTS`, `drink`, `iname`/`icon` ficam no código para mensagens antigas e para as poções de X horas que o Mestre quer um dia.
