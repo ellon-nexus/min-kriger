@@ -1728,7 +1728,7 @@ function dgLvl(d,f){var r=DGLV[d],n=NF(d);if(f===n-1)return r[1];return r[0]+Mat
 var HELOV={44:5,45:5.2,46:5.4,47:6,48:7}; /* dificuldade fixa dos pisos 45 a 49 (a Hel no piso 50 tem 10) */
 function dgXtra(d,f){return d===6&&f>=39?1+(f-38)*.04:1;}
 /* 11-12-2026: masmorras mais duras (pedido do Mestre: krigers de nível 30 venciam masmorras de nível 90). DGB[d]=[1.º piso, último piso antes do chefe, chefe]: reforço afinado no simulador para que um kriger típico com ~2/3 do nível dos monstros ganhe ~metade das vezes */
-var DGB=[[3,4.94,3.22],[5.63,4.24,2.89],[4.23,3.5,2.46],[3.61,4.38,3.28],[4.85,3.79,2.75],[4.78,3.7,3.0],[3.07,1.81,1.31]]; /* reafinado a 11-12-2026 com os atributos novos dos monstros */
+var DGB=[[3,4.94,3.22],[5.63,4.24,2.89],[4.23,3.5,2.46],[3.61,4.38,3.28],[4.85,3.79,2.75],[4.78,3.7,3.1],[3.07,1.81,1.4]]; /* reafinado a 11-12-2026 com os atributos novos dos monstros */
 function dgBoost(d,f){var b=DGB[d]||[1,1,1],n=NF(d);if(f>=n-1)return b[2];return b[0]+(b[1]-b[0])*f/Math.max(1,n-2);}
 function dgFoe(d,f,i){var R_=REGIONS[d],l=dgLvl(d,f),bo=dgBoost(d,f);if(f===NF(d)-1)return {E:enemy(N(R_.boss.n),l,(d===6?10:1.3*DGHARD[d])*bo,R_.boss.m,1),boss:1,img:bossSrc(d),et:"h",i:null,l:l};
  var tg=R_.t[i],E=enemy(N(tg),l,(d===6&&HELOV[f]?HELOV[f]:(.8+f*.012)*DGHARD[d]*dgXtra(d,f))*bo,null,1);if(tg[2]==="h")E.blk=.06;return {E:E,boss:0,img:enSrc(d,i),et:tg[2],i:i,l:l};}
