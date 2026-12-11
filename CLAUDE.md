@@ -191,3 +191,11 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Contador da guerra no clã (11-12-2026, pedido do Mestre)
 - No separador «Início» do clã, logo por baixo dos separadores, há um cartão em destaque (`.clwar`): com guerra marcada mostra o deus, o tempo que falta para a batalha (`.cd` com `data-end=w.end`), quantos aceitaram e o botão «Ir aceitar a guerra» (abre «Drakkar e guerras») ou «Já aceitaste»; sem guerra e com o clã a recuperar, mostra quanto falta para se poder marcar a próxima (`clCd`).
+
+## Jogo mais difícil (11-12-2026, pedido do Mestre: «não faz sentido um nível 30 bater monstros de nível 90»)
+- Regra nova: para ganhar metade das vezes a um monstro de nível X, um kriger típico precisa de ~0,9·X.
+- Masmorras: `DGB` resolvido com essa regra (`/tmp/chk87.js`, verificado com `/tmp/chk88.js`): chefes M1 nv14, M2 28, M3 41, M4 52, M5 67, M6 80, M7 98. Com os krigers reais: ODIN (23) até ao meio de M2/início de M3, Ellonson (36) até ao início de M4.
+- Árvore: os níveis dos monstros passaram a `12 + 0,55·n` (combate 111 = nível 73) e a força `YG_K=8.0` com os extras de Midgard e dos mundos como proporção (`ygMult = YG_K·(1+extra/3,77)`). Onde cada kriger real pára: ODIN ~19 (monstro nv 22), Calas ~26, Zack ~39, Ellonson ~54 (nv 42), Bejnardo ~59 (nv 44).
+- Yule: `YMULT` resolvido com a mesma regra e o kriger típico (`/tmp/chk90.js`).
+- Missões: a força cresce com o nível, `misK(l)=5,5·(1+(l/45)^2,15)` em vez de `MISK`: D e B ganham-se quase sempre; a S ~60–98% para um kriger bem equipado.
+- Deuses do clã, Holmgang, saques do drakkar e grutas antigas não mudaram.
