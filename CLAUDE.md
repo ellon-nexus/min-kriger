@@ -150,3 +150,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Por fazer: recursos refinados (10-12-2026, ramo local `refinados`, NÃO publicado)
 - Já feito e testado no ramo `refinados` (commit 0d1a66d): refinar no Ferreiro 100→1 (Aço nórdico, Couro curtido, Teixo seco, Marfim polido), lendários/míticos pedem refinados na forja (17 até +10, míticos o dobro), recursos das missões pelos minutos, Guia e ficha `2026-12-10b`. Detalhes no CLAUDE.md desse ramo.
 - O Mestre quer trabalhar o assunto das forjas com calma no dia 11-12 no PC: refazer os 4 ícones no ChatGPT (os atuais são provisórios, recoloridos) e rever a ideia antes de publicar. Para continuar: `git checkout main && git merge refinados`.
+
+## Cinzéis da bênção dos erros (11-12-2026, publicado sem aviso)
+- `bugBless(n)` passou a dar também n Cinzéis do Eremita. Compensação (`chisComp`, presente `chis1` em `GIFTS`) de 1 cinzel por cada bênção dada antes: Fringer 1, Bejnardo 9, Ellonson 8, ODIN 4, RDSA 14.
