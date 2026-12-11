@@ -188,3 +188,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Para a dificuldade de cada sítio ficar igual, a vida e o dano levam o fator `enC(nível,força)` = 1,17 − 0,146·ln(nível) − 0,051·ln(força) (entre 0,25 e 1,6), afinado no simulador com o kriger típico (`/tmp/chk75.js`).
 - O poder (`powRef`, `enemy(...,2)`) continua com os monstros de referência antigos, para o poder dos jogadores não mudar. `window.__EOLD=true` faz o jogo usar a fórmula antiga (só para testes).
 - Reafinado com a fórmula nova: `DGB` (masmorras; chefes M6 ~nv 65–70, Hel ~80–85), `CLGK` (deuses do clã, mesmas hipóteses que antes com as equipas de teste), `YMULT` 5–10 (Yule), `YG_K=3.87` (Árvore: ODIN ~25, Calas ~27, Zack ~38, Ellonson ~53, Bejnardo ~58). Missões, saques, grutas e Holmgang continuam a ganhar-se como antes (100% ao nível).
+
+## Contador da guerra no clã (11-12-2026, pedido do Mestre)
+- No separador «Início» do clã, logo por baixo dos separadores, há um cartão em destaque (`.clwar`): com guerra marcada mostra o deus, o tempo que falta para a batalha (`.cd` com `data-end=w.end`), quantos aceitaram e o botão «Ir aceitar a guerra» (abre «Drakkar e guerras») ou «Já aceitaste»; sem guerra e com o clã a recuperar, mostra quanto falta para se poder marcar a próxima (`clCd`).
