@@ -157,3 +157,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Cinzéis da bênção dos erros (11-12-2026, publicado sem aviso)
 - `bugBless(n)` passou a dar também n Cinzéis do Eremita. Compensação (`chisComp`, presente `chis1` em `GIFTS`) de 1 cinzel por cada bênção dada antes: Fringer 1, Bejnardo 9, Ellonson 8, ODIN 4, RDSA 14.
+
+## Masmorras mais duras (11-12-2026, por publicar; o Mestre escolheu «Médio»)
+- Problema: krigers de nível 23–36 venciam masmorras com monstros de nível 60–90 (simulação com os krigers reais ODIN, Calas, Zack, Ellonson; `/tmp/chk55.js`, dados em `/tmp/players.json`).
+- `DGB[d]=[1.º piso, último piso antes do chefe, chefe]` multiplica a força dos monstros em `dgFoe` (`dgBoost`, interpolado pelos pisos). Afinado (`/tmp/chk57.js`) para que um kriger típico (raridade máxima do nível, forja +3, 4 pontos/nível, treino 1,4×nível em cada atributo, Lágrima de Rán +8) com ~2/3 do nível dos monstros ganhe ~50%.
+- Nível para 50% no chefe: M1 10, M2 21, M3 28, M4 42, M5 50, M6 58, M7 (Hel) 76 (antes 1, 7, 12, 21, 31, 36, 74).
+- Masmorras já vencidas ficam vencidas; quem está a meio apanha os pisos novos (decisão do Mestre).
