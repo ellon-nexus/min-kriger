@@ -241,3 +241,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Modelos em português em `supabase/emails/` (confirmar, palavra-passe, mudar-email), colados no Supabase (Authentication → Emails → Templates, editor Monaco: `monaco.editor.getModels()[0].setValue(...)`). Logótipo dos emails: `img/ui/logo_mail.png` (PNG, porque o Outlook não mostra webp).
 - Teste: pedido de nova palavra-passe para andre94fe@gmail.com com `fetch` a `/auth/v1/recover` (200 = enviado). Se der 500 «535 Authentication credentials invalid», a chave do Resend no Supabase está errada.
 - Confirmação de email ligada a 12-12-2026 (Authentication → Sign In / Providers → «Confirm email»). Antes estava desligada e as contas ficavam confirmadas sozinhas. As contas que já existiam continuam confirmadas. Quem tenta entrar sem confirmar vê «Ainda não confirmaste o email» (`sb.js`). O link do email leva a `minkriger.com/` (`emailRedirectTo: GAME_URL`).
+
+## Botas do Regresso e ficha de 12-12-2026 (reabertura em minkriger.com)
+- `UNIQ.regresso` (botas lendárias, `ev:1`: qualquer nível as usa e não caem ao acaso; imagem `img/it/u_regresso_botas.webp`, feita no ChatGPT com `u_lobo_botas`, `u_ferro_elmo` e `botas4` como referência; original em `mk/art/regresso/raw.jpg`).
+- Oferta (`regGift`, `G.rgV`, em `giftTick`): cada kriger criado antes da reabertura (`G.created < REG_T`, 12-12 às 12h30) recebe umas, feitas ao seu nível (`mkLegend(G.lvl,"regresso")`), com a mensagem «Um presente pela espera». Com o armazém cheio tenta mais tarde.
+- Ficha de novidades `NOTES_V="2026-12-12c"`: casa nova, Botas do Regresso, missões sem derrotas, emails, obrigado ao Chefe Vinagre.
