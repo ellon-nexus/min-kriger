@@ -96,7 +96,7 @@
       m.querySelector("#mksb-f").onclick = function () {
         var e = m.querySelector("#mksb-e").value.trim();
         if (!e) return msg(L("Escreve primeiro o teu email.", "Enter your email first."));
-        sb.auth.resetPasswordForEmail(e, { redirectTo: GAME_URL + "registo.html#nova" }).then(function (r) {
+        sb.auth.resetPasswordForEmail(e, { redirectTo: GAME_URL + "registo.html?nova=1" }).then(function (r) {
           msg(r.error ? L("Não consegui enviar o email agora.", "Could not send the email right now.") : L("Enviámos-te um email para mudares a palavra-passe.", "We sent you an email to change your password."), !r.error);
         });
       };

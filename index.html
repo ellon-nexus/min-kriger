@@ -2616,7 +2616,12 @@ function gate(off){document.body.setAttribute("data-bg","porto");
   :'<p>'+L("Para jogar precisas de uma conta. É grátis e o teu kriger fica guardado na nuvem.","You need an account to play. It's free and your kriger is saved in the cloud.")+'</p><div class="row" style="justify-content:center;gap:10px;flex-wrap:wrap"><button class="btn red" id="gatein">'+L("Entrar","Sign in")+'</button><a class="btn" href="registo.html">'+L("Criar conta","Create account")+'</a></div>')
   +'</div></div>';
  document.body.innerHTML=h;var b=document.getElementById("gatein");if(b)b.onclick=function(){MKSB.openLogin({force:true});};}
-if(window.claude&&claude.use)boot();
+/* 12-12-2026: manutenção (o Mestre). Para jogar na mesma: abrir index.html?mestre=1 uma vez neste aparelho; ?mestre=0 desfaz */
+var MANUT=true;
+function manutOk(){try{var q=location.search;if(/[?&]mestre=1/.test(q))localStorage.setItem("mk_mestre","1");if(/[?&]mestre=0/.test(q))localStorage.removeItem("mk_mestre");return localStorage.getItem("mk_mestre")==="1";}catch(e){return false;}}
+function manut(){document.body.innerHTML='<div class="gate"><img class="gatelogo" src="img/ui/logo.webp" alt="Min Kriger"><div class="card gatebox"><h2 style="text-align:center;margin-top:0">'+L("Servidor em manutenção","Server under maintenance")+'</h2><p style="text-align:center">'+L("Estamos a mudar o jogo para a sua casa nova, minkriger.com. Volta daqui a pouco: o teu kriger está guardado e não perdes nada.","We are moving the game to its new home, minkriger.com. Come back shortly: your kriger is saved and you lose nothing.")+'</p><div class="row" style="justify-content:center"><button class="btn red" onclick="location.reload()">'+L("Tentar outra vez","Try again")+'</button></div></div></div>';}
+if(MANUT&&!manutOk())manut();
+else if(window.claude&&claude.use)boot();
 else if(window.MKSB&&MKSB.on)MKSB.ready.then(function(s){if(s)boot();else gate();});
 else gate(true);
 window.__MK={get G(){return G;},gainXP:function(x){var r=gainXP(x);save();render();return r;},heroStats:heroStats,fight:fight,enemy:enemy,need:need,mkItem:mkItem,power:power,bagAdd:bagAdd,addStack:addStack,tick:tick};
