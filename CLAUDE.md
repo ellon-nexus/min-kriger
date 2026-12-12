@@ -220,3 +220,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Cinzel por nível da runa (12-12-2026, pedido do Mestre)
 - `chisCh(l)`: 70% nível 1, 60% 2, 50% 3, 40% 4, 30% 5 (antes 50% sempre). Textos do cinzel, da pergunta e do Guia atualizados.
+- Publicado a 12-12 às 11h com a ficha `NOTES_V="2026-12-12b"` (só o cinzel) e 5 Cinzéis para todos (`chis5`, `G.ch5V`; se o armazém estiver cheio tenta outra vez mais tarde).
