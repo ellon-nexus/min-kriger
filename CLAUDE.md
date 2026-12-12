@@ -225,3 +225,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Relatórios e confirmação do drakkar (12-12-2026, pedido do Mestre)
 - Mensagens com 2 separadores (`MSUB`, ação `msub`, `msgTabs`): «Mensagens» e «Relatórios». Os relatórios juntam `G.bats` (missões, masmorras, Árvore, Yule, Holmgang; agora as últimas 30) e as mensagens de saque e treino (`REPK={saq,train}`), por ordem de hora; tocar abre a luta (`rep` → `showBattle`) ou a mensagem. «Apagar os relatórios» (`delreps`). O número de não lidas do separador Mensagens e da Aldeia já não conta os relatórios.
 - Drakkar: carregar numa duração pergunta antes de partir («Partir no drakkar?», com a duração e o aviso de que não se cancela).
+
+## Domínio (12-12-2026)
+- O jogo está em https://minkriger.com (Cloudflare, registos A/AAAA do GitHub Pages e `www` CNAME para `ellon-nexus.github.io`, todos «DNS only»). Ficheiro `CNAME` no repositório. O endereço antigo do github.io redireciona.
+- Supabase Auth: Site URL `https://minkriger.com/`; redirect URLs `minkriger.com/**`, `www.minkriger.com/**` e o antigo do github.io. `sb.js` usa `location` (`GAME_URL`), não precisa de mudar.
