@@ -203,7 +203,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Materiais da forja +0,2% (11-12-2026, pedido do Mestre)
 - Masmorras (`dgExtra`): cinzel 6,2%, pedra 4,2%, selo 2,2%. Missões (`extraDrops`): cinzel 4,2%, pedra 2,7%, selo 0,8%. Publicado com o pacote da dificuldade, sem aviso.
 
-## Volta às masmorras à medida (12-12-2026, por publicar)
+## Volta às masmorras à medida (12-12-2026, publicado às 00h20 com a ficha `NOTES_V="2026-12-12"`)
 - `dgFit()` (em `giftTick`, uma vez por jogador, `G.dgfV`): se o kriger ganha menos de 30% no piso onde está, procura (busca binária, 40 lutas por ponto) o último piso de todas as masmorras onde ganha pelo menos 50% e põe-no aí; as masmorras desse ponto para a frente deixam de estar vencidas (`won=0`, `f=0`), por isso voltam a dar prémios. Mensagem «Voltaste a uma masmorra à tua medida».
 - Com os krigers reais: ODIN M3 p5→M3 p1, Calas M3 p13→M3 p3, Zack M6 p20→M3 p11, Ellonson M7 p8→M3 p19, Bejnardo M7 p28→M4 p2.
 - Árvore (`ygFit`, `G.ygfV`): o mesmo, combate a combate. Ellonson 58→49; Bejnardo, Zack e Calas ficam onde estão.
