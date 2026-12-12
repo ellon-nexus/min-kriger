@@ -248,7 +248,14 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Ficha de novidades `NOTES_V="2026-12-12c"`: casa nova, Botas do Regresso, missões sem derrotas, emails, obrigado ao Chefe Vinagre.
 - O Mestre (Ellonson) partiu as dele na forja: recebe um par novo já +3 (`GIFTS`, `regresso3`).
 
-## Correções de 12-12-2026 à tarde (por publicar)
+## Correções de 12-12-2026 à tarde (publicadas às 14h15 com a ficha `NOTES_V="2026-12-12d"`)
 - `misComp` mostrava meio em inglês quando eram 2 ou mais missões (o texto do plural em PT era o inglês); corrigido, e `misMsgFix` (`G.mmfV`) traduz as mensagens já entregues.
 - Guia: «Como ganho pontos?» fala das SS (+3 pontos); pergunta nova «As missões SS?»; «E depois da missão?» diz que só a Sombra pode vencer.
 - «Chefes derrotados» saiu da ficha do Kriger e do perfil do ranking (é só sorte, pedido do Mestre). O campo `chefes` continua no ranking, sem uso.
+
+## Poções de efeito (12-12-2026, publicado às 14h15 com a ficha `NOTES_V="2026-12-12d"`, pedido do Mestre)
+- 3 poções em `POTS` (campo 4 = efeito, 5 = texto): Hidromel de Thor (`thor`, +10% dano, amarela), Elixir de Freyja (`freyja`, +10% vida, vermelha), Unguento de Tyr (`tyr`, +10% defesa, roxa); 12 horas (`BUF_MS`, o Mestre achou 2 h pouco), `BUF_X=.1`. Imagens `img/it/pot_{thor,freyja,tyr}.webp` = o frasco `pot_p2` com o líquido recolorido. O Mestre tirou a Poção de Odin e a Seiva.
+- Beber no armazém (`drink`): `G.buf[efeito]` = fim; outra igual soma tempo; as 3 juntam-se. Entram em `heroStats` (dano, vida, defesa). `NOBUF` desliga-as no Holmgang (`doHolm`) e na ficha do ranking (`rankPush`). Bolinhas ao lado do retrato (`bufChips` no `main`; no ramo `loja` o `bstChips` junta poções e boosts — ao juntar os ramos, ficar só com um).
+- Não estão sempre à venda: `POT_CH=.5` por dia de aparecer uma (ao acaso, 2 unidades) na banca da prata (`shop().pot`, preço `potPrice()` = 150 + 15×nível) e outra na Banca do Sol (`shop().spot`, 3 Pedras; muda com «Outras peças»). Ações `buypot`/`solpot`. Guia: pergunta «As poções?» depois de «O Mercador?».
+- `potGone` só tira poções a contas criadas antes de 11-12 às 23h (as novas podem ter poções de efeito).
+- As lojas do dia que já existiam sorteiam a poção ao abrir o Mercador (`shop().pot`/`spot` ficam `null` até lá), sem mudar as peças à venda.
