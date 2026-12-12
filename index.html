@@ -1710,9 +1710,9 @@ function misTg(m){if(m.sh)return [L("Sombra de ","Shadow of ")+G.nome,L("Sombra 
 var MISS=[["A tua Sombra","Your Shadow"],["O espelho de Hel","Hel's mirror"],["Frente a frente contigo","Face to face with yourself"],["O outro lado do lago","The other side of the lake"]];
 function misName(m){if(m.sh)return N(MISS[m.nt%MISS.length]);if(m.boss)return N(MISB[m.nt%MISB.length]).replace("{B}",N(misTg(m)));if(m.dg)return N(MISD[m.nt%MISD.length]).replace("{D}",N(DGN[m.r]));var L_=MISN[misTg(m)[2]]||MISN.a;return N(L_[m.nt%L_.length]);}
 function misImg(m){if(m.sh)return avSrc(G.av,gearOf());return m.boss?bossSrc(m.r):enSrc(m.r,m.i);}
-var MISK=1.35; /* 11-12-2026: as missões ficaram mais duras e a força cresce com o nível (misK), para um kriger bem equipado ganhar a S ~85% das vezes */
+var MISK=1.35; /* 12-12-2026: as missões voltaram a esta força fixa (misK, mais dura, fazia os krigers fracos perder na Taberna; o Mestre não quer isso) */
 function misK(l){return 5.5*(1+Math.pow(Math.max(l,1)/45,2.15));} /* força extra dos inimigos das missões (vida e dano) */
-function misFoe(m){if(m.sh){var S=JSON.parse(JSON.stringify(heroStats()));S.nm=L("Sombra de ","Shadow of ")+G.nome;S.mech=null;return S;}var tg=misTg(m),E=enemy(N(tg),m.l,GMULT[m.g],null),mk=misK(m.l);E.hp=Math.round(E.hp*mk);E.d=[Math.round(E.d[0]*mk),Math.round(E.d[1]*mk)];if(tg[2]==="h")E.blk=.06;return E;}
+function misFoe(m){if(m.sh){var S=JSON.parse(JSON.stringify(heroStats()));S.nm=L("Sombra de ","Shadow of ")+G.nome;S.mech=null;return S;}var tg=misTg(m),E=enemy(N(tg),m.l,GMULT[m.g],null),mk=MISK;E.hp=Math.round(E.hp*mk);E.d=[Math.round(E.d[0]*mk),Math.round(E.d[1]*mk)];if(tg[2]==="h")E.blk=.06;return E;}
 var EN_MAX=100,EN_REGEN=180000,MEAD_MAX=8;
 function energy(){if(G.en==null){G.en=EN_MAX;G.enT=now();}var dt=now()-G.enT,g=Math.floor(dt/EN_REGEN);if(g>0){G.en=Math.min(EN_MAX,G.en+g);G.enT+=g*EN_REGEN;}if(G.en>=EN_MAX)G.enT=now();return G.en;}
 function misCost(m){return misMins(m)*2;}
