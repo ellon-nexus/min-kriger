@@ -212,3 +212,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Deuses do clã mais fortes (12-12-2026, pedido do Mestre)
 - `CLGK` (vida e dano) ×(1+0,02·n): Caranguejo +2%, 2.º deus +4% … Odin +30%.
+
+## Runas: textos e cores (12-12-2026, publicado sem aviso)
+- Loja do Eremita: o bónus mostrado usa `runeTxt(k,l)` (antes mostrava sempre o do nível 1: Uruz 2 dizia +4% em vez de +8%).
+- «Podes fundir»: a pedra mostra a runa que se ganha (nível l+1) com a cor do nome; a linha «3 × runa» tem a cor do nível que se gasta (`RQ(l)`).
