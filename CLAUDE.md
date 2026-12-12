@@ -206,3 +206,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Volta às masmorras à medida (12-12-2026, por publicar)
 - `dgFit()` (em `giftTick`, uma vez por jogador, `G.dgfV`): se o kriger ganha menos de 30% no piso onde está, procura (busca binária, 40 lutas por ponto) o último piso de todas as masmorras onde ganha pelo menos 50% e põe-no aí; as masmorras desse ponto para a frente deixam de estar vencidas (`won=0`, `f=0`), por isso voltam a dar prémios. Mensagem «Voltaste a uma masmorra à tua medida».
 - Com os krigers reais: ODIN M3 p5→M3 p1, Calas M3 p13→M3 p3, Zack M6 p20→M3 p11, Ellonson M7 p8→M3 p19, Bejnardo M7 p28→M4 p2.
+- Árvore (`ygFit`, `G.ygfV`): o mesmo, combate a combate. Ellonson 58→49; Bejnardo, Zack e Calas ficam onde estão.
+- Compensação (`balComp`, `G.bcV`, depois de `dgFit`): todos do nível 10 para cima recebem 5 Pedras do Sol, 1 Selo de Thor, 2 Pedras do Ferreiro e 3 Cinzéis, mais 1 Pedra do Sol por masmorra que voltou a ter de vencer (`G.dgLost`). Mensagem «Um pedido de desculpa dos deuses».
+- Ficha de novidades `NOTES_V="2026-12-12"`: pedido de desculpa (porque era preciso, o que mudou, a volta às masmorras/Árvore e a compensação) e o contador da guerra no clã.
