@@ -209,3 +209,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Árvore (`ygFit`, `G.ygfV`): o mesmo, combate a combate. Ellonson 58→49; Bejnardo, Zack e Calas ficam onde estão.
 - Compensação (`balComp`, `G.bcV`, depois de `dgFit`): todos do nível 10 para cima recebem 5 Pedras do Sol, 1 Selo de Thor, 2 Pedras do Ferreiro e 3 Cinzéis, mais 1 Pedra do Sol por masmorra que voltou a ter de vencer (`G.dgLost`). Mensagem «Um pedido de desculpa dos deuses».
 - Ficha de novidades `NOTES_V="2026-12-12"`: pedido de desculpa (porque era preciso, o que mudou, a volta às masmorras/Árvore e a compensação) e o contador da guerra no clã.
+
+## Deuses do clã mais fortes (12-12-2026, pedido do Mestre)
+- `CLGK` (vida e dano) ×(1+0,02·n): Caranguejo +2%, 2.º deus +4% … Odin +30%.
