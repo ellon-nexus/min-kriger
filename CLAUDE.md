@@ -234,3 +234,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Nas missões só se perde contra a Sombra (SS). Como já não se perde vida, também não se perde a missão: em `finishAct`, se o kriger perder uma missão que não é SS, a luta repete-se (até 30 vezes; a partir da 6.ª o inimigo fica 20% mais fraco de cada vez) e o relatório mostra a luta ganha.
 - Compensação (`misComp`, `G.mcV`, em `giftTick`): cada missão não-SS perdida desde 11-12 às 22h (`MC_T0`) dá a prata e o XP de uma missão A de 10 min do nível do kriger. Perderam: Toscany 4, Chefe Vinagre 4, PetardoEG 2, Fringer 1, Anjinho 1 (a do Nobreza foi SS).
 - Bênção dos erros ao Chefe Vinagre (`erros6`), por ter descoberto o problema.
+
+## Emails (12-12-2026)
+- O Supabase envia os emails de login pelo Resend (conta do Mestre, andre94fe@gmail.com; plano grátis: 100 emails por dia, 3000 por mês). SMTP: `smtp.resend.com`, porta 465, utilizador `resend`, palavra-passe = chave API «supabase» do Resend (só o Mestre a cola; eu não meto chaves). Remetente `noreply@minkriger.com`, nome «Min Kriger». Domínio verificado na Irlanda; registos na Cloudflare: TXT `resend._domainkey`, CNAME `send` e `rsend` (Resend Forge), TXT `_dmarc` (`p=none`).
+- Limite de emails do Supabase: 100 por hora (Authentication → Rate limits).
+- Modelos em português em `supabase/emails/` (confirmar, palavra-passe, mudar-email), colados no Supabase (Authentication → Emails → Templates, editor Monaco: `monaco.editor.getModels()[0].setValue(...)`). Logótipo dos emails: `img/ui/logo_mail.png` (PNG, porque o Outlook não mostra webp).
+- Teste: pedido de nova palavra-passe para andre94fe@gmail.com com `fetch` a `/auth/v1/recover` (200 = enviado). Se der 500 «535 Authentication credentials invalid», a chave do Resend no Supabase está errada.
