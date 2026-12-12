@@ -247,3 +247,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Oferta (`regGift`, `G.rgV`, em `giftTick`): cada kriger criado antes da reabertura (`G.created < REG_T`, 12-12 às 12h30) recebe umas, feitas ao seu nível (`mkLegend(G.lvl,"regresso")`), com a mensagem «Um presente pela espera». Com o armazém cheio tenta mais tarde.
 - Ficha de novidades `NOTES_V="2026-12-12c"`: casa nova, Botas do Regresso, missões sem derrotas, emails, obrigado ao Chefe Vinagre.
 - O Mestre (Ellonson) partiu as dele na forja: recebe um par novo já +3 (`GIFTS`, `regresso3`).
+
+## Correções de 12-12-2026 à tarde (por publicar)
+- `misComp` mostrava meio em inglês quando eram 2 ou mais missões (o texto do plural em PT era o inglês); corrigido, e `misMsgFix` (`G.mmfV`) traduz as mensagens já entregues.
+- Guia: «Como ganho pontos?» fala das SS (+3 pontos); pergunta nova «As missões SS?»; «E depois da missão?» diz que só a Sombra pode vencer.
+- «Chefes derrotados» saiu da ficha do Kriger e do perfil do ranking (é só sorte, pedido do Mestre). O campo `chefes` continua no ranking, sem uso.
