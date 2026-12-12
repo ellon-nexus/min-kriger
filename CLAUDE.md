@@ -246,3 +246,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `UNIQ.regresso` (botas lendárias, `ev:1`: qualquer nível as usa e não caem ao acaso; imagem `img/it/u_regresso_botas.webp`, feita no ChatGPT com `u_lobo_botas`, `u_ferro_elmo` e `botas4` como referência; original em `mk/art/regresso/raw.jpg`).
 - Oferta (`regGift`, `G.rgV`, em `giftTick`): cada kriger criado antes da reabertura (`G.created < REG_T`, 12-12 às 12h30) recebe umas, feitas ao seu nível (`mkLegend(G.lvl,"regresso")`), com a mensagem «Um presente pela espera». Com o armazém cheio tenta mais tarde.
 - Ficha de novidades `NOTES_V="2026-12-12c"`: casa nova, Botas do Regresso, missões sem derrotas, emails, obrigado ao Chefe Vinagre.
+- O Mestre (Ellonson) partiu as dele na forja: recebe um par novo já +3 (`GIFTS`, `regresso3`).
