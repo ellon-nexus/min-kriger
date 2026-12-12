@@ -216,3 +216,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Runas: textos e cores (12-12-2026, publicado sem aviso)
 - Loja do Eremita: o bónus mostrado usa `runeTxt(k,l)` (antes mostrava sempre o do nível 1: Uruz 2 dizia +4% em vez de +8%).
 - «Podes fundir»: a pedra mostra a runa que se ganha (nível l+1) com a cor do nome; a linha «3 × runa» tem a cor do nível que se gasta (`RQ(l)`).
+- Bênção dos erros ao Ellonson (o Mestre) pelas runas (`GIFTS`, `erros5`, 12-12-2026).
