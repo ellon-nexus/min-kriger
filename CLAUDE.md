@@ -229,3 +229,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Domínio (12-12-2026)
 - O jogo está em https://minkriger.com (Cloudflare, registos A/AAAA do GitHub Pages e `www` CNAME para `ellon-nexus.github.io`, todos «DNS only»). Ficheiro `CNAME` no repositório. O endereço antigo do github.io redireciona.
 - Supabase Auth: Site URL `https://minkriger.com/`; redirect URLs `minkriger.com/**`, `www.minkriger.com/**` e o antigo do github.io. `sb.js` usa `location` (`GAME_URL`), não precisa de mudar.
+
+## Missões sem derrotas (12-12-2026, pedido do Mestre)
+- Nas missões só se perde contra a Sombra (SS). Como já não se perde vida, também não se perde a missão: em `finishAct`, se o kriger perder uma missão que não é SS, a luta repete-se (até 30 vezes; a partir da 6.ª o inimigo fica 20% mais fraco de cada vez) e o relatório mostra a luta ganha.
+- Compensação (`misComp`, `G.mcV`, em `giftTick`): cada missão não-SS perdida desde 11-12 às 22h (`MC_T0`) dá a prata e o XP de uma missão A de 10 min do nível do kriger. Perderam: Toscany 4, Chefe Vinagre 4, PetardoEG 2, Fringer 1, Anjinho 1 (a do Nobreza foi SS).
+- Bênção dos erros ao Chefe Vinagre (`erros6`), por ter descoberto o problema.
