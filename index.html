@@ -1214,8 +1214,8 @@ function hgList(){var me=RANK.uid,rows=(RANK.rows||[]).filter(function(r){return
  if(rows.length>3&&G.hgLast)rows.sort(function(a,b){return (a.id===G.hgLast)-(b.id===G.hgLast);});
  var out=rows.slice(0,3).map(function(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,vamp:s.vamp||0,dodge:s.dodge||0,pen:s.pen||0,honra:r.honra||1000,id:r.id};});
  var g=ghosts();while(out.length<3)out.push(g[out.length]);return out;}
-/* 13-12-2026 (Mestre, sem anunciar): os duelos são para a honra; a prata e a XP de cada vitória descem por fases até 25% */
-var HG_STEPS=[[Date.UTC(2026,11,21),.25],[Date.UTC(2026,11,19),.35],[Date.UTC(2026,11,17),.45],[Date.UTC(2026,11,15),.6],[0,.8]];
+/* 13-12-2026 (Mestre, sem anunciar): os duelos são para a honra; a prata e a XP de cada vitória descem por fases até 45% (o Mestre: parar nos 45% e subir o drakkar) */
+var HG_STEPS=[[Date.UTC(2026,11,17),.45],[Date.UTC(2026,11,15),.6],[0,.8]];
 function hgMul(){var n=now();for(var i=0;i<HG_STEPS.length;i++)if(n>=HG_STEPS[i][0])return HG_STEPS[i][1];return 1;}
 function doHolm(i){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar ninguém.","You cannot challenge anyone yet."));return;}if(busy()){toast(L("O teu kriger está fora da aldeia.","Your kriger is away from the village."));return;}
  var o=HGCUR&&HGCUR[i];if(!o)return;if(o.id)G.hgLast=o.id;var H=(function(){NOBUF=true;var x=heroStats();NOBUF=false;return x;})(),res=fight(H,o),rw=[],ups=[]; /* as poções não contam no Holmgang */res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
@@ -2003,7 +2003,7 @@ function portoBar(){return '<div class="pbar"><button class="fnpc fporto" data-a
 /* Saques de drakkar: trabalho para quando não se está a jogar. O kriger parte com a tripulação, fica ocupado e volta com ouro, um pouco de XP, materiais e às vezes uma peça. Rende menos por hora do que jogar as missões. */
 var SAQT=[[60,1],[120,2],[240,4],[480,8]];
 var SAQV=[["uma aldeia de pescadores na costa da Nortúmbria","a fishing village on the Northumbrian coast"],["um mosteiro rico na ilha de Lindisfarne","a rich monastery on the island of Lindisfarne"],["os armazéns de um mercador frísio","a Frisian merchant's warehouses"],["uma vila de comércio na foz do Sena","a trading town at the mouth of the Seine"],["as quintas de um jarl rival nas ilhas do sul","a rival jarl's farms in the southern isles"],["um porto saxão mal guardado","a poorly guarded Saxon port"]];
-function saqGold(h){return Math.round((4+G.lvl*1.8)*4.2*h*(1+heroStats().ouro)*BX);} /* 08-12-2026: era 3 por hora; mais um pouco de prata */
+function saqGold(h){return Math.round((4+G.lvl*1.8)*5*h*(1+heroStats().ouro)*BX);} /* 08-12-2026: era 3 por hora; mais um pouco de prata */
 /* espólio de cada saque (por índice de SAQT): peça, runa, âmbar; o de 8 horas traz sempre uma peça e 1 Pedra do Sol */
 var SAQL=[{it:0,ru:0,am:0},{it:.25,ru:0,am:0},{it:.45,ru:.25,am:.15},{it:1,ru:.5,am:.35}];
 function saqIcons(i){var l=SAQL[i],o=['<span class="coin"></span>','<small>XP</small>','🪵','⛓','🐾'];if(l.it)o.push('⚔');if(l.ru)o.push('ᚱ');if(l.am)o.push('🟠');if(SAQT[i][1]>=8)o.push('<img src="img/it/sol.webp" class="soli" alt="">');return o.join(' ');}
@@ -2015,7 +2015,7 @@ function vSaque(){var b=busy(),a=G.act,h=portoBar()+'<div class="card pcard"><h2
  return h+"</div>";}
 function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=SAQT[i];if(!T)return;G.act={k:"saq",h:T[1],v:ri(0,SAQV.length-1),start:now(),end:now()+T[0]*60000};sfx("horn");toast("⛵ "+L("O drakkar partiu. Volta em ","The drakkar set sail. Back in ")+dur(T[0]*60000)+".");save();render();}
 function finishSaq(a){G.act=null;var h=a.h||1,rw=[],go=saqGold(h),si=Math.max(0,SAQT.findIndex(function(T){return T[1]===h;})),l=SAQL[si]||SAQL[0],lv=Math.floor(G.lvl/10);
- G.ouro+=go;rw.push("+"+F(go)+" "+t("ouro"));var xs=gainXP(xpFor(G.lvl,h));rw.push("+"+xs.x+" XP");
+ G.ouro+=go;rw.push("+"+F(go)+" "+t("ouro"));var xs=gainXP(xpFor(G.lvl,h*1.2));rw.push("+"+xs.x+" XP");
  function g(k,a_,b_){var n=ri(a_,b_)*h+lv,got=addStack("mat",k,n);if(got)rw.push("+"+got+" "+N(MATS[k]));} /* recursos crescem com as horas */
  g("madeira",2,3);g("ferro",1,3);g("peles",1,2);if(Math.random()<.6)g("dentes",1,2); /* dentes: marfim de morsa e presas trocadas nos portos do norte */
  if(l.am&&Math.random()<l.am){var am=addStack("mat","ambar",h>=8?2:1);if(am)rw.push("+"+am+" "+N(MATS.ambar));}
