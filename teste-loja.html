@@ -581,8 +581,8 @@ main>.busy p{display:none}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>')</script>
+<script src="vendor/supabase.js?v=2.120.0"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"><\/script>')</script>
 <script src="sb.js?v=1"></script>
 <script>/* página de teste da Loja: só a conta do Mestre entra */(function(){function no(){location.replace("./");}if(!window.MKSB||!MKSB.on){no();return;}MKSB.ready.then(function(s){/* sem sessão: aparece só o ecrã de entrada do jogo */if(s&&s.user&&s.user.id!=="c241ec75-19b5-477c-a217-41ad426e5c0c"){no();return;}document.documentElement.style.visibility="visible";setInterval(function(){var x=MKSB.session();if(x&&x.user&&x.user.id!=="c241ec75-19b5-477c-a217-41ad426e5c0c")no();},1000);}).catch(no);})();</script>
 <script>
