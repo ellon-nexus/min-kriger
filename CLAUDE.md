@@ -269,3 +269,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - O Mestre viu o Zack com 712 de poder no ranking quando tinha ~5774. Causa: `cloudSave` chamava `rankPush` sempre, mesmo quando `pull()` trazia uma gravação mais recente da nuvem, por isso um telemóvel/separador desatualizado podia pôr no ranking uma ficha `snap` antiga. Agora `rankPush` só corre depois de `pull()` confirmar que a gravação local é a mais recente.
 - A ficha `snap` do `rankPush` não guardava o bloqueio do escudo (`blk`), por isso quem tem escudo aparecia com menos poder no ranking do que no próprio perfil. Passou a guardar.
 - Bênção dos erros ao Ellonson (o Mestre) por ter reportado o problema (`erros13`).
+
+## Peças que ainda não se podem usar (14-12-2026, pedido do Mestre)
+- Pode-se comprar/guardar uma peça acima do nível (ex.: nível 36 com o kriger no 35), mas o jogo tem de mostrar que não se pode usar. Há dois bloqueios: nível da peça (`lvlOk`) e nível da raridade (`tierOk`, `QLV`).
+- Armazém: cadeado 🔒 no canto de baixo da peça (`.lkb` em `tokHtml`). Janela da peça (`openItem`): aviso a vermelho (`mkWarn`, o mesmo do mercado) e botão «🔒 Equipar» desativado.

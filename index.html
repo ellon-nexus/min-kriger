@@ -96,6 +96,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 14px 70px}
 .tok.tall .ic{font-size:30px}
 .tok .lv{position:absolute;left:3px;top:1px;font-size:10px;color:var(--muted);font-family:Cinzel,serif}
 .tok .fg{position:absolute;right:3px;top:1px;font-size:12px;font-weight:700;color:var(--gold);font-family:Cinzel,serif}
+.tok .lkb{position:absolute;left:2px;bottom:0;font-size:12px;line-height:1;filter:drop-shadow(0 1px 1px #000)} /* 14-12-2026: peça que ainda não se pode usar (nível da peça ou da raridade) */
 .tok .n{position:absolute;right:3px;bottom:0;font-size:11px;color:#fff;text-shadow:0 1px 1px #000;font-weight:600}
 .tok.ghost{position:fixed;z-index:100;pointer-events:none;opacity:.9;transform:scale(1.05)}
 .tok.drag{opacity:.35}
@@ -180,7 +181,7 @@ body[data-bg]{background-attachment:scroll}}
 .doll2 .sil svg{height:100%;width:auto}
 .tok img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .tok.hasimg{padding:3px}.tok.tall.hasimg{padding:2px}.tok.tall img{object-fit:cover;border-radius:2px}
-.tok.hasimg .lv,.tok.hasimg .fg{background:rgba(0,0,0,.55);border-radius:2px;padding:0 2px}
+.tok.hasimg .lv,.tok.hasimg .fg,.tok.hasimg .lkb{background:rgba(0,0,0,.55);border-radius:2px;padding:0 2px}
 .npc{display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
 .npc .kcard{width:170px}
 .bubble{position:relative;flex:1;min-width:220px;max-width:560px;background:#f1e4c6;color:#2a1a0e;border:2px solid #6b4a22;border-radius:10px;padding:12px 16px;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
@@ -1164,7 +1165,7 @@ function mkSettle(){var me=RANK.uid,got=G.mkGot=G.mkGot||{},ch=false,n=now();
  if(ch){save();render();}}
 function mkNews(){if(!G||G.mkNews)return;if(G.lvl<MKLVL){G.mkNews=1;return;}G.mkNews=now();var u=UNL.negro;msg({k:"gift",ic:u[2],ti:L("Novo: ","New: ")+N(u[1]),win:true,log:[],rw:[N(u[5]),N(u[6])]});save();}
 function mkTick(){mkNews();if(!mkOn()||G.lvl<MKLVL&&!(G.mkGot&&Object.keys(G.mkGot).length))return;if(now()-MK.tick<120000)return;MK.tick=now();mkLoad(true);}
-/* 14-12-2026: o mercado mostra o nível da raridade e avisa antes de comprar uma peça que ainda não se pode usar */
+/* 14-12-2026: aviso de peça que ainda não se pode usar (nível da peça e/ou da raridade): no mercado antes de comprar e na janela da peça do armazém */
 function mkWarn(it){if(!it||it.t!=="eq"||!G)return "";var m=[];if(!lvlOk(it))m.push(L("Precisas do nível ","You need level ")+(it.l||1)+L(" para usar esta peça."," to use this item."));if(!tierOk(it))m.push(L("Precisas do nível ","You need level ")+QLV[it.q]+L(" para usar peças "," to use ")+N([["comuns","common"],["boas","good"],["raras","rare"],["épicas","epic"],["lendárias","legendary"],["míticas","mythic"]][it.q]||["",""])+L("."," items."));return m.length?'<p style="color:#e06060">⚠ '+m.join(" ")+"</p>":"";}
 function mkBuy(x){if(!mkOn())return;if(G.lvl<MKLVL)return toast(mkErr("nivel"));var p=+x.preco_prata||0,s=+x.preco_sol||0;
  if(G.ouro<p)return toast(L("Não tens prata suficiente.","Not enough silver."));if(s&&(G.sol||0)<s)return toast(L("Não tens Pedras do Sol suficientes.","Not enough Sun Stones."));
@@ -1591,7 +1592,7 @@ function runeTxt(k,l){return RUNES[k][EN?3:2].replace(/\d+%/,(RPER[k]*l)+"%");}
 function openItem(id){var w=findItem(id);if(!w)return;var it=w.it,q=it.t==="eq"?it.q:it.t==="rune"?RQ(it.l):0;
  var h='<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div style="flex:none;border:2px solid var(--q'+q+');border-radius:6px;background:#140d09;padding:4px">'+icoHtml(it,96)+'</div><div><h2 class="q'+q+'">'+(it.t==="eq"&&it.f>=10?esc(iname(it).replace(/ \+\d+$/,""))+' <span class="f10t">+'+it.f+"</span>":esc(iname(it)))+(it.t!=="eq"&&it.n>1?" ×"+it.n:"")+"</h2>";
  if(it.t==="eq")h+='<p class="muted small">'+N(SLN[it.s])+' · <span class="q'+it.q+'">'+N(QN[it.q])+"</span>"+lvTag(it)+"</p>";
- h+="<p>"+idesc(it).map(esc).join("<br>")+"</p>"+cmpTxt(it)+"</div></div>";
+ h+="<p>"+idesc(it).map(esc).join("<br>")+"</p>"+(w.eq?"":mkWarn(it))+cmpTxt(it)+"</div></div>";
  if(it.t==="eq"&&!it.r.length&&it.q<3)h+='<p class="small muted">ᛟ '+L("Esta peça não tem encaixes de runa: só as épicas, lendárias e míticas os têm.","This piece has no rune sockets: only epic, legendary and mythic pieces have them.")+"</p>";
  if(it.t==="eq"&&it.r.length){if(RPICK!==it.id){RPICK=null;RSEL=null;}h+='<h3>'+L("Encaixes de runa","Rune sockets")+'</h3><div class="socks">'+it.r.map(function(r,i){return r?'<div class="sock full" title="'+esc(runeTxt(r.k,r.l))+'"><img src="'+itSrc({t:"rune",k:r.k,l:r.l})+'" alt=""><div><b>'+RUNES[r.k][EN?1:0]+" "+r.l+'</b><div class="small muted">'+esc(runeTxt(r.k,r.l))+'</div></div><button class="btn ghost sm" data-a="unsock" data-id="'+it.id+'" data-s="'+i+'">⚒ '+L("Tirar","Remove")+" ("+countOf("chis","c")+")</button></div>":'<div class="sock"><span class="sockph">ᛟ</span><span class="small muted">'+L("Encaixe vazio","Empty socket")+"</span></div>";}).join("")+"</div>";
   var runes=G.bag.filter(function(x){return x.t==="rune";}),free=it.r.indexOf(null);
@@ -1601,7 +1602,7 @@ function openItem(id){var w=findItem(id);if(!w)return;var it=w.it,q=it.t==="eq"?
     var sr=RSEL!=null?runes.filter(function(r){return r.id===RSEL;})[0]:null;
     h+=sr?'<div class="rsel"><b>'+RUNES[sr.k][4]+" "+RUNES[sr.k][EN?1:0]+" "+sr.l+"</b> — "+esc(runeTxt(sr.k,sr.l))+' <button class="btn sm" data-a="sock" data-id="'+it.id+'" data-s="'+free+'" data-r="'+sr.id+'">'+L("Adicionar esta runa","Add this rune")+"</button></div>":'<p class="small muted">'+L("Escolhe uma runa para veres o bónus.","Pick a rune to see its bonus.")+"</p>";}}}
  h+='<div class="row" style="margin-top:12px">';
- if(it.t==="eq"){if(w.eq)h+='<button class="btn ghost" data-a="unequip" data-s="'+w.eq+'">'+L("Tirar","Unequip")+"</button>";else h+='<button class="btn" data-a="equip" data-id="'+it.id+'">'+L("Equipar","Equip")+"</button>";
+ if(it.t==="eq"){if(w.eq)h+='<button class="btn ghost" data-a="unequip" data-s="'+w.eq+'">'+L("Tirar","Unequip")+"</button>";else if(!lvlOk(it)||!tierOk(it))h+='<button class="btn" disabled>🔒 '+L("Equipar","Equip")+"</button>";else h+='<button class="btn" data-a="equip" data-id="'+it.id+'">'+L("Equipar","Equip")+"</button>";
   }
  if(it.t==="pot")h+='<button class="btn" data-a="drink" data-id="'+it.id+'">'+L("Beber","Drink")+"</button>";
  if(it.t==="rune"){var tg=runeTargets();h=h.replace(/<div class="row" style="margin-top:12px">$/,"");h+="<h3>"+L("Encaixar em","Socket into")+"</h3>"+(tg.length?'<div class="row" style="flex-wrap:wrap">'+tg.map(function(x){var eqd=SLOTS.some(function(s){return G.eq[s]===x;});return '<button class="btn ghost sm" data-a="sockin" data-id="'+x.id+'" data-r="'+it.id+'">'+esc(iname(x))+(eqd?" ("+L("equipada","equipped")+")":"")+" · "+x.r.filter(function(r){return !r;}).length+L(" livre(s)"," free")+"</button>";}).join("")+"</div>":'<p class="small muted">'+L("Não tens nenhuma peça com encaixes livres.","You have no gear with free sockets.")+"</p>")+'<div class="row" style="margin-top:12px">';}
@@ -1610,7 +1611,7 @@ function openItem(id){var w=findItem(id);if(!w)return;var it=w.it,q=it.t==="eq"?
  h+='<button class="btn ghost" data-a="close">'+L("Fechar","Close")+"</button></div>";modal(h);}
 
 function tokHtml(it,inSlot,x0){x0=x0||0;var q=it.t==="eq"?it.q:it.t==="rune"?RQ(it.l):-1,tall=it.t==="eq"&&TALL[it.s],src=itSrc(it),hi=!!src;
- return '<div class="tok '+(q>=0?"bq"+q:"")+(tall?" tall":"")+(hi?" hasimg":"")+(!inSlot&&SELM&&SELM[it.id]?" selm":"")+(it.t==="eq"&&it.f>=10?" f10":"")+'" data-drag="'+it.id+'"'+(inSlot?"":' style="grid-column:'+(it.x-x0+1)+";grid-row:"+(it.y+1)+(tall?" / span 2":"")+'"')+'>'+(hi?'<img src="'+src+'" alt="">':'<span class="ic">'+icon(it)+"</span>")+(it.t==="eq"?'<span class="fg">+'+it.f+"</span>":"")+(it.t!=="eq"&&it.n>1?'<span class="n">'+it.n+"</span>":"")+"</div>";}
+ return '<div class="tok '+(q>=0?"bq"+q:"")+(tall?" tall":"")+(hi?" hasimg":"")+(!inSlot&&SELM&&SELM[it.id]?" selm":"")+(it.t==="eq"&&it.f>=10?" f10":"")+'" data-drag="'+it.id+'"'+(inSlot?"":' style="grid-column:'+(it.x-x0+1)+";grid-row:"+(it.y+1)+(tall?" / span 2":"")+'"')+'>'+(hi?'<img src="'+src+'" alt="">':'<span class="ic">'+icon(it)+"</span>")+(it.t==="eq"?'<span class="fg">+'+it.f+"</span>":"")+(it.t==="eq"&&G&&(!lvlOk(it)||!tierOk(it))?'<span class="lkb" title="'+L("Ainda não podes usar","You can't use it yet")+'">🔒</span>':"")+(it.t!=="eq"&&it.n>1?'<span class="n">'+it.n+"</span>":"")+"</div>";}
 /* 30-11-2026: no telemóvel o armazém mostra-se em 2 páginas de 5 colunas, com casas do tamanho do PC; larga-se um item no botão da outra página para o passar para lá */
 var BPG=0,BHALF=5;function bagNarrow(){try{return window.matchMedia("(max-width:600px)").matches;}catch(e){return false;}}
 function bagPgCount(p){return G.bag.filter(function(it){return it.x>=p*BHALF&&it.x<(p+1)*BHALF;}).length;}
