@@ -272,4 +272,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Peças que ainda não se podem usar (14-12-2026, pedido do Mestre)
 - Pode-se comprar/guardar uma peça acima do nível (ex.: nível 36 com o kriger no 35), mas o jogo tem de mostrar que não se pode usar. Há dois bloqueios: nível da peça (`lvlOk`) e nível da raridade (`tierOk`, `QLV`).
-- Armazém: cadeado 🔒 no canto de baixo da peça (`.lkb` em `tokHtml`). Janela da peça (`openItem`): aviso a vermelho (`mkWarn`, o mesmo do mercado) e botão «🔒 Equipar» desativado.
+- REGRA ÚNICA (não criar outras verificações): `lockMsgs(it)` dá as razões (nível da peça e/ou da raridade, texto da raridade em `QNP`, no feminino); `canUse(it)` e `lockWarn(it)` vêm dela. Usam-na: o cadeado do armazém (`.lkb` em `tokHtml`), a janela da peça (`openItem`: aviso e botão «🔒 Equipar» desativado), o mercado antes de comprar e o `equip`. O antigo `mkWarn` saiu (era uma cópia). `lvTag` só mostra o nível a vermelho.
+- Bênção dos erros ao RDSA (`erros14`), a pedido do Mestre.
