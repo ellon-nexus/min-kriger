@@ -264,3 +264,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Servidor (`supabase/semana.sql`, já aplicado): função `public.fechar_semana()` e pg_cron `fechar_semana` aos domingos às 23h59 UTC. Grava `docs` `semana/<wk>` = `{wk,t,top:[{u,nm,hw}]}` com os 3 primeiros da honra da semana (`ranking.data.wk = wk` e `hw > 0`). Política `semana_ler` (todos leem). `wk` igual a `wkId` (semanas desde 5-1-2026, UTC).
 - Jogo (`wkTick`, em `giftTick` depois de `refTick`, de 30 em 30 min): lê `semana/<wk-1>`; `WK.champ` = o 1.º (🏆 ao lado do nome no ranking); quem está no top recebe `WK_PR=[5,3,1]` Pedras do Sol com mensagem (`G.wkp[wk]` evita repetir). Separador «Semana» do ranking mostra os prémios e o tempo que falta (`wkEnd`, `.wkbox`). Guia: «Prémios da semana?» depois de «O que é o Holmgang?».
 - Mais uma bênção dos erros ao Chefe Vinagre (`erros8`).
+
+## Ficha do ranking (14-12-2026, pedido do Mestre)
+- O Mestre viu o Zack com 712 de poder no ranking quando tinha ~5774. Causa: `cloudSave` chamava `rankPush` sempre, mesmo quando `pull()` trazia uma gravação mais recente da nuvem, por isso um telemóvel/separador desatualizado podia pôr no ranking uma ficha `snap` antiga. Agora `rankPush` só corre depois de `pull()` confirmar que a gravação local é a mais recente.
+- A ficha `snap` do `rankPush` não guardava o bloqueio do escudo (`blk`), por isso quem tem escudo aparecia com menos poder no ranking do que no próprio perfil. Passou a guardar.
+- Bênção dos erros ao Ellonson (o Mestre) por ter reportado o problema (`erros13`).
