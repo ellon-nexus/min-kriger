@@ -1549,8 +1549,37 @@ function refTick(){if(!RANK.db||!RANK.uid||!G||!SYNCED)return;var n=now();if(n-R
 function rankPush(){if(!RANK.db||!RANK.uid||!G)return;NOBUF=true;var s=heroStats();NOBUF=false;
  RANK.db.doc("ranking/"+RANK.uid).set({nm:String(G.nome).slice(0,20),lvl:G.lvl,honra:G.honra,hw:G.hw,wk:G.wk,ct:(G.cla&&G.claTag)||"",chefes:Object.keys(G.bosses).reduce(function(a,k){return a+G.bosses[k];},0),
   snap:{hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,vamp:s.vamp,dodge:s.dodge,pen:s.pen},av:G.av,g:gearOf(),eq:SLOTS.map(function(k){var it=G.eq[k];return it?[k,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),hgW:G.hgW||0,gift:G.giftOut||null,ts:now()}).catch(function(){});}
+/* ===== 16-12-2026 (pedido do Mestre): 30 krigers da aldeia (bots) =====
+   Aparecem no ranking e nos duelos como qualquer jogador. Tudo se calcula no próprio jogo, igual em todos os aparelhos
+   (sorteio com semente fixa): o nível sobe com os dias desde BOT_T0; o equipamento e os atributos são de um kriger desse nível.
+   Força à mistura: t=0 fracos, 1 médios, 2 fortes. Não entram nos prémios da semana (o servidor só lê o ranking verdadeiro). */
+var BOT_T0=Date.UTC(2026,11,16,9,0,0);
+/* [nome, retrato, nível ao começar, níveis por dia, força, estilo (for,des,vig,sab)] */
+var BOTS=[["Torvald","m2",3,.55,0,[3,1,2,1]],["Hallveig","f2",4,.5,1,[1,3,1,2]],["Ulfgar","m5",5,.6,2,[3,1,2,1]],["Brynja","f3",6,.45,0,[2,2,2,1]],["Skarde","m6",8,.5,1,[2,1,3,1]],
+ ["Ingrun","f5",9,.4,2,[1,2,2,2]],["Hakon Ferreiro","m3",11,.45,0,[3,1,2,1]],["Rannveig","f4",12,.4,1,[1,2,1,3]],["Svein","m7",14,.35,2,[2,2,2,1]],["Gudrun","f6",15,.4,0,[2,1,2,2]],
+ ["Olvir","m4",17,.35,1,[3,1,2,1]],["Asgerd","f7",18,.3,0,[1,3,2,1]],["Kolbein","m8",19,.35,2,[2,1,3,1]],["Vigdis","f1",21,.3,1,[1,2,2,2]],["Thorgrim","m1",22,.3,0,[3,2,1,1]],
+ ["Eydis","f2",23,.3,2,[1,3,1,2]],["Ragnvald","m5",24,.28,1,[2,1,2,2]],["Hild","f3",26,.25,0,[2,2,2,1]],["Steinar","m6",27,.28,2,[3,1,2,1]],["Jorunn","f5",28,.25,1,[1,2,2,2]],
+ ["Grimkel","m7",30,.25,0,[2,1,3,1]],["Ottar","m2",32,.22,1,[3,1,2,1]],["Sæunn","f6",33,.22,2,[1,2,1,3]],["Ketilbjørn","m8",35,.2,0,[2,2,2,1]],["Alfhild","f4",37,.2,1,[1,3,2,1]],
+ ["Hrolf","m3",39,.18,2,[3,1,2,1]],["Bergthora","f7",41,.18,0,[2,1,2,2]],["Egil Barba-Rija","m4",44,.15,1,[2,2,2,1]],["Thordis","f1",47,.15,2,[1,2,2,2]],["Sigmund Corvo","m1",51,.12,1,[3,1,2,1]]];
+var BOTC={};
+function botRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function botLvl(b,n){var d=Math.max(0,(n-BOT_T0)/864e5);return Math.max(1,Math.floor(b[2]+b[3]*d*40/(40+b[2])));}
+function botBuild(i,l){var k=i+"_"+l;if(BOTC[k])return BOTC[k];var b=BOTS[i],G0=G,R0=Math.random,NB=NOBUF,r=null;Math.random=botRng(i*1009+l*7919+17);
+ try{G={lvl:l,nome:b[0],av:b[1],attr:{for:5,des:5,vig:5,sab:5},tr:{},eq:{},bag:[],buf:{},bosses:{}};var t=b[4],w=b[5],ws=w[0]+w[1]+w[2]+w[3],pts=Math.round(l*[3.2,4,4.4][t]),trn=Math.round(l*[.5,1,1.5][t]);
+  ["for","des","vig","sab"].forEach(function(a,j){G.attr[a]+=Math.round(pts*w[j]/ws);G.tr[a]=Math.round(trn*w[j]*4/ws);});
+  var mx=qMax(l),ns=clamp(2+Math.floor(l*[.35,.5,.7][t]),2,9),ord=["arma","armadura","elmo","botas","luvas","escudo","colar","anel","pulseira"];SLOTS.forEach(function(s){if(s==="pulseira"&&l>=BOT_PUL)return;if(ord.indexOf(s)>=ns)return;var q=Math.max(0,Math.min(mx,mx-[1,0,0][t]-(Math.random()<[.4,.3,.1][t]?1:0)));if(q>3)q=t===2?q:3;
+   var it=null,uk=q>=4?Object.keys(UNIQ).filter(function(k){var U=UNIQ[k];return U.s===s&&!U.ev&&!U.any&&!U.jarl&&(q>=5?!!U.my:!U.my);}):[];if(uk.length){var kk=uk[Math.floor(Math.random()*uk.length)];it=q>=5?mkMythic(l,kk,ri(2,4)):mkLegend(l,kk);if(it)it.f=ri(1,4);}else it=mkItem(s,l,Math.min(q,3),[ri(0,1),ri(0,3),ri(2,5)][t]);if(it&&it.s===s){it.l=l;G.eq[s]=it;}else{var c=mkItem(s,l,Math.min(q,3),ri(0,3));c.l=l;G.eq[s]=c;}});
+  if(l>=BOT_PUL)G.eq.pulseira=betaB(mkMythic(50,"safira",6));
+  NOBUF=true;var h=heroStats();r={id:"bot_"+i,bot:1,nm:b[0],av:b[1],g:gearOf(),lvl:l,snap:{hp:h.hp,d:h.d,arm:h.arm,des:h.des,sab:h.sab,crit:h.crit,vamp:h.vamp,dodge:h.dodge,pen:h.pen,blk:h.blk},eq:SLOTS.map(function(s){var it=G.eq[s];return it?[s,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean)};}
+ catch(e){r=null;}finally{G=G0;Math.random=R0;NOBUF=NB;}
+ if(r)BOTC[k]=r;return r;}
+var BOT_PUL=12; /* do nível 12 para cima têm a pulseira dos testadores, como os jogadores mais antigos; os pequenos não, como os krigers novos depois de 19-12 */
+function botRows(){var n=now(),out=[];BOTS.forEach(function(b,i){var l=botLvl(b,n),x=botBuild(i,l);if(!x)return;var rg=botRng(i*31+7)(),hon=Math.round(1000+(l-1)*(20+rg*45)+(n-BOT_T0>0?(n-BOT_T0)/864e5*(6+b[4]*4):0));
+  out.push(Object.assign({},x,{honra:hon,hw:0,chefes:0,ct:"",hgW:Math.round((hon-1000)/18)}));});return out;}
+function botByName(nm){var k=String(nm||"").trim().toLowerCase();for(var i=0;i<BOTS.length;i++)if(BOTS[i][0].toLowerCase()===k)return {uid:"bot_"+i,nm:BOTS[i][0]};return null;}
+function nameTaken(nm,cb){var b=botByName(nm);if(b)return cb(b);refFind(nm,cb);}
 function rankLoad(){RANK.at=now();if(!RANK.db){RANK.rows=[];RANK.err=L("O ranking precisa de sessão iniciada na conta.","The ranking needs you to be signed in.");return;}
- RANK.db.collection("ranking").orderBy("lvl","desc").limit(300).get().then(function(q){RANK.rows=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,av:typeof x.av==="string"?x.av:"m1",g:Array.isArray(x.g)?x.g:null,nm:String(x.nm||"?").slice(0,20),lvl:+x.lvl||1,honra:+x.honra||1000,hw:x.wk===wkId(now())?(+x.hw||0):0,chefes:+x.chefes||0,ct:clTagNorm(x.ct),snap:x.snap||null,eq:Array.isArray(x.eq)?x.eq.slice(0,SLOTS.length):[],hgW:+x.hgW||0};});RANK.err="";if(TAB==="ranking"||TAB==="holmgang"||TAB==="cla")softRender();})
+ RANK.db.collection("ranking").orderBy("lvl","desc").limit(300).get().then(function(q){RANK.rows=q.docs.map(function(d){var x=d.data()||{};return {id:d.id,av:typeof x.av==="string"?x.av:"m1",g:Array.isArray(x.g)?x.g:null,nm:String(x.nm||"?").slice(0,20),lvl:+x.lvl||1,honra:+x.honra||1000,hw:x.wk===wkId(now())?(+x.hw||0):0,chefes:+x.chefes||0,ct:clTagNorm(x.ct),snap:x.snap||null,eq:Array.isArray(x.eq)?x.eq.slice(0,SLOTS.length):[],hgW:+x.hgW||0};}).concat(botRows());RANK.err="";if(TAB==="ranking"||TAB==="holmgang"||TAB==="cla")softRender();})
  .catch(function(){RANK.rows=[];RANK.err=L("Não consegui ler o ranking agora.","Could not read the ranking right now.");if(TAB==="ranking")render();});}
 
 /* ============ interface ============ */
@@ -2554,7 +2583,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "cav":CR.av=d.v;render();break;
  case "csex":CR.sex=d.v;CR.av=d.v+"1";render();break;
  case "create":var nm=(CR.nome||"").trim();if(!nm){toast(L("Escreve um nome para o teu kriger.","Write a name for your kriger."));return;}
- if(CR.nmOk!==nm.toLowerCase()){refFind(nm,function(r){if(r){toast(L("Já existe um kriger chamado «","There is already a kriger named «")+esc(nm)+L("». Se já jogaste antes, sai e entra com o email que usaste. Se não, escolhe outro nome.","». If you played before, sign out and sign in with the email you used. If not, choose another name."));return;}CR.nmOk=nm.toLowerCase();var b_=document.querySelector("[data-a=create]");if(b_)b_.click();});return;}
+ if(CR.nmOk!==nm.toLowerCase()){nameTaken(nm,function(r){if(r){toast(L("Já existe um kriger chamado «","There is already a kriger named «")+esc(nm)+L("». Se já jogaste antes, sai e entra com o email que usaste. Se não, escolhe outro nome.","». If you played before, sign out and sign in with the email you used. If not, choose another name."));return;}CR.nmOk=nm.toLowerCase();var b_=document.querySelector("[data-a=create]");if(b_)b_.click();});return;}
  if((CR.ref||"").trim()&&!CR.refOk){refFind(CR.ref,function(r){if(!r){toast(L("Não encontrei nenhum kriger com o nome «","I found no kriger named «")+esc(CR.ref.trim())+L("». Confirma o nome ou deixa em branco.","». Check the name or leave it blank."));return;}CR.refOk=r;$("crref")&&($("crref").value=r.nm);var b_=document.querySelector("[data-a=create]");if(b_)b_.click();});return;}
  newGame(nm,CR.av);G.notesV=NOTES_V;if(CR.refOk){G.ref=CR.refOk;G.refT=now();}ACT=true;boostBeta();save();rankPush();render();tutTick();break;
  case "reg":REG=+d.r;render();break;
@@ -2600,7 +2629,7 @@ document.addEventListener("click",function(e){if(suppressClick){suppressClick=fa
  case "avchg":modal('<h2>'+L("Mudar o retrato","Change portrait")+'</h2>'+betaNote()+avGrid(AV4,G.av,"avset",gearOf())+renameBox()+'<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-a="close">'+L("Fechar","Close")+"</button></div>");break;
  case "rename":var nn=(($("rnm")||{}).value||"").trim().replace(/\s+/g," ");if(nn.length<2){toast(L("O nome precisa de pelo menos 2 letras.","The name needs at least 2 letters."));return;}if(nn===G.nome){toast(L("Esse já é o teu nome.","That is already your name."));return;}
   if(!solOk(RENAME_SOL)){toast(L("Precisas de ","You need ")+RENAME_SOL+L(" Pedras do Sol."," Sun Stones."));return;}
-  refFind(nn,function(x){if(x){toast(L("Já há um kriger com o nome «","There is already a kriger named «")+esc(x.nm)+"».");return;}
+  nameTaken(nn,function(x){if(x){toast(L("Já há um kriger com o nome «","There is already a kriger named «")+esc(x.nm)+"».");return;}
    ask(L("Mudar de nome?","Change name?"),L("O teu kriger passa a chamar-se ","Your kriger will be called ")+"<b>"+esc(nn)+"</b>"+L(", por "," for ")+RENAME_SOL+" "+L("Pedras do Sol","Sun Stones")+"."+solFree(),L("Mudar","Change"),function(){if(!solOk(RENAME_SOL))return;var old=G.nome;solPay(RENAME_SOL);G.nome=nn;saga(old+L(" passou a chamar-se "," is now called ")+nn+".");closeModal();save();rankPush();render();toast(L("Agora chamas-te ","You are now called ")+nn+"!");});});break;
  case "avset":G.av=d.v;if(G.sex!=null)G.sex=d.v[0];closeModal();save();rankPush&&rankPush();render();break;
  case "rpick":RPICK=+d.id;RSEL=null;openItem(+d.id);break;
