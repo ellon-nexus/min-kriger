@@ -2435,7 +2435,7 @@ function chatSend(){var el=$("alpin");if(!el||!RANK.db||!G.cla)return;var x=Stri
 function rkTag(r){var L_=CLAN.list,id=r.me?RANK.uid:r.id;if(L_){for(var i=0;i<L_.length;i++){if(L_[i].tag&&(L_[i].mids||[]).indexOf(id)>=0)return L_[i].tag;}if(L_.length&&L_[0].mids)return "";}return r.ct||"";}
 /* poder de cada kriger no ranking (da ficha guardada no ranking; o próprio, ao vivo) */
 function rkPw(r){if(r.me)return power(heroStats());if(!r.snap||!r.snap.hp)return 0;RANK.pwc=RANK.pwc||{};var k=r.id+"_"+RANK.at;if(RANK.pwc[k]==null){try{RANK.pwc[k]=power(r.snap);}catch(e){RANK.pwc[k]=0;}}return RANK.pwc[k];}
-function rkPos(uid){if(!RANK.rows||!RANK.rows.length)return 0;if(!RANK.pos||RANK.posAt!==RANK.at){var r=RANK.rows.slice().sort(function(a,b){return b.lvl-a.lvl||b.honra-a.honra;});RANK.pos={};r.forEach(function(x,i){RANK.pos[x.id]=i+1;});RANK.posAt=RANK.at;}return RANK.pos[uid]||0;}
+function rkPos(uid){if(!RANK.rows||!RANK.rows.length)return 0;if(!RANK.pos||RANK.posAt!==RANK.at){var r=RANK.rows.filter(function(x){return !x.bot;}).sort(function(a,b){return b.lvl-a.lvl||b.honra-a.honra;});RANK.pos={}; /* 16-12-2026: os bots não contam nas posições */r.forEach(function(x,i){RANK.pos[x.id]=i+1;});RANK.posAt=RANK.at;}return RANK.pos[uid]||0;}
 function clBadge(){var c=CLAN.doc,u=RANK.uid;if(!c)return 0;var b=chatUnread();if(c.war&&now()<c.war.end&&!(c.war.acc||{})[u])b++;if(clLead(c,u))b+=Object.keys(c.app||{}).length;return b;}
 /* página */
 function vCla(){var u=RANK.uid,c=CLAN.doc,h='<div class="card"><h2>'+t("cla")+"</h2>";
@@ -2493,7 +2493,7 @@ function vCla(){var u=RANK.uid,c=CLAN.doc,h='<div class="card"><h2>'+t("cla")+"<
  var lg=(c.log||[]).slice().reverse();h+='<details class="clgods"><summary>'+L("Registo do clã","Clan log")+" ("+lg.length+")</summary>"+(lg.length?'<div class="cllog">'+lg.map(function(e){var d=new Date(e.t);return '<div><span class="alpt">'+("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+"</span> "+esc(L(e.pt,e.en))+"</div>";}).join("")+"</div>":'<p class="small muted">'+L("Ainda não há nada no registo.","Nothing in the log yet.")+"</p>")+"</details>";
  return h+'<p style="margin-top:14px"><button class="btn sm red" data-a="clleave">'+L("Sair do clã","Leave the clan")+"</button></p></div>";}
 
-function vRank(){/* o ranking volta a ser lido de 2 em 2 minutos, para se verem as mudanças dos outros krigers */if(RANK.rows===null||now()-(RANK.at||0)>120000)rankLoad();var rows=(RANK.rows||[]).filter(function(r){return r.id!==RANK.uid;}).slice();
+function vRank(){/* o ranking volta a ser lido de 2 em 2 minutos, para se verem as mudanças dos outros krigers */if(RANK.rows===null||now()-(RANK.at||0)>120000)rankLoad();var rows=(RANK.rows||[]).filter(function(r){return !r.bot&&r.id!==RANK.uid;}).slice();
  rows.push({nm:G.nome,lvl:G.lvl,ct:(G.cla&&G.claTag)||"",honra:G.honra,hw:G.hw,chefes:Object.keys(G.bosses).reduce(function(a,k){return a+G.bosses[k];},0),me:1,id:"me"});RANK.view=rows;
  if(RANK.db&&(!CLAN.list||now()-(CLAN.lt||0)>120000)){CLAN.lt=now();clanList();}
  /* 07-12-2026: dois separadores (Jogadores e Clãs); nos Jogadores: Nível, Honra e Semana; Poder no fim (menos na semana); os Chefes saíram */
