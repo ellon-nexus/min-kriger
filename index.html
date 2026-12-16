@@ -1231,9 +1231,10 @@ function hgList(){var me=RANK.uid,rows=(RANK.rows||[]).filter(function(r){return
 /* 13-12-2026 (Mestre, sem anunciar): os duelos são para a honra; a prata e a XP de cada vitória descem por fases até 45% (o Mestre: parar nos 45% e subir o drakkar) */
 var HG_STEPS=[[Date.UTC(2026,11,17),.45],[Date.UTC(2026,11,15),.6],[0,.8]];
 function hgMul(){var n=now();for(var i=0;i<HG_STEPS.length;i++)if(n>=HG_STEPS[i][0])return HG_STEPS[i][1];return 1;}
+var HG_MINW=2;
 function doHolm(i){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar ninguém.","You cannot challenge anyone yet."));return;}if(busy()){toast(L("O teu kriger está fora da aldeia.","Your kriger is away from the village."));return;}
  var o=HGCUR&&HGCUR[i];if(!o)return;if(o.id)G.hgLast=o.id;var H=(function(){NOBUF=true;var x=heroStats();NOBUF=false;return x;})(),res=fight(H,o),rw=[],ups=[]; /* as poções não contam no Holmgang */res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
- var exp=1/(1+Math.pow(10,(o.honra-G.honra)/400)),d=Math.round(24*((res.win?1:0)-exp));G.honra+=d;G.hgT=now()+HG_CD;
+ var exp=1/(1+Math.pow(10,(o.honra-G.honra)/400)),d=Math.round(24*((res.win?1:0)-exp));if(res.win&&d<HG_MINW)d=HG_MINW; /* 16-12-2026: com muita diferença de honra a vitória dava 0; agora dá sempre pelo menos HG_MINW */G.honra+=d;G.hgT=now()+HG_CD;
  if(res.win){dqHit("hg");G.hw+=Math.max(0,d);G.hgW++;var hm=hgMul(),go=Math.max(1,Math.round(goldFor(o.lvl,1.5)*hm));G.ouro+=go;var xp=gainXP(Math.max(1,Math.round(xpFor(o.lvl,.6)*hm)));ups=xp.ups;rw.push("+"+d+" "+t("honra"),"+"+go+" "+t("ouro"),"+"+xp.x+" XP");
   if(G.hgW===1||G.hgW%100===0)saga(G.nome+L(" venceu o holmgang n.º "," won holmgang no. ")+G.hgW+L(" contra "," against ")+o.nm+".");}
  else{G.hgL++;rw.push(d+" "+t("honra"));}
