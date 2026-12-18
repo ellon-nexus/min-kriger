@@ -118,5 +118,5 @@
     meus: function (uid) { return sb.from("mercado").select("*").or("vendedor.eq." + uid + ",comprador.eq." + uid).order("criado", { ascending: false }).limit(200).then(chk); }
   };
 
-  window.MKSB = { on: !!sb, ready: ready, use: use, openLogin: openLogin, signUp: signUp, updatePassword: updatePassword, session: function () { return session; }, mk: sb ? MK : null };
+  window.MKSB = { on: !!sb, ready: ready, use: use, openLogin: openLogin, signUp: signUp, updatePassword: updatePassword, session: function () { return session; }, mk: sb ? MK : null, signOut: function () { return sb ? sb.auth.signOut({ scope: "local" }).catch(function () {}) : Promise.resolve(); } };
 })();

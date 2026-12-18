@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apagar a conta · Min Kriger</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#f1e4c8;background:#140d08 url(img/bg/salao.webp) center/cover fixed;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.box{max-width:560px;width:100%;background:rgba(24,16,10,.92);border:2px solid #8a6a3a;border-radius:12px;padding:24px;box-shadow:0 10px 40px #000a}
+h1{font-family:Cinzel,Georgia,serif;color:#e8c25a;font-size:1.4em;text-align:center;margin:0 0 14px}
+p,li{line-height:1.5}
+.btn{display:inline-block;background:linear-gradient(#a3401f,#6e2412);color:#fff;border:1px solid #d9774f;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border-color:#8a6a3a;color:#f1e4c8}
+.btn:disabled{opacity:.5;cursor:default}
+.c{text-align:center}.muted{color:#bba98a;font-size:.9em}
+input{font:inherit;padding:8px;border-radius:6px;border:1px solid #8a6a3a;background:#1d140c;color:#f1e4c8;width:100%;box-sizing:border-box}
+a{color:#e8c25a}
+#msg{margin-top:12px;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Apagar a conta do Min Kriger</h1>
+<p>Podes apagar a tua conta a qualquer momento. Ao apagar, desaparecem para sempre:</p>
+<ul>
+<li>o teu kriger, o equipamento, o armazém e todo o progresso;</li>
+<li>o teu lugar no ranking e os teus anúncios no mercado negro;</li>
+<li>os teus pedidos de suporte e a tua conta de entrada (email).</li>
+</ul>
+<p class="muted">Antes de apagar, sai do teu clã dentro do jogo. As mensagens que escreveste no chat do clã são apagadas automaticamente ao fim de 14 dias.</p>
+<div id="out" class="c">
+<p>Para apagar, entra primeiro com a tua conta.</p>
+<button class="btn ghost" id="login">Entrar</button>
+</div>
+<div id="in" class="c" style="display:none">
+<p>Entraste como <b id="em"></b>.</p>
+<p>Para confirmar, escreve <b>APAGAR</b>:</p>
+<input id="conf" autocomplete="off">
+<p><button class="btn" id="del" disabled>Apagar a minha conta para sempre</button></p>
+</div>
+<div id="msg"></div>
+<p class="muted c" style="margin-top:18px">Se não conseguires entrar, escreve para <a href="mailto:suporte@minkriger.com?subject=Apagar%20a%20conta">suporte@minkriger.com</a> a partir do email da conta e apagamos tudo em até 30 dias.<br><a href="./">Voltar ao jogo</a></p>
+</div>
+<script src="vendor/supabase.js?v=2.120.0"></script>
+<script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"><\/script>')</script>
+<script src="sb.js?v=2"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function show(s){var e=s&&s.user&&s.user.email;$("out").style.display=e?"none":"";$("in").style.display=e?"":"none";if(e)$("em").textContent=e;}
+  if(!window.MKSB||!MKSB.on){$("msg").textContent="Não consegui ligar ao servidor. Tenta mais tarde.";return;}
+  MKSB.ready.then(show);
+  $("login").onclick=function(){MKSB.openLogin({});var t=setInterval(function(){var s=MKSB.session();if(s){clearInterval(t);show(s);}},800);};
+  $("conf").oninput=function(){$("del").disabled=this.value.trim().toUpperCase()!=="APAGAR";};
+  $("del").onclick=function(){var b=this;b.disabled=true;$("msg").textContent="A apagar…";
+    MKSB.mk.rpc("apagar_minha_conta",{}).then(function(){try{localStorage.clear();}catch(e){}MKSB.signOut();$("in").style.display="none";$("out").style.display="none";$("msg").textContent="A tua conta foi apagada. Adeus, kriger.";})
+    .catch(function(){b.disabled=false;$("msg").textContent="Não consegui apagar a conta. Tenta outra vez ou escreve ao suporte.";});};
+})();
+</script>
+</body>
+</html>
