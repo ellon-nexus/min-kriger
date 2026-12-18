@@ -2285,7 +2285,9 @@ var CLGOD=[["Caranguejo Gigante","Giant Crab",37],["Kraken","Kraken",50],["Valqu
 var CLGK=[[35.1,53.1],[46.3,58.7],[32.2,58.3],[45.5,82.0],[68.4,97.4],[101.5,94.4],[104.8,87.6],[122.3,103.6],[181.4,209.8],[184.3,209.0],[204.8,323.2],[389.1,348.7],[779.2,695.9],[1225.0,855.3],[1731.1,1332.6]]; /* 12-12-2026, pedido do Mestre: +2% no 1.º deus, +4% no 2.º … +30% no Odin (vida e dano) */ /* 11-12-2026: reafinado com os atributos novos dos monstros (mesmas hipóteses de vitória de antes) */ /* 30-11-2026: afinado por simulação para que cada adversário precise de ~10 krigers ao seu nível: o Caranguejo para krigers de nível 35 a 50 com lendário +5; a forja sobe até +10 e as runas até 5; as peças míticas entram a partir do nível 100, e o Odin pede 10 krigers de nível 160 com mítico +10 */
 /* krigers fortes recomendados (com ~75% de vitória) e mínimo de krigers que o adversário aceita */
 var CLNEED=[3,3,4,4,5,5,6,6,7,7,8,8,9,10,12],CLMIN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; /* 29-11-2026: sem mínimo de krigers, a pedido do Mestre */
-function clBoss(g){var k=CLGK[g],E=enemy(clGodN(g),CLGOD[g][2],1,null,true);E.hp=Math.round(E.hp*k[0]);E.d=[Math.round(E.d[0]*k[1]),Math.round(E.d[1]*k[1])];E.des=Math.round(E.des*1.3);return E;}
+/* 18-12-2026 (pedido do Mestre): os deuses batem muito menos (CL_DX) e têm muito mais vida (CL_HX), para os krigers mais fracos aguentarem vários golpes e chegarem a fazer dano; afinado no simulador para as hipóteses de vitória ficarem iguais */
+var CL_DX=.25,CL_HX=3.75; /* simulado: equipas iguais ganham como antes; numa equipa mista os mais fracos que chegam a fazer dano passam de ~45% para ~90% */
+function clBoss(g){var k=CLGK[g],E=enemy(clGodN(g),CLGOD[g][2],1,null,true);E.hp=Math.round(E.hp*k[0]*CL_HX);E.d=[Math.round(E.d[0]*k[1]*CL_DX),Math.round(E.d[1]*k[1]*CL_DX)];E.des=Math.round(E.des*1.3);return E;}
 function clGodN(g){return EN?CLGOD[g][1]:CLGOD[g][0];}
 function clSnap(){var s=heroStats();return {hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen};}
 function clPw(){return power(heroStats());}
