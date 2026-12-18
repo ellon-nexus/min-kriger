@@ -564,6 +564,10 @@ main>.busy p{display:none}
 @media(max-width:760px){.nlk{position:absolute;top:2px;right:4px;font-size:9.5px}}
 @media(prefers-reduced-motion:reduce){.nv button.pulse{animation:none;box-shadow:inset 0 -3px 0 var(--gold)}}
 .lgt{font-size:.8em;font-weight:700;letter-spacing:.02em}
+.evt2{background:linear-gradient(#3b4a3a,#1f2a1e)!important;border-color:#8fae7a!important}
+.tita .titimg{max-width:560px;margin:8px auto;border-radius:10px;overflow:hidden;border:2px solid #6d5a3a}.tita .titimg img{width:100%;display:block}
+.tbar{position:relative;height:26px;max-width:560px;margin:10px auto;background:#2a1a12;border:1px solid #6d5a3a;border-radius:6px;overflow:hidden}.tbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a1d12,#c43a1f)}.tbar span{position:relative;display:block;text-align:center;line-height:26px;font-weight:700;color:#f5e6c8;text-shadow:0 1px 2px #000}
+.tdead{text-align:center;font-weight:700;color:#e8c25a;font-size:1.1em}
 </style>
 </head>
 <body>
@@ -974,6 +978,63 @@ function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hp
  var win=hb<=0?true:ha<=0?false:opt.coin&&ha/maxA===hb/B.hp?Math.random()<.5:(ha/maxA>=hb/B.hp);
  if(r>20)log.push({c:"big",x:L("Fim das 20 rondas: ganha quem tem mais vida em percentagem.","20 rounds are over: the higher health percentage wins.")});
  return {win:win,log:log,ha:Math.max(0,Math.round(ha)),hb:Math.max(0,Math.round(hb))};}
+
+/* ===== 18-12-2026 (pedido do Mestre): Bergrisi, o Titã da Montanha — boss do mundo às quartas e sábados (dia inteiro, hora de Lisboa) =====
+   - Vida partilhada no servidor (docs tita/<AAAA-MM-DD>, função public.tita_atacar, supabase/tita.sql). A vida máxima depende dos jogadores ativos.
+   - Cada ataque: luta de até 20 rondas; o Titã tira 8–12% da vida de cada kriger por golpe, por isso todos aguentam ~10 golpes e chegam a bater.
+     A defesa do Titã acompanha o nível de quem ataca. O dano conta para a barra partilhada.
+   - 3 ataques grátis por dia (TITA_FREE), 20 min de espera (TITA_CD), extra por 1 Pedra do Sol, no máximo TITA_MAX.
+   - Prémio de cada ataque igual para todos à sua medida: prata e XP de uma missão A de 10 min do próprio nível (sem depender do dano).
+   - Se o Titã cair: arca para quem atacou (3 Pedras do Sol, 1 Selo de Thor, 1 peça do nível, nunca mítica). Sem míticos (decisão do Mestre).
+   - Glória: o 1.º do dano fica com o título «Caçador de Bergrisi»; o clã com mais dano fica com ⛰ no ranking dos clãs até ao Titã seguinte. */
+var TITA_DOW=[3,6],TITA_FREE=3,TITA_MAX=15,TITA_CD=20*60000,TITA_IMG="img/npc/tita.webp",TT={at:0,doc:null,dk:"",busy:false,clan:null,chk:{}};
+function lisDate(t){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));}catch(e){return new Date(t).toISOString().slice(0,10);}}
+function titaDk(t){var d=lisDate(t),w=new Date(d+"T12:00:00Z").getUTCDay();return TITA_DOW.indexOf(w)>=0?d:"";}
+function titaEnd(t){var d=lisDate(t),x=t;for(var k=0;k<200&&lisDate(x)===d;k++)x+=15*60000;var lo=x-15*60000;while(x-lo>1000){var m=Math.floor((lo+x)/2);if(lisDate(m)===d)lo=m;else x=m;}return x;}
+function titaMe(){var dk=titaDk(now());if(!G.tita||G.tita.dk!==dk)G.tita={dk:dk,n:0,cd:0};return G.tita;}
+function titaLoad(force){var dk=titaDk(now());if(!dk||!RANK.db)return;if(!force&&now()-TT.at<(TAB==="tita"?20000:300000))return;TT.at=now();
+ RANK.db.doc("tita/"+dk).get().then(function(d){TT.dk=dk;TT.doc=d.exists?(d.data()||null):null;if(TAB==="tita")softRender();}).catch(function(){});}
+function titaReward(){return {o:goldFor(G.lvl,GRATE[3]*10),x:xpFor(G.lvl,GRATE[3]*10)};}
+function titaFoe(hpNow){var H=heroStats(),R=enemy("Bergrisi",G.lvl,1,null,true);return {nm:L("Bergrisi","Bergrisi"),lvl:G.lvl,hp:Math.max(1,hpNow),d:[Math.max(1,Math.round(H.hp*.08)),Math.max(2,Math.round(H.hp*.12))],arm:R.arm,des:H.des,sab:R.sab||0,crit:.05,dodge:.03,pen:0};}
+function titaAtk(){var dk=titaDk(now());if(!dk){toast(L("O Titã já se foi embora.","The Titan is gone."));return;}if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}
+ if(!RANK.db||!window.MKSB||!MKSB.mk){toast(L("Precisas de estar ligado à internet.","You need to be online."));return;}if(TT.busy)return;
+ var me=titaMe();if(me.cd>now()){toast(L("Ainda estás a recuperar do último ataque.","You are still recovering from the last attack."));return;}if(me.n>=TITA_MAX){toast(L("Já atacaste o máximo de vezes hoje.","You already attacked the maximum times today."));return;}
+ var paid=me.n>=TITA_FREE;if(paid&&(G.sol||0)<1){toast(L("Precisas de 1 Pedra do Sol para mais um ataque.","You need 1 Sun Stone for another attack."));return;}
+ var doc=TT.doc||{},hp0=doc.hp!=null?+doc.hp:0;if(doc.morto){toast(L("Bergrisi já caiu hoje!","Bergrisi has already fallen today!"));return;}
+ var H=heroStats(),T=titaFoe(hp0>0?hp0:5e6),res=fight(H,T),dano=Math.max(0,Math.round(T.hp-res.hb));TT.busy=true;
+ MKSB.mk.rpc("tita_atacar",{p_dk:dk,p_dano:dano,p_nm:String(G.nome).slice(0,20),p_tag:(G.cla&&G.claTag)||""}).then(function(r){TT.busy=false;r=r||{};
+  if(paid)G.sol-=1;me.n++;me.cd=now()+TITA_CD;var rw_=titaReward(),rw=[];G.ouro+=rw_.o;var xm=gainXP(rw_.x);rw.push(L("Dano no Titã: ","Damage to the Titan: ")+F(+r.dealt||dano),"+"+F(rw_.o)+" "+t("ouro"),"+"+xm.x+" XP");
+  if(r.morto)rw.push("⛰ "+L("Bergrisi caiu! A arca chega por mensagem.","Bergrisi has fallen! The chest arrives by message."));
+  TT.doc=Object.assign({},TT.doc||{},{hp:+r.hp,max:+r.max,morto:r.morto||null});TT.at=0;
+  var T2=titaFoe(hp0>0?hp0:+r.max||5e6);bat({k:"tita",ic:"⛰",ti:L("Ataque ao Titã","Attack on the Titan"),win:true,log:res.log,rw:rw,ups:xm.ups,vs:"Bergrisi",bt:btInfo(T2,TITA_IMG,"m",H)});PENDB=G.bats[0].id;save();render();titaLoad(true);})
+ .catch(function(e){TT.busy=false;toast(L("Não consegui chegar ao Titã. Tenta outra vez.","Could not reach the Titan. Try again."));try{console.error(e);}catch(x){}});}
+function titaTop(doc,n){var d=(doc&&doc.dmg)||{};return Object.keys(d).map(function(u){return {u:u,nm:d[u].nm,d:+d[u].d||0,n:+d[u].n||0};}).sort(function(a,b){return b.d-a.d;}).slice(0,n);}
+function titaClans(doc,n){var c=(doc&&doc.cl)||{};return Object.keys(c).map(function(k){return {t:k,d:+c[k]||0};}).sort(function(a,b){return b.d-a.d;}).slice(0,n);}
+function vTita(){var dk=titaDk(now()),doc=TT.dk===dk?TT.doc:null;titaLoad();var me=dk?titaMe():{n:0,cd:0},mx=doc&&doc.max?+doc.max:0,hp=doc&&doc.hp!=null?+doc.hp:mx;
+ var h='<div class="card tita"><h2>'+L("Bergrisi, o Titã da Montanha","Bergrisi, the Mountain Titan")+'</h2><div class="titimg"><img src="'+TITA_IMG+'" alt=""></div>';
+ if(!dk)return h+'<p style="text-align:center">'+L("O Titã dorme debaixo da montanha. Volta à quarta ou ao sábado.","The Titan sleeps under the mountain. Come back on Wednesday or Saturday.")+"</p></div>";
+ h+='<p class="small" style="text-align:center">'+L("O Titã levantou-se do fiorde! Todos os krigers de Hrafnvik atacam a mesma barra de vida. Cada ataque dá prata e XP do teu nível; se ele cair hoje, todos os que atacaram recebem uma arca.","The Titan has risen from the fjord! Every kriger in Hrafnvik attacks the same health bar. Each attack gives silver and XP for your level; if he falls today, everyone who attacked gets a chest.")+"</p>";
+ h+='<div class="tbar"><i style="width:'+(mx?Math.max(0,Math.min(100,hp/mx*100)):100)+'%"></i><span>'+(mx?F(Math.max(0,hp))+" / "+F(mx):L("Ninguém o atacou ainda hoje","Nobody has attacked him yet today"))+"</span></div>";
+ if(doc&&doc.morto)h+='<p class="tdead">⛰ '+L("Bergrisi caiu! Quem atacou recebe a arca por mensagem.","Bergrisi has fallen! Everyone who attacked gets the chest by message.")+"</p>";
+ else{var free=Math.max(0,TITA_FREE-me.n),cd=me.cd>now(),paid=me.n>=TITA_FREE,full=me.n>=TITA_MAX;
+  h+='<p style="text-align:center"><button class="btn red big" data-a="tatk" '+(cd||full||busy()||TT.busy||(paid&&(G.sol||0)<1)?"disabled":"")+">"+(paid?L("Atacar · 1 ","Attack · 1 ")+'<img src="img/it/sol.webp" class="soli" alt="">':L("Atacar o Titã","Attack the Titan"))+"</button></p>";
+  h+='<p class="small muted" style="text-align:center">'+(cd?L("Recuperas daqui a ","You recover in ")+'<span class="cd" data-end="'+me.cd+'"></span> · ':"")+(free?L("Ataques grátis hoje: ","Free attacks today: ")+free:L("Os ataques grátis de hoje acabaram; cada ataque extra custa 1 Pedra do Sol.","Today's free attacks are used; each extra attack costs 1 Sun Stone."))+" · "+L("O Titã vai-se embora daqui a ","The Titan leaves in ")+'<span class="cd" data-end="'+titaEnd(now())+'"></span></p>';}
+ var my=doc&&doc.dmg&&RANK.uid&&doc.dmg[RANK.uid];h+='<p style="text-align:center">'+L("O teu dano hoje: ","Your damage today: ")+"<b>"+F(my?+my.d:0)+"</b></p>";
+ var tp=titaTop(doc,10),tc=titaClans(doc,5);
+ h+='<div class="row" style="gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start"><div style="min-width:240px"><h3>'+L("Mais dano","Most damage")+'</h3><table class="trt">'+(tp.length?tp.map(function(x,i){return "<tr><td>"+(i+1)+". "+esc(x.nm||"?")+(x.u===RANK.uid?L(" (tu)"," (you)"):"")+"</td><td style='text-align:right'>"+F(x.d)+"</td></tr>";}).join(""):"<tr><td class='muted'>—</td></tr>")+'</table></div><div style="min-width:200px"><h3>'+L("Clãs","Clans")+'</h3><table class="trt">'+(tc.length?tc.map(function(x,i){return "<tr><td>"+(i+1)+". "+esc(x.t)+"</td><td style='text-align:right'>"+F(x.d)+"</td></tr>";}).join(""):"<tr><td class='muted'>—</td></tr>")+"</table></div></div>";
+ h+='<p class="small muted" style="text-align:center">'+L("O 1.º do dano fica com o título «Caçador de Bergrisi», e o clã com mais dano fica com ⛰ no ranking dos clãs até ao Titã seguinte.","The top damage dealer gets the title «Bergrisi Hunter», and the clan with most damage gets ⛰ in the clan ranking until the next Titan.")+"</p>";
+ return h+"</div>";}
+/* arca e título: vê os dias do Titã dos últimos 8 dias */
+function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}
+ days.forEach(function(dk){if(TT.chk[dk]&&now()-TT.chk[dk]<1800000)return;var past=dk<today,cl=G.titaC[dk]||{};if(cl.a&&(cl.t||!past))return;TT.chk[dk]=now();
+  RANK.db.doc("tita/"+dk).get().then(function(d){if(!d.exists)return;var x=d.data()||{},mine=x.dmg&&x.dmg[RANK.uid];
+   if(past){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
+   if(!mine)return;var c=G.titaC[dk]=G.titaC[dk]||{};var ch=false;
+   if(x.morto&&!c.a){c.a=1;ch=true;var rw=[giveSol(3)];if(addStack("seal","s",1))rw.push('<span class="q3">+1 '+N(SEAL)+"</span>");var it=lootItem(G.lvl,[0,25,40,28,7,0]),gm=giveItem(it);rw.push(qspan(it)+(gm?" ("+gm+")":""));
+    msg({k:"gift",ic:"⛰",ti:L("A arca do Titã","The Titan's chest"),win:true,log:[],rw:[L("Bergrisi caiu e tu estavas lá. Recebes:","Bergrisi fell and you were there. You receive:")].concat(rw)});}
+   if(past&&!c.t){c.t=1;ch=true;var top=titaTop(x,1)[0];if(top&&top.u===RANK.uid){var tt=L("Caçador de Bergrisi","Bergrisi Hunter")+" ("+dk.slice(8,10)+"/"+dk.slice(5,7)+")";G.titles=(G.titles||[]).concat([tt]);
+     msg({k:"gift",ic:"👑",ti:tt,win:true,log:[],rw:[L("Fizeste mais dano do que todos ao Titã. O título fica no teu perfil.","You dealt the most damage to the Titan. The title stays on your profile.")]});rankPush();}}
+   if(ch){save();if(TAB==="mensagens")softRender();}}).catch(function(){});});}
 
 /* ============ tempo ============ */
 function hpMax(){return heroStats().hp;}
@@ -1507,7 +1568,7 @@ var NOTES=[
 ];
 function notesHtml(){return '<h2>📜 '+L("Novidades de Hrafnvik","News from Hrafnvik")+'</h2><p class="small muted" style="text-align:center;margin-top:-6px">'+L("Atualização de 16 de dezembro","Update of 16 December")+'</p><div class="notes">'+NOTES.map(function(n){return '<div class="note"><span class="nic">'+n[0]+'</span><div><b>'+N(n[1])+"</b><br>"+esc(N(n[2]))+"</div></div>";}).join("")+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="notesok">'+L("Li tudo, vamos lá!","Read it all, let's go!")+"</button></div>";}
 function notesTick(){if(!G||G.notesV===NOTES_V||$("modal"))return;modal(notesHtml());}
-function giftTick(){if(G&&G.hp<hpMax()){G.hp=hpMax();G.hpT=now();}tierFix();tierFix2();tierFix3();potGone();dgFit();ygFit();balComp();chis5();misComp();misMsgFix();regGift();verTick();notesTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;refTick();wkTick();stTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(G.cla&&n-CHAT.at>(TAB==="cla"?(CLSUB==="chat"?12000:30000):180000))chatLoad();if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
+function giftTick(){if(G&&G.hp<hpMax()){G.hp=hpMax();G.hpT=now();}tierFix();tierFix2();tierFix3();potGone();dgFit();ygFit();balComp();chis5();misComp();misMsgFix();regGift();verTick();notesTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;refTick();wkTick();stTick();titaTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(G.cla&&n-CHAT.at>(TAB==="cla"?(CLSUB==="chat"?12000:30000):180000))chatLoad();if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});godClaim();}
 function godClaim(){if(!RANK.db||RANK.uid!==GOD_TO||!G)return;G.gifts=G.gifts||{};if(G.gifts[GOD_ID]&&G.gifts[GOD_ID2])return;
  RANK.db.doc("ranking/"+GOD_FROM).get().then(function(d){var x=d&&d.exists?d.data():null,g=x&&x.gift;if(!g||(g.id!==GOD_ID&&g.id!==GOD_ID2)||g.to!==GOD_TO||!Array.isArray(g.items)||!G||G.gifts[g.id])return;
   if(G.godGotId!==g.id){G.godGotId=g.id;G.godGot=g.id===GOD_ID?(G.godGot||[]):[];}var got=G.godGot||[],rw=[],g2=g.id===GOD_ID2;g.items.forEach(function(it,i){if(got.indexOf(i)>=0||!it||it.t!=="eq")return;var cp=JSON.parse(JSON.stringify(it));cp.id=G.nid++;if(bagAdd(cp)){got.push(i);rw.push(qspan(cp));}});G.godGot=got;
@@ -1709,7 +1770,7 @@ function actWidget(){if(busy()){var a=G.act,ic=a.k==="saq"?'<img src="img/npc/dr
   return '<div class="actw busyw"><span class="aic">'+ic+'</span><div class="abody"><div class="atop"><b>'+lab+'</b><span class="cd" data-end="'+a.end+'"></span></div><div class="aname">'+esc(actLabel())+'</div><div class="aprog"><i data-prog="'+a.start+","+a.end+'" style="width:'+p+'%"></i></div></div>'+(a.k!=="saq"&&a.k!=="train"&&solOk(1)?'<div class="aquick"><button class="btn ghost sm" data-a="speed" title="'+L("Acabar já · 1 Pedra do Sol","Finish now · 1 Sun Stone")+'">'+L("Acabar já","Finish now")+' · 1 <img src=img/it/sol.webp class=soli></button></div>':"")+'</div>';}
  return '<div class="actw idle"><span class="aic"><img src="img/ui/nav_aldeia.webp?v=1" alt=""></span><div class="abody"><div class="atop"><b>'+L("Na aldeia","In the village")+'</b></div><div class="aname">'+L("Pronto para partir","Ready to set out")+'</div></div><div class="aquick"><button class="btn sm" data-a="tab" data-t="saques"><img src="img/ui/nav_saques.webp?v=1" class="qi" alt=""> '+L("Missão","Mission")+'</button><button class="btn ghost sm" data-a="tab" data-t="tumulos"><img src="img/ui/nav_tumulos.webp?v=1" class="qi" alt=""> '+L("Masmorra","Dungeon")+"</button></div></div>";}
 /* 02-12-2026: evento Caçadores de Erros — faixa no topo que abre uma janela com a explicação */
-function evBan(){return '<div class="evs">'+(bugOn()?'<button class="evb" data-a="evento" title="'+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Caçadores de Erros","Bug Hunters")+"</span></button>":"")+(yuleOn()?'<button class="evb evy" data-a="evnatal" title="'+L("Evento de Natal","Christmas event")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Natal","Christmas")+"</span></button>":"")+"</div>";}
+function evBan(){return '<div class="evs">'+(bugOn()?'<button class="evb" data-a="evento" title="'+L("Evento: Caçadores de Erros","Event: Bug Hunters")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Caçadores de Erros","Bug Hunters")+"</span></button>":"")+(titaDk(now())?'<button class="evb evt2" data-a="evtita" title="'+L("Bergrisi, o Titã da Montanha","Bergrisi, the Mountain Titan")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Titã","Titan")+"</span></button>":"")+(yuleOn()?'<button class="evb evy" data-a="evnatal" title="'+L("Evento de Natal","Christmas event")+'"><span class="evt">'+L("Evento","Event")+'</span><span class="evn">'+L("Natal","Christmas")+"</span></button>":"")+"</div>";}
 /* 04-12-2026: evento de Natal — botão ao lado do evento dos erros; explica a Masmorra de Yule e o bónus de prata */
 function openNatal(){modal('<button class="evx" data-a="close" title="'+L("Fechar","Close")+'">✕</button><h2 style="padding-right:36px">🎄 '+L("Evento de Natal","Christmas event")+'</h2>'
  +'<img src="img/bg/yule.webp" alt="" style="width:100%;border-radius:8px;border:1px solid var(--bronze2);margin-bottom:8px">'
@@ -2538,7 +2599,7 @@ function vRank(){/* o ranking volta a ser lido de 2 em 2 minutos, para se verem 
   rkSub='<div class="regs rksub">'+Object.keys(lab).map(function(k){return '<button data-a="rk" data-k="'+k+'" class="'+(RKMODE===k?"on":"")+'">'+lab[k]+"</button>";}).join("")+"</div>";
  if(RKMODE==="clas"){/* 07-12-2026: ranking dos clãs: deuses vencidos, depois o poder de todos os membros */
   var cl=(CLAN.list||[]).slice().sort(function(a,b){return b.won-a.won||b.pw-a.pw||b.n-a.n;}),hc='<div class="card"><h2>'+t("ranking")+"</h2>"+npcBox("jarl")+rkTop+'<table class="rk"><thead><tr><th>#</th><th>'+L("Clã","Clan")+"</th><th>"+L("Membros","Members")+"</th><th>"+L("Deuses","Gods")+"</th><th>"+L("Poder","Power")+"</th></tr></thead><tbody>";
-  cl.slice(0,100).forEach(function(r,i){hc+='<tr class="'+(r.id===G.cla?"me":"")+'"><td>'+(i+1)+"</td><td>"+(r.tag?"<b>"+esc(r.tag)+"</b> ":"")+esc(r.nm)+"</td><td>"+r.n+"</td><td>"+r.won+" / "+CLGOD.length+"</td><td>"+F(r.pw)+"</td></tr>";});
+  cl.slice(0,100).forEach(function(r,i){hc+='<tr class="'+(r.id===G.cla?"me":"")+'"><td>'+(i+1)+"</td><td>"+(r.tag?"<b>"+esc(r.tag)+"</b> ":"")+esc(r.nm)+(TT.clan&&r.tag&&TT.clan.t===r.tag?' <span title="'+L("Mais dano no último Titã","Most damage on the last Titan")+'">⛰</span>':"")+"</td><td>"+r.n+"</td><td>"+r.won+" / "+CLGOD.length+"</td><td>"+F(r.pw)+"</td></tr>";});
   if(!cl.length)hc+='<tr><td colspan="5" class="muted">'+(CLAN.list?L("Ainda não há clãs.","There are no clans yet."):L("A carregar…","Loading…"))+"</td></tr>";
   return hc+'</tbody></table><p class="small muted">'+L("Os clãs ficam ordenados pelos deuses que já venceram e, depois, pelo poder de todos os membros juntos.","Clans are ranked by the gods they have defeated and then by the combined power of all members.")+"</p></div>";}
  rows.sort(function(a,b){return (b[RKMODE]||0)-(a[RKMODE]||0)||b.lvl-a.lvl||(b.xp||0)-(a.xp||0);}); /* 16-12-2026: no mesmo nível fica à frente quem tem mais XP */
@@ -2571,7 +2632,7 @@ var KEEP_IN=["alpin","clmur","clwel","cltag2","clmin2","cldp","cldm","cldr","cln
 function render(){var kv={},fo=document.activeElement&&document.activeElement.id;KEEP_IN.forEach(function(k){var e=$(k);if(e&&e.value!==e.defaultValue)kv[k]=e.value;});renderIn();Object.keys(kv).forEach(function(k){var e=$(k);if(e)e.value=kv[k];});if(fo&&KEEP_IN.indexOf(fo)>=0&&$(fo))$(fo).focus();} /* o que o jogador está a escrever na página do clã não se perde quando a página se redesenha */
 function renderIn(){if(TAB!=="forja"&&(ANVIL!=null||TABLE||FRES||RRES)){ANVIL=null;TABLE=null;FRES=null;RRES=null;} /* ao sair da forja ou do eremita, nada fica pousado na bigorna nem na mesa */betaSync();var app=$("app");document.body.dataset.bg=G?(TAB==="tumulos"?"dg"+dgCur():(BGS[TAB]||"porto")):"porto";document.body.style.setProperty("--porto","url("+portoImg()+")");
  if(!G){app.innerHTML="<main>"+vCreate()+"</main>";var rf=$("crref");if(rf)rf.oninput=function(e){CR.ref=e.target.value;};var n=$("crn");if(n)n.oninput=function(e){CR.nome=e.target.value;document.querySelectorAll(".kcard .kh span:first-child").forEach(function(x){x.textContent=CR.nome||"Kriger";});};return;}
- tick();var lk_=lockedTab(TAB);var v=lk_?function(){return vLocked(lk_);}:{saque:vSaque,porto:vPorto,aldeia:vAldeia,kriger:vKriger,saques:vSaques,tumulos:vTumulos,holmgang:vHolm,mensagens:vMsgs,forja:vForja,mercador:vMerc,negro:vNegro,sagas:vSagas,ranking:vRank,cla:vCla}[TAB]||vAldeia;
+ tick();var lk_=lockedTab(TAB);var v=lk_?function(){return vLocked(lk_);}:{saque:vSaque,porto:vPorto,aldeia:vAldeia,kriger:vKriger,saques:vSaques,tumulos:vTumulos,holmgang:vHolm,mensagens:vMsgs,forja:vForja,mercador:vMerc,negro:vNegro,sagas:vSagas,ranking:vRank,cla:vCla,tita:vTita}[TAB]||vAldeia;
  var sy=window.scrollY;app.innerHTML=topbar()+'<main class="pc-'+TAB+'">'+v()+(lk_?"":guideBtn())+"</main>";fitH();if(TAB==="kriger")app.querySelectorAll("main img").forEach(function(im){if(!im.complete)im.addEventListener("load",function(){clearTimeout(FITT);FITT=setTimeout(fitH,30);},{once:true});});window.scrollTo(0,sy);navPin();
  timers();chkB();}
 /* no PC, Aldeia, Kriger, Taberna e Forja cabem num só ecrã: --avh é a altura que sobra por baixo do cabeçalho */
@@ -2653,7 +2714,9 @@ case "holm":doHolm(+d.i);break;
  case "selsell":sellSel();break;
  case "sellall":askSell(+d.id,true);break;
  case "skol":skol();break;case "supsend":supSend();break;
- case "evnatal":openNatal();break;
+ case "evtita":TAB="tita";TT.at=0;titaLoad(true);render();window.scrollTo(0,0);break;
+case "tatk":titaAtk();break;
+case "evnatal":openNatal();break;
  case "evyule":closeModal();TAB="tumulos";YV=true;render();window.scrollTo(0,0);break;
  case "notesok":G.notesV=NOTES_V;save();closeModal();render();break;
  case "avisox":if(AVISO.d){G.avisoX=AVISO.d.id;save();render();}break;
