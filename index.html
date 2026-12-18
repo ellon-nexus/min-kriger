@@ -2109,7 +2109,7 @@ function msgTabs(nr){return '<div class="regs clsub">'+[["msg",t("mensagens")],[
 function msgRow(m,act){return '<div class="msg '+(m.read?"":"unread")+'" data-a="'+act+'" data-id="'+m.id+'"><span class="ico">'+m.ic+'</span><span class="mt" style="color:'+(m.win?"":"var(--blood2)")+'">'+esc(m.ti)+'</span><span class="d">'+new Date(m.t).toLocaleString(EN?"en-GB":"pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</span>'+(act==="msg"?'<button class="del" data-a="delmsg" data-id="'+m.id+'" title="'+L("Apagar","Delete")+'">✕</button>':"")+"</div>";}
 function vMsgs(){var ms=G.msgs.filter(function(m){return !REPK[m.k];}),rs=G.msgs.filter(function(m){return REPK[m.k];}).map(function(m){return {m:m,a:"msg"};}).concat((G.bats||[]).map(function(m){return {m:m,a:"rep"};})).sort(function(x,y){return y.m.t-x.m.t;}),nr=rs.filter(function(x){return !x.m.read;}).length;
  var h='<div class="card"><h2>'+t("mensagens")+"</h2>"+msgTabs(nr);
- if(MSUB==="rep"){if(!rs.length)return h+'<p class="muted" style="text-align:center">'+L("Ainda não há relatórios. As tuas lutas, saques e treinos ficam aqui.","No reports yet. Your fights, raids and training show up here.")+"</p></div>";
+ if(MSUB==="rep"){if(!rs.length)return h+'<p class="muted" style="text-align:center">'+L("Ainda não há relatórios. As tuas lutas e saques ficam aqui.","No reports yet. Your fights and raids show up here.")+"</p></div>";
   return h+'<p class="small muted" style="text-align:center;margin-top:0">'+L("As últimas lutas e viagens do teu kriger. Toca numa para ver o que aconteceu.","Your kriger's latest fights and voyages. Tap one to see what happened.")+"</p>"+rs.map(function(x){return msgRow(x.m,x.a);}).join("")+'<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" data-a="delreps">'+L("Apagar os relatórios","Delete reports")+"</button></div></div>";}
  if(!ms.length)return h+'<p class="muted" style="text-align:center">'+L("Ainda não há mensagens.","No messages yet.")+"</p></div>";
  h+=ms.map(function(m){return msgRow(m,"msg");}).join("");
@@ -2693,7 +2693,7 @@ case "holm":doHolm(+d.i);break;
  case "msg":openMsg(+d.id);break;
  case "msub":MSUB=d.k;render();break;
  case "rep":showBattle(+d.id);break;
- case "delreps":ask(L("Apagar os relatórios?","Delete the reports?"),L("Apaga o histórico de lutas, saques e treinos. As mensagens ficam.","Deletes the history of fights, raids and training. Messages stay."),L("Apagar","Delete"),function(){G.bats=[];G.msgs=G.msgs.filter(function(m){return !REPK[m.k];});save();render();});break;
+ case "delreps":ask(L("Apagar os relatórios?","Delete the reports?"),L("Apaga o histórico de lutas e saques. As mensagens ficam.","Deletes the history of fights and raids. Messages stay."),L("Apagar","Delete"),function(){G.bats=[];G.msgs=G.msgs.filter(function(m){return !REPK[m.k];});save();render();});break;
  case "delmsg":G.msgs=G.msgs.filter(function(m){return m.id!==+d.id;});save();closeModal();render();break;
  case "delread":G.msgs=G.msgs.filter(function(m){return !m.read||REPK[m.k];});save();render();break;
  case "delall":modal("<h2>"+L("Apagar todas as mensagens?","Delete all messages?")+"</h2><p>"+L("Também apaga as que ainda não leste. Não dá para desfazer.","This also deletes the ones you haven't read. It can't be undone.")+'</p><div class="row"><button class="btn red" data-a="delall2">'+L("Apagar todas","Delete all")+'</button><button class="btn ghost" data-a="close">'+L("Cancelar","Cancel")+"</button></div>");break;
