@@ -1,7 +1,7 @@
 -- 18-12-2026: Bergrisi, o Titã da Montanha. Boss do mundo às quartas e sábados (dia de Lisboa).
 -- docs 'tita/<AAAA-MM-DD>' = {dk,max,hp,t0,dmg:{<uid>:{nm,d,n,t}},cl:{<tag>:dano},morto,killer}
 -- Só se escreve por public.tita_atacar (security definer). Todos leem (política tita_ler).
--- Vida máxima ao primeiro ataque do dia: jogadores ativos nos últimos 7 dias × 22 000 (mínimo 120 000).
+-- Vida máxima ao primeiro ataque do dia: jogadores ativos nos últimos 7 dias × 60 000 (mínimo 300 000).
 create or replace function public.tita_atacar(p_dk text, p_dano bigint, p_nm text, p_tag text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare uid text := auth.uid()::text; hoje date := (now() at time zone 'Europe/Lisbon')::date;
@@ -14,7 +14,7 @@ begin
   select data into d from docs where path = pth for update;
   if d is null then
     select count(*) into ativos from docs where col='ranking' and updated_at > now() - interval '7 days';
-    mx := greatest(120000, ativos * 22000);
+    mx := greatest(300000, ativos * 60000);
     d := jsonb_build_object('dk',p_dk,'max',mx,'hp',mx,'t0',(extract(epoch from now())*1000)::bigint,'dmg','{}'::jsonb,'cl','{}'::jsonb);
     insert into docs(path,col,owner,data) values (pth,'tita',null,d) on conflict (path) do nothing;
     select data into d from docs where path = pth for update;

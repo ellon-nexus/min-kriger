@@ -1036,14 +1036,15 @@ function vTita(){var dk=titaDk(now()),doc=TT.dk===dk?TT.doc:null;titaLoad();var 
  h+='<p class="small muted" style="text-align:center">'+L("Quem mais o ferir torna-se «Caçador de Bergrisi». O clã mais feroz leva o ⛰.","Whoever wounds him most becomes «Bergrisi Hunter». The fiercest clan takes the ⛰.")+"</p>";
  return h+"</div>";}
 /* arca e título: vê os dias do Titã dos últimos 8 dias */
-function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}
- days.forEach(function(dk){if(TT.chk[dk]&&now()-TT.chk[dk]<1800000)return;var past=dk<today,cl=G.titaC[dk]||{};if(cl.a&&(cl.t||!past))return;TT.chk[dk]=now();
+var TITA_ARQ=["2026-12-19a"]; /* 19-12-2026: o 1.º Titã caiu às 9h10 e foi guardado aqui; o de hoje recomeçou mais forte. Só dá a arca (o título conta no Titã do dia) */
+function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.titaMig){G.titaMig=1;if(G.titaC["2026-12-19"]&&G.created<1797672708318){G.titaC["2026-12-19a"]=G.titaC["2026-12-19"];delete G.titaC["2026-12-19"];}} /* a arca já recebida do 1.º Titã de 19-12 passa para o arquivo */var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}TITA_ARQ.forEach(function(a){if(a.slice(0,10)>=lisDate(now()-8*864e5)&&days.indexOf(a)<0)days.push(a);});
+ days.forEach(function(dk){if(TT.chk[dk]&&now()-TT.chk[dk]<1800000)return;var arq=dk.length>10,past=arq||dk<today,cl=G.titaC[dk]||{};if(cl.a&&(cl.t||!past))return;TT.chk[dk]=now();
   RANK.db.doc("tita/"+dk).get().then(function(d){if(!d.exists)return;var x=d.data()||{},mine=x.dmg&&x.dmg[RANK.uid];
-   if(past){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
+   if(past&&!arq){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
    if(!mine)return;var c=G.titaC[dk]=G.titaC[dk]||{};var ch=false;
    if(x.morto&&!c.a){c.a=1;ch=true;var rw=[giveSol(3)];if(addStack("seal","s",1))rw.push('<span class="q3">+1 '+N(SEAL)+"</span>");var it=lootItem(G.lvl,[0,25,40,28,7,0]),gm=giveItem(it);rw.push(qspan(it)+(gm?" ("+gm+")":""));
     msg({k:"gift",ic:"⛰",ti:L("A arca do Titã","The Titan's chest"),win:true,log:[],rw:[L("Bergrisi caiu, e tu lutaste. A tua parte do espólio:","Bergrisi fell, and you fought. Your share of the spoils:")].concat(rw)});}
-   if(past&&!c.t){c.t=1;ch=true;var top=titaTop(x,1)[0];if(top&&top.u===RANK.uid){var tt=L("Caçador de Bergrisi","Bergrisi Hunter")+" ("+dk.slice(8,10)+"/"+dk.slice(5,7)+")";G.titles=(G.titles||[]).concat([tt]);
+   if(past&&!c.t){c.t=1;ch=true;var top=arq?null:titaTop(x,1)[0];if(top&&top.u===RANK.uid){var tt=L("Caçador de Bergrisi","Bergrisi Hunter")+" ("+dk.slice(8,10)+"/"+dk.slice(5,7)+")";G.titles=(G.titles||[]).concat([tt]);
      msg({k:"gift",ic:"👑",ti:tt,win:true,log:[],rw:[L("Fizeste mais dano do que todos ao Titã. O título fica no teu perfil.","You dealt the most damage to the Titan. The title stays on your profile.")]});rankPush();}}
    if(ch){save();if(TAB==="mensagens")softRender();}}).catch(function(){});});}
 
