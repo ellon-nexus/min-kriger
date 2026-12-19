@@ -279,3 +279,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## SS perdida sem relatório (19-12-2026, publicado sem aviso)
 - Desde 18-12 às 20h45 faltava `SS_CONS` (definido agora junto de `SS_PTS`): perder a SS rebentava `finishAct`, a missão desaparecia e não ficava relatório. Reportado pelo RDSA (Rui Antunes); recebeu bênção dos erros (`erros15`) e o prémio de consolação de uma SS (`ssc1`).
 - Teste: carregar as gravações reais (`docs` `data/users/%`) no jogo e correr `finishAct` com uma SS (`mkMission(5)`).
+
+## Arca do Titã logo a seguir à queda (19-12-2026, publicado sem aviso)
+- `titaTick` só via o Titã de 30 em 30 min (`TT.chk`); quem atacou o Titã do dia e ainda não tem a arca (`G.tita.n>0` e sem `G.titaC[dk].a`) passa a ver de minuto a minuto.
+- O título «Caçador de Bergrisi» para quem faz mais dano no Titã fica (decisão do Mestre, 19-12-2026), ao contrário do herói da guerra do clã.
