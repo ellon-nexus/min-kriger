@@ -274,3 +274,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Pode-se comprar/guardar uma peça acima do nível (ex.: nível 36 com o kriger no 35), mas o jogo tem de mostrar que não se pode usar. Há dois bloqueios: nível da peça (`lvlOk`) e nível da raridade (`tierOk`, `QLV`).
 - REGRA ÚNICA (não criar outras verificações): `lockMsgs(it)` dá as razões (nível da peça e/ou da raridade, texto da raridade em `QNP`, no feminino); `canUse(it)` e `lockWarn(it)` vêm dela. Usam-na: o cadeado do armazém (`.lkb` em `tokHtml`), a janela da peça (`openItem`: aviso e botão «🔒 Equipar» desativado), o mercado antes de comprar e o `equip`. O antigo `mkWarn` saiu (era uma cópia). `lvTag` só mostra o nível a vermelho.
 - Bênção dos erros ao RDSA (`erros14`), a pedido do Mestre.
+
+## SS perdida sem relatório (19-12-2026, publicado sem aviso)
+- Desde 18-12 às 20h45 faltava `SS_CONS` (definido agora junto de `SS_PTS`): perder a SS rebentava `finishAct`, a missão desaparecia e não ficava relatório. Reportado pelo RDSA (Rui Antunes); recebeu bênção dos erros (`erros15`) e o prémio de consolação de uma SS (`ssc1`).
+- Teste: carregar as gravações reais (`docs` `data/users/%`) no jogo e correr `finishAct` com uma SS (`mkMission(5)`).
