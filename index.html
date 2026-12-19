@@ -1039,7 +1039,7 @@ function vTita(){var dk=titaDk(now()),doc=TT.dk===dk?TT.doc:null;titaLoad();var 
 /* arca e título: vê os dias do Titã dos últimos 8 dias */
 var TITA_ARQ=["2026-12-19a"]; /* 19-12-2026: o 1.º Titã caiu às 9h10 e foi guardado aqui; o de hoje recomeçou mais forte. Só dá a arca (o título conta no Titã do dia) */
 function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.titaMig){G.titaMig=1;if(G.titaC["2026-12-19"]&&G.created<1797672708318){G.titaC["2026-12-19a"]=G.titaC["2026-12-19"];delete G.titaC["2026-12-19"];}} /* a arca já recebida do 1.º Titã de 19-12 passa para o arquivo */var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}TITA_ARQ.forEach(function(a){if(a.slice(0,10)>=lisDate(now()-8*864e5)&&days.indexOf(a)<0)days.push(a);});
- days.forEach(function(dk){if(TT.chk[dk]&&now()-TT.chk[dk]<1800000)return;var arq=dk.length>10,past=arq||dk<today,tk=arq?"ta":"t",cl=G.titaC[dk]||{};if(cl.a&&(cl[tk]||!past))return;TT.chk[dk]=now();
+ days.forEach(function(dk){var me_=G.tita&&G.tita.dk===dk&&G.tita.n>0&&!((G.titaC[dk]||{}).a);if(TT.chk[dk]&&now()-TT.chk[dk]<(me_?60000:1800000))return; /* 19-12-2026: quem atacou o Titã de hoje e ainda não tem a arca procura-a de minuto a minuto, para a receber logo que ele cai */var arq=dk.length>10,past=arq||dk<today,tk=arq?"ta":"t",cl=G.titaC[dk]||{};if(cl.a&&(cl[tk]||!past))return;TT.chk[dk]=now();
   RANK.db.doc("tita/"+dk).get().then(function(d){if(!d.exists)return;var x=d.data()||{},mine=x.dmg&&x.dmg[RANK.uid];
    if(past&&!arq){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
    if(!mine)return;var c=G.titaC[dk]=G.titaC[dk]||{};var ch=false;
