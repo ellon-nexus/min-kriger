@@ -1004,7 +1004,7 @@ function titaDk(t){var d=lisDate(t),w=new Date(d+"T12:00:00Z").getUTCDay();retur
 function titaEnd(t){var d=lisDate(t),x=t;for(var k=0;k<200&&lisDate(x)===d;k++)x+=15*60000;var lo=x-15*60000;while(x-lo>1000){var m=Math.floor((lo+x)/2);if(lisDate(m)===d)lo=m;else x=m;}return x;}
 function titaMe(){var dk=titaDk(now());if(!G.tita||G.tita.dk!==dk)G.tita={dk:dk,n:0,cd:0};return G.tita;}
 function titaLoad(force){var dk=titaDk(now());if(!dk||!RANK.db)return;if(!force&&now()-TT.at<(TAB==="tita"?20000:300000))return;TT.at=now();
- RANK.db.doc("tita/"+dk).get().then(function(d){TT.dk=dk;TT.doc=d.exists?(d.data()||null):null;if(TAB==="tita")softRender();}).catch(function(){});}
+ RANK.db.doc("tita/"+dk).get().then(function(d){TT.dk=dk;TT.doc=d.exists?(d.data()||null):null;if(TT.doc&&TT.doc.morto&&RANK.uid&&TT.doc.dmg&&TT.doc.dmg[RANK.uid]&&!((G.titaC||{})[dk]||{}).a){delete TT.chk[dk];titaTick();}if(TAB==="tita")softRender();}).catch(function(){});} /* 19-12-2026: a arca chega logo que se vê o Titã caído (antes podia esperar até 30 min) */
 function titaReward(){return {o:goldFor(G.lvl,GRATE[3]*10),x:xpFor(G.lvl,GRATE[3]*10)};}
 function titaFoe(hpNow){var H=heroStats(),R=enemy("Bergrisi",G.lvl,1,null,true);return {nm:L("Bergrisi","Bergrisi"),lvl:G.lvl,hp:Math.max(1,hpNow),d:[Math.max(1,Math.round(H.hp*.08)),Math.max(2,Math.round(H.hp*.12))],arm:R.arm,des:H.des,sab:R.sab||0,crit:.05,dodge:.03,pen:0};}
 function titaAtk(){var dk=titaDk(now());if(!dk){toast(L("O Titã já se foi embora.","The Titan is gone."));return;}if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}
@@ -1016,7 +1016,7 @@ function titaAtk(){var dk=titaDk(now());if(!dk){toast(L("O Titã já se foi embo
  MKSB.mk.rpc("tita_atacar",{p_dk:dk,p_dano:dano,p_nm:String(G.nome).slice(0,20),p_tag:(G.cla&&G.claTag)||""}).then(function(r){TT.busy=false;r=r||{};
   if(paid)G.sol-=1;me.n++;me.cd=now()+TITA_CD;var rw_=titaReward(),rw=[];G.ouro+=rw_.o;var xm=gainXP(rw_.x);rw.push(L("Dano no Titã: ","Damage to the Titan: ")+F(+r.dealt||dano),"+"+F(rw_.o)+" "+t("ouro"),"+"+xm.x+" XP");
   if(r.morto)rw.push("⛰ "+L("Bergrisi caiu! A arca chega por mensagem.","Bergrisi has fallen! The chest arrives by message."));
-  TT.doc=Object.assign({},TT.doc||{},{hp:+r.hp,max:+r.max,morto:r.morto||null});TT.at=0;
+  TT.doc=Object.assign({},TT.doc||{},{hp:+r.hp,max:+r.max,morto:r.morto||null});TT.at=0;if(r.morto){delete TT.chk[dk];setTimeout(titaTick,1500);}
   var T2=titaFoe(hp0>0?hp0:+r.max||5e6);bat({k:"tita",ic:"⛰",ti:L("Ataque ao Titã","Attack on the Titan"),win:true,log:res.log,rw:rw,ups:xm.ups,vs:"Bergrisi",bt:btInfo(T2,"img/npc/tita_b.webp","m",H)});PENDB=G.bats[0].id;save();render();titaLoad(true);})
  .catch(function(e){TT.busy=false;toast(L("Não consegui chegar ao Titã. Tenta outra vez.","Could not reach the Titan. Try again."));try{console.error(e);}catch(x){}});}
 function titaTop(doc,n){var d=(doc&&doc.dmg)||{};return Object.keys(d).map(function(u){return {u:u,nm:d[u].nm,d:+d[u].d||0,n:+d[u].n||0};}).sort(function(a,b){return b.d-a.d;}).slice(0,n);}
