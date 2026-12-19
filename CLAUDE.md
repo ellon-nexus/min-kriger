@@ -28,6 +28,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Regras de trabalho
 - Atualizações em pacote: o que se faz num dia sai junto numa só publicação, quando o Mestre disser; não publicar cada ideia sozinha. Pacote de 8-12-2026 (Yule no retrato, lendários 10%/15%, 7 krigers novos, grelha de retratos) publicado às 13h30 com a ficha `NOTES_V="2026-12-08"`.
 - Fazer alterações pequenas e testadas; nunca reescrever o ficheiro inteiro de memória.
+- **Antes de cada publicação** (19-12-2026, pedido do Mestre depois do erro da SS): correr `cd simulador && NODE_PATH=$(npm root -g) node verificar.js gravacoes.json` com as gravações reais tiradas na hora (`select json_agg(data->>'g') from docs where col like 'data/users/%'`, guardar o array num ficheiro). Verifica constantes por definir, o fim de cada atividade (missões D–SS, masmorra, chefe, Árvore, Yule, saque, treino, gruta) a ganhar e a perder com relatório, e todas as páginas e separadores no PC e no telemóvel. Só se publica com «Tudo bem». Ao acrescentar uma atividade ou página nova, acrescentá-la ao `verificar.js`.
 - Testar no telemóvel (360–430 px) e no PC antes de publicar. No telemóvel o armazém mostra 2 páginas de 5 colunas.
 - Equilíbrio: usar o simulador em vez de palpites. Os deuses do clã estão afinados para ~10 krigers do nível do deus (Caranguejo nível 37 com lendário +5, até Odin nível 160 com mítico +10).
 - O jogo não tem nível máximo. Sem pagamentos com dinheiro real.

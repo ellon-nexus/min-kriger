@@ -1,0 +1,73 @@
+// Verificação antes de publicar (19-12-2026).
+// Uso: cd simulador && NODE_PATH=$(npm root -g) node verificar.js [gravacoes.json]
+// gravacoes.json = lista com o campo "g" das gravações reais (select json_agg(data->>'g') from docs where col like 'data/users/%').
+// Sem ficheiro, usa krigers novos nos níveis 5, 20, 40 e 60.
+// Verifica: 1) nomes em maiúsculas usados mas nunca definidos; 2) o fim de cada atividade (missões D..SS, masmorra,
+// Árvore, Yule, saque, treino, grutas) a ganhar e a perder; 3) todas as páginas e separadores, no PC e no telemóvel.
+const fs = require('fs'), path = require('path'), http = require('http');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..');
+let src = fs.readFileSync(process.env.HTML || path.join(ROOT, 'index.html'), 'utf8');
+let falhas = 0;
+function mal(t) { falhas++; console.log('✗ ' + t); }
+
+// 1) constantes por definir
+{
+  const js = src.slice(src.lastIndexOf('<script>')).replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\//g, m => m[0] === '/' ? '' : '""');
+  const ids = new Set(js.match(/\b[A-Z][A-Z0-9_]{2,}\b/g));
+  const ign = new Set(['JSON', 'MKSB', 'TODO', 'HEAD', 'JPEG']);
+  for (const k of ids) {
+    if (ign.has(k)) continue;
+    const def = new RegExp('(?:var|let|const|function)\\s[^;]*?\\b' + k + '\\s*[=(,;]|[,{]\\s*' + k + '\\s*=|\\b' + k + '\\s*=[^=]').test(js);
+    const usado = new RegExp('[^A-Za-z0-9_.]' + k + '[^A-Za-z0-9_:]').test(js);
+    if (!def && usado) mal('constante usada mas não definida: ' + k);
+  }
+}
+
+src = src.replace('/* ============ arranque ============ */', 'window.__E=function(e){return eval(e)};\n/* ============ arranque ============ */')
+  .replace('else gate(true)', 'else boot()')
+  .replace('else if(window.MKSB&&MKSB.on)MKSB.ready.then(function(s){if(s)boot();else gate();});', 'else if(0){}');
+const srv = http.createServer((q, r) => {
+  let f = decodeURIComponent(q.url.split('?')[0]); if (f === '/') f = '/index.html';
+  if (f === '/index.html') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end(src); }
+  fs.readFile(path.join(ROOT, f), (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200); r.end(d); } });
+}).listen(0);
+
+(async () => {
+  const port = srv.address().port, b = await chromium.launch();
+  const saves = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2])) : null;
+  for (const [w, h, mob] of [[1280, 900, 0], [390, 844, 1]]) {
+    const p = await b.newPage({ viewport: { width: w, height: h }, isMobile: !!mob, hasTouch: !!mob });
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto('http://localhost:' + port + '/'); await p.waitForTimeout(1200);
+    const lista = saves || [5, 20, 40, 60];
+    for (const s of lista) {
+      const r = await p.evaluate(([s, mob]) => __E(`(function(){var out=[],nm;
+        function load(){if(typeof S==="number"){newGame("Teste","m1");G.lvl=S;G=migrate(G);}else G=migrate(JSON.parse(S));nm=G.nome;}
+        var S=${JSON.stringify(s)};
+        var acts=[]; [0,1,2,3,4,5].forEach(function(g){acts.push(["missão "+g,function(){var m=mkMission(g);if(g===5)m.sh=1;return {k:"mis",m:m};}]);});
+        acts.push(["masmorra",function(){return {k:"dg",d:0,f:0,i:0};}],["masmorra chefe",function(){return {k:"dg",d:0,f:19,i:null};}],
+          ["Árvore",function(){G.ygg=G.ygg||{r:1};return {k:"ygg",n:G.ygg.r||1};}],["Yule",function(){return {k:"yule",i:0};}],
+          ["saque 8h",function(){return {k:"saq",h:8,v:0};}],["treino",function(){return {k:"train",attr:"for",n:1};}],
+          ["gruta",function(){return {k:"raid",r:0,i:0,l:G.lvl};}]);
+        var F0=fight;
+        acts.forEach(function(a){[1,0].forEach(function(ganha){try{load();var nb=JSON.stringify((G.bats||[])[0]||0).slice(0,200),nm_=JSON.stringify((G.msgs||[])[0]||0).slice(0,200);
+          fight=function(A,B,o){var r=F0(A,B,o);for(var i=0;i<60&&!!r.win!==!!ganha;i++)r=F0(A,B,o);return r;};
+          var x=a[1]();x.start=now()-1e7;x.end=now()-1;G.act=x;finishAct();
+          if(G.act)out.push(a[0]+(ganha?" ganha":" perde")+": a atividade não acabou");
+          else if(JSON.stringify((G.bats||[])[0]||0).slice(0,200)===nb&&JSON.stringify((G.msgs||[])[0]||0).slice(0,200)===nm_)out.push(a[0]+(ganha?" ganha":" perde")+": sem relatório nem mensagem");
+        }catch(e){out.push(a[0]+(ganha?" ganha":" perde")+": "+e.message);}});});
+        fight=F0;
+        load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
+        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita"].forEach(function(t){
+          var vs=subs[t]?subs[t][1]:[null];vs.forEach(function(v){try{TAB=t;if(v)eval(subs[t][0]+"=v");render();}catch(e){out.push("página "+t+(v?"/"+v:"")+": "+e.message);}});});
+        return {nm:nm,out:out};})()`), [s, mob]);
+      r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));
+    }
+    [...new Set(errs)].forEach(e => mal((mob ? '[telemóvel] ' : '[PC] ') + 'erro na página: ' + e));
+    await p.close();
+  }
+  await b.close(); srv.close();
+  console.log(falhas ? '\n' + falhas + ' problema(s). NÃO publicar.' : '\nTudo bem: pode publicar-se.');
+  process.exit(falhas ? 1 : 0);
+})();
