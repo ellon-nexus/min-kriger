@@ -296,3 +296,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `dropL(l)`: a peça cai entre 10 níveis abaixo (`DROP_DN`) e 5 acima (`DROP_UP`) do kriger, sem passar o nível do sítio (monstros/missões mais baixos dão peças do nível deles). Ex.: nível 47 → 37 a 52.
 - `tierCap` (único sítio desta regra): se a raridade não cabe no nível da peça, a peça sobe até ao kriger + `DROP_UP` e só depois baixa de raridade, o mínimo possível (pedido do Mestre). Ex.: mítico de um chefe a um nível 47 → lendário de nível 52; lendário a um nível 32 → lendário de nível 37; a um nível 28 → épico de nível 33. As peças que já existem não mudam. `TIER_NEXT` sem uso.
 - Bênção dos erros ×3 ao Ellonson (o Mestre), `erros16`: cabeçalho do iPad, arca do Titã atrasada, mítico de nível 71 (publicado a 20-12-2026).
+
+## Animações das lutas (20-12-2026, pedido do Mestre, por publicar)
+- `btAnim(att,e,b)` em `btStep`: a arma equipada (`bt.wi`, recortada em `img/fx/cut/`, `fxCut`) faz o arco e bate no adversário; corte (`.bslash`), clarão (`.bflash`); crítico com corte duplo dourado, faíscas (`btSpark`) e o ecrã a tremer; falha = o adversário desvia-se; bloqueio = escudo (`bt.si` ou `escudo1`) com faíscas; monstros = três garras vermelhas; Holmgang = espada genérica. Relatórios antigos sem `wi` usam a arma pelo som (`WS_IMG`). Respeita `prefers-reduced-motion`.
+- Recortes feitos com `/home/claude/mk/tools/cutout.py` (GrabCut; `FLOOD=1` para fundos escuros que ficam com restos). Ao criar armas ou escudos novos, recortá-los e acrescentar o nome a `FXCUT`.
