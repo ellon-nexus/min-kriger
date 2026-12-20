@@ -291,7 +291,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Cabeçalho em duas linhas entre 761 e 1365 px (iPad na vertical e na horizontal): kriger, prata/Pedras/energia e botões em cima; «Na aldeia» e o botão do evento em baixo.
 - Herói da guerra do clã sem prémio (ver Página do clã).
 
-## Nível das peças que caem (20-12-2026, pedido do Mestre, por publicar)
+## Nível das peças que caem (20-12-2026, pedido do Mestre, publicado sem aviso)
 - O Mestre (nível 47) recebeu um Mítico de nível 71: o `tierCap` dava 5% (`TIER_NEXT`) de a peça ficar uma raridade acima e subia o nível para `QLV`. Saiu.
 - `dropL(l)`: a peça cai entre 10 níveis abaixo (`DROP_DN`) e 5 acima (`DROP_UP`) do kriger, sem passar o nível do sítio (monstros/missões mais baixos dão peças do nível deles). Ex.: nível 47 → 37 a 52.
 - `tierCap` (único sítio desta regra): se a raridade não cabe no nível da peça, a peça sobe até ao kriger + `DROP_UP` e só depois baixa de raridade, o mínimo possível (pedido do Mestre). Ex.: mítico de um chefe a um nível 47 → lendário de nível 52; lendário a um nível 32 → lendário de nível 37; a um nível 28 → épico de nível 33. As peças que já existem não mudam. `TIER_NEXT` sem uso.
