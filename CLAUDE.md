@@ -290,3 +290,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Aviso «Armazém cheio: perdeste …» (`lostTxt`, classe `.lost`) quando um Selo, Pedra do Ferreiro, Cinzel, runa (`rune()`) ou parte dos recursos (`dropMats`) não cabe.
 - Cabeçalho em duas linhas entre 761 e 1365 px (iPad na vertical e na horizontal): kriger, prata/Pedras/energia e botões em cima; «Na aldeia» e o botão do evento em baixo.
 - Herói da guerra do clã sem prémio (ver Página do clã).
+
+## Nível das peças que caem (20-12-2026, pedido do Mestre, por publicar)
+- O Mestre (nível 47) recebeu um Mítico de nível 71: o `tierCap` dava 5% (`TIER_NEXT`) de a peça ficar uma raridade acima e subia o nível para `QLV`. Saiu.
+- `dropL(l)`: a peça cai entre 10 níveis abaixo (`DROP_DN`) e 5 acima (`DROP_UP`) do kriger, sem passar o nível do sítio (monstros/missões mais baixos dão peças do nível deles). Ex.: nível 47 → 37 a 52.
+- `tierCap`: a raridade fica limitada pelo nível da própria peça (`qMax(it.l)`), nunca sobe o nível. As peças que já existem não mudam. `TIER_NEXT` sem uso.
