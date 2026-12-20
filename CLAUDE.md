@@ -83,7 +83,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Membros do clã com a posição no ranking por nível (`rkPos`).
 - Mural (`x.mural`, `clMural`) no topo do clã e mensagem de boas-vindas (`x.wel`, `clWel`), mural até 500 letras e boas-vindas até 1500, com mudanças de linha (`CL_TXT`, `CL_WEL`, `clTxt`), ambos escritos pelo Jarl ou Hersir; quem é aceite recebe a mensagem de boas-vindas ao abrir o jogo.
 - Registo do clã (`x.log`, `clLog`, últimas 40): entradas, saídas, expulsões, Hersir, Jarl novo, guerras marcadas, resultados e doações ao drakkar.
-- Herói da guerra: `clFight` devolve `hero` (quem fez mais dano); fica em `x.last.hero`, ⭐ ao lado do nome e +3 Pedras do Sol (`CL_HERO_SOL`, `G.clhero`).
+- Herói da guerra: **retirado a 19-12-2026** (o dano é objetivo de todos): sem Pedras do Sol, sem ⭐, sem menção. `clFight` ainda devolve `hero` e fica `x.last.hero`, sem uso; `CL_HERO_SOL` sem uso.
 - «visto: hoje/ontem/há N dias» por membro (`clAgo(clSeen())`).
 - `render()` guarda o que está escrito nos campos do clã (`KEEP_IN`), e as atualizações automáticas (`clanLoad`, `clMut`, `rankLoad`, `clanList`) usam `softRender`, que espera o jogador acabar de escrever (`typing`, `RPEND`).
 - Ideia 5 (estandarte do clã) fica para quando o Mestre estiver no PC.
@@ -283,3 +283,10 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Arca do Titã logo a seguir à queda (19-12-2026, publicado sem aviso)
 - `titaTick` só via o Titã de 30 em 30 min (`TT.chk`); quem atacou o Titã do dia e ainda não tem a arca (`G.tita.n>0` e sem `G.titaC[dk].a`) passa a ver de minuto a minuto.
 - O título «Caçador de Bergrisi» para quem faz mais dano no Titã fica (decisão do Mestre, 19-12-2026), ao contrário do herói da guerra do clã.
+
+## Pacote de 20-12-2026 (publicado sem aviso)
+- Mercado negro: o +forja aparece separado do nome (`.mkfg`), sempre à vista; tocar no nome (`.mkn`) abre a peça como o ícone (`mkinfo`).
+- Vender no mercado negro a partir da janela da peça (`mkQuick` no fim de `openItem`, só peças do armazém com `mkOk`, `unl("negro")` e `mkOn()`): «⚖ Vender no mercado negro» abre (details) prata/Pedras do Sol/quantidade com ids `mkp_w`/`mks_w`/`mkn_w`; ação `mksellw` usa o mesmo `mkSell(sf)` (sufixo dos campos), com a mesma confirmação.
+- Aviso «Armazém cheio: perdeste …» (`lostTxt`, classe `.lost`) quando um Selo, Pedra do Ferreiro, Cinzel, runa (`rune()`) ou parte dos recursos (`dropMats`) não cabe.
+- Cabeçalho em duas linhas entre 761 e 1365 px (iPad na vertical e na horizontal): kriger, prata/Pedras/energia e botões em cima; «Na aldeia» e o botão do evento em baixo.
+- Herói da guerra do clã sem prémio (ver Página do clã).
