@@ -1082,8 +1082,8 @@ var SND=(function(){try{return localStorage.getItem("minkriger-v1-snd")!=="0";}c
 function audioUnlock(){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume();if(!audioUnlock.done){var b_=AC.createBuffer(1,1,22050),s_=AC.createBufferSource();s_.buffer=b_;s_.connect(AC.destination);s_.start(0);audioUnlock.done=1;}}catch(e){}}
 ["pointerdown","touchstart","keydown","click"].forEach(function(ev){document.addEventListener(ev,audioUnlock,{passive:true,capture:true});});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&AC&&AC.state!=="running"){try{AC.resume();}catch(e){}}});
-/* 20-12-2026: sons gravados (Pixabay, licença livre): «War Horn and Drums» de soundmarker33, cortado em vitoria.mp3 (0–5,9 s) e batalha.mp3 (5,95–10,5 s). Ficheiros em snd/, originais em mk/art/snd. */
-var SNDF={win:"vitoria",batalha:"batalha"},SNDB={};
+/* 20-12-2026: sons gravados (Pixabay, licença livre): «War Horn and Drums» de soundmarker33, cortado em vitoria.mp3 (0–5,9 s) e batalha.mp3 (5,95–10,5 s); «Low Horn» de Trading_Nation em partida.mp3 (partida do drakkar); «Men Shouting Hey» em critico.mp3 (golpe crítico do kriger). Ficheiros em snd/, originais em mk/art/snd. */
+var SNDF={win:"vitoria",batalha:"batalha",partida:"partida",critico:"critico"},SNDB={};
 function sndLoad(k){if(SNDB[k]||!AC||!SNDF[k])return;SNDB[k]="…";fetch("snd/"+SNDF[k]+".mp3").then(function(r){return r.arrayBuffer();}).then(function(a){return new Promise(function(ok,ko){AC.decodeAudioData(a,ok,ko);});}).then(function(b){SNDB[k]=b;if(SNDB[k+"_q"]){delete SNDB[k+"_q"];sndPlay(k);}}).catch(function(){delete SNDB[k];});}
 function sndPlay(k){var b=SNDB[k];if(!b||b==="…"){SNDB[k+"_q"]=1;sndLoad(k);return;}var s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.8;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start();}
 function sfx(k){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume();}catch(e){return;}
@@ -2136,7 +2136,7 @@ function btStep(){if(!BT||!$("battle"))return;var m=BT.m,b=m.bt,e=m.log[BT.i];if
    if(e.mi){btFx(def,L("Esquiva","Dodge"),"miss");sfx("miss");}
    else if(e.bk){btFx(def,L("Bloqueado","Blocked"),"blk");sfx("block");}
    else if(e.d!=null){btFx(def,"-"+F(e.d),e.cr?"crit":"dmg");var dc=document.querySelector("#b"+def+" .bc");if(dc){dc.classList.remove("shk");void dc.offsetWidth;dc.classList.add("shk");}
-    sfx(att==="A"?b.ws:(b.et==="h"?"w_sword":b.et==="m"?"w_heavy":"claw"));if(e.cr)setTimeout(function(){sfx("crit");},120);}}
+    sfx(att==="A"?b.ws:(b.et==="h"?"w_sword":b.et==="m"?"w_heavy":"claw"));if(e.cr)setTimeout(function(){sfx(att==="A"?"critico":"crit");},120);}}
   if(e.ha!=null){btSet("A",e.ha,BT.ma||b.ma);btSet("B",e.hb,b.mb);}}
  BT.t=setTimeout(btStep,e.s?800:e.sw?1100:450);}
 function btEnd(){if(!BT)return;var m=BT.m,b=m.bt,last=null,lsw=null;m.log.forEach(function(e){if(e.ha!=null&&e.s)last=e;if(e.sw)lsw=e.sw;});if(lsw&&BT.ma!==lsw.mx)btSw(lsw,b);if(last){btSet("A",last.ha,BT.ma||b.ma);btSet("B",last.hb,b.mb);}
@@ -2197,7 +2197,7 @@ function vSaque(){var b=busy(),a=G.act,h=portoBar()+'<div class="card pcard"><h2
  h+='<div class="saqs">'+SAQT.map(function(T,i){return '<button class="btn saqb" data-a="saq" data-i="'+i+'" '+(b?"disabled":"")+'><b>'+dur(T[0]*60000)+'</b></button>';}).join("")+"</div>";
  if(b&&a.k!=="saq")h+='<p class="small muted" style="text-align:center">'+L("O teu kriger está ocupado. Volta quando ele chegar.","Your kriger is busy. Come back when he returns.")+"</p>";
  return h+"</div>";}
-function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=SAQT[i];if(!T)return;G.act={k:"saq",h:T[1],v:ri(0,SAQV.length-1),start:now(),end:now()+T[0]*60000};sfx("horn");toast("⛵ "+L("O drakkar partiu. Volta em ","The drakkar set sail. Back in ")+dur(T[0]*60000)+".");save();render();}
+function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=SAQT[i];if(!T)return;G.act={k:"saq",h:T[1],v:ri(0,SAQV.length-1),start:now(),end:now()+T[0]*60000};sfx("partida");toast("⛵ "+L("O drakkar partiu. Volta em ","The drakkar set sail. Back in ")+dur(T[0]*60000)+".");save();render();}
 function finishSaq(a){G.act=null;var h=a.h||1,rw=[],go=saqGold(h),si=Math.max(0,SAQT.findIndex(function(T){return T[1]===h;})),l=SAQL[si]||SAQL[0],lv=Math.floor(G.lvl/10);
  G.ouro+=go;rw.push("+"+F(go)+" "+t("ouro"));var xs=gainXP(xpFor(G.lvl,h*1.2));rw.push("+"+xs.x+" XP");
  function g(k,a_,b_){var n=ri(a_,b_)*h+lv,got=addStack("mat",k,n);if(got)rw.push("+"+got+" "+N(MATS[k]));} /* recursos crescem com as horas */
