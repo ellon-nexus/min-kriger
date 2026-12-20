@@ -1973,7 +1973,7 @@ function dgXtra(d,f){return d===6&&f>=39?1+(f-38)*.04:1;}
 /* 11-12-2026: masmorras mais duras (pedido do Mestre: krigers de nível 30 venciam masmorras de nível 90). DGB[d]=[1.º piso, último piso antes do chefe, chefe]: reforço afinado no simulador para que um kriger típico com ~2/3 do nível dos monstros ganhe ~metade das vezes */
 var DGB=[[5,7.05,5],[8.48,6.05,4.49],[6.27,7.44,5.59],[8.14,6.19,4.59],[6.74,5.25,4.02],[5.97,8.73,6.92],[7.47,2.3,1.57]]; /* reafinado a 11-12-2026 com os atributos novos dos monstros */
 function dgBoost(d,f){var b=DGB[d]||[1,1,1],n=NF(d);if(f>=n-1)return b[2];return b[0]+(b[1]-b[0])*f/Math.max(1,n-2);}
-function dgFoe(d,f,i){var R_=REGIONS[d],l=dgLvl(d,f),bo=dgBoost(d,f);if(f===NF(d)-1)var EB=enemy(N(R_.boss.n),l,(d===6?10:1.3*DGHARD[d])*bo,R_.boss.m,1);if(hasShield(R_.boss.n)){EB.blk=.06;EB.hp=Math.round(EB.hp*(1-.06));}return {E:EB,boss:1,img:bossSrc(d),et:"h",i:null,l:l};
+function dgFoe(d,f,i){var R_=REGIONS[d],l=dgLvl(d,f),bo=dgBoost(d,f);if(f===NF(d)-1){var EB=enemy(N(R_.boss.n),l,(d===6?10:1.3*DGHARD[d])*bo,R_.boss.m,1);if(hasShield(R_.boss.n)){EB.blk=.06;EB.hp=Math.round(EB.hp*(1-.06));}return {E:EB,boss:1,img:bossSrc(d),et:"h",i:null,l:l};}
  var tg=R_.t[i],E=enemy(N(tg),l,(d===6&&HELOV[f]?HELOV[f]:(.8+f*.012)*DGHARD[d]*dgXtra(d,f))*bo,null,1);if(hasShield(tg))E.blk=.06;else if(tg[2]==="h")noShieldHp(E);return {E:E,boss:0,img:enSrc(d,i),et:tg[2],i:i,l:l};}
 /* o monstro de cada piso é fixo e igual para todos os jogadores; só a força acompanha o nível de cada kriger */
 /* Salão de Hel: 7 monstros nos pisos; o Garm (índice 1) só guarda o último piso antes da Hel */
