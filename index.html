@@ -1921,7 +1921,11 @@ function misName(m){if(m.sh)return N(MISS[m.nt%MISS.length]);if(m.boss)return N(
 function misImg(m){if(m.sh)return avSrc(G.av,gearOf());return m.boss?bossSrc(m.r):enSrc(m.r,m.i);}
 var MISK=1.35; /* 12-12-2026: as missões voltaram a esta força fixa (misK, mais dura, fazia os krigers fracos perder na Taberna; o Mestre não quer isso) */
 function misK(l){return 5.5*(1+Math.pow(Math.max(l,1)/45,2.15));} /* força extra dos inimigos das missões (vida e dano) */
-function misFoe(m){if(m.sh){var S=JSON.parse(JSON.stringify(heroStats()));S.nm=L("Sombra de ","Shadow of ")+G.nome;S.mech=null;return S;}var tg=misTg(m),E=enemy(N(tg),m.l,GMULT[m.g],null),mk=MISK;E.hp=Math.round(E.hp*mk);E.d=[Math.round(E.d[0]*mk),Math.round(E.d[1]*mk)];if(tg[2]==="h")E.blk=.06;return E;}
+/* 20-12-2026, pedido do Mestre: só bloqueia quem tem escudo na imagem (revistas todas as imagens dos inimigos humanos) */
+var SHN={"Pirata do Fiorde":1,"Guerreiro Jomsviking":1,"Cavaleiro Saxão":1,"Fantasma do Escudo":1,"Draugr Capitão":1,"Draugr":1,"Ulfrik Mão-Fria":1};
+function hasShield(n){n=n&&n[0]!=null&&typeof n!=="string"?n[0]:n;return !!SHN[String(n||"").replace(/^(Guardião|Guardian): /,"")];}
+function noShieldHp(E){E.hp=Math.round(E.hp/(1-.06));} /* quem perdeu o bloqueio de 6% fica com mais vida na mesma medida: a dificuldade não muda */
+function misFoe(m){if(m.sh){var S=JSON.parse(JSON.stringify(heroStats()));S.nm=L("Sombra de ","Shadow of ")+G.nome;S.mech=null;return S;}var tg=misTg(m),E=enemy(N(tg),m.l,GMULT[m.g],null),mk=MISK;E.hp=Math.round(E.hp*mk);E.d=[Math.round(E.d[0]*mk),Math.round(E.d[1]*mk)];if(hasShield(tg))E.blk=.06;else if(tg[2]==="h")noShieldHp(E);return E;}
 var EN_MAX=100,EN_REGEN=180000,MEAD_MAX=8;
 function energy(){if(G.en==null){G.en=EN_MAX;G.enT=now();}var dt=now()-G.enT,g=Math.floor(dt/EN_REGEN);if(g>0){G.en=Math.min(EN_MAX,G.en+g);G.enT+=g*EN_REGEN;}if(G.en>=EN_MAX)G.enT=now();return G.en;}
 function misCost(m){return misMins(m)*2;}
@@ -1969,8 +1973,8 @@ function dgXtra(d,f){return d===6&&f>=39?1+(f-38)*.04:1;}
 /* 11-12-2026: masmorras mais duras (pedido do Mestre: krigers de nível 30 venciam masmorras de nível 90). DGB[d]=[1.º piso, último piso antes do chefe, chefe]: reforço afinado no simulador para que um kriger típico com ~2/3 do nível dos monstros ganhe ~metade das vezes */
 var DGB=[[5,7.05,5],[8.48,6.05,4.49],[6.27,7.44,5.59],[8.14,6.19,4.59],[6.74,5.25,4.02],[5.97,8.73,6.92],[7.47,2.3,1.57]]; /* reafinado a 11-12-2026 com os atributos novos dos monstros */
 function dgBoost(d,f){var b=DGB[d]||[1,1,1],n=NF(d);if(f>=n-1)return b[2];return b[0]+(b[1]-b[0])*f/Math.max(1,n-2);}
-function dgFoe(d,f,i){var R_=REGIONS[d],l=dgLvl(d,f),bo=dgBoost(d,f);if(f===NF(d)-1)return {E:enemy(N(R_.boss.n),l,(d===6?10:1.3*DGHARD[d])*bo,R_.boss.m,1),boss:1,img:bossSrc(d),et:"h",i:null,l:l};
- var tg=R_.t[i],E=enemy(N(tg),l,(d===6&&HELOV[f]?HELOV[f]:(.8+f*.012)*DGHARD[d]*dgXtra(d,f))*bo,null,1);if(tg[2]==="h")E.blk=.06;return {E:E,boss:0,img:enSrc(d,i),et:tg[2],i:i,l:l};}
+function dgFoe(d,f,i){var R_=REGIONS[d],l=dgLvl(d,f),bo=dgBoost(d,f);if(f===NF(d)-1)var EB=enemy(N(R_.boss.n),l,(d===6?10:1.3*DGHARD[d])*bo,R_.boss.m,1);if(hasShield(R_.boss.n)){EB.blk=.06;EB.hp=Math.round(EB.hp*(1-.06));}return {E:EB,boss:1,img:bossSrc(d),et:"h",i:null,l:l};
+ var tg=R_.t[i],E=enemy(N(tg),l,(d===6&&HELOV[f]?HELOV[f]:(.8+f*.012)*DGHARD[d]*dgXtra(d,f))*bo,null,1);if(hasShield(tg))E.blk=.06;else if(tg[2]==="h")noShieldHp(E);return {E:E,boss:0,img:enSrc(d,i),et:tg[2],i:i,l:l};}
 /* o monstro de cada piso é fixo e igual para todos os jogadores; só a força acompanha o nível de cada kriger */
 /* Salão de Hel: 7 monstros nos pisos; o Garm (índice 1) só guarda o último piso antes da Hel */
 var DGMON=(function(){var out=[];for(var d=0;d<NDG;d++){var x=(d+1)*2654435761%4294967296,prev=-1,row=[],pool=d===6?[0,2,3,4,5,6,7]:[0,1,2,3],n=NF(d)-1;for(var f=0;f<n;f++){var m;if(d===6&&f===n-1)m=1;else do{x=(x*1664525+1013904223)%4294967296;m=pool[Math.floor(x/4294967296*pool.length)];}while(m===prev);row.push(m);prev=m;}out.push(row);}return out;})();
@@ -2025,7 +2029,7 @@ function ygLvl(n){return Math.round(12+n*YG_S);}
 var YGX=[0,1.2,1.5,1.8,2.2,2.6,3.0,3.4,4.2]; /* força a mais em cada mundo (pedido do Mestre, 11-12-2026): +0,3 por mundo até Vanaheim, +0,4 de Jötunheim a Helheim, +0,8 em Asgard */
 function ygMult(n){var w=ygWorld(n);return YG_K*(1+(w>0?YGX[w]:(n>=70?.9:n>=50?.7:n>=30?.5:0))/3.77);} /* em Midgard: +0,5 do combate 30 ao 49, +0,7 do 50 ao 69 e +0,9 do 70 ao Guardião */
 function ygMon(n){var d=YGD[n];if(d)return {nm:d,img:"img/ygg/m/"+n+".webp",et:d[2]};var w=ygWorld(n),i=(n-1)%3;if(w===8&&i===0)i=1+(n%2); /* o campeão de Asgard parecia o Odin do clã: não se usa */var m=YGM[w][i];return {nm:m,img:"img/ygg/w"+(w+1)+"_"+(i+1)+".webp",et:m[2]};}
-function ygFoe(n){var w=ygWorld(n),g=ygK(n)===YG_W,m=ygMon(n),E=enemy((g?L("Guardião: ","Guardian: "):"")+N(m.nm),ygLvl(n),ygMult(n)*(g?1.4:ygK(n)%10===0?1.15:1),null,1);if(m.et==="h")E.blk=.06;return {E:E,w:w,et:m.et,img:m.img,g:g,p:ygK(n)%10===0};}
+function ygFoe(n){var w=ygWorld(n),g=ygK(n)===YG_W,m=ygMon(n),E=enemy((g?L("Guardião: ","Guardian: "):"")+N(m.nm),ygLvl(n),ygMult(n)*(g?1.4:ygK(n)%10===0?1.15:1),null,1);if(hasShield(m.nm))E.blk=.06;else if(m.et==="h")noShieldHp(E);return {E:E,w:w,et:m.et,img:m.img,g:g,p:ygK(n)%10===0};}
 function ygPays(n){return ygLvl(n)>=G.lvl-10;}
 function ygPrize(n){var w=ygWorld(n),out=[],R=["aco","couro","teixo","marfim"],add=function(t_,k,q,l,nm,cl){var g=addStack(t_,k,q,l);if(g)out.push('<span class="'+(cl||"q2")+'">+'+g+" "+nm+"</span>");},k=ygK(n);
  if(k===YG_W){G.sol=(G.sol||0)+3;out.push('<span class="q4"><img src=img/it/sol.webp class=soli> +3 '+L("Pedras do Sol","Sun Stones")+"</span>");add("seal","s",1,null,N(SEAL),"q3");var r0=pick(R);add("mat",r0,2+w,null,N(MATS[r0]));add("chis","c",2,null,N(CHIS),"q3");}
