@@ -148,7 +148,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `hgList` escolhe 3 adversários ao acaso entre os de ±5 níveis (antes eram sempre os 3 mais próximos e repetiam); o último adversário (`G.hgLast`, gravado em `doHolm`) não volta logo se houver mais de 3. Pedido de suporte do «vou-te montar». Os 5 pedidos de suporte foram respondidos e marcados como resolvidos.
 - Guia revisto (10-12-2026): chefe das masmorras (lendário só a partir do 36), míticos (nível 71, sem percentagens), missões (rendem mais por minuto quanto mais difíceis), Holmgang (adversários ao acaso), Mercador (lendário na Banca do Sol a partir do 36, mítico do 71, peças protegidas valem mais), raridades (peças protegidas). A secção «Fase de testes» só aparece com `BETA=true`.
 
-## Recursos refinados (10-12-2026, revisto a 11-12 com o Mestre, por publicar, ficha `NOTES_V="2026-12-11"`)
+## Recursos refinados (10-12-2026, revisto a 11-12 com o Mestre, publicado a 11-12 com a ficha `NOTES_V="2026-12-11"`)
 - Problema: os krigers do nível 33–40 tinham 1800–2800 de ferro/peles; cada missão dava ~13 recursos, fosse uma D de 2 min ou uma S.
 - Refinar no Ferreiro (`refBox`, `refine`, ação `refine`, CSS `.refl/.refr`): 100 (`RMAT_N`) Ferro→Aço nórdico (`aco`), Peles→Couro curtido (`couro`), Madeira→Teixo seco (`teixo`), Dentes→Marfim polido (`marfim`), mais `refFee()` = 50 + 3×nível de prata por refinado. Estão em `MATS` (valor = 100× o recurso normal); `BMATS` é a lista dos recursos normais (usada nas bênçãos, em vez de `Object.keys(MATS)`).
 - Forja: `forgeCost` devolve `rk`/`rn` (`refNeed`): lendários 1 refinado do +1 ao +5, 2 do +6 ao +8, 3 no +9 e +10 (17 até +10); míticos o dobro. O refinado de cada peça está em `RSLOT`: elmo, arma e pulseira aço; armadura, luvas e botas couro; escudo teixo; colar e anel marfim (o âmbar não se refina).
@@ -159,18 +159,18 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Cinzéis da bênção dos erros (11-12-2026, publicado sem aviso)
 - `bugBless(n)` passou a dar também n Cinzéis do Eremita. Compensação (`chisComp`, presente `chis1` em `GIFTS`) de 1 cinzel por cada bênção dada antes: Fringer 1, Bejnardo 9, Ellonson 8, ODIN 4, RDSA 14.
 
-## Masmorras mais duras (11-12-2026, por publicar; o Mestre escolheu «Médio»)
+## Masmorras mais duras (11-12-2026, publicado; o Mestre escolheu «Médio»; depois substituído por «Jogo mais difícil»)
 - Problema: krigers de nível 23–36 venciam masmorras com monstros de nível 60–90 (simulação com os krigers reais ODIN, Calas, Zack, Ellonson; `/tmp/chk55.js`, dados em `/tmp/players.json`).
 - `DGB[d]=[1.º piso, último piso antes do chefe, chefe]` multiplica a força dos monstros em `dgFoe` (`dgBoost`, interpolado pelos pisos). Afinado (`/tmp/chk57.js`) para que um kriger típico (raridade máxima do nível, forja +3, 4 pontos/nível, treino 1,4×nível em cada atributo, Lágrima de Rán +8) com ~2/3 do nível dos monstros ganhe ~50%.
 - Nível para 50% no chefe: M1 10, M2 21, M3 28, M4 42, M5 50, M6 69, M7 (Hel) 85 (antes 1, 7, 12, 21, 31, 36, 74). M6 e M7 com +20% a pedido do Mestre (11-12-2026).
 - Masmorras já vencidas ficam vencidas; quem está a meio apanha os pisos novos (decisão do Mestre).
 
-## Poções retiradas (11-12-2026, por publicar, pedido do Mestre)
+## Poções retiradas (11-12-2026, publicado, pedido do Mestre)
 - Já não se vendem no Mercador, não caem nas missões/masmorras e o kriger novo não começa com 2. Saiu da Aldeia a frase «A vida volta sozinha… As poções aceleram» e o botão «Beber uma poção»; textos do Mercador e do Guia sem poções.
 - `potGone()` (corre em `giftTick` depois de `tierFix`, uma vez, `G.potV`): tira as poções do armazém e paga o preço do Mercador (pequena 30, grande 80) com mensagem. Havia 279 poções em 21 jogadores.
 - `POTS`, `drink`, `iname`/`icon` ficam no código para mensagens antigas e para as poções de X horas que o Mestre quer um dia.
 
-## Equipamento novo (11-12-2026, por publicar, aprovado pelo Mestre)
+## Equipamento novo (11-12-2026, publicado, aprovado pelo Mestre)
 - Ferro Negro (lendário): `UNIQ.ferro_armadura`, `ferro_elmo`, `ferro_escudo` (imagens `img/it/u_ferro_*`). Mítico: `UNIQ.fende` (Fende-Montanhas, machado duplo, `u_fende_t.webp`). Estilo realista pedido pelo Mestre (fugir do estilo fantasia das valquírias).
 - Desenhos novos de peças normais, cada um só numa raridade (`DSG`, campo `it.ds`, em `mkItem`/`itSrc`/`iname`): Espada Ulfberht (épica, `arma7_t`), Lança de Caça (rara, `arma8_t`), Botas de Guarda (épicas, `botas4`), Bracelete dos Lobos (rara, `pulseira4`).
 - Retrato: código `n` em `gcode` (`ferro_*`), camadas `img/av/{id}_An.webp` e `_Hn.webp` e `AVM[id].n` para os 15 krigers. Feitas no ChatGPT (2×2: armadura, elmo, os dois, base) com `mk/tools/buildn.py` / `buildn_bl.py` (o `_bl` usa o painel de baixo para o elmo; usado em f1, f4, f7). Originais em `mk/art/ferro/`.
@@ -256,7 +256,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Poções de efeito (12-12-2026, publicado às 14h15 com a ficha `NOTES_V="2026-12-12d"`, pedido do Mestre)
 - 3 poções em `POTS` (campo 4 = efeito, 5 = texto): Hidromel de Thor (`thor`, +10% dano, amarela), Elixir de Freyja (`freyja`, +10% vida, vermelha), Unguento de Tyr (`tyr`, +10% defesa, roxa); 12 horas (`BUF_MS`, o Mestre achou 2 h pouco), `BUF_X=.1`. Imagens `img/it/pot_{thor,freyja,tyr}.webp` = o frasco `pot_p2` com o líquido recolorido. O Mestre tirou a Poção de Odin e a Seiva.
-- Beber no armazém (`drink`): `G.buf[efeito]` = fim; outra igual soma tempo; as 3 juntam-se. Entram em `heroStats` (dano, vida, defesa). `NOBUF` desliga-as no Holmgang (`doHolm`) e na ficha do ranking (`rankPush`). Bolinhas ao lado do retrato (`bufChips` no `main`; no ramo `loja` o `bstChips` junta poções e boosts — ao juntar os ramos, ficar só com um).
+- Beber no armazém (`drink`): `G.buf[efeito]` = fim; outra igual soma tempo; as 3 juntam-se. Entram em `heroStats` (dano, vida, defesa). `NOBUF` desliga-as no Holmgang (`doHolm`) e na ficha do ranking (`rankPush`). Bolinhas ao lado do retrato (`bufChips` no `main`.
 - Não estão sempre à venda: em cada banca (`shop().pot` prata, preço `potPrice()` = 150 + 15×nível; `shop().spot` Banca do Sol, 3 Pedras, muda com «Outras peças») `potRoll()` dá 0, 1 ou 2 poções (50% de haver; 35% dessas têm uma segunda), iguais ou diferentes, cada uma no seu quadrado e vendida uma vez (o Mestre não quer «Restam 2»). As lojas antigas `{k,n}` passam a lista (`potList`). Ações `buypot`/`solpot`. Guia: pergunta «As poções?» depois de «O Mercador?».
 - `potGone` só tira poções a contas criadas antes de 11-12 às 23h (as novas podem ter poções de efeito).
 - As lojas do dia que já existiam sorteiam a poção ao abrir o Mercador (`shop().pot`/`spot` ficam `null` até lá), sem mudar as peças à venda.
@@ -312,7 +312,17 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Também: `snd/partida.mp3` («Low Horn», Trading_Nation, 0,5–4,9 s) na partida do drakkar; `snd/critico.mp3` («Men Shouting Hey») nos críticos do kriger (os do inimigo ficam com o som antigo); `snd/derrota.mp3` («Dramatic Death Collapse», Universfield, seguido 0,55 s depois de «Sword Clattering to the Ground», DRAGON-STUDIO) no fim de qualquer luta perdida. Escolhas do Mestre.
 - Sons sintetizados rejeitados (não voltar a propor): vitória com tambores/escudos/cornos feitos em WebAudio. «Fiasco» do Pixabay rejeitado para a derrota.
 
-## Ataques dos inimigos e sons dos golpes (20-12-2026, pedido do Mestre, por publicar)
+## Ataques dos inimigos e sons dos golpes (20-12-2026, pedido do Mestre, publicado sem aviso; os sons ficaram aprovados)
 - Cada inimigo ataca à sua maneira: `atkOf(nome,et)` com as regras `ATK` (palavras do nome; as regras com 3.º campo não se aplicam a animais). Estilos: `sw` espada, `ax` machado, `sp` lança (estocada), `cl` moca (trolls, gigantes, golems, Thor, Bergrisi), `ar` flecha, `bi` mordida (mandíbulas que fecham), `cw` garras, `mg` magia (bola verde), `ch` investida (o cartão carrega), `fi` punho. Sem regra: humanos espada, o resto garras. O kriger sem arma usa o punho.
 - Imagens novas em `img/fx/cut/`: `moca_t`, `flecha_t`, `mordida_c`/`mordida_b` (de cima/de baixo), `magia_t` (feitas no ChatGPT, originais `mk/art/fx2/raw.jpg`). `ATK_W` diz a imagem de cada estilo; `ATK_S` o som.
 - `btAnim` devolve quando o golpe acerta e `btStep` toca o som nessa hora. Sons gravados (Pixabay) em `snd/g_*.mp3`: espada, machado, lança, faca, moca, punho, mordida, garras, magia, investida, flecha, bloqueio, esquiva (`SNDF`; originais em `mk/art/snd/hits/`). Os sons da luta carregam ao abrir a luta.
+
+## Pendentes e notas (revisão da conversa de 19–20-12-2026)
+- Ramo `loja` (pagamentos Paddle): perdeu-se quando o contentor foi reiniciado (só existia cá). Refazer só se o Mestre pedir.
+- Play Store: falta o nome da atividade do Mestre (para `[NOME DO RESPONSÁVEL]` no `registo.html`) e a conta da Play Console.
+- Drakkar de 8 h do Ricardo sem relatório: falta o nome dele no jogo para investigar.
+- Ideias oferecidas e ainda não feitas: molduras de raridade no armazém, ecrã do fim da luta, barra do Titã, botões dos separadores.
+- Guerras do clã: todos os membros que aceitaram recebem o mesmo prémio, ataquem ou não (o combate é automático, do mais fraco para o mais forte); o primeiro triunfo contra um deus (`fw`) dá o dobro.
+- `simulador/verificar.js`: verifica constantes por definir; o fim de missões 0–5 (SS com `m.sh`), masmorra, chefe, Árvore, Yule, saque de 8 h, treino e gruta, a ganhar e a perder (tem de ficar relatório ou mensagem e nenhuma atividade presa); e todos os separadores no PC e no telemóvel. `HTML=` escolhe outro ficheiro.
+- Ferramentas que sobreviveram ao reinício: `mk/tools/cutout.py`, `cut9i.py`, `grab.py`. As outras referidas acima (`buildyule.py`, `buildnew.py`, `shipmask.py`, `cut9.py`, `buildn*.py`, `buildln*.py`) já não existem e têm de ser refeitas se forem precisas.
+- Som do Pixabay a partir do browser integrado: ler o HTML da página, apanhar o endereço `cdn.pixabay.com/download/audio/...mp3`, buscar os bytes, devolver em base64 (por blocos de ~250 mil letras, senão o resultado corta).
