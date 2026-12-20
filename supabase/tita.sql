@@ -1,11 +1,11 @@
 -- 18-12-2026: Bergrisi, o Titã da Montanha. Boss do mundo às quartas e sábados (dia de Lisboa).
 -- docs 'tita/<AAAA-MM-DD>' = {dk,max,hp,t0,dmg:{<uid>:{nm,d,n,t}},cl:{<tag>:dano},morto,killer}
 -- Só se escreve por public.tita_atacar (security definer). Todos leem (política tita_ler).
--- Vida máxima ao primeiro ataque do dia: jogadores ativos nos últimos 7 dias × 60 000 (mínimo 300 000).
+-- Vida máxima ao primeiro ataque do dia: força dos jogadores ativos nos últimos 7 dias × um fator ao acaso (ver abaixo; mínimo 300 000).
 create or replace function public.tita_atacar(p_dk text, p_dano bigint, p_nm text, p_tag text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare uid text := auth.uid()::text; hoje date := (now() at time zone 'Europe/Lisbon')::date;
-  pth text; d jsonb; mx bigint; hp bigint; n int; dn bigint; ef bigint; ativos int; tg text;
+  pth text; d jsonb; mx bigint; hp bigint; n int; dn bigint; ef bigint; ativos int; tg text; cap numeric;
 begin
   if uid is null then raise exception 'sem sessão'; end if;
   if p_dk <> hoje::text or extract(dow from hoje) not in (3,6) then raise exception 'o Titã não está cá hoje'; end if;
@@ -13,8 +13,10 @@ begin
   pth := 'tita/'||p_dk;
   select data into d from docs where path = pth for update;
   if d is null then
-    select count(*) into ativos from docs where col='ranking' and updated_at > now() - interval '7 days';
-    mx := greatest(300000, ativos * 60000);
+    -- 20-12-2026 (pedido do Mestre): vida tirada da força dos jogadores ativos, com sorte. cap = dano esperado se cada ativo atacar uma vez
+    -- (0,64 × nível^2,9, ajustado ao dano real do Titã de 19-12); a vida é cap × 2,8 × um fator ao acaso entre 0,7 e 1,3, por isso nunca se sabe se cai.
+    select count(*), coalesce(sum(0.64*power(greatest(1,(data->>'lvl')::numeric),2.9)),0) into ativos, cap from docs where col='ranking' and updated_at > now() - interval '7 days';
+    mx := greatest(300000, round(cap * 2.8 * (0.7 + random()*0.6)))::bigint;
     d := jsonb_build_object('dk',p_dk,'max',mx,'hp',mx,'t0',(extract(epoch from now())*1000)::bigint,'dmg','{}'::jsonb,'cl','{}'::jsonb);
     insert into docs(path,col,owner,data) values (pth,'tita',null,d) on conflict (path) do nothing;
     select data into d from docs where path = pth for update;
