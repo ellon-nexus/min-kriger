@@ -295,3 +295,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - O Mestre (nível 47) recebeu um Mítico de nível 71: o `tierCap` dava 5% (`TIER_NEXT`) de a peça ficar uma raridade acima e subia o nível para `QLV`. Saiu.
 - `dropL(l)`: a peça cai entre 10 níveis abaixo (`DROP_DN`) e 5 acima (`DROP_UP`) do kriger, sem passar o nível do sítio (monstros/missões mais baixos dão peças do nível deles). Ex.: nível 47 → 37 a 52.
 - `tierCap` (único sítio desta regra): se a raridade não cabe no nível da peça, a peça sobe até ao kriger + `DROP_UP` e só depois baixa de raridade, o mínimo possível (pedido do Mestre). Ex.: mítico de um chefe a um nível 47 → lendário de nível 52; lendário a um nível 32 → lendário de nível 37; a um nível 28 → épico de nível 33. As peças que já existem não mudam. `TIER_NEXT` sem uso.
+- Bênção dos erros ×3 ao Ellonson (o Mestre), `erros16`: cabeçalho do iPad, arca do Titã atrasada, mítico de nível 71 (publicado a 20-12-2026).
