@@ -966,7 +966,7 @@ var EA=window.__EA||{d0:6,d:7,s0:4,s:7,c:.04,p:.25};
 function enC(l,m){if(window.__ENC)return window.__ENC(l,m);return clamp(1.17-.146*Math.log(Math.max(l,1))-.051*Math.log(Math.max(m,.1)),.25,1.6);} /* afinado no simulador: com a mesma força de antes, um kriger típico ganha tantas vezes como antes */
 function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hpA:A.hp,hb=B.hp,r,first=A.des>B.des?0:A.des<B.des?1:opt.coin?(Math.random()<.5?0:1):0,berserk=false,dealtA=0;
  function hit(X,Y,round,isA){
-  var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit,.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5);
+  var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit,.03,.5),de=Y.nodg?0:clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5);
   if(Math.random()<de)return {dmg:0,miss:1};
   if(Y.blk&&Math.random()<Y.blk)return {dmg:0,blk:1};
   var dm=rnd(X.d[0],X.d[1]);if(!isA&&B.mech==="furia"&&berserk)dm*=1.3;
@@ -1009,7 +1009,7 @@ function titaMe(){var dk=titaDk(now()),rv=TITA_RV[dk]||1;if(!G.tita||G.tita.dk!=
 function titaLoad(force){var dk=titaDk(now());if(!dk||!RANK.db)return;if(!force&&now()-TT.at<(TAB==="tita"?20000:300000))return;TT.at=now();
  RANK.db.doc("tita/"+dk).get().then(function(d){TT.dk=dk;TT.doc=d.exists?(d.data()||null):null;if(TT.doc&&TT.doc.morto&&RANK.uid&&TT.doc.dmg&&TT.doc.dmg[RANK.uid]&&!((G.titaC||{})[dk]||{}).a){delete TT.chk[dk];titaTick();}if(TAB==="tita")softRender();}).catch(function(){});} /* 19-12-2026: a arca chega logo que se vê o Titã caído (antes podia esperar até 30 min) */
 function titaReward(){return {o:goldFor(G.lvl,GRATE[3]*10),x:xpFor(G.lvl,GRATE[3]*10)};}
-function titaFoe(hpNow){var H=heroStats(),R=enemy("Bergrisi",G.lvl,1,null,true);return {nm:L("Bergrisi","Bergrisi"),lvl:G.lvl,hp:Math.max(1,hpNow),d:[Math.max(1,Math.round(H.hp*.08)),Math.max(2,Math.round(H.hp*.12))],arm:R.arm,des:H.des,sab:R.sab||0,crit:.05,dodge:.03,pen:0};}
+function titaFoe(hpNow){var H=heroStats(),R=enemy("Bergrisi",G.lvl,1,null,true);return {nm:L("Bergrisi","Bergrisi"),lvl:G.lvl,hp:Math.max(1,hpNow),d:[Math.max(1,Math.round(H.hp*.08)),Math.max(2,Math.round(H.hp*.12))],arm:Math.round(R.arm*1.12),des:H.des,sab:R.sab||0,crit:.05,dodge:0,nodg:1,pen:0};} /* 20-12-2026, pedido do Mestre: o Titã é um colosso, não se esquiva nem bloqueia; armadura ×1,12 para o dano por ataque ficar igual (simulado com as gravações reais) */
 function titaAtk(){var dk=titaDk(now());if(!dk){toast(L("O Titã já se foi embora.","The Titan is gone."));return;}if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}
  if(!RANK.db||!window.MKSB||!MKSB.mk){toast(L("Precisas de estar ligado à internet.","You need to be online."));return;}if(TT.busy)return;
  var me=titaMe();if(me.cd>now()){toast(L("Ainda estás a recuperar do último ataque.","You are still recovering from the last attack."));return;}if(me.n>=TITA_MAX){toast(L("Já atacaste o máximo de vezes hoje.","You already attacked the maximum times today."));return;}
