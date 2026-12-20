@@ -297,16 +297,16 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `tierCap` (único sítio desta regra): se a raridade não cabe no nível da peça, a peça sobe até ao kriger + `DROP_UP` e só depois baixa de raridade, o mínimo possível (pedido do Mestre). Ex.: mítico de um chefe a um nível 47 → lendário de nível 52; lendário a um nível 32 → lendário de nível 37; a um nível 28 → épico de nível 33. As peças que já existem não mudam. `TIER_NEXT` sem uso.
 - Bênção dos erros ×3 ao Ellonson (o Mestre), `erros16`: cabeçalho do iPad, arca do Titã atrasada, mítico de nível 71 (publicado a 20-12-2026).
 
-## Animações das lutas (20-12-2026, pedido do Mestre, por publicar)
+## Animações das lutas (20-12-2026, pedido do Mestre, publicado a 20-12-2026 com a ficha `NOTES_V="2026-12-20"`)
 - `btAnim(att,e,b)` em `btStep`: a arma equipada (`bt.wi`, recortada em `img/fx/cut/`, `fxCut`) faz o arco e bate no adversário; corte (`.bslash`), clarão (`.bflash`); crítico com corte duplo dourado, faíscas (`btSpark`) e o ecrã a tremer; falha = o adversário desvia-se; bloqueio = escudo (`bt.si` ou `escudo1`) com faíscas; monstros = três garras vermelhas; Holmgang = espada genérica. Relatórios antigos sem `wi` usam a arma pelo som (`WS_IMG`). Respeita `prefers-reduced-motion`.
 - Recortes feitos com `/home/claude/mk/tools/cutout.py` (GrabCut; `FLOOD=1` para fundos escuros que ficam com restos). Ao criar armas ou escudos novos, recortá-los e acrescentar o nome a `FXCUT`.
 
-## Ícones pintados (20-12-2026, pedido do Mestre, por publicar)
+## Ícones pintados (20-12-2026, pedido do Mestre, publicado a 20-12-2026 com a ficha `NOTES_V="2026-12-20"`)
 - 27 ícones em `img/ic/*.webp` (128 px, transparência) feitos no ChatGPT em 3 grelhas 3×3 com os ícones `img/ui/nav_ranking`, `prata`, `energia`, `corvo_msg` como referência de estilo (originais `mk/art/icons/g1-3.jpg`, corte `mk/tools/cut9i.py grelha.jpg nome1..nome9`): trofeu, coroa, estrela, hersir, tita, astro, cadeado, balanca, campeao · luta, caveira, drakkar, cla, pocao, pergaminho, fogo, arvore, critico · carta, aviso, pena, tintas, som, visto, cruz, arca, natal.
 - `ICO(nome,classe)` dá o `<img class="ici">`; `icoH(emoji)` troca o emoji pelo ícone segundo `ICM` (usado no `m.ic` das mensagens, relatórios, cabeçalho da luta e ficha de novidades, por isso as mensagens antigas também ficam com ícone). Trocados à mão: 🏆 campeão da semana, 👑 campeão da temporada/Jarl/títulos, ★ ligas (classe `lg1`–`lg4` muda a cor por filtro), 🛡 Hersir, ⛰ clã do Titã, 🔒 bloqueios, ✓/⚔/🔒 tabela dos deuses, ⭐ prémio da Árvore, som e suporte no topo.
 - Ficaram em texto (de propósito): nomes e legendas de `card()` (são escapados), `toast`, `title=`, emojis dos monstros das missões, runas.
 
-## Sons gravados (20-12-2026, pedido do Mestre, por publicar)
+## Sons gravados (20-12-2026, pedido do Mestre, publicado a 20-12-2026 com a ficha `NOTES_V="2026-12-20"`)
 - O Mestre não gostou dos sons sintetizados (vitória com «multidão»). Agora `sfx(k)` toca ficheiros de `snd/` quando `SNDF[k]` existe (`sndLoad`/`sndPlay`, WebAudio `decodeAudioData`, cache `SNDB`).
 - «War Horn and Drums» (Pixabay, soundmarker33, licença do Pixabay: uso livre sem créditos), original em `mk/art/snd/warhorn_drums.mp3`: `snd/vitoria.mp3` (0–5,9 s, fim de qualquer luta ganha) e `snd/batalha.mp3` (5,95–10,5 s, ao abrir a luta da guerra do clã e do Titã). Escolhidos pelo Mestre.
 - Também: `snd/partida.mp3` («Low Horn», Trading_Nation, 0,5–4,9 s) na partida do drakkar; `snd/critico.mp3` («Men Shouting Hey») nos críticos do kriger (os do inimigo ficam com o som antigo); `snd/derrota.mp3` («Dramatic Death Collapse», Universfield, seguido 0,55 s depois de «Sword Clattering to the Ground», DRAGON-STUDIO) no fim de qualquer luta perdida. Escolhas do Mestre.
