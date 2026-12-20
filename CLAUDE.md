@@ -320,7 +320,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Pendentes e notas (revisão da conversa de 19–20-12-2026)
 - Ramo `loja` (pagamentos Paddle): perdeu-se quando o contentor foi reiniciado (só existia cá). Refazer só se o Mestre pedir.
-- Play Store: falta o nome da atividade do Mestre (para `[NOME DO RESPONSÁVEL]` no `registo.html`) e a conta da Play Console.
+- Atividade nas Finanças (20-12-2026): o Mestre abriu atividade como empresário em nome individual (André Príncipe Fé), início a 1-1-2027, CAE 58210, regime simplificado, IVA isento art. 53.º (declaração 9996N02273282). Falta ele pedir à Câmara a autorização de acumulação de funções. `registo.html` já tem o nome dele como responsável (por publicar).
+- Play Store (20-12-2026): conta de programador pessoal «Min Kriger» criada (ID 6498716795991939629, dona andre94fe@gmail.com). Pendentes: validação da identidade (documentos enviados), estatuto de comerciante (sugeri «não comerciante» enquanto não houver Loja), login uma vez na app Play Console num Android verdadeiro, telefone. Depois: criar a app, gerar o pacote TWA no PWABuilder (o PWA já existe: `manifest.webmanifest`, `sw.js`, `img/app/`), pôr `.well-known/assetlinks.json` com a impressão digital SHA-256 da chave (já há `.nojekyll`, por publicar), teste fechado com ≥12 testadores Android durante 14 dias. Email público da Play: por agora o pessoal; plano: suporte@minkriger.com pelo Cloudflare Email Routing. Na app, as Pedras do Sol terão de ir pelo Google Play Billing (não o Paddle).
 - Drakkar de 8 h do Ricardo sem relatório: falta o nome dele no jogo para investigar.
 - Ideias oferecidas e ainda não feitas: molduras de raridade no armazém, ecrã do fim da luta, barra do Titã, botões dos separadores.
 - Guerras do clã: todos os membros que aceitaram recebem o mesmo prémio, ataquem ou não (o combate é automático, do mais fraco para o mais forte); o primeiro triunfo contra um deus (`fw`) dá o dobro.
