@@ -318,6 +318,10 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Imagens novas em `img/fx/cut/`: `moca_t`, `flecha_t`, `mordida_c`/`mordida_b` (de cima/de baixo), `magia_t` (feitas no ChatGPT, originais `mk/art/fx2/raw.jpg`). `ATK_W` diz a imagem de cada estilo; `ATK_S` o som.
 - `btAnim` devolve quando o golpe acerta e `btStep` toca o som nessa hora. Sons gravados (Pixabay) em `snd/g_*.mp3`: espada, machado, lança, faca, moca, punho, mordida, garras, magia, investida, flecha, bloqueio, esquiva (`SNDF`; originais em `mk/art/snd/hits/`). Os sons da luta carregam ao abrir a luta.
 
+## Peças dos outros e cruz nas janelas (21-12-2026, pedido do Mestre, publicado sem aviso)
+- Ranking: no perfil (`openProf`) as peças são botões (`data-a="pit"`) que abrem a peça (`openPItem`): ícone, nome, peça · raridade · nível, `idesc`, encaixes de runa, «← Voltar ao perfil». O `rankPush` (e os bots) mandam `eqf` = cópia pública de cada peça equipada (`eqPub`, ~1,3 KB); ao ler, `eqSan` valida tudo (só chaves conhecidas, `hOwn`). Quem ainda não voltou a jogar só tem o `eq` antigo: as peças aparecem sem se poder abrir e uma nota diz que os detalhes chegam quando o kriger voltar.
+- Todas as janelas (`modal(html,xa)`) têm a cruz ✕ (`mxBtn`, classe `evx mx`, fica presa no topo ao rolar). A da ficha de novidades conta como «Li tudo» (`notesok`); as que já tinham `.evx` (Natal, evento) não ficam com duas; o `shipLookBox` repõe a cruz ao redesenhar. A batalha (`#battle`) também tem cruz (`bclose`).
+
 ## Pendentes e notas (revisão da conversa de 19–20-12-2026)
 - Ramo `loja` (pagamentos Paddle): perdeu-se quando o contentor foi reiniciado (só existia cá). Refazer só se o Mestre pedir.
 - Atividade nas Finanças (20-12-2026): o Mestre abriu atividade como empresário em nome individual (André Príncipe Fé), início a 1-1-2027, CAE 58210, regime simplificado, IVA isento art. 53.º (declaração 9996N02273282). Falta ele pedir à Câmara a autorização de acumulação de funções. `registo.html` já tem o nome dele como responsável (publicado a 20-12, com o `.nojekyll`).
