@@ -320,7 +320,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Peças dos outros e cruz nas janelas (21-12-2026, pedido do Mestre, publicado sem aviso)
 - Ranking: no perfil (`openProf`) as peças são botões (`data-a="pit"`) que abrem a peça (`openPItem`): ícone, nome, peça · raridade · nível, `idesc`, encaixes de runa, «← Voltar ao perfil». O `rankPush` (e os bots) mandam `eqf` = cópia pública de cada peça equipada (`eqPub`, ~1,3 KB); ao ler, `eqSan` valida tudo (só chaves conhecidas, `hOwn`). Quem ainda não voltou a jogar só tem o `eq` antigo: as peças aparecem sem se poder abrir e uma nota diz que os detalhes chegam quando o kriger voltar.
-- Todas as janelas (`modal(html,xa)`) têm a cruz ✕ (`mxBtn`, classe `evx mx`, fica presa no topo ao rolar). A da ficha de novidades conta como «Li tudo» (`notesok`); as que já tinham `.evx` (Natal, evento) não ficam com duas; o `shipLookBox` repõe a cruz ao redesenhar. A batalha (`#battle`) também tem cruz (`bclose`).
+- Todas as janelas (`modal(html,xa)`) têm a cruz ✕ (`mxBtn`, classe `evx mx`, fica presa no topo ao rolar). A da ficha de novidades conta como «Li tudo» (`notesok`); as que já tinham `.evx` (Natal, evento) não ficam com duas; o `shipLookBox` repõe a cruz ao redesenhar. As lutas (`#battle`) não têm cruz (o Mestre achou que não fazia sentido): fecham com «Saltar»/«OK».
 
 ## Pendentes e notas (revisão da conversa de 19–20-12-2026)
 - Ramo `loja` (pagamentos Paddle): perdeu-se quando o contentor foi reiniciado (só existia cá). Refazer só se o Mestre pedir.
