@@ -1570,7 +1570,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261221110755";
+var BUILD="20261222152816";
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0)return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD)return;
   var q=new URLSearchParams(location.search);if(q.get("b")===v)return;dbg("página velha "+BUILD+" → "+v);location.replace(location.pathname+"?b="+encodeURIComponent(v)+location.hash);}).catch(function(){});}
