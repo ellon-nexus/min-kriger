@@ -36,7 +36,9 @@ begin
   if length(coalesce(rel,'{}'::jsonb)::text) > 24000 then rel := '{}'::jsonb; end if;
   delete from hg_prot where uid = u;                                   -- quem ataca perde a proteção
   insert into hg_golpes(atk,alvo,atk_nm,ganhou,pts,rel) values (u,alvo,n,ganhou,p,coalesce(rel,'{}'::jsonb)) returning id into gid;
-  insert into hg_prot(uid,ate) values (alvo, now() + interval '1 hour') on conflict (uid) do update set ate = excluded.ate;
+  if ganhou then -- 22-12-2026: só fica protegido quem perde
+    insert into hg_prot(uid,ate) values (alvo, now() + interval '1 hour') on conflict (uid) do update set ate = excluded.ate;
+  end if;
   begin
     insert into push_fila(uid,tag,at,txt) values (alvo,'h:'||gid,now(),
       case when ganhou then jsonb_build_object('pt',jsonb_build_array('Perdeste um Holmgang',n||' desafiou-te e levou '||p||' de honra. Tens 1 hora de proteção.'),
