@@ -6,7 +6,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
 Deno.serve(async () => {
-  const { data: cfg } = await sb.from("push_cfg").select("k,v");
+  const { data: cfg, error: ce } = await sb.from("push_cfg").select("k,v");
+  if (ce) return new Response("cfg: " + ce.message + " | envs: " + ["SUPABASE_SERVICE_ROLE_KEY","SUPABASE_SECRET_KEYS"].map((k) => k + "=" + (Deno.env.get(k) ? "sim" : "não")).join(","), { status: 500 });
   const c: Record<string, string> = {};
   (cfg || []).forEach((r: { k: string; v: string }) => (c[r.k] = r.v));
   if (!c.vapid_pub || !c.vapid_priv || c.vapid_priv.startsWith("<")) return new Response("sem chaves", { status: 500 });
