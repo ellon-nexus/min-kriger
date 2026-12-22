@@ -2137,7 +2137,7 @@ var ATK_W={sw:"arma3_t",kn:"arma0_t",ax:"arma1_t",sp:"arma2_t",cl:"moca_t"},ATK_
 var WS_IMG={w_axe:"arma1_t",w_sword:"arma3_t",w_spear:"arma2_t",w_blade:"arma0_t",w_heavy:"arma6_t"};
 function btW(b){return b.wi||(WS_IMG[b.ws]?"img/fx/cut/"+WS_IMG[b.ws]+".webp":null);}
 function btAnim(att,e,b){var o=$("battle");if(!o||!o.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return 0;var def=att==="A"?"B":"A",A=document.querySelector("#b"+att+" .bc"),D=document.querySelector("#b"+def+" .bc");if(!A||!D)return 0;
- var ra=A.getBoundingClientRect(),rd=D.getBoundingClientRect(),dir=rd.left+rd.width/2>=ra.left+ra.width/2?1:-1,hero=att==="A",st=hero?(btW(b)?"hw":"fi"):atkB(b),src=hero?btW(b):(ATK_W[st]?"img/fx/cut/"+ATK_W[st]+".webp":null),T=620,hit=.55,at=120;
+ var ra=A.getBoundingClientRect(),rd=D.getBoundingClientRect(),dir=rd.left+rd.width/2>=ra.left+ra.width/2?1:-1,hero=att==="A",mw=hero||b.sh,st=mw?(btW(b)?"hw":"fi"):atkB(b),src=mw?btW(b):(ATK_W[st]?"img/fx/cut/"+ATK_W[st]+".webp":null),T=620,hit=.55,at=120;
  var ax=ra.left+ra.width/2,ay=ra.top+ra.height*.45,dx=rd.left+rd.width/2,dy=rd.top+rd.height*.42;
  function img(s_,c){var w=document.createElement("img");w.src=s_;w.className=c;o.appendChild(w);return w;}
  if(st==="sp"){var w=img(src,"bwep"+(e.cr?" cr":"")),hh=Math.min(rd.height*1.1,250);w.style.height=hh+"px";w.style.left=(ax-hh*.08)+"px";w.style.top=(ay-hh*.5)+"px";w.style.transformOrigin="50% 50%";var r0="rotate("+(dir*90)+"deg)",ex=dx-ax-dir*hh*.35+(e.mi?dir*rd.width*.5:0);T=520;
@@ -2180,7 +2180,7 @@ function btStep(){if(!BT||!$("battle"))return;var m=BT.m,b=m.bt,e=m.log[BT.i];if
   if(e.ev==="frz"){btFx("A",L("Gelado","Frozen"),"blk");sfx("miss");}
   else if(e.ev==="heal")btFx("B","+"+e.v,"heal");
   else if(e.ev==="fury")btFx("B",L("Fúria!","Fury!"),"crit");
-  else{var ac=document.querySelector("#b"+att+" .bc");if(ac){ac.classList.remove("hitA","hitB");void ac.offsetWidth;ac.classList.add("hit"+att);}var hd=btAnim(att,e,b)||0,ak=att==="A"?(b.ws||"w_sword"):ATK_S[atkB(b)];
+  else{var ac=document.querySelector("#b"+att+" .bc");if(ac){ac.classList.remove("hitA","hitB");void ac.offsetWidth;ac.classList.add("hit"+att);}var hd=btAnim(att,e,b)||0,ak=(att==="A"||b.sh)?(b.ws||"w_sword"):ATK_S[atkB(b)];
    setTimeout(function(){if(!$("battle"))return;
    if(e.mi){btFx(def,L("Esquiva","Dodge"),"miss");sfx("miss");}
    else if(e.bk){btFx(def,L("Bloqueado","Blocked"),"blk");sfx("block");}

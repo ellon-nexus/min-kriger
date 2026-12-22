@@ -315,6 +315,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Ataques dos inimigos e sons dos golpes (20-12-2026, pedido do Mestre, publicado sem aviso; os sons ficaram aprovados)
 - Cada inimigo ataca à sua maneira: `atkOf(nome,et)` com as regras `ATK` (palavras do nome; as regras com 3.º campo não se aplicam a animais). Estilos: `sw` espada, `ax` machado, `sp` lança (estocada), `cl` moca (trolls, gigantes, golems, Thor, Bergrisi), `ar` flecha, `bi` mordida (mandíbulas que fecham), `cw` garras, `mg` magia (bola verde), `ch` investida (o cartão carrega), `fi` punho. Sem regra: humanos espada, o resto garras. O kriger sem arma usa o punho.
+- A Sombra (SS, `b.sh`) ataca com a arma do kriger e o mesmo som (`mw` em `btAnim`, `ak` em `btStep`), por ser o espelho dele (22-12-2026, reportado pelo Mestre: aparecia com espada).
 - Imagens novas em `img/fx/cut/`: `moca_t`, `flecha_t`, `mordida_c`/`mordida_b` (de cima/de baixo), `magia_t` (feitas no ChatGPT, originais `mk/art/fx2/raw.jpg`). `ATK_W` diz a imagem de cada estilo; `ATK_S` o som.
 - `btAnim` devolve quando o golpe acerta e `btStep` toca o som nessa hora. Sons gravados (Pixabay) em `snd/g_*.mp3`: espada, machado, lança, faca, moca, punho, mordida, garras, magia, investida, flecha, bloqueio, esquiva (`SNDF`; originais em `mk/art/snd/hits/`). Os sons da luta carregam ao abrir a luta.
 
