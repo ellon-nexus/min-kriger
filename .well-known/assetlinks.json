@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.minkriger.app",
+        "sha256_cert_fingerprints": ["38:81:B9:39:51:FD:01:31:21:FC:8D:1E:EC:BC:AF:60:80:A6:78:66:60:F5:57:B2:82:67:5A:23:88:06:49:81"]
+      }
+    }]
