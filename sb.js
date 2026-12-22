@@ -115,6 +115,8 @@
   var MK = {
     rpc: function (fn, args) { return sb.rpc(fn, args || {}).then(chk); },
     ativos: function () { return sb.from("mercado").select("*").eq("estado", "ativo").gt("expira", new Date().toISOString()).order("criado", { ascending: false }).limit(300).then(chk); },
+    hgProt: function () { return sb.from("hg_prot").select("uid,ate").gt("ate", new Date().toISOString()).limit(500).then(chk); },
+    hgMine: function (uid) { return sb.from("hg_golpes").select("id,atk_nm,ganhou,pts,rel,t").eq("alvo", uid).eq("aplicado", false).order("t", { ascending: false }).limit(30).then(chk); },
     psub: function (o) { return sb.from("push_subs").upsert(o).then(chk); },
     punsub: function (ep) { return sb.from("push_subs").delete().eq("ep", ep).then(chk); },
     meus: function (uid) { return sb.from("mercado").select("*").or("vendedor.eq." + uid + ",comprador.eq." + uid).order("criado", { ascending: false }).limit(200).then(chk); }
