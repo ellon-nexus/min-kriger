@@ -413,3 +413,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Partida do drakkar gravada logo (23-12-2026, por publicar)
 - Saque de 8 h do Ricardo (Chefe Vinagre) sem relatório: há relatório em todas as manhãs de 15 a 23-12 menos a de 17-12; não se provou que se tenha perdido um saque (falta ele dizer o dia e se joga em dois aparelhos). `finishSaq` dá os prémios e o relatório no mesmo passo.
 - Hipótese corrigida: `startSaq` chama `cloudSave()` logo a seguir ao `save()` (antes esperava 2,5 s; ao fechar o jogo e jogar noutro aparelho, a partida podia perder-se).
+- Compensação ao Chefe Vinagre, a pedido do Mestre (sem provas de perda; assunto fechado): `saqComp` (`GIFTS`, `saq8r`) dá o valor de um saque de 8 h (prata, XP, recursos, 1 runa comum, 1 Pedra do Sol, sem peça), com mensagem. Com o armazém cheio não se perde nada: tenta outra vez.
