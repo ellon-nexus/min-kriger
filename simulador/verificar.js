@@ -51,11 +51,11 @@ const srv = http.createServer((q, r) => {
           ["saque 8h",function(){return {k:"saq",h:8,v:0};}],["treino",function(){return {k:"train",attr:"for",n:1};}],
           ["gruta",function(){return {k:"raid",r:0,i:0,l:G.lvl};}]);
         var F0=fight;
-        acts.forEach(function(a){[1,0].forEach(function(ganha){try{load();var nb=JSON.stringify((G.bats||[])[0]||0).slice(0,200),nm_=JSON.stringify((G.msgs||[])[0]||0).slice(0,200);
+        acts.forEach(function(a){[1,0].forEach(function(ganha){try{load();var nb=JSON.stringify((G.bats||[])[0]||0),nm_=JSON.stringify((G.msgs||[])[0]||0);
           fight=function(A,B,o){var r=F0(A,B,o);for(var i=0;i<60&&!!r.win!==!!ganha;i++)r=F0(A,B,o);return r;};
           var x=a[1]();x.start=now()-1e7;x.end=now()-1;G.act=x;finishAct();
           if(G.act)out.push(a[0]+(ganha?" ganha":" perde")+": a atividade não acabou");
-          else if(JSON.stringify((G.bats||[])[0]||0).slice(0,200)===nb&&JSON.stringify((G.msgs||[])[0]||0).slice(0,200)===nm_)out.push(a[0]+(ganha?" ganha":" perde")+": sem relatório nem mensagem");
+          else if(JSON.stringify((G.bats||[])[0]||0)===nb&&JSON.stringify((G.msgs||[])[0]||0)===nm_)out.push(a[0]+(ganha?" ganha":" perde")+": sem relatório nem mensagem");
         }catch(e){out.push(a[0]+(ganha?" ganha":" perde")+": "+e.message);}});});
         fight=F0;
         load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
