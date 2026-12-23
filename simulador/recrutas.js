@@ -11,6 +11,7 @@ const r=await p.evaluate(()=>__E(`(async function(){var R=[],T=function(n,c){R.p
  var ant=Date.UTC(2026,11,10),ev=Date.UTC(2026,11,28);function run(){REFT=0;refTick();return W();}
  /* as prendas de boas-vindas entram primeiro */giftTick();await run();await W();G.sol=0;for(var i=0;i<4;i++)docs.push({id:"u1_a"+i,nm:"A"+i,t:ant+i});await run();T("antigas: 3 x 5, a 4.ª não conta",G.sol===15);
  for(i=0;i<5;i++)docs.push({id:"u1_e"+i,nm:"E"+i,t:ev+i});await run();T("no evento: 10 cada, até 6 no total",G.sol===45);await run();T("não paga duas vezes",G.sol===45);
+ if(now()<REC_START){closeModal();render();T("botão já se vê antes do início",!!document.querySelector("[data-a=evrec]"));openRec();T("diz quando começa",document.querySelector("#modal").textContent.indexOf("Começa a 26 de dezembro")>=0);window.__pre=document.querySelector("#modal .box").innerHTML;closeModal();}
  REC_START=now()-1000;REC_END=now()+864e5;G.ref={uid:"x",nm:"Ellonson"};G.refPaid=0;docs=[];var s0=G.sol;await run();T("recruta recebe 10",G.sol===s0+10);
  G.bag=[];recLoad(true);await W();T("9 recrutas: ainda sem Selo",!G.recSeal);rn=10;for(i=0;i<400;i++)if(!bagAdd({t:"mat",k:"ferro",n:STACK,id:G.nid++}))break;recLoad(true);await W();T("armazém cheio: o Selo espera",!G.recSeal);
  G.bag=[];recPrize();T("10 recrutas: 1 Selo",G.recSeal&&countOf("seal","s")===1);recPrize();T("só um Selo",countOf("seal","s")===1);
@@ -20,5 +21,5 @@ const r=await p.evaluate(()=>__E(`(async function(){var R=[],T=function(n,c){R.p
  dia();APPIN=false;G.sol=0;acaba();T("abriu a app hoje e acabou noutro aparelho: 2",G.sol===2);G.appD="ontem";dia();G.sol=0;acaba();T("dia sem abrir a app: 1",G.sol===1);
  G.appD=dayKey(now());dia();TST_END=now()-1;G.sol=0;acaba();T("teste acabado: 1",G.sol===1);TST_END=now()+864e5;TAB="aldeia";
  rn=4;REC.n=4;closeModal();render();T("botão no topo",!!document.querySelector("[data-a=evrec]"));openRec();await W();T("link com o nome",document.getElementById("rectx").value.indexOf("?de=Teste")>0);$("toast")&&($("toast").hidden=true);return R;})()`));
-r.forEach(x=>{if(!x[1])bad++;console.log(w,x[1]?'ok':'FALHA',x[0]);});if(er.length){bad++;console.log(er);}await p.waitForTimeout(3600);await p.evaluate(()=>{const x=document.querySelector('#modal .box');if(x){x.style.maxHeight='none';x.style.overflow='visible';}});if(process.argv[2])await p.locator('#modal .box').screenshot({path:process.argv[2]+'/rec'+w+'.png'});await p.close();}
+r.forEach(x=>{if(!x[1])bad++;console.log(w,x[1]?'ok':'FALHA',x[0]);});if(er.length){bad++;console.log(er);}await p.waitForTimeout(3600);await p.evaluate(()=>{const x=document.querySelector('#modal .box');if(x){if(window.__pre)x.innerHTML=window.__pre;x.style.maxHeight='none';x.style.overflow='visible';}});if(process.argv[2])await p.locator('#modal .box').screenshot({path:process.argv[2]+'/rec'+w+'.png'});await p.close();}
 await b.close();srv.close();console.log(bad?'NÃO publicar':'Tudo bem');process.exit(bad?1:0);})();
