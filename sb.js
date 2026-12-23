@@ -55,10 +55,10 @@
   /* ---------- janela de entrar / sair ---------- */
   var CSS = ".mksb{position:fixed;inset:0;z-index:9999;background:rgba(5,3,2,.72);display:flex;align-items:center;justify-content:center;padding:14px;font:16px/1.5 Georgia,serif;color:#efe3cc}" +
     ".mksb .bx{width:min(400px,100%);background:linear-gradient(#2a1c13,#1e140d);border:2px solid #7a5c2e;border-radius:10px;padding:20px 20px 16px;box-shadow:0 10px 40px #000}" +
-    ".mksb h2{margin:0 0 12px;text-align:center;color:#e0b45a;font:700 20px Cinzel,Georgia,serif;letter-spacing:.05em}" +
+    ".mksb h2{margin:0 0 12px;text-align:center;color:#e0b45a;font:700 20px Grenze,Georgia,serif;letter-spacing:.05em}" +
     ".mksb label{display:block;margin:10px 0 4px;color:#e0b45a;font-size:14px}" +
     ".mksb input{width:100%;box-sizing:border-box;background:#140d08;color:#efe3cc;border:1px solid #7a5c2e;border-radius:6px;padding:10px;font:inherit}" +
-    ".mksb button{width:100%;margin-top:12px;padding:11px;border-radius:7px;border:1px solid #8a6528;background:linear-gradient(#e7c071,#b8873a);color:#2a1a08;font:700 16px Cinzel,Georgia,serif;cursor:pointer}" +
+    ".mksb button{width:100%;margin-top:12px;padding:11px;border-radius:7px;border:1px solid #8a6528;background:linear-gradient(#e7c071,#b8873a);color:#2a1a08;font:700 16px Grenze,Georgia,serif;cursor:pointer}" +
     ".mksb button.sec{background:#2a1c13;color:#e0b45a}.mksb .msg{min-height:1.2em;margin-top:10px;font-size:14px;text-align:center}.mksb .msg.err{color:#e06060}.mksb .msg.ok{color:#7fd36a}" +
     ".mksb .lk{display:flex;justify-content:space-between;margin-top:12px;font-size:14px}.mksb a{color:#e0b45a;cursor:pointer}";
   function el(h) { var d = document.createElement("div"); d.innerHTML = h; return d.firstChild; }

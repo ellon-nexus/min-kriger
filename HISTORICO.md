@@ -428,3 +428,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Convite para testar a app (23-12-2026, pedido do Mestre)
 - `tstInv`: mensagem única a quem joga em Android, a partir do nível 3, e nunca abriu a app (`G.tstInv`, `G.appN`). Pede o email da conta Google pelo Suporte ou para suporte@. Confirmado em telemóveis reais: `APPIN` funciona (três krigers já abriram pela app). A 23-12 à noite: 7 a participar na Play Console.
 - As respostas chegam ao Suporte (`docs`, `col='suporte'`) ou ao Gmail do Mestre; juntar o email à lista «Testadores Min Kriger» e responder com o link de adesão.
+
+## Letra nova (23-12-2026, pedido do Mestre: «farto da font do jogo»; publicado sem aviso)
+- Cinzel → **Grenze** (títulos, botões, números) e Alegreya → **Alegreya Sans** (textos). Escolha do Mestre entre Grenze, Germania One e Almendra.
+- As letras deixaram de vir do Google: estão em `fontes/` (woff2 e licenças OFL) e declaram-se em `fontes/letras.css`, usado por `index.html`, `registo.html` e `apagar-conta.html`. O tamanho e a altura acertam-se aí (`size-adjust`, `ascent-override`), sem mexer nos `font-size` do jogo.
+- `teste-loja.html` ficou com as letras antigas. Por resolver, já vinha de antes: a 1280 px a grelha do armazém (`vKriger`) sai ~28 px da moldura à direita.
