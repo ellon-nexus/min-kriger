@@ -417,3 +417,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Botões do clã fora da moldura (23-12-2026, reportado pelo Mestre na app, kriger Jonvald; por publicar)
 - No telemóvel, o «Candidatar-me» da lista de clãs saía da moldura e alargava a página (430 px num ecrã de 390). As tabelas `table.rk.clls` (lista de clãs e, com `.ap`, as candidaturas que o Jarl vê) passam a grelha até 760 px, com os botões numa linha própria. «Candidatura enviada» (`.clapp`) mostra o nome do clã a partir de `CLAN.list` enquanto o `appDoc` não chega (antes ficava «…»).
+
+## Cabeçalho arrumado (23-12-2026, pedido do Mestre; por publicar)
+- A barra de vida saiu do cabeçalho (a vida continua na página do Kriger). As poções ativas passaram do retrato para uma linha por baixo do XP (`bufChips`, `.hpot`/`.hpt`), com o tempo que falta; tocar diz o que fazem (`bufi`).
+- Eventos (`evBan`, `.evs`): pensados para 3 no máximo. No telemóvel têm uma fila própria, com nomes inteiros; no PC largo ficam numa linha cada um; em ecrãs médios ao lado da atividade.
+- No telemóvel, língua, som, suporte e conta passaram para o botão ⚙ (`openCfg`, ação `cfg`). No PC ficam à vista como antes.
