@@ -424,3 +424,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - No telemóvel, língua, som, suporte e conta passaram para o botão ⚙ (`openCfg`, ação `cfg`). No PC ficam à vista como antes.
 - Segunda volta (23-12-2026, o Mestre achou-o vazio; publicado sem aviso): no telemóvel o logótipo sai do cabeçalho; retrato maior à esquerda e, ao lado, nome + ⚙, XP, poções e a prata, Pedras do Sol e energia a toda a largura (grelha em `.hrow`, `.hwho{display:contents}`). No PC fica igual. O logótipo fica no canto inferior direito da imagem da aldeia, só no telemóvel (`.vlogo`, não apanha toques).
 - Nomes da aldeia (`.vlab[data-h]`): «A tua casa» desceu (tapava «O teu drakkar», também no PC); no telemóvel «Forja» desceu e «Fogueira do holmgang» ficou dentro da imagem. Até 380 px o widget parado não mostra a casinha, para «Na aldeia» caber.
+
+## Convite para testar a app (23-12-2026, pedido do Mestre)
+- `tstInv`: mensagem única a quem joga em Android, a partir do nível 3, e nunca abriu a app (`G.tstInv`, `G.appN`). Pede o email da conta Google pelo Suporte ou para suporte@. Confirmado em telemóveis reais: `APPIN` funciona (três krigers já abriram pela app). A 23-12 à noite: 7 a participar na Play Console.
+- As respostas chegam ao Suporte (`docs`, `col='suporte'`) ou ao Gmail do Mestre; juntar o email à lista «Testadores Min Kriger» e responder com o link de adesão.
