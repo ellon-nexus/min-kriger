@@ -62,3 +62,10 @@ grant execute on function public.hg_aplicar(bigint[]) to authenticated;
 -- limpeza: golpes com mais de 30 dias e proteções acabadas
 select cron.unschedule('hg_limpar') where exists(select 1 from cron.job where jobname='hg_limpar');
 select cron.schedule('hg_limpar','47 4 * * *',$c$delete from public.hg_golpes where t < now() - interval '30 days'; delete from public.hg_prot where ate < now();$c$);
+
+-- 23-12-2026: desafiar uma Sombra da aldeia (bot) também tira a proteção a quem desafia
+create or replace function public.hg_largar() returns void language sql security definer set search_path=public as $$
+  delete from public.hg_prot where uid = auth.uid();
+$$;
+revoke all on function public.hg_largar() from public, anon;
+grant execute on function public.hg_largar() to authenticated;
