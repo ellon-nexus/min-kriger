@@ -203,6 +203,11 @@ body[data-bg]{background-attachment:scroll}}
 .vb.on,.vb:hover{fill:rgba(255,214,90,.13);stroke:#ffd65a;filter:url(#vglow)}
 .vlab{position:absolute;transform:translate(-50%,0);font:700 11px Cinzel,serif;color:#f3e2bd;background:rgba(10,6,4,.72);border:1px solid rgba(230,194,122,.5);padding:2px 7px;white-space:nowrap;cursor:pointer;line-height:1.3}
 .vlab:hover{color:#ffd65a;border-color:#ffd65a}
+/* 23-12-2026: nomes da aldeia sem se taparem uns aos outros nem saírem da imagem */
+.vlab[data-h="kriger"]{transform:translate(-50%,calc(100% + 8px))}
+@media(max-width:600px){.vlab[data-h="kriger"]{transform:translate(-50%,calc(100% + 4px))}.vlab[data-h="forja"]{transform:translate(-50%,85%)}.vlab[data-h="holmgang"]{left:2px!important;transform:none}}
+@media(max-width:350px){.vlab[data-h="tumulos"]{transform:translate(-50%,-3px)}.vlab[data-h="mercador"]{transform:translate(-62%,5px)}}
+@media(max-width:380px){.actw.idle .aic{display:none}}
 @media(max-width:600px){.vlab{font-size:8px;padding:1px 4px}}
 .fsw{display:none;gap:10px;justify-content:center;margin-bottom:10px}.fnpc{display:flex;align-items:center;gap:8px;background:rgba(30,20,13,.85);border:2px solid var(--line);padding:4px 12px 4px 4px;color:var(--ink);font:700 14px Cinzel,serif;cursor:pointer}.fnpc img{width:46px;height:46px;object-fit:cover;border:1px solid var(--line)}.fnpc.on{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(230,194,122,.35)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
@@ -1657,7 +1662,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261223102304";
+var BUILD="20261223104249";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
