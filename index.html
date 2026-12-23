@@ -2398,7 +2398,7 @@ function vSaque(){var b=busy(),a=G.act,h=portoBar()+'<div class="card pcard"><h2
  h+='<div class="saqs">'+SAQT.map(function(T,i){return '<button class="btn saqb" data-a="saq" data-i="'+i+'" '+(b?"disabled":"")+'><b>'+dur(T[0]*60000)+'</b></button>';}).join("")+"</div>";
  if(b&&a.k!=="saq")h+='<p class="small muted" style="text-align:center">'+L("O teu kriger está ocupado. Volta quando ele chegar.","Your kriger is busy. Come back when he returns.")+"</p>";
  return h+"</div>";}
-function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=SAQT[i];if(!T)return;G.act={k:"saq",h:T[1],v:ri(0,SAQV.length-1),start:now(),end:now()+T[0]*60000};sfx("partida");toast("⛵ "+L("O drakkar partiu. Volta em ","The drakkar set sail. Back in ")+dur(T[0]*60000)+".");save();render();}
+function startSaq(i){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=SAQT[i];if(!T)return;G.act={k:"saq",h:T[1],v:ri(0,SAQV.length-1),start:now(),end:now()+T[0]*60000};sfx("partida");toast("⛵ "+L("O drakkar partiu. Volta em ","The drakkar set sail. Back in ")+dur(T[0]*60000)+".");save();clearTimeout(saveT);cloudSave();render();} /* 23-12-2026: a partida segue logo para a nuvem (antes esperava 2,5 s e podia perder-se ao fechar o jogo) */
 function finishSaq(a){G.act=null;var h=a.h||1,rw=[],go=saqGold(h),si=Math.max(0,SAQT.findIndex(function(T){return T[1]===h;})),l=SAQL[si]||SAQL[0],lv=Math.floor(G.lvl/10);
  G.ouro+=go;rw.push("+"+F(go)+" "+t("ouro"));var xs=gainXP(xpFor(G.lvl,h*1.2));rw.push("+"+xs.x+" XP");
  function g(k,a_,b_){var n=ri(a_,b_)*h+lv,got=addStack("mat",k,n);if(got)rw.push("+"+got+" "+N(MATS[k]));} /* recursos crescem com as horas */

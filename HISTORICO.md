@@ -409,3 +409,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Servidor: `supabase/recrutas.sql`, aplicado (função `recrutas_evento`, só devolve o número). Testes: `simulador/recrutas.js`; `verificar.js` abre a janela.
 - Aviso a pedir testadores Android posto em `avisos/geral` a 23-12-2026 (id `a-testers1`, até 30-12-2026). As respostas vão para suporte@minkriger.com.
 - Testadores da app, todos os dias (pedido do Mestre, 23-12-2026): +1 Pedra do Sol ao acabarem as 3 missões do dia (`tstTick`, `G.appD` = último dia em que o kriger abriu a app, `G.appN` = quantos dias, `G.dq.tst`), de 26-12 até `TST_END` (1-3-2027). A app reconhece-se por `document.referrer` = `android-app://com.minkriger.app` (`APPIN`, guardado em `sessionStorage mk_app`). **Antes de a app passar à produção, baixar `TST_END`**, senão todos os que a instalarem recebem. `G.appN` ajuda a confirmar quem testou mesmo, para o prémio final.
+
+## Partida do drakkar gravada logo (23-12-2026, por publicar)
+- Saque de 8 h do Ricardo (Chefe Vinagre) sem relatório: há relatório em todas as manhãs de 15 a 23-12 menos a de 17-12; não se provou que se tenha perdido um saque (falta ele dizer o dia e se joga em dois aparelhos). `finishSaq` dá os prémios e o relatório no mesmo passo.
+- Hipótese corrigida: `startSaq` chama `cloudSave()` logo a seguir ao `save()` (antes esperava 2,5 s; ao fechar o jogo e jogar noutro aparelho, a partida podia perder-se).
