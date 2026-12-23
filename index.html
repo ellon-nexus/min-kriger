@@ -1089,9 +1089,9 @@ function gainXP(x){var s=heroStats();x=Math.round(x*(1+s.xpb)*BX);var ups=[];G.x
 function diffF(el){return clamp(1-(G.lvl-el)*.08,.25,1.25);}
 function goldFor(el,mult){var b=(4+el*1.8)*mult*diffF(el);return Math.max(1,Math.round(rnd(b*.6,b*1.4)*(1+heroStats().ouro)*BX));}
 function xpFor(el,mult){return Math.max(1,Math.round(rnd(.8,1.2)*xpBase(el)*mult*diffF(el)));}
-function dropMats(type,el,mult,sc){if(sc==null)sc=1;var out=[],lv=Math.floor(el/10),g=function(k,a,b){var n=Math.round((ri(a,b)*mult+lv)*sc);if(n>0){var got=addStack("mat",k,n)||0;if(got)out.push("+"+got+" "+N(MATS[k]));if(got<n)out.push(lostTxt(N(MATS[k]),n-got));}};
+function dropMats(type,el,mult,sc,yu){if(sc==null)sc=1;var out=[],lv=Math.floor(el/10),g=function(k,a,b){var n=Math.round((ri(a,b)*mult+lv)*sc);if(n>0){var got=addStack("mat",k,n)||0;if(got)out.push("+"+got+" "+N(MATS[k]));if(got<n)out.push(yu?yuleHold({st:["mat",k,n-got,0,N(MATS[k]),"q2"]},(n-got)+" "+N(MATS[k])):lostTxt(N(MATS[k]),n-got));}};
  if(type==="a"){g("peles",2,4);if(Math.random()<.6)g("dentes",1,2);if(Math.random()<.7)g("ferro",1,3);}else if(type==="h"){g("ferro",2,5);if(Math.random()<.4)g("peles",1,2);if(Math.random()<.5)g("madeira",1,2);}else{g("ferro",2,3);g("peles",1,2);} /* todos podem deixar ferro (restos de armas e armaduras de quem lá caiu) */
- if(Math.random()<.4)g("madeira",1,2);if(Math.random()<.08*mult*sc*BX){var na=Math.random()<.25?2:1,a=addStack("mat","ambar",na);if(a)out.push("+"+a+" "+N(MATS.ambar));}
+ if(Math.random()<.4)g("madeira",1,2);if(Math.random()<.08*mult*sc*BX){var na=Math.random()<.25?2:1,a=addStack("mat","ambar",na);if(a)out.push("+"+a+" "+N(MATS.ambar));if(yu&&a<na)out.push(yuleHold({st:["mat","ambar",na-a,0,N(MATS.ambar),"q2"]},(na-a)+" "+N(MATS.ambar)));}
  return out;}
 
 /* ============ atividades (saques e túmulos demoram) ============ */
@@ -1624,7 +1624,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261223090657";
+var BUILD="20261223091705";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2120,8 +2120,8 @@ function ygGear(n){var k=ygK(n),w=ygWorld(n),l4=QLV[4];
 function ygHold(e){G.ygq=G.ygq||[];G.ygq.push(e);dirty=true;}
 function ygStack(t_,k,q,l,nm,cl,out){var g=addStack(t_,k,q,l);if(g)out.push('<span class="'+(cl||"q2")+'">+'+g+" "+nm+"</span>");if(g<q){ygHold({st:[t_,k,q-g,l||0,nm,cl||"q2"]});out.push('<span class="muted">'+(q-g)+" "+nm+": "+L("guardado pela Árvore até teres espaço","kept by the Tree until you have room")+"</span>");}}
 function YGQ_HELD(){return L("O armazém está cheio: a Árvore guarda o resto e entrega-o quando tiveres espaço.","Your storage is full: the Tree keeps the rest and delivers it when you have room.");}
-function ygqTick(){if(!G||!G.ygq||!G.ygq.length)return;var got=[],keep=[];G.ygq.forEach(function(e){if(e.it){if(keep.length||!bagAdd(e.it))keep.push(e);else got.push(qspan(e.it));}else{var a=e.st,g=keep.length?0:addStack(a[0],a[1],a[2],a[3]||null);if(g)got.push('<span class="'+a[5]+'">+'+g+" "+a[4]+"</span>");if(g<a[2]){a[2]-=g;keep.push(e);}}});
- G.ygq=keep;if(!got.length)return;dirty=true;msg({k:"gift",ic:"🌳",ti:L("A Árvore entregou o que guardava","The Tree delivered what it kept"),win:true,log:[],rw:[L("Já tinhas espaço no armazém, por isso a Árvore entregou-te o que guardava para ti:","You had room in your storage again, so the Tree delivered what it kept for you:")].concat(got).concat(keep.length?[YGQ_HELD()]:[])});save();}
+function ygqTick(){if(!G||!G.ygq||!G.ygq.length)return;var got=[],keep=[],yu=G.ygq.some(function(e){return e.y;});G.ygq.forEach(function(e){if(e.it){if(keep.length||!bagAdd(e.it))keep.push(e);else got.push(qspan(e.it));}else{var a=e.st,g=keep.length?0:addStack(a[0],a[1],a[2],a[3]||null);if(g)got.push('<span class="'+a[5]+'">+'+g+" "+a[4]+"</span>");if(g<a[2]){a[2]-=g;keep.push(e);}}});
+ G.ygq=keep;if(!got.length)return;dirty=true;msg(yu?{k:"gift",ic:"🎁",ti:L("Chegou o que estava guardado","Your kept rewards have arrived"),win:true,log:[],rw:[L("Já tinhas espaço no armazém, por isso recebeste o que estava guardado para ti:","You had room in your storage again, so you received what was kept for you:")].concat(got).concat(keep.length?[L("O armazém voltou a encher: o resto continua guardado até teres espaço.","Your storage is full again: the rest stays kept until you have room.")]:[])}:{k:"gift",ic:"🌳",ti:L("A Árvore entregou o que guardava","The Tree delivered what it kept"),win:true,log:[],rw:[L("Já tinhas espaço no armazém, por isso a Árvore entregou-te o que guardava para ti:","You had room in your storage again, so the Tree delivered what it kept for you:")].concat(got).concat(keep.length?[YGQ_HELD()]:[])});save();}
 function ygPrize(n){var w=ygWorld(n),out=[],R=["aco","couro","teixo","marfim"],add=function(t_,k,q,l,nm,cl){ygStack(t_,k,q,l,nm,cl,out);},k=ygK(n);
  if(k===YG_W){G.sol=(G.sol||0)+3;out.push('<span class="q4"><img src=img/it/sol.webp class=soli> +3 '+L("Pedras do Sol","Sun Stones")+"</span>");add("seal","s",1,null,N(SEAL),"q3");var r0=pick(R);add("mat",r0,2+w,null,N(MATS[r0]));add("chis","c",2,null,N(CHIS),"q3");}
  else if(k%50===0){G.sol=(G.sol||0)+1;out.push('<span class="q4"><img src=img/it/sol.webp class=soli> +1 '+L("Pedra do Sol","Sun Stone")+"</span>");var r2=pick(R);add("mat",r2,1+Math.floor(w/2),null,N(MATS[r2]));add("chis","c",1,null,N(CHIS),"q3");}
@@ -2171,6 +2171,8 @@ function yuleOpen(i){return i===YU().f;}
 var YMULT=[6.72,5.94,9.07,8.75,16.61,16.66,16.4,16.66,17.1,16.92]; /* 11-12-2026: 5 a 10 reafinados com os atributos novos dos monstros */
 function yuleFoe(i){var m=YMON[i];return enemy(N(m[0]),m[1],YMULT[i],null,1);}
 function yuleImg(i){return "img/yule/m"+(i+1)+".webp";}
+/* 23-12-2026, pedido do Mestre: em Yule nada se vende nem se perde com o armazém cheio; fica na fila G.ygq (y:1) e o ygqTick entrega. */
+function yuleHold(e,nm){e.y=1;ygHold(e);return nm+' <span class="muted">('+L("armazém cheio: fica guardado até teres espaço","storage full: kept for you until you have room")+")</span>";}
 function yuleItem(){var k=pick(YKEYS);return Math.random()<YULE_MY?mkMythic(G.lvl,k,0):mkLegend(G.lvl,k);}
 function askYule(i){if(!yuleOn())return toast(L("A Masmorra de Yule está fechada.","The Yule Dungeon is closed."));var E=yuleFoe(i);
  ask(L("Enfrentar?","Fight?"),"<b>"+esc(E.nm)+"</b> · "+t("nivel")+" "+YMON[i][1]+"<br>"+L("Poder do adversário: ","Enemy power: ")+"<b>"+F(power(E))+"</b> · "+L("o teu: ","yours: ")+"<b>"+F(power(heroStats()))+"</b><br>"+L("A luta é imediata. Ganhes ou percas, só podes voltar à Masmorra de Yule daqui a 1 hora.","The fight is immediate. Win or lose, you can only come back to the Yule Dungeon in 1 hour."),L("Enfrentar","Fight"),function(){startYule(i);},true);}
@@ -2178,8 +2180,8 @@ function startYule(i){tick();if(busy())return toast(L("O teu kriger ainda não v
  if(now()<y.cd)return toast(L("Ainda não podes voltar. Espera um pouco.","You can't go back yet. Wait a little."));if(G.hp<hpMax()*.1)return toast(L("Estás muito ferido. Descansa um pouco.","You are badly hurt. Rest a little."));
  G.act={k:"yule",i:i,start:now(),end:now()};sfx("horn");finishAct();render();}
 function finishYule(a,H){var i=a.i,m=YMON[i],y=YU(),E=yuleFoe(i),res=fight(H,E),rw=[],ups=[],title;wound(res);yuleCdSet(now()+YULE_CD);
- if(res.win){var gd=goldFor(m[1],2.5);G.ouro+=gd;rw.push("+"+gd+" "+t("ouro"));var xd=gainXP(xpFor(m[1],2.5));rw.push("+"+xd.x+" XP");ups=xd.ups;rw=rw.concat(dropMats(m[2],m[1],2));
-  if(Math.random()<YULE_DROP){var it=yuleItem(),gi=giveItem(it);rw.push(qspan(it)+(gi?" ("+gi+")":""));if(it.q>=5)saga(G.nome+L(" encontrou o item mítico "," found the mythic item ")+iname(it)+L(" na Masmorra de Yule."," in the Yule Dungeon."));}
+ if(res.win){var gd=goldFor(m[1],2.5);G.ouro+=gd;rw.push("+"+gd+" "+t("ouro"));var xd=gainXP(xpFor(m[1],2.5));rw.push("+"+xd.x+" XP");ups=xd.ups;rw=rw.concat(dropMats(m[2],m[1],2,1,1));
+  if(Math.random()<YULE_DROP){var it=yuleItem();rw.push(bagAdd(it)?qspan(it):yuleHold({it:it},qspan(it)));if(it.q>=5)saga(G.nome+L(" encontrou o item mítico "," found the mythic item ")+iname(it)+L(" na Masmorra de Yule."," in the Yule Dungeon."));}
   if(!y.won[i]){y.won[i]=now();saga(G.nome+L(" derrotou "," defeated ")+E.nm+L(" na Masmorra de Yule."," in the Yule Dungeon."));}
   y.f=i+1;if(i===9){y.done=now();saga(G.nome+L(" venceu a Masmorra de Yule!"," conquered the Yule Dungeon!"));}rw.push('<span style="color:var(--gold)">'+(i<9?L("Segue-se: ","Next: ")+esc(N(YMON[i+1][0])):L("Venceste os 10 monstros de Yule! A Masmorra de Yule está conquistada.","You defeated all 10 Yule monsters! The Yule Dungeon is conquered."))+"</span>");
   title=L("Vitória em Yule: ","Yule victory: ")+E.nm;}

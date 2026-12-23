@@ -394,3 +394,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Arrumação (23-12-2026, pedido do Mestre: gastar menos)
 - O `CLAUDE.md` antigo (75 mil caracteres) passou a `HISTORICO.md`; o `CLAUDE.md` novo tem só regras e onde está cada coisa. Ferramentas de imagem copiadas para `ferramentas/`.
+
+## Yule com o armazém cheio (23-12-2026, pedido do Mestre, publicado sem aviso)
+- Na Masmorra de Yule, a peça e os materiais que não cabem no armazém já não se vendem nem se perdem: `yuleHold` põe-nos na fila `G.ygq` com `y:1` (`dropMats` tem um 5.º argumento `yu`) e o `ygqTick` entrega-os quando houver espaço, com a mensagem «Chegou o que estava guardado».
+- As peças de Yule podem sair repetidas (decisão do Mestre, 23-12-2026): `yuleItem` fica ao acaso.
