@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min Kriger · Preços</title>
+<style>
+:root{--gold:#e0b25a;--ink:#eadfc8;--muted:#b7a68a;--line:#5a4630;--bg:#140d08;--red:#e06060;--ok:#7fd36a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#140d08 url(img/bg/salao.webp) center/cover fixed;color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;background:rgba(10,6,3,.72);z-index:-1}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+.logo{text-align:center;margin:6px 0 14px}.logo img{width:min(320px,70vw)}
+.card{background:rgba(24,16,10,.92);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.04em}
+h1{font-size:24px;text-align:center;margin:0 0 6px}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 6px}
+p.sub{text-align:center;color:var(--muted);margin:0 0 18px}
+label{display:block;margin:12px 0 4px;color:var(--gold);font-size:14px}
+input[type=text],input[type=email],input[type=password]{width:100%;background:#1a120c;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:inherit}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-size:13px;color:var(--muted);margin-top:3px}.err{font-size:13px;color:var(--red);margin-top:3px;min-height:1em}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14px}.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--gold)}
+.chk a{color:var(--gold)}
+button{background:linear-gradient(#e7c071,#b8873a);color:#2a1a08;border:1px solid #8a6528;border-radius:8px;padding:11px 22px;font:700 16px Cinzel,Georgia,serif;cursor:pointer;margin-top:10px;width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted);margin-top:14px}
+.ok{color:var(--ok)}
+.legal{font-size:14.5px;color:#d9ccb4}.legal li{margin:4px 0}
+.toc a{color:var(--gold);margin-right:14px;font-size:14px}
+.meter{height:6px;border-radius:3px;background:#2a1d12;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .2s,background .2s}
+.back{display:inline-block;color:var(--gold);margin-top:6px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}th{color:var(--gold);font-weight:400;font-size:14px}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.nav{text-align:center}.nav a,.legal a{color:var(--gold)}.nav a{margin:0 8px;font-size:14px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="logo"><a href="./"><img src="img/ui/logo.webp" alt="Min Kriger"></a></div>
+
+ <div class="card legal">
+  <h1>Preços</h1>
+  <p>O Min Kriger é um jogo viking de browser, gratuito: missões, masmorras, duelos, clãs e o Titã. Não precisas de comprar nada para jogar.</p>
+  <p>Quem quiser pode comprar Pedras do Sol, usadas só dentro do jogo: por exemplo, para renovar a mercadoria ou ativar mais experiência ou mais prata durante um dia ou uma semana.</p>
+  <table><tr><th>Pacote</th><th>O que recebes</th><th>Preço</th></tr><tr><td><b>Bolsa</b></td><td>10 Pedras do Sol</td><td>2,99 €</td></tr><tr><td><b>Saco</b></td><td>22 Pedras do Sol (20 + 2 de bónus)</td><td>5,49 €</td></tr><tr><td><b>Cofre</b></td><td>60 Pedras do Sol (50 + 10 de bónus)</td><td>11,99 €</td></tr><tr><td><b>Arca</b></td><td>125 Pedras do Sol (100 + 25 de bónus)</td><td>21,99 €</td></tr><tr><td><b>Tesouro do Jarl</b></td><td>1250 Pedras do Sol (1000 + 250 de bónus), Moldura do Jarl e 3 peças lendárias diferentes do Conjunto do Jarl, sorteadas</td><td>179,99 €</td></tr></table>
+  <p>É um pagamento único, sem subscrição. As Pedras são entregues na tua conta do jogo, normalmente poucos minutos depois do pagamento. Não podem ser trocadas por dinheiro nem passadas a outros jogadores.</p>
+  <div class="note"><b>Um conselho nosso:</b> não gastes dinheiro em jogos online, incluindo este. Se tens menos de 18 anos, só podes comprar com autorização dos teus pais ou de quem é responsável por ti.</div>
+ </div>
+ <div class="card legal" lang="en">
+  <h2>Pricing</h2>
+  <p>Min Kriger is a free Viking browser game: quests, dungeons, duels, clans and the Titan. You never need to buy anything to play.</p>
+  <p>Players who wish to can buy Sun Stones, used only inside the game: for example, to refresh a merchant’s stock or to get extra experience or silver for a day or a week.</p>
+  <table><tr><th>Pack</th><th>What you get</th><th>Price</th></tr><tr><td><b>Pouch</b></td><td>10 Sun Stones</td><td>€2.99</td></tr><tr><td><b>Sack</b></td><td>22 Sun Stones (20 + 2 bonus)</td><td>€5.49</td></tr><tr><td><b>Coffer</b></td><td>60 Sun Stones (50 + 10 bonus)</td><td>€11.99</td></tr><tr><td><b>Chest</b></td><td>125 Sun Stones (100 + 25 bonus)</td><td>€21.99</td></tr><tr><td><b>Jarl’s Treasure</b></td><td>1,250 Sun Stones (1,000 + 250 bonus), Jarl’s Frame and 3 different legendary pieces of the Jarl’s Set, drawn at random</td><td>€179.99</td></tr></table>
+  <p>One-off payment, no subscription. Sun Stones are delivered to your game account, usually within minutes. They cannot be exchanged for money or transferred to other players.</p>
+  <div class="note"><b>Our advice:</b> don’t spend money on online games, this one included. If you are under 18, you may only buy with the permission of a parent or guardian.</div>
+ </div>
+ <p class="nav"><a href="precos.html">Preços · Pricing</a><a href="registo.html#termos">Termos · Terms</a><a href="reembolsos.html">Reembolsos · Refunds</a><a href="registo.html#privacidade">Privacidade · Privacy</a><a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a></p>
+</div>
+</body>
+</html>

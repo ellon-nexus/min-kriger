@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min Kriger · Reembolsos</title>
+<style>
+:root{--gold:#e0b25a;--ink:#eadfc8;--muted:#b7a68a;--line:#5a4630;--bg:#140d08;--red:#e06060;--ok:#7fd36a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#140d08 url(img/bg/salao.webp) center/cover fixed;color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;background:rgba(10,6,3,.72);z-index:-1}
+.wrap{max-width:920px;margin:0 auto;padding:24px 16px 60px}
+.logo{text-align:center;margin:6px 0 14px}.logo img{width:min(320px,70vw)}
+.card{background:rgba(24,16,10,.92);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.04em}
+h1{font-size:24px;text-align:center;margin:0 0 6px}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 6px}
+p.sub{text-align:center;color:var(--muted);margin:0 0 18px}
+label{display:block;margin:12px 0 4px;color:var(--gold);font-size:14px}
+input[type=text],input[type=email],input[type=password]{width:100%;background:#1a120c;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:10px 12px;font:inherit}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-size:13px;color:var(--muted);margin-top:3px}.err{font-size:13px;color:var(--red);margin-top:3px;min-height:1em}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14px}.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--gold)}
+.chk a{color:var(--gold)}
+button{background:linear-gradient(#e7c071,#b8873a);color:#2a1a08;border:1px solid #8a6528;border-radius:8px;padding:11px 22px;font:700 16px Cinzel,Georgia,serif;cursor:pointer;margin-top:10px;width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--muted);margin-top:14px}
+.ok{color:var(--ok)}
+.legal{font-size:14.5px;color:#d9ccb4}.legal li{margin:4px 0}
+.toc a{color:var(--gold);margin-right:14px;font-size:14px}
+.meter{height:6px;border-radius:3px;background:#2a1d12;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .2s,background .2s}
+.back{display:inline-block;color:var(--gold);margin-top:6px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}th{color:var(--gold);font-weight:400;font-size:14px}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.nav{text-align:center}.nav a,.legal a{color:var(--gold)}.nav a{margin:0 8px;font-size:14px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="logo"><a href="./"><img src="img/ui/logo.webp" alt="Min Kriger"></a></div>
+
+ <div class="card legal">
+  <h1>Política de Reembolsos</h1>
+  <ul>
+   <li><b>14 dias:</b> podes pedir o reembolso de uma compra até 14 dias depois de a fazeres, se ainda não usaste o que veio nela.</li>
+   <li><b>Se já usaste:</b> as Pedras do Sol gastas não são reembolsadas, exceto se houve um problema com a compra ou se a lei te der esse direito.</li>
+   <li><b>Erros:</b> compras em duplicado, cobradas por engano ou não entregues são resolvidas ou reembolsadas.</li>
+   <li><b>Compras feitas por menores sem autorização:</b> os pais ou responsáveis podem escrever-nos e tratamos do caso.</li>
+  </ul>
+  <p><b>Como pedir:</b> escreve para <a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a> com o teu nome no jogo e o número do recibo. Também podes pedir diretamente ao Paddle, através do recibo que recebeste por email. O dinheiro volta pelo meio de pagamento usado.</p>
+  <p>Quando uma compra é reembolsada, o que veio nela sai da tua conta. Nada nesta política afasta os direitos que a lei te dá enquanto consumidor.</p>
+ </div>
+ <div class="card legal" lang="en">
+  <h2>Refund Policy</h2>
+  <ul>
+   <li><b>14 days:</b> you can ask for a refund within 14 days of your purchase if you have not used what came with it.</li>
+   <li><b>Already used:</b> spent Sun Stones are not refunded, unless there was a problem with the purchase or the law gives you that right.</li>
+   <li><b>Errors:</b> duplicate, mistaken or undelivered purchases are fixed or refunded.</li>
+   <li><b>Purchases by minors without permission:</b> parents or guardians can write to us and we will handle it.</li>
+  </ul>
+  <p><b>How to ask:</b> email <a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a> with your in-game name and receipt number. You can also ask Paddle directly through the receipt sent to your email. Money is returned to the payment method used.</p>
+  <p>When a purchase is refunded, what came with it is removed from your account. Nothing here limits your statutory consumer rights.</p>
+ </div>
+ <p class="nav"><a href="precos.html">Preços · Pricing</a><a href="registo.html#termos">Termos · Terms</a><a href="reembolsos.html">Reembolsos · Refunds</a><a href="registo.html#privacidade">Privacidade · Privacy</a><a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a></p>
+</div>
+</body>
+</html>

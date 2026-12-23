@@ -401,3 +401,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Dados pessoais fora do histórico (23-12-2026, pedido do Mestre)
 - Este ficheiro abre em minkriger.com/HISTORICO.md. Saíram os emails dos testadores e do Mestre, o nome completo e o número da declaração das Finanças. Nunca escrever aqui emails, nomes completos nem números de documentos. As versões antigas do git ainda os têm.
+
+## Páginas para o Paddle (23-12-2026, ramo `loja`, NÃO publicado)
+- `precos.html` e `reembolsos.html` (PT e EN) e `registo.html` (secção 4-A Compras, Paddle na privacidade, sem a plataforma europeia de litígios, que fechou em 2025). Só passam para o `main` quando o Mestre disser; mudar então a data dos Termos e pôr ligações na entrada do jogo.
+- A função `paddle` e a tabela de compras continuam no Supabase (teste). A loja está em `teste-loja.html`, que ainda não retira as Pedras quando há reembolso (`rf`).
+- Por confirmar com o Paddle: a política deles proíbe «virtual currency or stored value», mas a página da revisão do domínio admite moeda de jogo de quem é dono do jogo. A Caixa do Jarl (peças ao acaso, `jarlBox`) pode contar como jogo de sorte.
