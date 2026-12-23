@@ -410,15 +410,15 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Aviso a pedir testadores Android posto em `avisos/geral` a 23-12-2026 (id `a-testers1`, até 30-12-2026). As respostas vão para suporte@minkriger.com.
 - Testadores da app, todos os dias (pedido do Mestre, 23-12-2026): +1 Pedra do Sol ao acabarem as 3 missões do dia (`tstTick`, `G.appD` = último dia em que o kriger abriu a app, `G.appN` = quantos dias, `G.dq.tst`), de 26-12 até `TST_END` (1-3-2027). A app reconhece-se por `document.referrer` = `android-app://com.minkriger.app` (`APPIN`, guardado em `sessionStorage mk_app`). **Antes de a app passar à produção, baixar `TST_END`**, senão todos os que a instalarem recebem. `G.appN` ajuda a confirmar quem testou mesmo, para o prémio final.
 
-## Partida do drakkar gravada logo (23-12-2026, por publicar)
+## Partida do drakkar gravada logo (23-12-2026, publicado sem aviso)
 - Saque de 8 h do Ricardo (Chefe Vinagre) sem relatório: há relatório em todas as manhãs de 15 a 23-12 menos a de 17-12; não se provou que se tenha perdido um saque (falta ele dizer o dia e se joga em dois aparelhos). `finishSaq` dá os prémios e o relatório no mesmo passo.
 - Hipótese corrigida: `startSaq` chama `cloudSave()` logo a seguir ao `save()` (antes esperava 2,5 s; ao fechar o jogo e jogar noutro aparelho, a partida podia perder-se).
 - Compensação ao Chefe Vinagre, a pedido do Mestre (sem provas de perda; assunto fechado): `saqComp` (`GIFTS`, `saq8r`) dá o valor de um saque de 8 h (prata, XP, recursos, 1 runa comum, 1 Pedra do Sol, sem peça), com mensagem. Com o armazém cheio não se perde nada: tenta outra vez.
 
-## Botões do clã fora da moldura (23-12-2026, reportado pelo Mestre na app, kriger Jonvald; por publicar)
+## Botões do clã fora da moldura (23-12-2026, reportado pelo Mestre na app, kriger Jonvald; publicado sem aviso)
 - No telemóvel, o «Candidatar-me» da lista de clãs saía da moldura e alargava a página (430 px num ecrã de 390). As tabelas `table.rk.clls` (lista de clãs e, com `.ap`, as candidaturas que o Jarl vê) passam a grelha até 760 px, com os botões numa linha própria. «Candidatura enviada» (`.clapp`) mostra o nome do clã a partir de `CLAN.list` enquanto o `appDoc` não chega (antes ficava «…»).
 
-## Cabeçalho arrumado (23-12-2026, pedido do Mestre; por publicar)
+## Cabeçalho arrumado (23-12-2026, pedido do Mestre; publicado sem aviso)
 - A barra de vida saiu do cabeçalho (a vida continua na página do Kriger). As poções ativas passaram do retrato para uma linha por baixo do XP (`bufChips`, `.hpot`/`.hpt`), com o tempo que falta; tocar diz o que fazem (`bufi`).
 - Eventos (`evBan`, `.evs`): pensados para 3 no máximo. No telemóvel têm uma fila própria, com nomes inteiros; no PC largo ficam numa linha cada um; em ecrãs médios ao lado da atividade.
 - No telemóvel, língua, som, suporte e conta passaram para o botão ⚙ (`openCfg`, ação `cfg`). No PC ficam à vista como antes.
