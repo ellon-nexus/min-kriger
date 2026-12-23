@@ -80,3 +80,6 @@ end $$;
 revoke all on function public.push_tick() from public, anon, authenticated;
 select cron.unschedule('push_tick') where exists(select 1 from cron.job where jobname='push_tick');
 select cron.schedule('push_tick','* * * * *','select public.push_tick()');
+
+-- 23-12-2026: cada jogador escolhe que avisos quer (mis, saq, train, raid, tomb, w = guerra marcada, r = fim da guerra, h = duelos); a função push salta os desligados
+alter table public.push_subs add column if not exists off text[] not null default '{}';

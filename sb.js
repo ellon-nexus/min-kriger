@@ -118,6 +118,7 @@
     hgProt: function () { return sb.from("hg_prot").select("uid,ate").gt("ate", new Date().toISOString()).limit(500).then(chk); },
     hgMine: function (uid) { return sb.from("hg_golpes").select("id,atk_nm,ganhou,pts,rel,t").eq("alvo", uid).eq("aplicado", false).order("t", { ascending: false }).limit(30).then(chk); },
     psub: function (o) { return sb.from("push_subs").upsert(o).then(chk); },
+    poff: function (off) { return sb.from("push_subs").update({ off: off }).neq("ep", "").then(chk); },
     punsub: function (ep) { return sb.from("push_subs").delete().eq("ep", ep).then(chk); },
     meus: function (uid) { return sb.from("mercado").select("*").or("vendedor.eq." + uid + ",comprador.eq." + uid).order("criado", { ascending: false }).limit(200).then(chk); }
   };

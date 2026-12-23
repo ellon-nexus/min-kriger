@@ -7,7 +7,7 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 
 Deno.serve(async () => {
   const { data: cfg, error: ce } = await sb.from("push_cfg").select("k,v");
-  if (ce) return new Response("cfg: " + ce.message + " | envs: " + ["SUPABASE_SERVICE_ROLE_KEY","SUPABASE_SECRET_KEYS"].map((k) => k + "=" + (Deno.env.get(k) ? "sim" : "não")).join(","), { status: 500 });
+  if (ce) return new Response("cfg: " + ce.message, { status: 500 });
   const c: Record<string, string> = {};
   (cfg || []).forEach((r: { k: string; v: string }) => (c[r.k] = r.v));
   if (!c.vapid_pub || !c.vapid_priv || c.vapid_priv.startsWith("<")) return new Response("sem chaves", { status: 500 });
@@ -18,11 +18,13 @@ Deno.serve(async () => {
   await sb.from("push_fila").update({ sent: true }).in("id", fila.map((f: { id: number }) => f.id));
 
   const uids = [...new Set(fila.map((f: { uid: string }) => f.uid))];
-  const { data: subs } = await sb.from("push_subs").select("ep,uid,sub,lang").in("uid", uids);
+  const { data: subs } = await sb.from("push_subs").select("ep,uid,sub,lang,off").in("uid", uids);
+  // 23-12-2026: cada aparelho pode desligar tipos de aviso (off): mis, saq, train, raid, tomb (tag "p:<tipo>"), w, r, h (1.ª letra da tag)
+  const kind = (tag: string) => (tag.startsWith("p:") ? tag.slice(2).split(":")[0] : tag.split(":")[0]);
   let ok = 0, bad = 0;
   const mortos: string[] = [];
   await Promise.all(fila.flatMap((f: { uid: string; tag: string; txt: { pt: string[]; en: string[] } }) =>
-    (subs || []).filter((s: { uid: string }) => s.uid === f.uid).map(async (s: { ep: string; sub: unknown; lang: string }) => {
+    (subs || []).filter((s: { uid: string; off?: string[] }) => s.uid === f.uid && !(s.off || []).includes(kind(f.tag))).map(async (s: { ep: string; sub: unknown; lang: string }) => {
       try {
         await webpush.sendNotification(s.sub as webpush.PushSubscription, JSON.stringify({ pt: f.txt.pt, en: f.txt.en, lang: s.lang, tag: f.tag }), { TTL: 3600 });
         ok++;
