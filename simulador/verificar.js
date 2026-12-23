@@ -61,6 +61,7 @@ const srv = http.createServer((q, r) => {
         load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
         ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita"].forEach(function(t){
           var vs=subs[t]?subs[t][1]:[null];vs.forEach(function(v){try{TAB=t;if(v)eval(subs[t][0]+"=v");render();}catch(e){out.push("página "+t+(v?"/"+v:"")+": "+e.message);}});});
+        try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));
     }

@@ -401,3 +401,10 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Dados pessoais fora do histórico (23-12-2026, pedido do Mestre)
 - Este ficheiro abre em minkriger.com/HISTORICO.md. Saíram os emails dos testadores e do Mestre, o nome completo e o número da declaração das Finanças. Nunca escrever aqui emails, nomes completos nem números de documentos. As versões antigas do git ainda os têm.
+
+## Evento «O Jarl chama guerreiros» (23-12-2026, pedido do Mestre, ramo `evento-recrutas`, NÃO publicado)
+- De 26-12-2026 a 9-1-2027 (`REC_START`, `REC_END`): recruta e quem o trouxe ganham `REC_SOL`=10 Pedras do Sol (em vez de 5) quando o recruta chega ao nível 10 durante o evento; até `REC_MAX`=6 amigos no total (`refTick`, `refSol`, `recIn`). Com `REC_META`=10 recrutas de todos, 1 Selo de Thor para cada kriger criado até ao fim do evento (`recPrize`, `G.recSeal`; armazém cheio: espera), até 7 dias depois do fim.
+- Botão «Recrutas» no topo (`evBan`, `openRec`), convite pronto com `minkriger.com/?de=Nome` (`recText`, `recShare`), que preenche «Quem te recomendou?» (`localStorage mk_de`).
+- Sem prémio por instalar a app, entrar no teste ou avaliar (regra da Google).
+- **Ao publicar:** aplicar primeiro `supabase/recrutas.sql` (função `recrutas_evento`, só devolve o número). Testes: `simulador/recrutas.js`; `verificar.js` abre a janela.
+- Aviso a pedir testadores Android posto em `avisos/geral` a 23-12-2026 (id `a-testers1`, até 30-12-2026). As respostas vão para suporte@minkriger.com.
