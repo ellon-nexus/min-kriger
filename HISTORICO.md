@@ -414,3 +414,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Saque de 8 h do Ricardo (Chefe Vinagre) sem relatório: há relatório em todas as manhãs de 15 a 23-12 menos a de 17-12; não se provou que se tenha perdido um saque (falta ele dizer o dia e se joga em dois aparelhos). `finishSaq` dá os prémios e o relatório no mesmo passo.
 - Hipótese corrigida: `startSaq` chama `cloudSave()` logo a seguir ao `save()` (antes esperava 2,5 s; ao fechar o jogo e jogar noutro aparelho, a partida podia perder-se).
 - Compensação ao Chefe Vinagre, a pedido do Mestre (sem provas de perda; assunto fechado): `saqComp` (`GIFTS`, `saq8r`) dá o valor de um saque de 8 h (prata, XP, recursos, 1 runa comum, 1 Pedra do Sol, sem peça), com mensagem. Com o armazém cheio não se perde nada: tenta outra vez.
+
+## Botões do clã fora da moldura (23-12-2026, reportado pelo Mestre na app, kriger Jonvald; por publicar)
+- No telemóvel, o «Candidatar-me» da lista de clãs saía da moldura e alargava a página (430 px num ecrã de 390). As tabelas `table.rk.clls` (lista de clãs e, com `.ap`, as candidaturas que o Jarl vê) passam a grelha até 760 px, com os botões numa linha própria. «Candidatura enviada» (`.clapp`) mostra o nome do clã a partir de `CLAN.list` enquanto o `appDoc` não chega (antes ficava «…»).
