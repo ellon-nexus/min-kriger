@@ -434,5 +434,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - As letras deixaram de vir do Google: estão em `fontes/` (woff2 e licenças OFL) e declaram-se em `fontes/letras.css`, usado por `index.html`, `registo.html` e `apagar-conta.html`. O tamanho e a altura acertam-se aí (`size-adjust`, `ascent-override`), sem mexer nos `font-size` do jogo.
 - `teste-loja.html` ficou com as letras antigas. Por resolver, já vinha de antes: a 1280 px a grelha do armazém (`vKriger`) sai ~28 px da moldura à direita.
 
-## «Grenze do Eremita» (24-12-2026, reportado pelo Mestre; por publicar)
+## «Grenze do Eremita» (24-12-2026, reportado pelo Mestre; publicado sem aviso)
 - A troca da letra Cinzel → Grenze (23-12) mudou também o nome do objeto Cinzel do Eremita nos textos em português (`CHIS`, Guia, avisos). Reposto; `grzMig` (em `migrate`) arranja os relatórios já gravados. Ao trocar uma letra, mudar só `font-family`/`font:`, nunca a palavra em todo o ficheiro.
+- Bênção dos erros ×1 ao Ellonson (o Mestre), `erros18`, por este erro.
