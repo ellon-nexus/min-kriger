@@ -441,3 +441,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Letra descaída no iPhone (24-12-2026, reportado pelo Mestre; publicado sem aviso)
 - O Safari/iPhone não conhece `ascent-override`/`descent-override`: a Grenze ficava baixa (escudos da dificuldade `.grd`, XP, nível). As medidas (880/-270) passaram para dentro dos ficheiros `fontes/grenze-mk-*.woff2`; `letras.css?v=2` só guarda o `size-adjust`. Se se voltar a tirar a letra do original, repetir isto com fonttools (`hhea`, `OS/2` typo).
 - Números alinhados (`lining-nums`) na barra de XP, no nível (`.hlv`) e nos contadores (`.nb`).
+
+## Escudos da dificuldade novos (24-12-2026, pedido do Mestre)
+- Seis escudos (D, C, B, A, S, SS) em `img/ui/dif0..5.webp` (192 px; os antigos `grade0..4` tinham 96 px, restos do escudo vizinho, e a SS era a S com a cor mudada). Feitos no ChatGPT numa grelha 3×2 com o umbo vazio; `ferramentas/escudos.py` recorta-os e desenha a letra **dentro da imagem**, centrada, por isso não depende da letra nem do telemóvel.
+- `.grd` só mostra a imagem (o texto fica com `font-size:0`): 50 px na lista, 40 px na janela da missão (`askMis`), 64 px na missão em curso (`misAway`). Os `grade*.webp` ficam só para o `teste-loja.html`.
