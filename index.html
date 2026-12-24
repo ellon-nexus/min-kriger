@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="img/app/fav-48.png">
 <link rel="apple-touch-icon" href="img/app/apple-180.png">
 <title>Min Kriger</title>
-<link href="fontes/letras.css" rel="stylesheet">
+<link href="fontes/letras.css?v=2" rel="stylesheet">
 <style>
 :root{--wood:#1a110b;--wood2:#23170f;--leather:#2a1c13;--leather2:#33231a;--iron:#2c2f31;--bronze:#b08a4a;--bronze2:#7a5c2e;--gold:#e0b45a;--ink:#efe3cc;--muted:#b3a184;--blood:#9e2f24;--blood2:#c2412f;--frost:#8fb6c6;--ok:#7fb069;
 --q0:#a7a9ab;--q1:#4fc46f;--q2:#4a90ff;--q3:#a866ff;--q4:#f0b01e;--q5:#ff3b30;--cell:64px}
@@ -299,7 +299,7 @@ body[data-bg=taberna]{--bgimg:url(img/bg/taberna_fundo.webp?v=2)}
 .hav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .hlv{position:absolute;right:-6px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:linear-gradient(#c33,#7a1510);border:1px solid #000;color:#fff;font:700 11px/18px Grenze,serif;text-align:center;box-shadow:0 0 0 1px var(--gold)}
 .hbars{display:grid;gap:3px}.hnm{font:700 14px Grenze,serif;color:#f0d9a8;text-shadow:0 1px 0 #000;line-height:1.1}
-.hbars .bar{width:200px;max-width:none}
+.hbars .bar{width:200px;max-width:none}.bar span,.hlv,.nb{font-variant-numeric:lining-nums} /* 24-12-2026: na Grenze os números normais descem abaixo da linha e ficavam descentrados */
 .actw{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.32);border:1px solid rgba(176,138,74,.45);border-radius:8px;padding:6px 10px;box-shadow:inset 0 0 12px rgba(0,0,0,.4)}
 .aic{font-size:24px;flex:none;filter:drop-shadow(0 1px 1px #000)}
 .supimgs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.supth{position:relative;width:72px;height:72px;border:1px solid #5a4630;border-radius:6px;overflow:hidden}.supth img{width:100%;height:100%;object-fit:cover}.supth button{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer}.supadd{cursor:pointer}

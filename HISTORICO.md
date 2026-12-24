@@ -437,3 +437,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## «Grenze do Eremita» (24-12-2026, reportado pelo Mestre; publicado sem aviso)
 - A troca da letra Cinzel → Grenze (23-12) mudou também o nome do objeto Cinzel do Eremita nos textos em português (`CHIS`, Guia, avisos). Reposto; `grzMig` (em `migrate`) arranja os relatórios já gravados. Ao trocar uma letra, mudar só `font-family`/`font:`, nunca a palavra em todo o ficheiro.
 - Bênção dos erros ×1 ao Ellonson (o Mestre), `erros18`, por este erro.
+
+## Letra descaída no iPhone (24-12-2026, reportado pelo Mestre; por publicar)
+- O Safari/iPhone não conhece `ascent-override`/`descent-override`: a Grenze ficava baixa (escudos da dificuldade `.grd`, XP, nível). As medidas (880/-270) passaram para dentro dos ficheiros `fontes/grenze-mk-*.woff2`; `letras.css?v=2` só guarda o `size-adjust`. Se se voltar a tirar a letra do original, repetir isto com fonttools (`hhea`, `OS/2` typo).
+- Números alinhados (`lining-nums`) na barra de XP, no nível (`.hlv`) e nos contadores (`.nb`).
