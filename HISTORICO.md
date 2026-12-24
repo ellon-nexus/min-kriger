@@ -445,3 +445,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Escudos da dificuldade novos (24-12-2026, pedido do Mestre)
 - Seis escudos (D, C, B, A, S, SS) em `img/ui/dif0..5.webp` (192 px; os antigos `grade0..4` tinham 96 px, restos do escudo vizinho, e a SS era a S com a cor mudada). Feitos no ChatGPT numa grelha 3×2 com o umbo vazio; `ferramentas/escudos.py` recorta-os e desenha a letra **dentro da imagem**, centrada, por isso não depende da letra nem do telemóvel.
 - `.grd` só mostra a imagem (o texto fica com `font-size:0`): 50 px na lista, 40 px na janela da missão (`askMis`), 64 px na missão em curso (`misAway`). Os `grade*.webp` ficam só para o `teste-loja.html`.
+- Mesmo pacote: a janela da missão (`askMis`) deixou de mostrar a percentagem de sair uma peça; diz por palavras (`misItTx`: sempre, muitas vezes, às vezes, raramente, conforme `GITEM`).
+- Mesmo pacote: no PC até ~1350 px a grelha do armazém saía da moldura; `fitH` encolhe também `--bcell` pela largura (mínimo 28 px) e a coluna da esquerda do Kriger pode descer até 420 px.
