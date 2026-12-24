@@ -448,5 +448,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Mesmo pacote: a janela da missão (`askMis`) deixou de mostrar a percentagem de sair uma peça; diz por palavras (`misItTx`: sempre, muitas vezes, às vezes, raramente, conforme `GITEM`).
 - Mesmo pacote: no PC até ~1350 px a grelha do armazém saía da moldura; `fitH` encolhe também `--bcell` pela largura (mínimo 28 px) e a coluna da esquerda do Kriger pode descer até 420 px.
 
-## Aviso do limite no mercado negro (24-12-2026, reportado pelo Mestre; por publicar)
+## Aviso do limite no mercado negro (24-12-2026, reportado pelo Mestre; publicado sem aviso)
 - O limite de 10 itens à venda (`MKMAX`, e `limite` no `mk_vender`) funcionava, e o item não sai do armazém. A frase «Já tens 10 itens à venda.» lia-se como «já tens o item à venda»: `mkErr` diz agora que se chegou ao limite e o que fazer.
