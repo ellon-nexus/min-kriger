@@ -454,6 +454,15 @@ main.pc-aldeia,main.pc-kriger,main.pc-saques,main.pc-forja,main.pc-porto,main.pc
 @media(max-width:600px){.pnpc .kcard{width:calc(50vw - 30px)}.pnpcs{gap:12px}}
 @media(min-width:1100px) and (min-height:560px){.pnpc .kcard{width:min(290px,calc((var(--avh) - 200px)*.62),calc((100vw - 220px)/4.3))}}
 
+button,.btn,[data-a]{touch-action:manipulation} /* 26-12-2026: no iPhone dois toques seguidos faziam zoom */
+.tok{touch-action:none}
+.atl{display:grid;gap:6px}.atr{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:14px;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.atn{background:none;border:0;padding:4px 0;text-align:left;color:inherit;cursor:pointer;min-width:0}.atn b{display:block;font:700 17px Grenze,serif;color:var(--gold)}.atn b i{display:inline-block;width:15px;height:15px;border:1px solid var(--bronze2);border-radius:50%;font:700 10px/14px Grenze,serif;text-align:center;color:var(--muted);vertical-align:2px;margin-left:3px}.atn small{display:block;font:400 11.5px/1.2 Alegreya Sans,serif;color:var(--muted)}
+.atv{font:700 22px/1 Grenze,serif;font-variant-numeric:lining-nums;text-align:center;white-space:nowrap}
+.atp{width:84px;height:42px;padding:2px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.atp b{font-size:16px}.atp small{font-size:11.5px;white-space:nowrap}
+.atp .coin{display:inline-block;width:12px;height:12px;border-radius:50%;background:url(img/ui/prata.webp) center/contain no-repeat;vertical-align:-1px}
+.atd{display:grid;gap:6px;max-width:320px;margin:0 auto}.atd div{display:flex;justify-content:space-between;gap:12px}.atd .tt{border-top:1px solid var(--bronze2);padding-top:6px;color:var(--gold);font-weight:700}
+@media(max-width:600px){.atn small{display:none}}
 .arow{display:contents}
 @media(min-width:1100px) and (min-height:560px){
 .pc-kriger .attr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1207,7 +1216,7 @@ function startTomb(r){tick();if(busy()){toast(L("O teu kriger ainda não voltou.
  var room=G.tomb[r]||0;if(room===4){G.act={k:"tomb",r:r,room:4,start:now(),end:now()};sfx("horn");finishAct();render();openMsg(G.msgs[0].id);return;}/* o chefe luta-se logo, sem esperar */
  var ms=ROOM_MIN*60000;G.act={k:"tomb",r:r,room:room,start:now(),end:now()+ms};sfx("horn");dirty=true;save();render();}
 var TRAIN=[[180,1],[360,2],[540,3]];
-function trPt(k){return Math.round((10+G.lvl*3)*(1+(k-1)*.15));} /* cada ponto comprado custa +15% do preço base: sobe devagar, sem disparar */ /* custo do k-ésimo ponto treinado num atributo */
+function trPt(k){return Math.round(25+8*k+.18*k*k);} /* 26-12-2026 (Mestre): o preço só depende de quantos pontos já se compraram nesse atributo, igual para todos; o nível deixou de contar. Curva ajustada ao que os jogadores pagavam */ /* custo do k-ésimo ponto treinado num atributo */
 function trCost(a,n){var h=(G.tr||{})[a]||0,c=0;for(var i=1;i<=n;i++)c+=trPt(h+i);return c;}
 function startTrain(k,o){tick();if(busy()){toast(L("O teu kriger está ocupado.","Your kriger is busy."));return;}var T=TRAIN[o],tr=G.tr||(G.tr={for:0,des:0,vig:0,sab:0}),n=T[1];
  ask(L("Treinar?","Train?"),L("Treinar ","Train ")+"<b>"+N(ATTR[k])+"</b>"+L(" durante "," for ")+dur(T[0]*60000)+": <b>+"+n+"</b>"+L(" quando acabar."," when it ends.")+"<br>"+L("Enquanto treina, o kriger não sai em missões. Podes fechar o jogo.","While training, the kriger doesn't go on missions. You can close the game."),L("Treinar","Train"),function(){G.act={k:"train",attr:k,n:n,start:now(),end:now()+T[0]*60000};sfx("horn");save();render();});}
@@ -1557,7 +1566,17 @@ function socket(id,slotI,runeId){var w=findItem(id),rw=findItem(runeId);if(!w||!
 function chisCh(l){return clamp(.8-.1*(+l||1),.3,.7);} /* 12-12-2026, pedido do Mestre: 70% nível 1, 60%, 50%, 40%, 30% nível 5 */
 function unsocket(id,slotI){var w=findItem(id);if(!w)return;var r=w.it.r[slotI];if(!r)return;if(countOf("chis","c")<1){toast(L("Precisas de um Cinzel do Eremita para tirar runas.","You need a Hermit's chisel to remove runes."));return;}if(Math.random()>=chisCh(r.l)){take("chis","c",1);sfx("break");toast(L("O cinzel escorregou: a runa ficou no lugar e o cinzel partiu-se.","The chisel slipped: the rune stayed put and the chisel broke."));save();openItem(id);render();return;}
  if(!addStack("rune",r.k,1,r.l)){toast(L("Armazém cheio.","Storage full."));return;}w.it.r[slotI]=null;take("chis","c",1);toast(L("A runa saiu inteira.","The rune came out whole."));save();openItem(id);render();}
-function addPt(k){if(G.pts<1)return;G.pts--;G.attr[k]++;save();render();}
+/* 26-12-2026 (Mestre): um número por atributo (os pontos do jogador: livres usados + treinados) e um só botão. Com pontos livres, «+1» gasta-os e não mostra prata;
+   só sem pontos livres aparece o preço. PTW: depois do último ponto livre, a prata só é aceite passado um instante, para um toque a mais não gastar sem querer. */
+var PTW=0,ATRK=["for","des","vig","sab"];
+function atrUp(k){if(ATRK.indexOf(k)<0)return;if(G.pts>0){G.pts--;G.attr[k]++;if(!G.pts)PTW=now()+1200;}
+ else{if(now()<PTW)return;var tr=G.tr||(G.tr={for:0,des:0,vig:0,sab:0}),c=trPt((tr[k]||0)+1);if(G.ouro<c)return toast(L("Prata insuficiente.","Not enough silver."));G.ouro-=c;tr[k]=(tr[k]||0)+1;sfx("coin");}
+ save();render();}
+function atrInfo(k){var a=G.attr[k],b=(G.tr||{})[k]||0,c=heroStats().a[k];modal('<h2>'+N(ATTR[k])+'</h2><p class="muted" style="text-align:center;margin-top:0">'+esc(N(ATTRD[k]))+'</p><div class="atd">'+[[L("Pontos livres usados","Free points used"),a],[L("Treinados com prata","Trained with silver"),b],[L("Do equipamento","From gear"),c-a-b],[L("Total","Total"),c]].map(function(x,i){return '<div'+(i===3?' class="tt"':"")+"><span>"+x[0]+"</span><b>"+F(x[1])+"</b></div>";}).join("")+'</div><p class="small muted" style="text-align:center">'+L("O preço em prata sobe com cada ponto treinado neste atributo e é igual para todos os krigers. Os pontos livres não o fazem subir.","The silver price rises with each point trained in this attribute and is the same for every kriger. Free points do not raise it.")+"</p>");}
+function atrHtml(){var fr=G.pts>0,tr=G.tr||{},h='<div class="atl">';ATRK.forEach(function(k){var c=trPt((tr[k]||0)+1);
+  h+='<div class="atr"><button class="atn" data-a="atinf" data-k="'+k+'"><b>'+N(ATTR[k])+' <i>i</i></b><small>'+esc(N(ATTRD[k]))+'</small></button><span class="atv">'+F(G.attr[k]+(tr[k]||0))+'</span>'
+  +'<button class="btn sm atp" data-a="atup" data-k="'+k+'"'+(!fr&&G.ouro<c?" disabled":"")+'><b>+1</b>'+(fr?"":"<small>"+F(c)+' <span class="coin"></span></small>')+"</button></div>";});
+ return h+"</div>";}
 
 /* ============ mercador ============ */
 function dayKey(t){var d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
@@ -1646,7 +1665,7 @@ function drawPortrait(cv,av,helmIt){}
 /* ============ gravação ============ */
 function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||"null");}catch(e){return null;}}
 var saveT=null;
-var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,evento:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1,cfg:1,bufi:1};
+var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,evento:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1,cfg:1,bufi:1,atinf:1};
 function prog(g){return (g.lvl||1)*1e9+(g.xp||0)*10+(g.wins||0);}
 function wins(a,b){if(!b)return true;if(!a)return false;if(a.pt&&b.pt)return a.pt>b.pt;return prog(a)>prog(b);}
 function save(){if(!G)return;G.t=now();if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
@@ -1682,7 +1701,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261226114744";
+var BUILD="20261226122731";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2080,14 +2099,14 @@ function kriBox(s){var tr=G.tr||{},bon=bonList(s);
  var st=[[t("vida"),F(G.hp)+" / "+F(s.hp)],[L("Dano","Damage"),s.d[0]+"–"+s.d[1]],[L("Defesa","Defence"),F(s.arm)],[L("Poder","Power"),F(power(s))],[t("honra"),F(G.honra)],[L("Holmgangs ganhos","Holmgangs won"),F(G.hgW||0)],[L("Missões cumpridas","Missions done"),F(G.wins||0)]];
  var h='<div class="card kbox"><div class="kbh"><span>'+esc(G.nome)+'</span><span class="lv">'+L("Nv ","Lv ")+G.lvl+'</span></div><div class="kbb"><div class="kbi"><img src="'+avSrc(G.av,gearOf())+'" alt=""></div><div class="kbs">'+st.map(function(r){return "<div><span>"+r[0]+"</span><b>"+r[1]+"</b></div>";}).join("")+"</div><div class=\"kbr\">"
  +'<div class="kbt">'+L("Atributos","Attributes")+(G.pts?' <span class="tag">'+G.pts+L(" livres"," free")+"</span>":"")+'</div><div class="kba">';
- ["for","des","vig","sab"].forEach(function(k){var bs=G.attr[k]+(tr[k]||0),b=s.a[k]-bs,c=trPt((tr[k]||0)+1);h+='<div class="kar"><div class="kan"><b title="'+esc(N(ATTRD[k]))+'">'+N(ATTR[k])+'</b><small>'+esc(N(ATTRD[k]))+'</small></div><div class="kav">'+bs+(b?' <span class="q1" title="'+L("do equipamento","from gear")+'">+'+b+"</span>":"")+'</div><button class="btn sm kp" data-a="pt" data-k="'+k+'" '+(G.pts?"":"disabled")+' title="'+L("Usar um ponto livre","Use a free point")+'">+</button><button class="btn ghost sm trb" data-a="trbuy" data-k="'+k+'" '+(G.ouro<c?"disabled":"")+' title="'+L("Treinar com prata: +1 ","Train with silver: +1 ")+N(ATTR[k])+'">+1 · '+F(c)+' <span class="coin"></span></button></div>';});
- return h+'</div><p class="small muted kbn">'+L("<b>+</b> usa um ponto livre · <b>+1 · prata</b> treina com o mestre de armas (cada ponto custa mais).","<b>+</b> uses a free point · <b>+1 · silver</b> trains with the arms master (each point costs more).")+"</p>"+(bon.length?'<p class="small kbn" style="color:var(--q1)"><span class="muted">'+L("Bónus de runas e talentos: ","Rune and talent bonuses: ")+'</span>'+bon.join(" · ")+"</p>":"")+"</div></div></div>";}
+ h+=atrHtml();
+ return h+'</div>'+(bon.length?'<p class="small kbn" style="color:var(--q1)"><span class="muted">'+L("Bónus de runas e talentos: ","Rune and talent bonuses: ")+'</span>'+bon.join(" · ")+"</p>":"")+"</div></div></div>";}
 function vKriger(){if(innerWidth>=1100&&innerHeight>=560){var s0=heroStats();return busyBox()+'<div class="grid g2"><div class="grid">'+kriBox(s0)+'</div><div class="grid"><div class="card"><h2>'+L("Inventário","Inventory")+"</h2>"+dollHtml()+"</div></div></div>";}
  var s=heroStats(),h=busyBox()+'<div class="grid g2"><div class="grid"><div class="card"><h2>Kriger</h2><div class="cards">'+krigerCard(true)+"</div></div>";
- h+='<div class="card"><h2>'+L("Atributos","Attributes")+(G.pts?' <span class="tag" style="color:var(--gold)">'+G.pts+L(" livres"," free")+"</span>":"")+'</h2><div class="attr">';
- var tr=G.tr||{};["for","des","vig","sab"].forEach(function(k){var bs=G.attr[k]+(tr[k]||0),b=s.a[k]-bs,c=trPt((tr[k]||0)+1);h+="<div class='arow'><div class='an'><div class='cz' title=\""+esc(N(ATTRD[k]))+"\" style='cursor:help'>"+N(ATTR[k])+'</div><div class="small muted">'+esc(N(ATTRD[k]))+"</div></div><div class='av'>"+bs+(b?' <span class="q1" title="'+L("do equipamento","from gear")+'">+'+b+"</span>":"")+'</div><div><button class="btn sm" data-a="pt" data-k="'+k+'" '+(G.pts?"":"disabled")+' title="'+L("Usar um ponto livre","Use a free point")+'">+</button></div><div><button class="btn ghost sm trb" data-a="trbuy" data-k="'+k+'" '+(G.ouro<c?"disabled":"")+' title="'+L("Treinar com prata: +1 ","Train with silver: +1 ")+N(ATTR[k])+'">+1 · '+F(c)+' <span class="coin"></span></button></div></div>';});
+ h+='<div class="card"><h2>'+L("Atributos","Attributes")+(G.pts?' <span class="tag" style="color:var(--gold)">'+G.pts+L(" livres"," free")+"</span>":"")+'</h2><div>';
+ h+=atrHtml();
  var bon=bonList(s);
- h+='</div><p class="small muted" style="text-align:center;margin:10px 0 0">'+L("<b>+</b> gasta um ponto livre · <b>+1 · prata</b> compra um ponto ao mestre de armas.","<b>+</b> spends a free point · <b>+1 · silver</b> buys a point from the arms master.")+"</p>"+(bon.length?'<p class="small" style="color:var(--q1)"><span class="muted">'+L("Bónus de runas e talentos: ","Rune and talent bonuses: ")+'</span>'+bon.join(" · ")+"</p>":"")+'</div></div><div class="grid"><div class="card"><h2>'+L("Inventário","Inventory")+"</h2>"+dollHtml()+"</div></div></div>";return h;}
+ h+='</div>'+(bon.length?'<p class="small" style="color:var(--q1)"><span class="muted">'+L("Bónus de runas e talentos: ","Rune and talent bonuses: ")+'</span>'+bon.join(" · ")+"</p>":"")+'</div></div><div class="grid"><div class="card"><h2>'+L("Inventário","Inventory")+"</h2>"+dollHtml()+"</div></div></div>";return h;}
 var REGSEEN=-1;
 function tombFoe(r){var R=REGIONS[r],room=G.tomb[r]||0,boss=room===4,l=clamp(Math.max(G.lvl,R.min),R.min,R.max);var E=boss?enemy(N(R.boss.n),l,1.0,R.boss.m):enemy(L("Guardião da gruta","Cave guard")+" "+(room+1),l,[.86,.9,.94,.98][room]);return {E:E,boss:boss,room:room,l:l,p:power(E)};}
 function askTomb(r){var f=tombFoe(r),R=REGIONS[r],me=power(heroStats());
@@ -2565,7 +2584,7 @@ var FAQ=[
   [["Onde fica guardado o meu progresso?","Where is my progress saved?"],["Na tua conta. Podes jogar no computador, no tablet ou no telemóvel: fica sempre a versão em que jogaste por último.","In your account. You can play on computer, tablet or phone: the version you played last is always kept."]]]],
  [["Atributos","Attributes"],[
   [["O que faz cada atributo?","What does each attribute do?"],["Força: mais dano com a arma. Destreza: atacas primeiro, dás mais críticos e esquivas-te mais. Vigor: mais vida. Inteligência: lês a luta e furas a defesa do adversário.","Strength: more weapon damage. Dexterity: you strike first, land more criticals and dodge more. Vigour: more health. Intelligence: you read the fight and pierce the enemy's defence."]],
-  [["Como ganho pontos?","How do I get points?"],["Cada nível dá 3 pontos. Cada vitória numa missão SS, contra a tua Sombra, dá mais 3 pontos. Na janela dos Atributos também podes treinar com prata: o botão «+1» compra um ponto nesse atributo, e cada ponto comprado custa mais do que o anterior.","Each level gives 3 points. Each win in an SS mission, against your Shadow, gives 3 more points. In the Attributes window you can also train with silver: the «+1» button buys a point in that attribute, and each bought point costs more than the last."]]]],
+  [["Como ganho pontos?","How do I get points?"],["Cada nível dá 3 pontos. Cada vitória numa missão SS, contra a tua Sombra, dá mais 3 pontos. Na janela dos Atributos carrega em «+1» para subir um atributo: enquanto tiveres pontos livres, são eles que se gastam. Sem pontos livres, o botão mostra o preço em prata, que sobe a cada ponto treinado nesse atributo e é igual para todos os krigers. O número são os teus pontos nesse atributo; toca no nome para veres também os do equipamento.","Each level gives 3 points. Each win in an SS mission, against your Shadow, gives 3 more points. In the Attributes window press «+1» to raise an attribute: while you have free points, those are spent. With none left, the button shows the price in silver, which rises with each point trained in that attribute and is the same for every kriger. The number is your own points in that attribute; tap the name to also see those from gear."]]]],
  [["Combate","Combat"],[
   [["Como funciona uma luta?","How does a fight work?"],["Os dois atacam à vez, até 20 rondas. Quem tem mais Destreza ataca primeiro. Se ninguém cair, ganha quem tiver mais vida em percentagem.","Both attack in turns, up to 20 rounds. Whoever has more Dexterity strikes first. If no one falls, the one with the higher health percentage wins."]],
   [["O que é «Bloqueado»?","What does \"Blocked\" mean?"],["Com um escudo equipado tens hipótese de bloquear um golpe inteiro. Escudos melhores bloqueiam mais vezes. Alguns guerreiros inimigos também bloqueiam.","With a shield equipped you may block a whole blow. Better shields block more often. Some enemy warriors block too."]],
@@ -3065,7 +3084,7 @@ case "holm":doHolm(+d.i);break;
  case "delall":modal("<h2>"+L("Apagar todas as mensagens?","Delete all messages?")+"</h2><p>"+L("Também apaga as que ainda não leste. Não dá para desfazer.","This also deletes the ones you haven't read. It can't be undone.")+'</p><div class="row"><button class="btn red" data-a="delall2">'+L("Apagar todas","Delete all")+'</button><button class="btn ghost" data-a="close">'+L("Cancelar","Cancel")+"</button></div>");break;
  case "delall2":G.msgs=G.msgs.filter(function(m){return REPK[m.k];});save();closeModal();render();break;
  case "readall":G.msgs.forEach(function(m){m.read=true;});save();render();break;
- case "pt":addPt(d.k);break;
+ case "atup":atrUp(d.k);break;case "atinf":atrInfo(d.k);break;
  case "equip":if(equip(+d.id)){closeModal();render();}break;
  case "unequip":if(unequip(d.s)){closeModal();render();}break;
  case "confok":var fn=CONF;CONF=null;closeModal();if(fn)fn();break;
@@ -3117,7 +3136,6 @@ case "evnatal":openNatal();break;
  case "prof":openProf(d.id);break;
  case "pit":openPItem(d.id,d.s);break;
  case "train":startTrain(d.k,+d.o);break;
- case "trbuy":(function(){var k=d.k,tr=G.tr||(G.tr={for:0,des:0,vig:0,sab:0}),c=trPt((tr[k]||0)+1);if(G.ouro<c){toast(L("Prata insuficiente.","Not enough silver."));return;}G.ouro-=c;tr[k]=(tr[k]||0)+1;sfx("coin");toast("+1 "+N(ATTR[k]));save();render();})();break;
  case "dqget":dqClaim(+d.i);break;
  case "mis":askMis(+d.k);break;
  case "misroll":ask(L("Outras missões?","Other missions?"),L("Gastar 1 Pedra do Sol para o taberneiro trazer três missões novas?","Spend 1 Sun Stone for three new missions?")+solFree(),L("Trocar","Swap"),function(){if(busy()||!solPay(1))return;G.tav=null;tav();save();render();});break;
