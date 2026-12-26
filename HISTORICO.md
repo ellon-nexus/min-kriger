@@ -487,3 +487,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - **Falta:** a entrega da prenda, que se trata na conversa dos duelos (ninguém recebe o conjunto todo de uma vez).
 - Retratos (26-12-2026): código `a` em `gcode` (`/^aur_/`), nos 15 krigers. `{id}_Aa.webp` é a armadura com a cabeça descoberta; tudo o resto vem **já montado** em `{id}_x{elmo}{armadura}.webp` (elmo da Aurora com qualquer armadura e qualquer elmo com a armadura da Aurora) e `avSrc` devolve o ficheiro direto, sem canvas. O «x» evita nomes que só diferem na maiúscula. Feitos no ChatGPT com uma grelha 2×2 por kriger (só armadura | os dois / só elmo | original) e montados por `ferramentas/retratos.py`, que apaga o cabelo antigo sem comer a armadura. **Elmo ou armadura novos noutros conjuntos: fazer também a combinação com a Aurora.**
 - Machado nas lutas: `btAnim` com `aur` (rasto `.baur`, corte `.bslash.aur`, faíscas violeta), só quando a arma é `st_aur_arma_t`. Som `w_axe`.
+
+## Bênção dos erros ao Bejnardo (26-12-2026, pedido do Mestre, publicado sem aviso)
+- `erros19`, por ter reportado a confusão nos números dos atributos.
