@@ -490,3 +490,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Bênção dos erros ao Bejnardo (26-12-2026, pedido do Mestre, publicado sem aviso)
 - `erros19`, por ter reportado a confusão nos números dos atributos.
+
+## Compensação pelo preço do treino (26-12-2026, pedido do Mestre; por publicar)
+- `TRC` (uid → [prata, tipo]) e `trComp`, em `giftTick`, uma só vez (`G.gifts.trp1`), com mensagem. O nível de cada compra não está gravado: estimou-se simulando as compras ao ritmo da prata ganha a cada nível (a fórmula antiga foi sempre a mesma). Gastaram a mais: RDSA 30 000, Bernardo 27 000, Ellonson 11 000, Chefe Vinagre 7000, Toscany 3000, Anjinho 2500, XELUX 1000. Os outros que treinaram: 5000 (ou 1000 abaixo do nível 20). De fora: quem só treinou 1 ponto (Revisor, LOKI).
