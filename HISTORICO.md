@@ -455,3 +455,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - O Titã de 26-12 caiu às 10h31 com 28 ataques: a vida saiu quase no mínimo do sorteio (1 145 046) e a fórmula só via o nível, não o equipamento.
 - `tita_atacar` (`supabase/tita.sql`, aplicado no Supabase): a força de cada jogador ativo é o maior entre `0,64·nível^2,9` e o seu melhor dano médio por ataque nos Titãs dos últimos 15 dias (até 3× a fórmula); vida = soma × 3,3 × (0,8 a 1,2 ao acaso). A 26-12 dá ~1,70 M a 2,55 M (antes 1,10 M a 2,03 M). Substitui a fórmula de 20-12.
 - 2.º Titã do dia: o primeiro passou para `tita/2026-12-26a` (`TITA_ARQ`), os ataques recomeçam (`TITA_RV`) e a arca já recebida passa para o arquivo (`G.titaMig2`), para poder vir a segunda.
+
+## Recompensa quando o Titã não cai (26-12-2026, pedido do Mestre)
+- `titaCons` (chamada no `titaTick`, 5 min depois da meia-noite): quem atacou recebe ferro e madeira por ordem do dano, 75 de cada para o 1.º, a descer por igual até 25 para o último (sem contar o nível, para a ordem nunca falhar); o 1.º leva +2 Pedras do Sol e o 2.º +1. Mensagem «Bergrisi resistiu». O que não cabe no armazém fica guardado (`yuleHold`, fila `G.ygq`).
+- Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
