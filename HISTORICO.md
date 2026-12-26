@@ -500,8 +500,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
 - Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.
 
-## Caixas dos eventos a piscar (26-12-2026, pedido do Mestre: passavam despercebidas)
+## Caixas dos eventos a piscar (26-12-2026, pedido do Mestre: passavam despercebidas; publicado sem aviso)
 - A caixa de um evento que o jogador ainda não abriu pisca (`.evnew`, `evblk`); para quando a abre. `evNew`/`evSee`/`evKey` com `G.evSeen` (segue a conta). O do Titã volta a piscar em cada quarta e sábado, até ser aberto ou o Titã cair. Com «reduzir movimento» fica acesa sem piscar. Evento novo: juntar `evNew("nome")` à caixa em `evBan`, `evSee("nome")` à ação e a chave em `evKey`.
 
-## O Titã passa a chamar-se Jötunn (26-12-2026, pedido do Mestre: há outro jogo que usa o termo «Titã»)
+## O Titã passa a chamar-se Jötunn (26-12-2026, pedido do Mestre: há outro jogo que usa o termo «Titã»; publicado sem aviso)
 - «Bergrisi, o Jötunn da Montanha» / «the Mountain Jötunn» em todos os textos (caixa do evento, página, mensagens, relatórios, Guia e fichas antigas). `Bergrisi`, o título «Caçador de Bergrisi» e o «Jötunn do Solstício» (Yule) não mudaram. Os nomes no código e no servidor continuam `tita*`. Mensagens já recebidas ficam com o texto antigo.
