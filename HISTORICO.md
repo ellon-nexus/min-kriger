@@ -505,3 +505,13 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## O Titã passa a chamar-se Jötunn (26-12-2026, pedido do Mestre: há outro jogo que usa o termo «Titã»; publicado sem aviso)
 - «Bergrisi, o Jötunn da Montanha» / «the Mountain Jötunn» em todos os textos (caixa do evento, página, mensagens, relatórios, Guia e fichas antigas). `Bergrisi`, o título «Caçador de Bergrisi» e o «Jötunn do Solstício» (Yule) não mudaram. Os nomes no código e no servidor continuam `tita*`. Mensagens já recebidas ficam com o texto antigo.
+
+## Árvore: monstros novos com os pés na terra e ataques novos (26-12-2026, pedido do Mestre; publicado sem aviso)
+- **Estilo dos monstros da Árvore:** sombrio e realista, como Midgard (referência no ChatGPT: `ygg/m/10, 19, 56, 11`). Nada de divindades, brilhos, cristais, robôs nem armas de luz; armas direitas e mãos certas. O que sair deformado refaz-se.
+- Trocados por parecerem divindades: 91 «Gigante da Tempestade» → «Carrasco do Thing»; 333 «Guardiã de Alfheim» → «Caçador-Mor de Alfheim». Tiradas riscas claras das bordas de algumas imagens antigas.
+- `ferramentas/arvore.py` (tira do browser e junta a `YGD`/`ATKI`), `ferramentas/arvore.json` (monstros de Svartalfheim já aceites, ainda fora do jogo), `ferramentas/ataques.py` (corta folhas de armas em fundo magenta).
+- **Ataques novos** em `btAnim`: martelo `ma`, tronco `to`, picareta `pi`, remo `re`, pedregulho `rk`, punho de pedra `gp`, corrente `co`, tentáculo `te`, veneno `ve`, fogo `fo`. Imagens em `img/fx/cut/` (`martelo_t`, `tronco_t`, `picareta_t`, `remo_t`, `corrente_t`, `tentaculo_t`, `veneno_t`, `fogo_t`); a `moca_t` foi refeita (tinha o cabo partido). Os 117 da Árvore foram vistos um a um e acertados em `ATKI`.
+- **Svartalfheim (112–221) feito menos 212–214, 216–218 e 220** (esses mostram o monstro de reserva até haver imagem). Arrumado por zonas: galerias, túneis das raízes, lago subterrâneo, forjas, grutas dos trolls, cidade dos anões. Cada mundo tem o seu cenário e a sua gente (Alfheim floresta, Vanaheim pântano, Jötunheim montanha, Niflheim costa gelada, Muspelheim lava e cinza, Helheim campas, Asgard fortaleza nas alturas).
+- `ferramentas/arvore_ordem.py`: `arrumar(ordem)` por zonas e `espelhar(números)`; o que já está espelhado fica em `ferramentas/arvore_espelho.json` (também se espelhou parte de Midgard).
+- Mais armas: foice `fc`, pá `pa`, mangual `mn`, tocha `tc`, alabarda `al`, cajado `ca`, tridente `td`, chicote `cc`, rede `rd`. As armas compridas dos inimigos acertam agora no meio do cartão do kriger.
+- A fila das grelhas por fazer (89) está no separador do ChatGPT do Mac: `localStorage.mk_g`.
