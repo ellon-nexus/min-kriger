@@ -460,3 +460,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `titaCons` (chamada no `titaTick`, 5 min depois da meia-noite): quem atacou recebe ferro e madeira por ordem do dano, 75 de cada para o 1.º, a descer por igual até 25 para o último (sem contar o nível, para a ordem nunca falhar); o 1.º leva +2 Pedras do Sol e o 2.º +1. Mensagem «Bergrisi resistiu». O que não cabe no armazém fica guardado (`yuleHold`, fila `G.ygq`).
 - Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
+
+## Conjunto da Aurora (26-12-2026, pedido do Mestre: prenda de Natal; ramo `aurora`, por publicar)
+- Nove peças violeta e prata com o veado Eikþyrnir: `aur_elmo`, `aur_armadura`, `aur_luvas`, `aur_botas`, `aur_arma` (machado), `aur_escudo`, `aur_colar`, `aur_anel`, `aur_pulseira` em `UNIQ`, com `ev:1` (não caem em lado nenhum; quem dá a prenda usa `mkLegend(l,k)` ou `mkMythic(l,k)`). Imagens `img/it/st_aur_*.webp` e recortes das lutas em `img/fx/cut/`.
+- Feitas no ChatGPT em 3 imagens (2×2, 1×2, 1×3) e montadas com `ferramentas/conjunto.py`.
+- **Falta:** o elmo e a armadura no retrato dos krigers (camadas `img/av/{id}_A?/_H?` e código em `gcode`); até lá o retrato mostra o conjunto do código 3, que não é este. E a entrega da prenda.
