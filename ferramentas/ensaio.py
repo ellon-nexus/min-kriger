@@ -7,6 +7,9 @@ def rep(a, b):
     global s
     assert s.count(a) == 1, (s.count(a), a[:80]); s = s.replace(a, b)
 TRAVA = '''<script>/* ENSAIO: nada é gravado */
+/* só abre com ?abrir (ou ao recarregar): a app da Dock/ecrã principal guarda a última página e ficava presa aqui */
+(function(){var q=/[?&]abrir\\b/.test(location.search),n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type,f=null;try{f=sessionStorage.getItem("mk_ens");}catch(e){}
+ if(q||(n==="reload"&&f)){try{sessionStorage.setItem("mk_ens","1");}catch(e){}if(q)history.replaceState(null,"",location.pathname);}else{window.stop&&window.stop();location.replace("./");}})();
 (function(){var F=window.fetch.bind(window),J=function(x){return Promise.resolve(new Response(JSON.stringify(x),{status:200,headers:{"content-type":"application/json"}}));};window.__bloq=0;
  window.fetch=function(u,o){var url=String(u&&u.url||u),m=String(o&&o.method||u&&u.method||"GET").toUpperCase();
   if(/supabase\\.co\\/(rest|functions|storage|graphql)\\//.test(url)&&m!=="GET"&&m!=="HEAD"){window.__bloq++;if(/\\/rpc\\/hg_frasco/.test(url))return J({ok:true,ate:Date.now()+14400000});if(/\\/rpc\\/hg_atacar/.test(url))return J({ok:true});return J(/\\/rpc\\//.test(url)?null:[]);}
@@ -18,7 +21,7 @@ TRAVA = '''<script>/* ENSAIO: nada é gravado */
  P.clear=function(){};
  try{navigator.serviceWorker.register=function(){return new Promise(function(){});};}catch(e){}
  if(navigator.sendBeacon)navigator.sendBeacon=function(){return true;};
- addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.textContent="ENSAIO DOS DUELOS · nada do que fizeres aqui fica gravado";d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#9e2f24;color:#fff;text-align:center;font:600 13px sans-serif;padding:3px;pointer-events:none";document.body.appendChild(d);});
+ addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.innerHTML='ENSAIO · nada fica gravado · <a href="./" style="color:#fff;pointer-events:auto;text-decoration:underline">Voltar ao jogo</a>';d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#9e2f24;color:#fff;text-align:center;font:600 13px sans-serif;padding:3px;pointer-events:none";document.body.appendChild(d);});
 })();</script>'''
 i = s.index('<head>') + 6
 s = s[:i] + '<meta name="robots" content="noindex">' + TRAVA + s[i:]
