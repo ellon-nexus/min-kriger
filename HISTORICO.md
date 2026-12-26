@@ -498,7 +498,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Arranque: sem língua guardada, quem já tem jogo no aparelho fica em português; numa primeira visita com `navigator.language` que não comece por `pt`, o jogo abre em inglês. Fica gravado em `minkriger-v1-lang`.
 - `registo.html`: PT e EN (`.pt`/`.en`, botões `#lgpt`/`#lgen`, `L(pt,en)` nas mensagens), com Termos e Privacidade traduzidos (vale a versão portuguesa).
 - `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
-- Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.
+- Emails da conta (confirmar, palavra-passe, mudar email) em PT e EN no mesmo email, assunto incluído; já ativos no Supabase desde 26-12-2026, cópia em `supabase/emails/`.
+- Candidaturas a 26-12-2026: pbbg.com (conta do Mestre, à espera de revisão) e browsergames.top (por email). O Reddit fica a cargo do Mestre.
+- Falta: `apagar-conta.html` continua só em português.
 
 ## Caixas dos eventos a piscar (26-12-2026, pedido do Mestre: passavam despercebidas; publicado sem aviso)
 - A caixa de um evento que o jogador ainda não abriu pisca (`.evnew`, `evblk`); para quando a abre. `evNew`/`evSee`/`evKey` com `G.evSeen` (segue a conta). O do Titã volta a piscar em cada quarta e sábado, até ser aberto ou o Titã cair. Com «reduzir movimento» fica acesa sem piscar. Evento novo: juntar `evNew("nome")` à caixa em `evBan`, `evSee("nome")` à ação e a chave em `evKey`.
