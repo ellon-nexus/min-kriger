@@ -459,13 +459,13 @@ button,.btn,[data-a]{touch-action:manipulation} /* 26-12-2026: no iPhone dois to
 .atl{display:grid;gap:6px}.atr{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(58px,auto) 84px;gap:6px;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 .atn{background:none;border:0;padding:4px 0;text-align:left;color:inherit;cursor:pointer;min-width:0}.atn b{display:block;font:700 17px Grenze,serif;color:var(--gold)}.atn b i{display:inline-block;width:15px;height:15px;border:1px solid var(--bronze2);border-radius:50%;font:700 10px/14px Grenze,serif;text-align:center;color:var(--muted);vertical-align:2px;margin-left:3px}.atn small{display:block;font:400 11.5px/1.2 Alegreya Sans,serif;color:var(--muted)}
 .atm{width:38px;height:42px;background:rgba(0,0,0,.35);border:1px solid var(--bronze2);border-radius:6px;color:#e8dcc0;font:700 20px Grenze,serif;cursor:pointer}
-.atv{font:700 22px/1 Grenze,serif;font-variant-numeric:lining-nums;text-align:center;white-space:nowrap}.atv small{display:block;font-size:12px;margin-top:2px}.atv.up{color:#8fd28f}
+.atv{font:700 22px/1 Grenze,serif;font-variant-numeric:lining-nums;text-align:center;white-space:nowrap}.atv small{display:block;font-size:13px;margin-top:2px;color:var(--gold)}
 .atp{width:84px;height:42px;padding:2px!important;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.atp b{font-size:16px}.atp small{font-size:11.5px;white-space:nowrap}
 .atp .coin,.atc .coin{display:inline-block;width:12px;height:12px;border-radius:50%;background:url(img/ui/prata.webp) center/contain no-repeat;vertical-align:-1px}
-.atc{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px;border:1px solid var(--gold);border-radius:6px;background:rgba(0,0,0,.35)}.atc>span:first-child{flex:1;min-width:0;font:700 15px Grenze,serif;color:var(--gold)}.atc .btn{margin:0}
+.atc{display:grid;gap:5px;margin-top:8px;padding:10px;border:1px solid var(--gold);border-radius:6px;background:rgba(0,0,0,.35)}.atc>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.atc>div>span{color:var(--muted);white-space:nowrap}.atc>div>b{font:700 15px/1.25 Grenze,serif;text-align:right}.atc p{display:flex;gap:8px;margin:5px 0 0}.atc .btn{margin:0;flex:1}
 .atx{text-align:center;margin:8px 0 0}.atd{display:grid;gap:6px;max-width:320px;margin:0 auto}.atd div{display:flex;justify-content:space-between;gap:12px}.atd .tt{border-top:1px solid var(--bronze2);padding-top:6px;color:var(--gold);font-weight:700}
 @media(max-width:600px){.atn small{display:none}.atr{grid-template-columns:minmax(0,1fr) 36px minmax(46px,auto) 76px;padding:6px}.atn b{font-size:15.5px;white-space:nowrap}.atm{width:36px}.atp{width:76px}}
-@media(max-width:360px){.atr{gap:4px}.atn b{font-size:14px}.atn b i{display:none}.atm{width:30px}.atr{grid-template-columns:minmax(0,1fr) 30px minmax(42px,auto) 72px}.atp{width:72px}.atv{font-size:19px}.atc .btn{padding:7px 8px}}
+@media(max-width:360px){.atr{gap:4px}.atn b{font-size:14px}.atn b i{display:none}.atm{width:30px}.atr{grid-template-columns:minmax(0,1fr) 30px minmax(42px,auto) 72px}.atp{width:72px}.atv{font-size:19px}}
 .arow{display:contents}
 @media(min-width:1100px) and (min-height:560px){
 .pc-kriger .attr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1571,9 +1571,9 @@ function atrInfo(k){var a=G.attr[k],b=(G.tr||{})[k]||0,c=heroStats().a[k];modal(
 function atrHtml(s){var o=plnFix(),h='<div class="atl">';ATRK.forEach(function(k){var n=o.n[k],c=plnNext(o,k),no=o.cost+c>G.ouro;
   h+='<div class="atr"><button class="atn" data-a="atinf" data-k="'+k+'"><b>'+N(ATTR[k])+' <i>i</i></b><small>'+esc(N(ATTRD[k]))+'</small></button>'
   +'<button class="atm" data-a="plsub" data-k="'+k+'"'+(n?"":' style="visibility:hidden"')+' aria-label="'+L("Tirar um ponto","Remove a point")+'">−</button>'
-  +'<span class="atv'+(n?" up":"")+'">'+F(s.a[k]+n)+(n?"<small>+"+n+"</small>":"")+'</span>'
+  +'<span class="atv">'+F(s.a[k])+(n?"<small>+"+n+"</small>":"")+'</span>'
   +'<button class="btn sm atp" data-a="pladd" data-k="'+k+'"'+(no?" disabled":"")+'><b>+1</b><small>'+(c?F(c)+' <span class="coin"></span>':L("livre","free"))+"</small></button></div>";});
- return h+"</div>"+(PLN.length?'<div class="atc"><span>'+[o.pts?o.pts+(o.pts>1?L(" livres"," free"):L(" livre"," free")):"",o.cost?'<span style="white-space:nowrap">'+F(o.cost)+' <span class="coin"></span></span>':""].filter(Boolean).join(" + ")+'</span><button class="btn ghost sm" data-a="plno">'+L("Limpar","Clear")+'</button><button class="btn sm" data-a="plok">'+L("Confirmar","Confirm")+"</button></div>"
+ return h+"</div>"+(PLN.length?'<div class="atc"><div><span>'+L("Vais juntar","You will add")+'</span><b>'+ATRK.filter(function(k){return o.n[k];}).map(function(k){return "+"+o.n[k]+" "+N(ATTR[k]);}).join(", ")+'</b></div><div><span>'+L("Custo","Cost")+'</span><b>'+[o.pts?o.pts+(o.pts>1?L(" pontos livres"," free points"):L(" ponto livre"," free point")):"",o.cost?'<span style="white-space:nowrap">'+F(o.cost)+' <span class="coin"></span></span>':""].filter(Boolean).join(" + ")+'</b></div><p><button class="btn ghost sm" data-a="plno">'+L("Limpar","Clear")+'</button><button class="btn sm" data-a="plok">'+L("Confirmar","Confirm")+"</button></p></div>"
   :'<p class="small muted atx">'+(G.pts?L("Tens pontos livres: escolhe com +1 e confirma.","You have free points: pick with +1 and confirm."):L("Escolhe com +1 e confirma. Cada ponto treinado custa um pouco mais.","Pick with +1 and confirm. Each trained point costs a little more."))+"</p>");}
 
 /* ============ mercador ============ */
