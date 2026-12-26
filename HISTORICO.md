@@ -462,6 +462,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
 
 ## Conjunto da Aurora (26-12-2026, pedido do Mestre: prenda de Natal; ramo `aurora`, por publicar)
-- Nove peças violeta e prata com o veado Eikþyrnir: `aur_elmo`, `aur_armadura`, `aur_luvas`, `aur_botas`, `aur_arma` (machado), `aur_escudo`, `aur_colar`, `aur_anel`, `aur_pulseira` em `UNIQ`, com `ev:1` (não caem em lado nenhum; quem dá a prenda usa `mkLegend(l,k)` ou `mkMythic(l,k)`). Imagens `img/it/st_aur_*.webp` e recortes das lutas em `img/fx/cut/`.
-- Feitas no ChatGPT em 3 imagens (2×2, 1×2, 1×3) e montadas com `ferramentas/conjunto.py`.
+- Nove peças violeta e prata com o veado Eikþyrnir: `aur_elmo`, `aur_armadura`, `aur_luvas`, `aur_botas`, `aur_arma` (machado), `aur_escudo`, `aur_colar`, `aur_anel`, `aur_pulseira` em `UNIQ`, com `ev:1,my:1` (míticas, decisão do Mestre; não caem em lado nenhum; dão-se com `mkMythic(l,k)`). O Mestre disse que ninguém as recebe todas de uma vez. Imagens `img/it/st_aur_*.webp` e recortes das lutas em `img/fx/cut/`.
+- Escudo e armadura refeitos a pedido do Mestre: escudo de tábuas sem céu atrás («fantasioso»), armadura curta com calças em vez de saia (já havia muitas com saia).
+- Feitas no ChatGPT em 4 imagens (2×2, 1×2, 1×3 e a dos dois refeitos) e montadas com `ferramentas/conjunto.py`.
 - **Falta:** o elmo e a armadura no retrato dos krigers (camadas `img/av/{id}_A?/_H?` e código em `gcode`); até lá o retrato mostra o conjunto do código 3, que não é este. E a entrega da prenda.

@@ -5,8 +5,9 @@ c = 1x3 (colar, anel, pulseira). Faz img/it/st_<prefixo>_*.webp (256x256; armadu
 e img/fx/cut/ da arma e do escudo (transparentes, para as lutas)."""
 import sys, numpy as np, cv2
 from PIL import Image
-P, A, B, C = sys.argv[1:5]
+P, A, B, C = (sys.argv[1:5] + [None] * 3)[:4]
 PLANO = [(A, 2, 2, ['elmo', 'escudo', 'luvas', 'botas']), (B, 1, 2, ['armadura_t', 'arma_t']), (C, 1, 3, ['colar', 'anel', 'pulseira'])]
+if not C: PLANO = [(A, 1, 2, B.split(','))]   # refazer só duas peças: conjunto.py aur d.jpg escudo,armadura_t
 for f, nl, nc, nomes in PLANO:
     im = cv2.imread(f); H, W = im.shape[:2]
     bg = np.median(np.concatenate([im[:12].reshape(-1, 3), im[-12:].reshape(-1, 3)]), 0)
@@ -22,7 +23,7 @@ for f, nl, nc, nomes in PLANO:
         # buracos escuros dentro da peça ficam opacos só se forem pequenos (o meio do anel e da pulseira fica fundo)
         inv = 1 - k; ni, li, si, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
         for i in range(1, ni):
-            if si[i, 4] < 2500: k[li == i] = 1
+            if si[i, 4] < 2500 or (nome == 'escudo' and li[0, 0] != i): k[li == i] = 1   # o escudo nunca tem buracos
         a = cv2.GaussianBlur(k.astype(np.float32), (0, 0), .8)
         pc = im[y0:y1, x0:x1].astype(np.float32); al = a[y0:y1, x0:x1]
         print(nome, x1 - x0, y1 - y0, 'fundo', bg[::-1])
