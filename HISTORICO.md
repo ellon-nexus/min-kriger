@@ -460,3 +460,12 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `titaCons` (chamada no `titaTick`, 5 min depois da meia-noite): quem atacou recebe ferro e madeira por ordem do dano, 75 de cada para o 1.º, a descer por igual até 25 para o último (sem contar o nível, para a ordem nunca falhar); o 1.º leva +2 Pedras do Sol e o 2.º +1. Mensagem «Bergrisi resistiu». O que não cabe no armazém fica guardado (`yuleHold`, fila `G.ygq`).
 - Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
+
+## Prémios de liga em falta (26-12-2026, pedido do Mestre; por publicar, ramo local `duelos-novos`)
+- `seasonTick` (fim da temporada: prémio da liga e honra a descer) nunca era chamada: a 21-12 ninguém recebeu o prémio nem a honra mudou. `ST_DEV` + `stDev` (via `GIFTS`, chave `liga0`) entregam 83 Pedras do Sol a 14 krigers e a ★ da liga (`G.lgLast`); 1000 de prata devolvidos ao Bejnardo.
+- Honra a 21-12 estimada: honra atual − honra da semana + derrotas a atacar. Calas e Toscany, a menos de 40 pontos, ficaram na liga de cima.
+
+## Prenda de Natal (26-12-2026, pedido do Mestre; por publicar, ramo local `duelos-novos`)
+- `natalTick` (em `giftTick`): 5 Pedras do Sol, 4 Pedras do Ferreiro, 3 Selos de Thor, 1 runa verde (nível 2) de cada tipo e um mítico novo (`UNIQ.natal26`, `ev:1`, qualquer nível o usa), ao nível do kriger, a +0 e sem runas (decisão do Mestre: cada um forja e encaixa). Uma vez por kriger (`G.natal26`), contas criadas até 6-1-2027 (`NATAL_END`). Armazém cheio: fila `G.ygq`.
+- Está desligada enquanto `NATAL=null`: falta pôr `{s,n,img,d,w}`. Vende-se no mercado negro e parte-se na forja como qualquer mítico (decisão do Mestre).
+- Testado com 24 gravações, 9 lugares, armazém normal e cheio, sem falhas.
