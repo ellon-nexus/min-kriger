@@ -1108,7 +1108,7 @@ function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.
   RANK.db.doc("tita/"+dk).get().then(function(d){if(!d.exists)return;var x=d.data()||{},mine=x.dmg&&x.dmg[RANK.uid];
    if(past&&!arq){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
    if(!mine)return;var c=G.titaC[dk]=G.titaC[dk]||{};var ch=false;
-   if(x.morto&&!c.a){c.a=1;ch=true;var rw=[giveSol(3)];rw.push(addStack("seal","s",1)?'<span class="q3">+1 '+N(SEAL)+"</span>":lostTxt(N(SEAL)));var it=lootItem(G.lvl,[0,25,40,28,7,0]),gm=giveItem(it);rw.push(qspan(it)+(gm?" ("+gm+")":""));
+   if(x.morto&&!c.a){c.a=1;ch=true;var rw=[giveSol(3)],sl='<span class="q3">+1 '+N(SEAL)+"</span>";rw.push(addStack("seal","s",1)?sl:yuleHold({st:["seal","s",1,0,N(SEAL),"q3"]},sl));var it=tierCap(lootItem(G.lvl,[0,25,40,28,7,0]));rw.push(bagAdd(it)?qspan(it):yuleHold({it:it},qspan(it))); /* 26-12-2026: com o armazém cheio, a arca fica guardada (antes a peça vendia-se e o Selo perdia-se) */
     msg({k:"gift",ic:"⛰",ti:L("A arca do Titã","The Titan's chest"),win:true,log:[],rw:[L("Bergrisi caiu, e tu lutaste. A tua parte do espólio:","Bergrisi fell, and you fought. Your share of the spoils:")].concat(rw)});}
    if(past&&!arq&&!x.morto&&!c.a&&titaDk(now()-5*60000)!==dk){var cr=titaCons(x);if(cr){c.a=1;c.nc=1;ch=true; /* c.a=1: este dia fica fechado; 5 min de folga depois da meia-noite */
     msg({k:"gift",ic:"⛰",ti:L("Bergrisi resistiu","Bergrisi held out"),win:true,log:[],rw:[L("Bergrisi voltou para debaixo da montanha sem cair, mas deixou pedaços para trás. A tua parte, pela ordem do dano:","Bergrisi went back under the mountain without falling, but left pieces behind. Your share, by order of damage:")].concat(cr)});}}
@@ -1669,7 +1669,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261226104419";
+var BUILD="20261226104957";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
