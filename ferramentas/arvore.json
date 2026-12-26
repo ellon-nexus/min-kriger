@@ -238,5 +238,455 @@
 "King Under the Stone",
 "h",
 "cl"
+],
+"245": [
+"Afogada dos Juncos",
+"Drowned Woman of the Reeds",
+"m",
+"cw"
+],
+"241": [
+"Lenhador das Bétulas",
+"Birch Woodsman",
+"h",
+"ax"
+],
+"332": [
+"Matriarca da Caçada",
+"Matriarch of the Hunt",
+"h",
+"sp"
+],
+"119": [
+"Escaravelho das Galerias",
+"Gallery Beetle",
+"a",
+"ch"
+],
+"122": [
+"Anão Fugitivo",
+"Runaway Dwarf",
+"h",
+"kn"
+],
+"126": [
+"Aprendiz de Ferreiro",
+"Smith's Apprentice",
+"h",
+"ma"
+],
+"127": [
+"Aranha das Vigas",
+"Rafter Spider",
+"a",
+"bi"
+],
+"129": [
+"Escorpião Preto",
+"Black Scorpion",
+"a",
+"bi"
+],
+"132": [
+"Texugo das Minas",
+"Mine Badger",
+"a",
+"cw"
+],
+"133": [
+"Cão de Guarda dos Anões",
+"Dwarven Guard Dog",
+"a",
+"bi"
+],
+"134": [
+"Contrabandista Anão",
+"Dwarf Smuggler",
+"h",
+"ar"
+],
+"136": [
+"Víbora das Fendas",
+"Crevice Viper",
+"a",
+"ve"
+],
+"138": [
+"Coveiro das Minas",
+"Mine Gravedigger",
+"h",
+"pa"
+],
+"141": [
+"Salteadora de Túneis",
+"Tunnel Raider",
+"h",
+"ax"
+],
+"142": [
+"Tecelã de Cordas",
+"Rope Weaver",
+"h",
+"cc"
+],
+"143": [
+"Carregador Bruto",
+"Brute Porter",
+"h",
+"fi"
+],
+"146": [
+"Salamandra das Grutas",
+"Cave Salamander",
+"a",
+"bi"
+],
+"148": [
+"Troll Coxo",
+"Lame Troll",
+"m",
+"cl"
+],
+"149": [
+"Ninho de Aranhas",
+"Spider Nest",
+"a",
+"bi"
+],
+"150": [
+"Mestre das Armadilhas",
+"Trap Master",
+"h",
+"ar"
+],
+"153": [
+"Troll da Pedreira",
+"Quarry Troll",
+"m",
+"rk"
+],
+"156": [
+"Apanhador de Cogumelos",
+"Mushroom Picker",
+"h",
+"fc"
+],
+"157": [
+"Serpente das Raízes",
+"Root Serpent",
+"a",
+"bi"
+],
+"158": [
+"Porta-Estandarte Negro",
+"Black Standard-Bearer",
+"h",
+"sp"
+],
+"159": [
+"Caranguejo dos Lagos Negros",
+"Black Lake Crab",
+"a",
+"cw"
+],
+"160": [
+"Veterano das Minas",
+"Mine Veteran",
+"h",
+"sw"
+],
+"161": [
+"Colónia de Morcegos",
+"Bat Colony",
+"a",
+"bi"
+],
+"162": [
+"Morto da Derrocada",
+"Cave-in Corpse",
+"m",
+"cw"
+],
+"163": [
+"Lobo sem Olhos",
+"Eyeless Wolf",
+"a",
+"bi"
+],
+"166": [
+"Lagarto da Rocha",
+"Rock Lizard",
+"a",
+"bi"
+],
+"168": [
+"Desertora de Midgard",
+"Midgard Deserter",
+"h",
+"sp"
+],
+"169": [
+"Ladrão de Minério",
+"Ore Thief",
+"h",
+"kn"
+],
+"171": [
+"Inseto Mineiro",
+"Tunnel Cricket",
+"a",
+"bi"
+],
+"172": [
+"Foguista",
+"Stoker",
+"h",
+"tc"
+],
+"173": [
+"Lesma Gigante",
+"Giant Slug",
+"a",
+"bi"
+],
+"174": [
+"Guarda do Tesouro",
+"Treasure Guard",
+"h",
+"al"
+],
+"175": [
+"Rato Rei",
+"Rat King",
+"a",
+"bi"
+],
+"176": [
+"Eremita Subterrâneo",
+"Underground Hermit",
+"h",
+"ca"
+],
+"177": [
+"Gato-Bravo das Grutas",
+"Cave Wildcat",
+"a",
+"cw"
+],
+"179": [
+"Agiota Anão",
+"Dwarf Usurer",
+"h",
+"kn"
+],
+"181": [
+"Verme Cego",
+"Blind Worm",
+"a",
+"bi"
+],
+"184": [
+"Bode de Carga",
+"Pack Goat",
+"a",
+"ch"
+],
+"185": [
+"Ratazana Mãe",
+"Mother Rat",
+"a",
+"bi"
+],
+"186": [
+"Boticário Sombrio",
+"Grim Apothecary",
+"h",
+"ve"
+],
+"187": [
+"Guarda-Costas",
+"Bodyguard",
+"h",
+"al"
+],
+"188": [
+"Centopeia de Ferro-Velho",
+"Scrapheap Centipede",
+"a",
+"bi"
+],
+"189": [
+"Guerreira das Raízes",
+"Root Warrior",
+"h",
+"sp"
+],
+"190": [
+"Bando de Saqueadores",
+"Looter Band",
+"h",
+"ax"
+],
+"191": [
+"Touro das Minas",
+"Mine Bull",
+"a",
+"ch"
+],
+"193": [
+"Crocodilo das Cisternas",
+"Cistern Crocodile",
+"a",
+"bi"
+],
+"194": [
+"Mestre das Runas",
+"Rune Carver",
+"h",
+"ma"
+],
+"196": [
+"Gigante da Fornalha",
+"Furnace Giant",
+"m",
+"to"
+],
+"198": [
+"Fantasma do Avarento",
+"Miser's Ghost",
+"m",
+"mg"
+],
+"199": [
+"Enguia da Cisterna",
+"Cistern Eel",
+"a",
+"bi"
+],
+"200": [
+"Campeão do Abismo",
+"Champion of the Abyss",
+"h",
+"ax"
+],
+"201": [
+"Abutre das Covas",
+"Pit Vulture",
+"a",
+"bi"
+],
+"202": [
+"Minhoca Devoradora",
+"Devourer Worm",
+"a",
+"bi"
+],
+"203": [
+"Sentinela do Portão",
+"Gate Sentinel",
+"h",
+"al"
+],
+"204": [
+"Feiticeira do Cobre",
+"Copper Witch",
+"h",
+"ve"
+],
+"205": [
+"Mestre Armeiro",
+"Master Armourer",
+"h",
+"sw"
+],
+"206": [
+"Peixe Cego do Abismo",
+"Blind Abyss Fish",
+"a",
+"bi"
+],
+"207": [
+"Demente do Enxofre",
+"Sulphur Madman",
+"h",
+"cw"
+],
+"208": [
+"Capitão da Guarda",
+"Guard Captain",
+"h",
+"mn"
+],
+"209": [
+"Loba Prateada",
+"Silver She-Wolf",
+"a",
+"bi"
+],
+"210": [
+"Troll da Lava Fria",
+"Cold Lava Troll",
+"m",
+"gp"
+],
+"211": [
+"Caçadora das Profundezas",
+"Deep Huntress",
+"h",
+"ar"
+],
+"223": [
+"Raposa Prateada",
+"Silver Fox",
+"a",
+"bi"
+],
+"224": [
+"Batedor do Bosque",
+"Forest Scout",
+"h",
+"ar"
+],
+"225": [
+"Veado Enraivecido",
+"Enraged Stag",
+"a",
+"ch"
+],
+"226": [
+"Ladra das Clareiras",
+"Glade Thief",
+"h",
+"kn"
+],
+"227": [
+"Vespão da Floresta",
+"Forest Hornet",
+"a",
+"bi"
+],
+"228": [
+"Coruja-das-Neves",
+"Snowy Owl",
+"a",
+"cw"
+],
+"229": [
+"Javali das Bétulas",
+"Birchwood Boar",
+"a",
+"ch"
+],
+"230": [
+"Duende das Raízes",
+"Root Goblin",
+"m",
+"cl"
+],
+"231": [
+"Caçadora de Orvalho",
+"Dawn Huntress",
+"h",
+"sp"
 ]
 }
