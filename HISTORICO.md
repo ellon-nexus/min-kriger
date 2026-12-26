@@ -450,3 +450,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Aviso do limite no mercado negro (24-12-2026, reportado pelo Mestre; publicado sem aviso)
 - O limite de 10 itens à venda (`MKMAX`, e `limite` no `mk_vender`) funcionava, e o item não sai do armazém. A frase «Já tens 10 itens à venda.» lia-se como «já tens o item à venda»: `mkErr` diz agora que se chegou ao limite e o que fazer.
+
+## Titã acompanha a evolução e 2.º Titã de 26-12 (26-12-2026, pedido do Mestre: «está a morrer muito facilmente»; publicado sem aviso)
+- O Titã de 26-12 caiu às 10h31 com 28 ataques: a vida saiu quase no mínimo do sorteio (1 145 046) e a fórmula só via o nível, não o equipamento.
+- `tita_atacar` (`supabase/tita.sql`, aplicado no Supabase): a força de cada jogador ativo é o maior entre `0,64·nível^2,9` e o seu melhor dano médio por ataque nos Titãs dos últimos 15 dias (até 3× a fórmula); vida = soma × 3,3 × (0,8 a 1,2 ao acaso). A 26-12 dá ~1,70 M a 2,55 M (antes 1,10 M a 2,03 M). Substitui a fórmula de 20-12.
+- 2.º Titã do dia: o primeiro passou para `tita/2026-12-26a` (`TITA_ARQ`), os ataques recomeçam (`TITA_RV`) e a arca já recebida passa para o arquivo (`G.titaMig2`), para poder vir a segunda.

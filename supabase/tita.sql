@@ -5,7 +5,7 @@
 create or replace function public.tita_atacar(p_dk text, p_dano bigint, p_nm text, p_tag text)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare uid text := auth.uid()::text; hoje date := (now() at time zone 'Europe/Lisbon')::date;
-  pth text; d jsonb; mx bigint; hp bigint; n int; dn bigint; ef bigint; ativos int; tg text; cap numeric;
+  pth text; d jsonb; mx bigint; hp bigint; n int; dn bigint; ef bigint; tg text; cap numeric;
 begin
   if uid is null then raise exception 'sem sessão'; end if;
   if p_dk <> hoje::text or extract(dow from hoje) not in (3,6) then raise exception 'o Titã não está cá hoje'; end if;
@@ -13,10 +13,13 @@ begin
   pth := 'tita/'||p_dk;
   select data into d from docs where path = pth for update;
   if d is null then
-    -- 20-12-2026 (pedido do Mestre): vida tirada da força dos jogadores ativos, com sorte. cap = dano esperado se cada ativo atacar uma vez
-    -- (0,64 × nível^2,9, ajustado ao dano real do Titã de 19-12); a vida é cap × 2,8 × um fator ao acaso entre 0,7 e 1,3, por isso nunca se sabe se cai.
-    select count(*), coalesce(sum(0.64*power(greatest(1,(data->>'lvl')::numeric),2.9)),0) into ativos, cap from docs where col='ranking' and updated_at > now() - interval '7 days';
-    mx := greatest(300000, round(cap * 2.8 * (0.7 + random()*0.6)))::bigint;
+    -- 26-12-2026 (pedido do Mestre): o Titã acompanha a evolução. Força de cada jogador ativo (7 dias) = o maior entre a fórmula por nível
+    -- (0,64 × nível^2,9) e o seu melhor dano médio por ataque nos Titãs dos últimos 15 dias (no máximo 3 × a fórmula).
+    -- A vida é a soma × 3,3 × um fator ao acaso entre 0,8 e 1,2, por isso nunca se sabe se cai.
+    with ats as (select r.owner::text u, 0.64*power(greatest(1,(r.data->>'lvl')::numeric),2.9) f from docs r where r.col='ranking' and r.updated_at > now() - interval '7 days'),
+      his as (select e.k u, max((e.v->>'d')::numeric/greatest(1,(e.v->>'n')::numeric)) m from docs t, jsonb_each(t.data->'dmg') e(k,v) where t.col='tita' and t.updated_at > now() - interval '15 days' group by 1)
+    select coalesce(sum(greatest(ats.f, least(coalesce(his.m,0), 3*ats.f))),0) into cap from ats left join his on his.u = ats.u;
+    mx := greatest(300000, round(cap * 3.3 * (0.8 + random()*0.4)))::bigint;
     d := jsonb_build_object('dk',p_dk,'max',mx,'hp',mx,'t0',(extract(epoch from now())*1000)::bigint,'dmg','{}'::jsonb,'cl','{}'::jsonb);
     insert into docs(path,col,owner,data) values (pth,'tita',null,d) on conflict (path) do nothing;
     select data into d from docs where path = pth for update;

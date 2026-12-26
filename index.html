@@ -1061,7 +1061,7 @@ var TITA_DOW=[3,6],TITA_FREE=3,TITA_MAX=15,TITA_CD=20*60000,TITA_IMG="img/npc/ti
 function lisDate(t){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));}catch(e){return new Date(t).toISOString().slice(0,10);}}
 function titaDk(t){var d=lisDate(t),w=new Date(d+"T12:00:00Z").getUTCDay();return TITA_DOW.indexOf(w)>=0?d:"";}
 function titaEnd(t){var d=lisDate(t),x=t;for(var k=0;k<200&&lisDate(x)===d;k++)x+=15*60000;var lo=x-15*60000;while(x-lo>1000){var m=Math.floor((lo+x)/2);if(lisDate(m)===d)lo=m;else x=m;}return x;}
-var TITA_RV={"2026-12-19":2}; /* 19-12-2026: 2.º Titã do dia — os ataques recomeçam para todos */
+var TITA_RV={"2026-12-19":2,"2026-12-26":2}; /* 19-12 e 26-12-2026: 2.º Titã do dia — os ataques recomeçam para todos */
 function titaMe(){var dk=titaDk(now()),rv=TITA_RV[dk]||1;if(!G.tita||G.tita.dk!==dk||(G.tita.rv||1)!==rv)G.tita={dk:dk,n:0,cd:0,rv:rv};return G.tita;}
 function titaLoad(force){var dk=titaDk(now());if(!dk||!RANK.db)return;if(!force&&now()-TT.at<(TAB==="tita"?20000:300000))return;TT.at=now();
  RANK.db.doc("tita/"+dk).get().then(function(d){TT.dk=dk;TT.doc=d.exists?(d.data()||null):null;if(TT.doc&&TT.doc.morto&&RANK.uid&&TT.doc.dmg&&TT.doc.dmg[RANK.uid]&&!((G.titaC||{})[dk]||{}).a){delete TT.chk[dk];titaTick();}if(TAB==="tita")softRender();}).catch(function(){});} /* 19-12-2026: a arca chega logo que se vê o Titã caído (antes podia esperar até 30 min) */
@@ -1096,8 +1096,8 @@ function vTita(){var dk=titaDk(now()),doc=TT.dk===dk?TT.doc:null;titaLoad();var 
  h+='<p class="small muted" style="text-align:center">'+L("Quem mais o ferir torna-se «Caçador de Bergrisi». O clã mais feroz leva o ⛰.","Whoever wounds him most becomes «Bergrisi Hunter». The fiercest clan takes the ⛰.")+"</p>";
  return h+"</div>";}
 /* arca e título: vê os dias do Titã dos últimos 8 dias */
-var TITA_ARQ=["2026-12-19a"]; /* 19-12-2026: o 1.º Titã caiu às 9h10 e foi guardado aqui; o de hoje recomeçou mais forte. Só dá a arca (o título conta no Titã do dia) */
-function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.titaMig){G.titaMig=1;if(G.titaC["2026-12-19"]&&G.created<1797672708318){G.titaC["2026-12-19a"]=G.titaC["2026-12-19"];delete G.titaC["2026-12-19"];}} /* a arca já recebida do 1.º Titã de 19-12 passa para o arquivo */var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}TITA_ARQ.forEach(function(a){if(a.slice(0,10)>=lisDate(now()-8*864e5)&&days.indexOf(a)<0)days.push(a);});
+var TITA_ARQ=["2026-12-19a","2026-12-26a"]; /* 19-12-2026: o 1.º Titã caiu às 9h10 e foi guardado aqui; o de hoje recomeçou mais forte. Só dá a arca (o título conta no Titã do dia) */
+function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.titaMig){G.titaMig=1;if(G.titaC["2026-12-19"]&&G.created<1797672708318){G.titaC["2026-12-19a"]=G.titaC["2026-12-19"];delete G.titaC["2026-12-19"];}} /* a arca já recebida do 1.º Titã de 19-12 passa para o arquivo */if(!G.titaMig2){G.titaMig2=1;if(G.titaC["2026-12-26"]){G.titaC["2026-12-26a"]=G.titaC["2026-12-26"];delete G.titaC["2026-12-26"];}} /* 26-12-2026: o mesmo para o 1.º Titã de 26-12 (caiu às 10h31) */var today=lisDate(now()),days=[];for(var k=0;k<=8;k++){var x=now()-k*864e5,dk=titaDk(x);if(dk&&days.indexOf(dk)<0)days.push(dk);}TITA_ARQ.forEach(function(a){if(a.slice(0,10)>=lisDate(now()-8*864e5)&&days.indexOf(a)<0)days.push(a);});
  days.forEach(function(dk){var me_=G.tita&&G.tita.dk===dk&&G.tita.n>0&&!((G.titaC[dk]||{}).a);if(TT.chk[dk]&&now()-TT.chk[dk]<(me_?60000:1800000))return; /* 19-12-2026: quem atacou o Titã de hoje e ainda não tem a arca procura-a de minuto a minuto, para a receber logo que ele cai */var arq=dk.length>10,past=arq||dk<today,tk=arq?"ta":"t",cl=G.titaC[dk]||{};if(cl.a&&(cl[tk]||!past))return;TT.chk[dk]=now();
   RANK.db.doc("tita/"+dk).get().then(function(d){if(!d.exists)return;var x=d.data()||{},mine=x.dmg&&x.dmg[RANK.uid];
    if(past&&!arq){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
@@ -1661,7 +1661,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261224092813";
+var BUILD="20261226104419";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
