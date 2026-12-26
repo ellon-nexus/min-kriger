@@ -463,3 +463,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Missões SS com mais prémio (26-12-2026, pedido do Mestre; publicado sem aviso)
 - Vencer a Sombra dá sempre uma peça: épica (`lootItem` só com épica; abaixo do nível das épicas o `tierCap` baixa-a) ou, com `SS_ITEM` (50%, antes 20%), lendária/mítica. Pedra do Ferreiro e Selo de Thor com o dobro da hipótese só nas SS (`SS_RARE`, 2.º argumento de `extraDrops`). Textos da missão e do Guia acertados.
+
+## Atributos: um só número e confirmação (26-12-2026, pedido do Mestre depois de o Bernardo reportar valores «errados»; por publicar)
+- Não havia erro nas contas: nos 20 krigers a partir do nível 10, `attr`+`pts` = 25 iniciais + 20 da beta + 3 por nível + 3 por Sombra vencida. O número branco juntava pontos livres e treinados, e o preço só depende dos treinados e do nível: por isso o Bernardo (56 livres + 99 treinados = 155 de Força) pagava mais do que o Mestre (76 + 91 = 167).
+- Painel novo, igual no PC e no telemóvel (`atrHtml`): total por atributo; «+1» junta à lista `PLN` (livres primeiro, depois prata, `plnCalc`); «−», «Limpar» e «Confirmar» (`plnOk`). Só se gasta ao confirmar; sair da página limpa. Tocar no nome mostra livres/treinados/equipamento (`atrInfo`). Saíram as ações `pt` e `trbuy`.
+- `touch-action:manipulation` em todos os botões: no iPhone dois toques seguidos faziam zoom.
