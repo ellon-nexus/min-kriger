@@ -461,6 +461,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
 
+## Missões SS com mais prémio (26-12-2026, pedido do Mestre; publicado sem aviso)
+- Vencer a Sombra dá sempre uma peça: épica (`lootItem` só com épica; abaixo do nível das épicas o `tierCap` baixa-a) ou, com `SS_ITEM` (50%, antes 20%), lendária/mítica. Pedra do Ferreiro e Selo de Thor com o dobro da hipótese só nas SS (`SS_RARE`, 2.º argumento de `extraDrops`). Textos da missão e do Guia acertados.
+
 ## Conjunto da Aurora (26-12-2026, pedido do Mestre: prenda de Natal; ramo `aurora`, por publicar)
 - Nove peças violeta e prata com o veado Eikþyrnir: `aur_elmo`, `aur_armadura`, `aur_luvas`, `aur_botas`, `aur_arma` (machado), `aur_escudo`, `aur_colar`, `aur_anel`, `aur_pulseira` em `UNIQ`, com `ev:1,my:1` (míticas, decisão do Mestre; não caem em lado nenhum; dão-se com `mkMythic(l,k)`). O Mestre disse que ninguém as recebe todas de uma vez. Imagens `img/it/st_aur_*.webp` e recortes das lutas em `img/fx/cut/`.
 - Escudo e armadura refeitos a pedido do Mestre: escudo de tábuas sem céu atrás («fantasioso»), armadura curta com calças em vez de saia (já havia muitas com saia).
