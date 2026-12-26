@@ -467,7 +467,7 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Prenda de Natal (26-12-2026, pedido do Mestre; por publicar, ramo local `duelos-novos`)
 - `natalTick` (em `giftTick`): 5 Pedras do Sol, 4 Pedras do Ferreiro, 3 Selos de Thor, 1 runa verde (nível 2) de cada tipo e uma peça mítica do conjunto da Aurora (`aur_*`, `ev:1`, qualquer nível a usa), ao nível do kriger, a +0 e sem runas (decisão do Mestre: cada um forja e encaixa). Uma vez por kriger (`G.natal26`), contas criadas até 6-1-2027 (`NATAL_END`). Armazém cheio: fila `G.ygq`.
-- `NATAL="aur_escudo"` (Escudo de Eikþyrnir, escolhido pelo Mestre a 26-12). Ficha `NOTES_V="2026-12-26"` (prenda, prémios das ligas e anúncio dos duelos novos «nos próximos dias»). Vende-se no mercado negro e parte-se na forja como qualquer mítico.
+- `NATAL="aur_escudo"` (Escudo de Eikþyrnir, escolhido pelo Mestre a 26-12). Ficha `NOTES_V="2026-12-26"` (prenda, prémios das ligas, atributos, missões SS e Titã, e anúncio dos duelos novos «nos próximos dias»). Guia: o escudo entrou em «Que conjuntos existem?»; o texto dos avisos deixou de falar do treino. Vende-se no mercado negro e parte-se na forja como qualquer mítico.
 - Testado com 24 gravações, 9 lugares, armazém normal e cheio, sem falhas.
 
 ## Missões SS com mais prémio (26-12-2026, pedido do Mestre; publicado sem aviso)
