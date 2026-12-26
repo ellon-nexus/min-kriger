@@ -469,3 +469,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `natalTick` (em `giftTick`): 5 Pedras do Sol, 4 Pedras do Ferreiro, 3 Selos de Thor, 1 runa verde (nível 2) de cada tipo e um mítico novo (`UNIQ.natal26`, `ev:1`, qualquer nível o usa), ao nível do kriger, a +0 e sem runas (decisão do Mestre: cada um forja e encaixa). Uma vez por kriger (`G.natal26`), contas criadas até 6-1-2027 (`NATAL_END`). Armazém cheio: fila `G.ygq`.
 - Está desligada enquanto `NATAL=null`: falta pôr `{s,n,img,d,w}`. Vende-se no mercado negro e parte-se na forja como qualquer mítico (decisão do Mestre).
 - Testado com 24 gravações, 9 lugares, armazém normal e cheio, sem falhas.
+
+## Missões SS com mais prémio (26-12-2026, pedido do Mestre; publicado sem aviso)
+- Vencer a Sombra dá sempre uma peça: épica (`lootItem` só com épica; abaixo do nível das épicas o `tierCap` baixa-a) ou, com `SS_ITEM` (50%, antes 20%), lendária/mítica. Pedra do Ferreiro e Selo de Thor com o dobro da hipótese só nas SS (`SS_RARE`, 2.º argumento de `extraDrops`). Textos da missão e do Guia acertados.
