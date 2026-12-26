@@ -493,3 +493,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Compensação pelo preço do treino (26-12-2026, pedido do Mestre; publicado sem ficha)
 - `TRC` (uid → [prata, tipo]) e `trComp`, em `giftTick`, uma só vez (`G.gifts.trp1`), com mensagem. O nível de cada compra não está gravado: estimou-se simulando as compras ao ritmo da prata ganha a cada nível (a fórmula antiga foi sempre a mesma). Gastaram a mais: RDSA 30 000, Bernardo 27 000, Ellonson 11 000, Chefe Vinagre 7000, Toscany, Anjinho e XELUX 5000 (estimativa menor, subidos para não receberem menos do que os outros). Os outros que treinaram: 5000 (ou 1000 abaixo do nível 20). De fora: quem só treinou 1 ponto (Revisor, LOKI).
+
+## Inglês para quem vem de fora (26-12-2026, pedido do Mestre: divulgar o jogo em sítios estrangeiros; por publicar)
+- Arranque: sem língua guardada, quem já tem jogo no aparelho fica em português; numa primeira visita com `navigator.language` que não comece por `pt`, o jogo abre em inglês. Fica gravado em `minkriger-v1-lang`.
+- `registo.html`: PT e EN (`.pt`/`.en`, botões `#lgpt`/`#lgen`, `L(pt,en)` nas mensagens), com Termos e Privacidade traduzidos (vale a versão portuguesa).
+- `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
+- Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.

@@ -8,6 +8,13 @@
 <link rel="icon" type="image/png" href="img/app/fav-48.png">
 <link rel="apple-touch-icon" href="img/app/apple-180.png">
 <title>Min Kriger</title>
+<meta name="description" content="A free Viking browser RPG: missions, dungeons, duels, longship raids and clan wars. Jogo viking gratuito no browser, em português e inglês.">
+<meta property="og:title" content="Min Kriger">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minkriger.com/">
+<meta property="og:description" content="A free Viking browser RPG: missions, dungeons, duels, longship raids and clan wars.">
+<meta property="og:image" content="https://minkriger.com/img/app/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="fontes/letras.css?v=2" rel="stylesheet">
 <style>
 :root{--wood:#1a110b;--wood2:#23170f;--leather:#2a1c13;--leather2:#33231a;--iron:#2c2f31;--bronze:#b08a4a;--bronze2:#7a5c2e;--gold:#e0b45a;--ink:#efe3cc;--muted:#b3a184;--blood:#9e2f24;--blood2:#c2412f;--frost:#8fb6c6;--ok:#7fb069;
@@ -3198,7 +3205,9 @@ case "shlook":LK=null;shipLookBox();break;case "lkset":if(LK){LK[d.f]=d.v;shipLo
 
 /* ============ arranque ============ */
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){} /* 18-12-2026: para instalar como aplicação */
-try{EN=localStorage.getItem(LS+"-lang")==="en";}catch(e){}
+/* 26-12-2026: 1.ª visita com o browser noutra língua que não português: jogo em inglês (quem já joga fica como está) */
+try{var lg0=localStorage.getItem(LS+"-lang");if(!lg0){lg0=localStorage.getItem(LS)||/^pt/i.test(navigator.language||"pt")?"pt":"en";localStorage.setItem(LS+"-lang",lg0);}EN=lg0==="en";}catch(e){}
+document.documentElement.lang=EN?"en":"pt-PT";
 /* 30-11-2026: fora da Claude só se joga com conta iniciada (Supabase) */
 /* 07-12-2026: no telemóvel, ao desbloquear, a barra de baixo podia ficar fora do sítio: obriga o browser a redesenhá-la e mostra o separador aberto */
 function navFix(){var n=document.querySelector(".nv");if(!n)return;n.style.transform="translateZ(0)";void n.offsetHeight;requestAnimationFrame(function(){n.style.transform="";var on=n.querySelector("button.on");if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-(n.clientWidth-on.offsetWidth)/2);});}
