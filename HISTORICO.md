@@ -466,6 +466,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Atributos: um só número e confirmação (26-12-2026, pedido do Mestre depois de o Bernardo reportar valores «errados»; por publicar)
 - Não havia erro nas contas: nos 20 krigers a partir do nível 10, `attr`+`pts` = 25 iniciais + 20 da beta + 3 por nível + 3 por Sombra vencida. O número branco juntava pontos livres e treinados, e o preço só depende dos treinados e do nível: por isso o Bernardo (56 livres + 99 treinados = 155 de Força) pagava mais do que o Mestre (76 + 91 = 167).
-- Painel novo, igual no PC e no telemóvel (`atrHtml`): total por atributo; «+1» junta à lista `PLN` (livres primeiro, depois prata, `plnCalc`); «−», «Limpar» e «Confirmar» (`plnOk`). Só se gasta ao confirmar; sair da página limpa. Tocar no nome mostra livres/treinados/equipamento (`atrInfo`). Saíram as ações `pt` e `trbuy`.
+- Painel novo, igual no PC e no telemóvel (`atrHtml`): um número por atributo (pontos do jogador: livres usados + treinados) e um só botão (`atup`, `atrUp`). Com pontos livres, «+1» gasta-os e não mostra prata; sem eles mostra o preço. `PTW`: depois do último ponto livre a prata só é aceite 1,2 s depois. Tocar no nome mostra livres/treinados/equipamento/total (`atrInfo`). Saíram as ações `pt` e `trbuy`.
 - `touch-action:manipulation` em todos os botões: no iPhone dois toques seguidos faziam zoom.
-- Segunda volta (o Mestre achou confusos os números verdes): o total fica sempre branco e só muda ao confirmar; por baixo, «+n» dourado; a caixa diz «Vais juntar» e «Custo» por palavras.
+- Houve uma versão com escolher e confirmar, que não se publicou: o Mestre achou-a confusa.
