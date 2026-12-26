@@ -4,7 +4,7 @@ O dono do jogo é tratado por **Mestre**. Responder sempre em **português de Po
 
 ## O jogo
 Jogo de browser viking (género Gladiatus) em https://minkriger.com. O jogador é o **kriger**; moeda **prata**, moeda rara **Pedras do Sol**. Sem nível máximo. Sem pagamentos com dinheiro real (por agora).
-Áreas: Aldeia, Kriger, Taberna (missões D–SS), Masmorras (+ Yggdrasil, + Yule no Natal), Holmgang, Clã (guerras contra deuses, drakkar do clã, Alþingi), Titã (Bergrisi), Mensagens/Relatórios, Porto (Mercador, Ferreiro/Oficina, Eremita, mercado negro), Ranking, Guia.
+Áreas: Aldeia, Kriger, Taberna (missões D–SS), Masmorras (+ Yggdrasil, + Yule no Natal), Holmgang, Clã (guerras contra deuses, drakkar do clã, Alþingi), Jötunn (Bergrisi, antes «Titã»; no código continua `tita`), Mensagens/Relatórios, Porto (Mercador, Ferreiro/Oficina, Eremita, mercado negro), Ranking, Guia.
 **Já não existem** (só ficou código antigo, não mexer nem perguntar por eles): treino com tempo (`train`), caçadas (`raid`), grutas (`tomb`). Os pontos compram-se com prata (`trbuy`).
 
 ## Ficheiros
