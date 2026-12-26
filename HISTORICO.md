@@ -461,11 +461,11 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
 
-## Prémios de liga em falta (26-12-2026, pedido do Mestre; por publicar, ramo local `duelos-novos`)
+## Prémios de liga em falta (26-12-2026, pedido do Mestre; publicado a 26-12-2026 com a ficha `NOTES_V="2026-12-26"`)
 - `seasonTick` (fim da temporada: prémio da liga e honra a descer) nunca era chamada: a 21-12 ninguém recebeu o prémio nem a honra mudou. `ST_DEV` + `stDev` (via `GIFTS`, chave `liga0`) entregam 83 Pedras do Sol a 14 krigers e a ★ da liga (`G.lgLast`); 1000 de prata devolvidos ao Bejnardo.
 - Honra a 21-12 estimada: honra atual − honra da semana + derrotas a atacar. Calas e Toscany, a menos de 40 pontos, ficaram na liga de cima.
 
-## Prenda de Natal (26-12-2026, pedido do Mestre; por publicar, ramo local `duelos-novos`)
+## Prenda de Natal (26-12-2026, pedido do Mestre; publicado a 26-12-2026 com a ficha `NOTES_V="2026-12-26"`)
 - `natalTick` (em `giftTick`): 5 Pedras do Sol, 4 Pedras do Ferreiro, 3 Selos de Thor, 1 runa verde (nível 2) de cada tipo e uma peça mítica do conjunto da Aurora (`aur_*`, `ev:1`, qualquer nível a usa), ao nível do kriger, a +0 e sem runas (decisão do Mestre: cada um forja e encaixa). Uma vez por kriger (`G.natal26`), contas criadas até 6-1-2027 (`NATAL_END`). Armazém cheio: fila `G.ygq`.
 - `NATAL="aur_escudo"` (Escudo de Eikþyrnir, escolhido pelo Mestre a 26-12). Ficha `NOTES_V="2026-12-26"` (prenda, prémios das ligas, atributos, missões SS e Titã, e anúncio dos duelos novos «nos próximos dias»). Guia: o escudo entrou em «Que conjuntos existem?»; o texto dos avisos deixou de falar do treino. Vende-se no mercado negro e parte-se na forja como qualquer mítico.
 - Testado com 24 gravações, 9 lugares, armazém normal e cheio, sem falhas.
