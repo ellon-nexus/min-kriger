@@ -35,10 +35,11 @@ def tirar(p, fs):
 def bloco(s, k):
     i = s.index(k + '={') + len(k) + 1; o, fim = json.JSONDecoder().raw_decode(s[i:]); return i, i + fim, o
 
-def juntar(p):
+def juntar(p, de=1, ate=999):
     fi = RAIZ + '/index.html'; s = open(fi, encoding='utf8').read()
     i, j, D = bloco(s, 'YGD'); nomes = {v[0]: k for k, v in D.items()}; at = {}
     for n, (pt, en, t, w) in json.load(open(RAIZ + '/ferramentas/arvore.json')).items():
+        if not de <= int(n) <= ate: continue
         assert t in 'ahm' and w in ARMAS, (n, t, w)
         assert nomes.get(pt, str(n)) == str(n), ('nome repetido', n, pt, nomes[pt])
         assert os.path.exists(f'{RAIZ}/img/ygg/m/{n}.webp'), n
@@ -51,4 +52,4 @@ def juntar(p):
 
 if __name__ == '__main__':
     a = sys.argv; os.makedirs(a[2], exist_ok=True)
-    {'tirar': lambda: tirar(a[2], a[3:]), 'juntar': lambda: juntar(a[2])}[a[1]]()
+    {'tirar': lambda: tirar(a[2], a[3:]), 'juntar': lambda: juntar(a[2], *map(int, a[3:5]))}[a[1]]()
