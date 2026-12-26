@@ -508,5 +508,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## O Titã passa a chamar-se Jötunn (26-12-2026, pedido do Mestre: há outro jogo que usa o termo «Titã»; publicado sem aviso)
 - «Bergrisi, o Jötunn da Montanha» / «the Mountain Jötunn» em todos os textos (caixa do evento, página, mensagens, relatórios, Guia e fichas antigas). `Bergrisi`, o título «Caçador de Bergrisi» e o «Jötunn do Solstício» (Yule) não mudaram. Os nomes no código e no servidor continuam `tita*`. Mensagens já recebidas ficam com o texto antigo.
 
-## Barra de vida do Jötunn a piscar cheia (26-12-2026, erro visto pelo Mestre; por publicar)
+## Barra de vida do Jötunn a piscar cheia (26-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `vTita`: até o servidor responder (`TT.dk!==dk`) a barra fica vazia com «A ver como ele está…» e o botão de atacar não aparece; antes mostrava-se cheia com «Ninguém o atacou ainda hoje». `titaLoad`: se a leitura falhar, tenta outra vez 5 s depois.
