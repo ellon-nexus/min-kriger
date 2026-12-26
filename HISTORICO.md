@@ -460,3 +460,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `titaCons` (chamada no `titaTick`, 5 min depois da meia-noite): quem atacou recebe ferro e madeira por ordem do dano, 75 de cada para o 1.º, a descer por igual até 25 para o último (sem contar o nível, para a ordem nunca falhar); o 1.º leva +2 Pedras do Sol e o 2.º +1. Mensagem «Bergrisi resistiu». O que não cabe no armazém fica guardado (`yuleHold`, fila `G.ygq`).
 - Medida: um saque de 8 h dá ~20 de ferro e ~25 de madeira. A arca (3 Pedras do Sol, Selo de Thor e peça) vale sempre mais. Texto na página do Titã e no Guia, sem fórmulas.
 - Arca do Titã com o armazém cheio (26-12-2026, publicado sem aviso com a recompensa acima): a peça já não se vende e o Selo de Thor já não se perde; ficam na fila `G.ygq` (`yuleHold`).
+
+## Missões SS com mais prémio (26-12-2026, pedido do Mestre; por publicar)
+- Vencer a Sombra dá sempre uma peça: épica (`lootItem` só com épica; abaixo do nível das épicas o `tierCap` baixa-a) ou, com `SS_ITEM` (20%, igual a antes), lendária/mítica. Pedra do Ferreiro e Selo de Thor com o dobro da hipótese só nas SS (`SS_RARE`, 2.º argumento de `extraDrops`). Textos da missão e do Guia acertados.
