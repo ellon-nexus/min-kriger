@@ -1670,7 +1670,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261226104957";
+var BUILD="20261226114744";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2067,7 +2067,7 @@ function askTomb(r){var f=tombFoe(r),R=REGIONS[r],me=power(heroStats());
 /* ============ taberna: missões ============ */
 var GR=["D","C","B","A","S","SS"],GRW=[34,30,22,11,2,.5],GOFF=[-2,0,1,2,4,0],GMULT=[.72,.79,.85,.92,1.0,1],GMIN=[5,6,8,10,12,12],GGOLD=[.8,1.6,2.52,3.68,5.28,10.56],GXP=[.8,1.6,2.52,3.68,5.28,10.56],GITEM=[.1,.24,.38,.6,1,0],GQW=[[55,28,12,5,0,0],[45,32,16,7,0,0],[35,35,20,10,0,0],[25,35,27,13,0,0],[10,35,35,20,0,0],[0,0,0,0,1,0]],GSOL=[.005,.012,.025,.045,.12,.12];
 /* 06-12-2026: SS = a Sombra, um espelho exato do kriger no momento da luta (cara ou coroa). Prémio: dobro da S em prata e XP, 3 pontos de atributo e 20% de peça (80% lendária, 20% mítica) */
-var SS_PTS=3,SS_ITEM=.2,SS_MYTH=.2,SS_RARE=2,SS_CONS=.4; /* SS_CONS: perder a SS dá 40% da prata e do XP (faltava a definição desde 18-12-2026: a SS perdida rebentava e a missão desaparecia sem relatório) */
+var SS_PTS=3,SS_ITEM=.5,SS_MYTH=.2,SS_RARE=2,SS_CONS=.4; /* SS_CONS: perder a SS dá 40% da prata e do XP (faltava a definição desde 18-12-2026: a SS perdida rebentava e a missão desaparecia sem relatório) */
 /* 10-12-2026: os jogadores viam que a D (1 a 3 min) rendia mais por minuto do que as outras, sobretudo quando calhava 1 min.
    Agora a prata e a XP de cada missão são «por minuto × minutos»: D 0,30 · C 0,34 · B 0,38 · A 0,43 · S 0,53 · SS o dobro da S.
    Assim a D de 1 min já não compensa mais do que uma de 3, e cada grau acima rende mais por minuto e por energia (D 1 · C 1,12 · B 1,25 · A 1,4 · S 1,75, mais o nível mais alto do adversário e mais itens). */
