@@ -8,6 +8,13 @@
 <link rel="icon" type="image/png" href="img/app/fav-48.png">
 <link rel="apple-touch-icon" href="img/app/apple-180.png">
 <title>Min Kriger</title>
+<meta name="description" content="A free Viking browser RPG: missions, dungeons, duels, longship raids and clan wars. Jogo viking gratuito no browser, em português e inglês.">
+<meta property="og:title" content="Min Kriger">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://minkriger.com/">
+<meta property="og:description" content="A free Viking browser RPG: missions, dungeons, duels, longship raids and clan wars.">
+<meta property="og:image" content="https://minkriger.com/img/app/partilha.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="fontes/letras.css?v=2" rel="stylesheet">
 <style>
 :root{--wood:#1a110b;--wood2:#23170f;--leather:#2a1c13;--leather2:#33231a;--iron:#2c2f31;--bronze:#b08a4a;--bronze2:#7a5c2e;--gold:#e0b45a;--ink:#efe3cc;--muted:#b3a184;--blood:#9e2f24;--blood2:#c2412f;--frost:#8fb6c6;--ok:#7fb069;
@@ -1406,6 +1413,7 @@ var GHOSTN=["Eirik","Ragnhild","Bjørn","Sigrid","Halvar","Astrid","Leif","Gunnh
 var HG_P=[.75,.5,.3],HG_BAND=[[.66,.84],[.42,.58],[.2,.4]],HG_W=[6,10,18],HG_L=[10,5,3],HG_PAIR=3,HG_FULL=20,HG_S3=3,HG_S5=6,HG_LEAD=5,HGC={sig:"",p:{}};
 var HG_CURVE=[[0,26,2],[.05,25,2],[.3,18,3],[.5,10,5],[.75,6,10],[.95,2,14],[1,1,14]];
 function hgCurve(p){for(var i=1;i<HG_CURVE.length;i++){var a=HG_CURVE[i-1],b=HG_CURVE[i];if(p<=b[0]){var f=(p-a[0])/(b[0]-a[0]);return {w:Math.round(a[1]+(b[1]-a[1])*f),l:Math.round(a[2]+(b[2]-a[2])*f)};}}return {w:1,l:14};}
+function hgSlot(p){for(var k=0;k<3;k++)if(p>=HG_BAND[k][0]&&p<=HG_BAND[k][1])return k;return -1;}
 function hgSig(m){return [m.hp,m.d,m.arm,m.des,m.sab,m.crit,m.blk,m.vamp,m.dodge,m.pen].join("|");}
 function hgChance(me,o,n){var w=0;for(var i=0;i<n;i++)if(fight(me,o).win)w++;return w/n;}
 function hgFoe(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,blk:s.blk||0,vamp:s.vamp||0,dodge:s.dodge||0,pen:s.pen||0,honra:r.honra||1000,id:r.id,bot:r.bot?1:0};}
@@ -1480,7 +1488,8 @@ function hgProtLoad(f){if(!window.MKSB||!MKSB.mk||!MKSB.mk.hgProt)return;if(!f&&
 function hgDay(){var d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(!G.hgDay||G.hgDay.d!==k)G.hgDay={d:k,m:{},n:0,c:{}};if(!G.hgDay.c)G.hgDay.c={};return G.hgDay;}
 function hgPair(id){return id&&G?(hgDay().c[id]||0):0;}
 /* i = cartão; id = rival da liga */
-function hgRival(id){var r=(RANK.rows||[]).filter(function(x){return x.id===id&&x.snap;})[0];if(!r)return null;var o=hgFoe(r);o.p=hgCh(hgMe(),o);var c=hgCurve(o.p);o.w=c.w;o.l=c.l;return o;}
+function hgRival(id){var r=(RANK.rows||[]).filter(function(x){return x.id===id&&x.snap;})[0];if(!r)return null;var o=hgFoe(r);o.p=hgCh(hgMe(),o);/* quem cabe num dos cartões vale o mesmo na tabela da liga (Mestre, 26-12): a mesma pessoa nunca dá honra diferente em dois sítios */
+ var k=hgSlot(o.p);if(k>=0){o.k=k;o.w=HG_W[k];o.l=HG_L[k];}else{var c=hgCurve(o.p);o.w=c.w;o.l=c.l;}return o;}
 function doHolm(i,id){if(G.hgv!==2){hgStart();if(G.hgv!==2){toast(L("A conta ainda está a carregar. Tenta daqui a pouco.","Your account is still loading. Try again shortly."));return;}}var o=id?hgRival(id):hgCards()[i];if(!o)return;
  if(hgReal(o)&&hgProtOf(o.id)){toast(L("Este kriger está protegido até ","This kriger is protected until ")+hhmm(hgProtOf(o.id))+".");HGCUR=null;render();return;}
  var b0=G.bats&&G.bats[0]?G.bats[0].id:null;doHolm0(o);var b=G.bats&&G.bats[0];
@@ -1737,7 +1746,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261226124922";
+var BUILD="20261226184954";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -3269,7 +3278,9 @@ case "shlook":LK=null;shipLookBox();break;case "lkset":if(LK){LK[d.f]=d.v;shipLo
 
 /* ============ arranque ============ */
 try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){} /* 18-12-2026: para instalar como aplicação */
-try{EN=localStorage.getItem(LS+"-lang")==="en";}catch(e){}
+/* 26-12-2026: 1.ª visita com o browser noutra língua que não português: jogo em inglês (quem já joga fica como está) */
+try{var lg0=localStorage.getItem(LS+"-lang");if(!lg0){lg0=localStorage.getItem(LS)||/^pt/i.test(navigator.language||"pt")?"pt":"en";localStorage.setItem(LS+"-lang",lg0);}EN=lg0==="en";}catch(e){}
+document.documentElement.lang=EN?"en":"pt-PT";
 /* 30-11-2026: fora da Claude só se joga com conta iniciada (Supabase) */
 /* 07-12-2026: no telemóvel, ao desbloquear, a barra de baixo podia ficar fora do sítio: obriga o browser a redesenhá-la e mostra o separador aberto */
 function navFix(){var n=document.querySelector(".nv");if(!n)return;n.style.transform="translateZ(0)";void n.offsetHeight;requestAnimationFrame(function(){n.style.transform="";var on=n.querySelector("button.on");if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-(n.clientWidth-on.offsetWidth)/2);});}

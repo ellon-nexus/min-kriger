@@ -30,44 +30,53 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .toc a{color:var(--gold);margin-right:14px;font-size:14px}
 .meter{height:6px;border-radius:3px;background:#2a1d12;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--red);transition:width .2s,background .2s}
 .back{display:inline-block;color:var(--gold);margin-top:6px;font-size:14px}
+html[lang=en] .pt,html:not([lang=en]) .en{display:none}
+.lng{text-align:right;font-size:14px}.lng button{width:auto;margin:0 0 0 6px;padding:5px 12px;font-size:14px;background:#1a120c;color:var(--gold);border-color:var(--line)}
+html[lang=en] #lgen,html:not([lang=en]) #lgpt{background:linear-gradient(#e7c071,#b8873a);color:#2a1a08}
 </style>
+<script>
+/* 26-12-2026: a língua é a do jogo (mesma chave); quem chega pela primeira vez com o browser noutra língua que não português vê em inglês */
+(function(){var K="minkriger-v1",l=null;try{l=localStorage.getItem(K+"-lang");if(!l){l=localStorage.getItem(K)||/^pt/i.test(navigator.language||"pt")?"pt":"en";localStorage.setItem(K+"-lang",l);}}catch(e){}
+document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="Min Kriger · Create account";})();
+</script>
 </head>
 <body>
 <div class="wrap">
+ <div class="lng"><button type="button" id="lgpt">PT</button><button type="button" id="lgen">EN</button></div>
  <div class="logo"><img src="img/ui/logo.webp" alt="Min Kriger"></div>
 
  <div class="card" id="reg">
-  <h1>Criar conta</h1>
-  <p class="sub">Junta-te aos krigers de Hrafnvik.</p>
+  <h1><span class="pt">Criar conta</span><span class="en">Create account</span></h1>
+  <p class="sub"><span class="pt">Junta-te aos krigers de Hrafnvik.</span><span class="en">Join the krigers of Hrafnvik.</span></p>
   <form id="f" novalidate>
-   <label for="u">Nome de utilizador</label>
+   <label for="u"><span class="pt">Nome de utilizador</span><span class="en">Username</span></label>
    <input id="u" type="text" autocomplete="username" maxlength="20" required>
-   <div class="hint">Entre 3 e 20 caracteres: letras, números, ponto, hífen ou sublinhado. É o nome que os outros jogadores vão ver.</div><div class="err" id="eu"></div>
+   <div class="hint"><span class="pt">Entre 3 e 20 caracteres: letras, números, ponto, hífen ou sublinhado. É o nome que os outros jogadores vão ver.</span><span class="en">3 to 20 characters: letters, numbers, dot, hyphen or underscore. This is the name other players will see.</span></div><div class="err" id="eu"></div>
 
    <label for="e">Email</label>
    <input id="e" type="email" autocomplete="email" maxlength="120" required>
-   <div class="hint">Vamos enviar-te um email para confirmares a conta. Não o mostramos a ninguém.</div><div class="err" id="ee"></div>
+   <div class="hint"><span class="pt">Vamos enviar-te um email para confirmares a conta. Não o mostramos a ninguém.</span><span class="en">We'll send you an email to confirm your account. We never show your address to anyone.</span></div><div class="err" id="ee"></div>
 
-   <label for="p">Palavra-passe</label>
+   <label for="p"><span class="pt">Palavra-passe</span><span class="en">Password</span></label>
    <input id="p" type="password" autocomplete="new-password" maxlength="128" required>
    <div class="meter"><i id="pm"></i></div>
-   <div class="hint">Pelo menos 8 caracteres, com letras e números.</div><div class="err" id="ep"></div>
+   <div class="hint"><span class="pt">Pelo menos 8 caracteres, com letras e números.</span><span class="en">At least 8 characters, with letters and numbers.</span></div><div class="err" id="ep"></div>
 
-   <label for="p2">Repetir palavra-passe</label>
+   <label for="p2"><span class="pt">Repetir palavra-passe</span><span class="en">Repeat password</span></label>
    <input id="p2" type="password" autocomplete="new-password" maxlength="128" required>
    <div class="err" id="ep2"></div>
 
-   <div class="chk"><input id="age" type="checkbox"><label for="age" style="margin:0;color:var(--ink)">Tenho 13 anos ou mais, ou tenho autorização de quem exerce as responsabilidades parentais.</label></div>
-   <div class="chk"><input id="tc" type="checkbox"><label for="tc" style="margin:0;color:var(--ink)">Li e aceito os <a href="#termos">Termos e Condições</a> e a <a href="#privacidade">Política de Privacidade</a>.</label></div>
-   <div class="chk"><input id="nl" type="checkbox"><label for="nl" style="margin:0;color:var(--ink)">Quero receber novidades do jogo por email (opcional; podes desistir quando quiseres).</label></div>
+   <div class="chk"><input id="age" type="checkbox"><label for="age" style="margin:0;color:var(--ink)"><span class="pt">Tenho 13 anos ou mais, ou tenho autorização de quem exerce as responsabilidades parentais.</span><span class="en">I am 13 or older, or I have permission from my parent or legal guardian.</span></label></div>
+   <div class="chk"><input id="tc" type="checkbox"><label for="tc" style="margin:0;color:var(--ink)"><span class="pt">Li e aceito os <a href="#termos">Termos e Condições</a> e a <a href="#privacidade">Política de Privacidade</a>.</span><span class="en">I have read and accept the <a href="#terms">Terms and Conditions</a> and the <a href="#privacy">Privacy Policy</a>.</span></label></div>
+   <div class="chk"><input id="nl" type="checkbox"><label for="nl" style="margin:0;color:var(--ink)"><span class="pt">Quero receber novidades do jogo por email (opcional; podes desistir quando quiseres).</span><span class="en">Send me game news by email (optional; you can opt out at any time).</span></label></div>
    <div class="err" id="ec"></div>
-   <button id="go" type="submit">Criar conta</button>
+   <button id="go" type="submit"><span class="pt">Criar conta</span><span class="en">Create account</span></button>
   </form>
-  <div class="note" id="msg">Depois de criares a conta, recebes um email para a confirmar. O teu progresso passa a ficar guardado na conta.</div>
-  <a class="back" href="index.html">← Voltar ao jogo</a>
+  <div class="note" id="msg"><span class="pt">Depois de criares a conta, recebes um email para a confirmar. O teu progresso passa a ficar guardado na conta.</span><span class="en">After creating your account you will get an email to confirm it. Your progress is then saved to the account.</span></div>
+  <a class="back" href="index.html"><span class="pt">← Voltar ao jogo</span><span class="en">← Back to the game</span></a>
  </div>
 
- <div class="card legal" id="termos">
+ <div class="card legal pt" id="termos">
   <h2>Termos e Condições</h2>
   <p class="toc"><a href="#reg">Registo</a><a href="#privacidade">Privacidade</a><a href="#cookies">Cookies</a></p>
   <p><i>Última atualização: 27 de novembro de 2026.</i></p>
@@ -98,7 +107,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p>Estes Termos regem-se pela lei portuguesa. Em caso de litígio de consumo, podes recorrer a uma entidade de resolução alternativa de litígios (informação em www.consumidor.gov.pt) ou à plataforma europeia de resolução de litígios em linha.</p>
  </div>
 
- <div class="card legal" id="privacidade">
+ <div class="card legal pt" id="privacidade">
   <h2>Política de Privacidade</h2>
   <p>Tratamos os teus dados de acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD, Regulamento (UE) 2016/679) e a lei portuguesa.</p>
   <h3>Que dados recolhemos</h3>
@@ -123,33 +132,91 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h3 id="cookies">Cookies e armazenamento local</h3>
   <p>O jogo usa apenas armazenamento estritamente necessário para funcionar (manter a sessão iniciada e guardar o progresso no teu navegador). Não usamos cookies de publicidade nem de seguimento. Se um dia usarmos cookies não essenciais, pedimos primeiro o teu consentimento.</p>
  </div>
+ <div class="card legal en" id="terms">
+  <h2>Terms and Conditions</h2>
+  <p class="toc"><a href="#reg">Sign-up</a><a href="#privacy">Privacy</a><a href="#cookies-en">Cookies</a></p>
+  <p><i>Last updated: 27 November 2026. This is a translation: if it differs from the Portuguese version, the Portuguese version applies.</i></p>
+  <h3>1. Who we are</h3>
+  <p>Min Kriger is a free browser game with a Viking theme. It is run by André Príncipe Fé (sole trader), contact <a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a>. By creating an account you accept these Terms.</p>
+  <h3>2. Your account</h3>
+  <ul>
+   <li>Each person may have only one account. The account is personal and may not be sold, transferred or shared.</li>
+   <li>You are responsible for keeping your password secret and for everything done with your account.</li>
+   <li>You must be at least 13 years old (the age of digital consent in Portugal), or have permission from your parent or legal guardian.</li>
+   <li>Your username may not be offensive or misleading, nor imitate another person or the game's team.</li>
+  </ul>
+  <h3>3. Rules of conduct</h3>
+  <ul>
+   <li>Respect other players: insults, harassment, discrimination and illegal content are not allowed, including in kriger and clan names.</li>
+   <li>You may not use programs, scripts or bots that play for you, exploit bugs to gain an advantage, or try to access other players' accounts and data.</li>
+   <li>If you find a bug, report it instead of taking advantage of it.</li>
+  </ul>
+  <h3>4. Game content</h3>
+  <p>Items, silver, Sun Stones and all other game content have no monetary value, do not belong to players and cannot be exchanged for real money. The game has no real-money purchases.</p>
+  <h3>5. Suspension and closure</h3>
+  <p>Accounts that stay at level 10 or 11 with no activity for 6 months are deleted automatically, and the email used can no longer create an account. We may warn, suspend or delete accounts that break these rules. Whenever possible, we explain why. You can delete your account at any time, in the settings or through the contact above.</p>
+  <h3>6. Changes to the game and the Terms</h3>
+  <p>The game is in development and may change, be rebalanced or be temporarily unavailable. If we make important changes to these Terms, we will announce them in the game before they apply.</p>
+  <h3>7. Liability</h3>
+  <p>The game is provided as is. We do our best to keep it running and to save your progress, but we cannot guarantee there will never be faults or data loss. Nothing in these Terms removes the rights the law gives you as a consumer.</p>
+  <h3>8. Applicable law</h3>
+  <p>These Terms are governed by Portuguese law. In a consumer dispute, you may turn to an alternative dispute resolution body (information at www.consumidor.gov.pt) or to the European online dispute resolution platform.</p>
+ </div>
+
+ <div class="card legal en" id="privacy">
+  <h2>Privacy Policy</h2>
+  <p>We process your data in accordance with the General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and Portuguese law.</p>
+  <h3>What data we collect</h3>
+  <ul>
+   <li><b>For the account:</b> username, email and password (stored only in encrypted form, never as text).</li>
+   <li><b>For the game:</b> your progress (kriger, items, clan, game messages) and the public ranking.</li>
+   <li><b>Technical:</b> date of last access and basic security logs, to protect accounts.</li>
+  </ul>
+  <h3>What we use the data for, and on what basis</h3>
+  <ul>
+   <li>Creating and maintaining your account and your game: performance of the contract (these Terms).</li>
+   <li>Confirming your email, recovering your password and sending important notices: performance of the contract.</li>
+   <li>Protecting the game against cheating and abuse: legitimate interest.</li>
+   <li>Sending news by email: only with your consent, which you can withdraw at any time.</li>
+  </ul>
+  <h3>What other players see</h3>
+  <p>Your username, kriger, level, gear, honour and clan appear in the ranking and on your public profile. Your email is never shown.</p>
+  <h3>Sharing and retention</h3>
+  <p>We do not sell your data or use it for advertising. We share it only with those who provide our hosting, within the European Union or with the safeguards the GDPR requires. We keep the data for as long as the account exists. You can delete your account whenever you like, in the game (portrait window, "Delete account") or at <a href="apagar-conta.html">minkriger.com/apagar-conta.html</a>: the kriger, the progress and the login account are deleted immediately, and the remaining personal data within 30 days, except what the law requires us to keep.</p>
+  <h3>Your rights</h3>
+  <p>You can request access, rectification, erasure, restriction or portability of your data, and object to its processing, through <a href="mailto:suporte@minkriger.com">suporte@minkriger.com</a>. We reply within one month. If you are not satisfied, you can complain to the Portuguese data protection authority (CNPD, www.cnpd.pt).</p>
+  <h3 id="cookies-en">Cookies and local storage</h3>
+  <p>The game uses only storage that is strictly necessary for it to work (keeping you signed in and saving progress in your browser). We do not use advertising or tracking cookies. If we ever use non-essential cookies, we will ask for your consent first.</p>
+ </div>
 </div>
 <script src="vendor/supabase.js?v=2.120.0"></script>
 <script>window.supabase||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"><\/script>')</script>
 <script src="sb.js?v=1"></script>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i);};
+ var $=function(i){return document.getElementById(i);},EN=document.documentElement.lang==="en",L=function(p,e){return EN?e:p;};
+ function lg(l){EN=l==="en";document.documentElement.lang=EN?"en":"pt-PT";document.title="Min Kriger · "+L("Criar conta","Create account");try{localStorage.setItem("minkriger-v1-lang",l);}catch(x){}}
+ $("lgpt").onclick=function(){lg("pt");};$("lgen").onclick=function(){lg("en");};
  function score(p){var s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/i.test(p)&&/\d/.test(p))s++;if(/[^a-z0-9]/i.test(p))s++;return s;}
  $("p").addEventListener("input",function(){var s=score(this.value),m=$("pm");m.style.width=(s*25)+"%";m.style.background=s<2?"#e06060":s<3?"#e0b25a":"#7fd36a";});
  function check(){var ok=true,u=$("u").value.trim(),e=$("e").value.trim(),p=$("p").value,p2=$("p2").value;
-  $("eu").textContent=/^[A-Za-z0-9._-]{3,20}$/.test(u)?"":(ok=false,"O nome tem de ter 3 a 20 caracteres: letras, números, ponto, hífen ou sublinhado.");
-  $("ee").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)?"":(ok=false,"Escreve um email válido.");
-  $("ep").textContent=(p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p))?"":(ok=false,"A palavra-passe precisa de pelo menos 8 caracteres, com letras e números.");
-  $("ep2").textContent=p2&&p2===p?"":(ok=false,"As palavras-passe não são iguais.");
-  $("ec").textContent=$("age").checked&&$("tc").checked?"":(ok=false,"Tens de confirmar a idade e aceitar os Termos e a Política de Privacidade.");
+  $("eu").textContent=/^[A-Za-z0-9._-]{3,20}$/.test(u)?"":(ok=false,L("O nome tem de ter 3 a 20 caracteres: letras, números, ponto, hífen ou sublinhado.","The name must have 3 to 20 characters: letters, numbers, dot, hyphen or underscore."));
+  $("ee").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)?"":(ok=false,L("Escreve um email válido.","Enter a valid email."));
+  $("ep").textContent=(p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p))?"":(ok=false,L("A palavra-passe precisa de pelo menos 8 caracteres, com letras e números.","The password needs at least 8 characters, with letters and numbers."));
+  $("ep2").textContent=p2&&p2===p?"":(ok=false,L("As palavras-passe não são iguais.","The passwords do not match."));
+  $("ec").textContent=$("age").checked&&$("tc").checked?"":(ok=false,L("Tens de confirmar a idade e aceitar os Termos e a Política de Privacidade.","You must confirm your age and accept the Terms and the Privacy Policy."));
   return ok;}
  $("f").addEventListener("submit",function(ev){ev.preventDefault();if(!check())return;
-  if(!window.MKSB||!MKSB.on){$("msg").innerHTML='<span class="ok">Tudo certo com o formulário.</span> Os registos ainda não estão abertos neste endereço: nada foi enviado nem guardado.';$("p").value="";$("p2").value="";return;}
-  $("go").disabled=true;$("msg").textContent="A criar a conta…";
+  if(!window.MKSB||!MKSB.on){$("msg").innerHTML=L('<span class="ok">Tudo certo com o formulário.</span> Os registos ainda não estão abertos neste endereço: nada foi enviado nem guardado.','<span class="ok">The form is fine.</span> Sign-ups are not open at this address yet: nothing was sent or saved.');$("p").value="";$("p2").value="";return;}
+  $("go").disabled=true;$("msg").textContent=L("A criar a conta…","Creating your account…");
   MKSB.signUp($("e").value.trim(),$("p").value,{username:$("u").value.trim(),newsletter:$("nl").checked,terms:new Date().toISOString()}).then(function(r){$("go").disabled=false;
-   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?"Já existe uma conta com esse email. Entra no jogo com ele.":/password/i.test(r.error.message)?"A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.":/database error saving new user|email_bloqueado/i.test(r.error.message)?"Este email pertenceu a uma conta eliminada por inatividade e já não pode ser usado. Usa outro email.":/rate limit|too many/i.test(r.error.message)?"Foram criadas muitas contas há pouco. Tenta outra vez daqui a uma hora.":"Não consegui criar a conta agora ("+String(r.error.message).replace(/[<>&]/g,"")+"). Tenta outra vez daqui a pouco.")+"</span>";return;}
+   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?L("Já existe uma conta com esse email. Entra no jogo com ele.","There is already an account with that email. Sign in to the game with it."):/password/i.test(r.error.message)?L("A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.","The password was not accepted: use at least 8 characters, with letters and numbers."):/database error saving new user|email_bloqueado/i.test(r.error.message)?L("Este email pertenceu a uma conta eliminada por inatividade e já não pode ser usado. Usa outro email.","This email belonged to an account deleted for inactivity and can no longer be used. Use another email."):/rate limit|too many/i.test(r.error.message)?L("Foram criadas muitas contas há pouco. Tenta outra vez daqui a uma hora.","Many accounts were created recently. Try again in an hour."):L("Não consegui criar a conta agora (","Could not create the account right now (")+String(r.error.message).replace(/[<>&]/g,"")+L("). Tenta outra vez daqui a pouco.","). Try again shortly."))+"</span>";return;}
    $("p").value="";$("p2").value="";$("f").style.display="none";
-   $("msg").innerHTML='<span class="ok">Conta criada!</span> Enviámos-te um email para <b>'+$("e").value.trim().replace(/[<>&]/g,"")+'</b>. Carrega no link desse email para confirmares a conta e depois entra no jogo com o 👤 no canto de cima.';});});
+   $("msg").innerHTML=L('<span class="ok">Conta criada!</span> Enviámos-te um email para <b>','<span class="ok">Account created!</span> We sent an email to <b>')+$("e").value.trim().replace(/[<>&]/g,"")+L('</b>. Carrega no link desse email para confirmares a conta e depois entra no jogo com o 👤 no canto de cima.','</b>. Click the link in that email to confirm your account, then sign in to the game with the 👤 in the top corner.');});});
  /* mudar a palavra-passe (link do email "esqueci-me") */
- if((location.hash==="#nova"||/[?&]nova=1/.test(location.search)||/type=recovery/.test(location.hash))&&window.MKSB&&MKSB.on){ /* 12-12-2026: o #nova perdia-se com o código que o Supabase junta ao link */var c=$("reg");c.innerHTML='<h1>Nova palavra-passe</h1><label for="np">Palavra-passe nova</label><input id="np" type="password" autocomplete="new-password"><button id="npb">Guardar</button><div class="note" id="npm">Pelo menos 8 caracteres, com letras e números.</div><a class="back" href="index.html">← Voltar ao jogo</a>';
-  $("npb").onclick=function(){var v=$("np").value;if(!(v.length>=8&&/[a-z]/i.test(v)&&/\d/.test(v))){$("npm").textContent="A palavra-passe precisa de pelo menos 8 caracteres, com letras e números.";return;}
-   MKSB.ready.then(function(){return MKSB.updatePassword(v);}).then(function(r){$("npm").innerHTML=r.error?'<span style="color:var(--red)">O link já não é válido. Pede outro em «Esqueci-me da palavra-passe».</span>':'<span class="ok">Palavra-passe mudada.</span> Já podes voltar ao jogo.';});};}
+ if((location.hash==="#nova"||/[?&]nova=1/.test(location.search)||/type=recovery/.test(location.hash))&&window.MKSB&&MKSB.on){ /* 12-12-2026: o #nova perdia-se com o código que o Supabase junta ao link */var c=$("reg");c.innerHTML='<h1>'+L('Nova palavra-passe','New password')+'</h1><label for="np">'+L('Palavra-passe nova','New password')+'</label><input id="np" type="password" autocomplete="new-password"><button id="npb">'+L('Guardar','Save')+'</button><div class="note" id="npm">'+L('Pelo menos 8 caracteres, com letras e números.','At least 8 characters, with letters and numbers.')+'</div><a class="back" href="index.html">'+L('← Voltar ao jogo','← Back to the game')+'</a>';
+  $("npb").onclick=function(){var v=$("np").value;if(!(v.length>=8&&/[a-z]/i.test(v)&&/\d/.test(v))){$("npm").textContent=L("A palavra-passe precisa de pelo menos 8 caracteres, com letras e números.","The password needs at least 8 characters, with letters and numbers.");return;}
+   MKSB.ready.then(function(){return MKSB.updatePassword(v);}).then(function(r){$("npm").innerHTML=r.error?L('<span style="color:var(--red)">O link já não é válido. Pede outro em «Esqueci-me da palavra-passe».</span>','<span style="color:var(--red)">This link is no longer valid. Ask for another one in "Forgot password".</span>'):L('<span class="ok">Palavra-passe mudada.</span> Já podes voltar ao jogo.','<span class="ok">Password changed.</span> You can go back to the game.');});};}
 })();
 </script>
 </body>

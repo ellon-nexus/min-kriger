@@ -496,10 +496,16 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Duelos novos (26-12-2026, pedido do Mestre com ideias do Bejnardo e do RDSA; por publicar, ramo `duelos`)
 - **Cartões** (`hgList`, `hgCards`, nomes em `HGT_`): Fácil, Médio e Difícil (o Mestre não quis «mais fraco»). A dificuldade mede-se a simular lutas (`hgChance`, `HG_BAND`), não pelo poder. Entra primeiro um jogador, depois um dos `BOTS`, e só no fim uma Sombra afinada (`hgGhost`). Honra `HG_W`/`HG_L`; prata e XP ×1,2 / ×1,75 / ×3 (`hgStake`, `hgGain`), para em média ninguém ganhar menos do que antes. A lista refaz-se se o equipamento mudar (`HGSIG`).
-- **Rivais** (`hgRival`, `ligRows`): qualquer um da mesma liga, honra pela curva `HG_CURVE`. `HG_PAIR` = 3 duelos por dia a valer honra contra a mesma pessoa; depois de `HG_FULL` = 20 duelos no dia a honra vale metade. Série +3 à 3.ª e +6 à 5.ª (`G.hgS`); vencer o líder +5 (`ligLead`).
+- **Rivais** (`hgRival`, `ligRows`): qualquer um da mesma liga. Quem cabe num cartão (`hgSlot`) vale o mesmo que lá; os outros seguem a curva `HG_CURVE`. `HG_PAIR` = 3 duelos por dia a valer honra contra a mesma pessoa; depois de `HG_FULL` = 20 duelos no dia a honra vale metade. Série +3 à 3.ª e +6 à 5.ª (`G.hgS`); vencer o líder +5 (`ligLead`).
 - **Ligas** (`LIG`, `ligTick`, docs `liga/<semana>`): o servidor refá-las à segunda-feira pela honra da temporada (`fazer_ligas`, `liga_de`: 3 ligas até 39 krigers, 5 a partir de 40). Prémios por liga em `WK_PR` (`fechar_semana` grava `lig`).
 - **Recomeço** (`hgStart`, `G.hgv=2`): honra 1000 e contas a zero; recorde em `G.hgRec`. `seasonTick` passou a ser chamada (não era, por isso a temporada de 21-12 falhou) e põe a honra a 1000 em cada estação.
 - **Prémio de encerramento** (`HG_FIM`, dentro de `hgStart`): 10/7/4/2/1 Pedras do Sol pela honra antiga (Valhalla a Bronze), só para quem já duelou.
 - **Atacado** (`supabase/duelos.sql`): perde metade, no máximo 3 vezes por dia. Frasco de proteção no Mercador (`buyFrasco`, `hg_frasco`): 4 h, um por dia.
 - **Estreia, por esta ordem:** 1) aplicar `supabase/duelos.sql`; 2) `select public.fazer_ligas(true);` (usa a honra antiga); 3) publicar o `index.html`. Fazer numa segunda-feira, depois de fechada a semana.
 - `ensaio.html` (feito por `ferramentas/ensaio.py`): a mesma página com a conta de quem entra, mas sem gravar nada (bloqueia as escritas na rede). Apagar depois da estreia.
+
+## Inglês para quem vem de fora (26-12-2026, pedido do Mestre: divulgar o jogo em sítios estrangeiros; publicado a 26-12-2026 sem aviso)
+- Arranque: sem língua guardada, quem já tem jogo no aparelho fica em português; numa primeira visita com `navigator.language` que não comece por `pt`, o jogo abre em inglês. Fica gravado em `minkriger-v1-lang`.
+- `registo.html`: PT e EN (`.pt`/`.en`, botões `#lgpt`/`#lgen`, `L(pt,en)` nas mensagens), com Termos e Privacidade traduzidos (vale a versão portuguesa).
+- `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
+- Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.
