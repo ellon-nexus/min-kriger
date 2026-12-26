@@ -499,3 +499,9 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `registo.html`: PT e EN (`.pt`/`.en`, botões `#lgpt`/`#lgen`, `L(pt,en)` nas mensagens), com Termos e Privacidade traduzidos (vale a versão portuguesa).
 - `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
 - Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.
+
+## Árvore: monstros novos com os pés na terra e ataques novos (26-12-2026, pedido do Mestre; por publicar, ramo `arvore`)
+- **Estilo dos monstros da Árvore:** sombrio e realista, como Midgard (referência no ChatGPT: `ygg/m/10, 19, 56, 11`). Nada de divindades, brilhos, cristais, robôs nem armas de luz; armas direitas e mãos certas. O que sair deformado refaz-se.
+- Trocados por parecerem divindades: 91 «Gigante da Tempestade» → «Carrasco do Thing»; 333 «Guardiã de Alfheim» → «Caçador-Mor de Alfheim». Tiradas riscas claras das bordas de algumas imagens antigas.
+- `ferramentas/arvore.py` (tira do browser e junta a `YGD`/`ATKI`), `ferramentas/arvore.json` (monstros de Svartalfheim já aceites, ainda fora do jogo), `ferramentas/ataques.py` (corta folhas de armas em fundo magenta).
+- **Ataques novos** em `btAnim`: martelo `ma`, tronco `to`, picareta `pi`, remo `re`, pedregulho `rk`, punho de pedra `gp`, corrente `co`, tentáculo `te`, veneno `ve`, fogo `fo`. Imagens em `img/fx/cut/` (`martelo_t`, `tronco_t`, `picareta_t`, `remo_t`, `corrente_t`, `tentaculo_t`, `veneno_t`, `fogo_t`); a `moca_t` foi refeita (tinha o cabo partido). Os 117 da Árvore foram vistos um a um e acertados em `ATKI`.

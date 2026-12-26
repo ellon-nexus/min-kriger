@@ -1,0 +1,242 @@
+{
+"112": [
+"Batedor das Minas",
+"Mine Scout",
+"h",
+"kn"
+],
+"113": [
+"Morcego das Fornalhas",
+"Furnace Bat",
+"a",
+"bi"
+],
+"114": [
+"Ratazana do Minério",
+"Ore Rat",
+"a",
+"bi"
+],
+"115": [
+"Mineiro Enlouquecido",
+"Mad Miner",
+"h",
+"pi"
+],
+"116": [
+"Centopeia das Galerias",
+"Gallery Centipede",
+"a",
+"bi"
+],
+"117": [
+"Salteador Cinzento",
+"Grey Footpad",
+"h",
+"kn"
+],
+"118": [
+"Sapo de Ácido",
+"Acid Toad",
+"a",
+"bi"
+],
+"120": [
+"Capataz das Minas",
+"Mine Overseer",
+"h",
+"cl"
+],
+"121": [
+"Verme das Rochas",
+"Rock Worm",
+"m",
+"bi"
+],
+"123": [
+"Lagarto Cego",
+"Blind Lizard",
+"a",
+"bi"
+],
+"124": [
+"Carvoeiro Negro",
+"Black Charcoaler",
+"h",
+"ax"
+],
+"125": [
+"Lobo das Cavernas",
+"Cave Wolf",
+"a",
+"bi"
+],
+"128": [
+"Espectro do Poço",
+"Shaft Wraith",
+"m",
+"mg"
+],
+"130": [
+"Mestre dos Túneis",
+"Tunnel Master",
+"h",
+"sp"
+],
+"131": [
+"Toupeira Gigante",
+"Giant Mole",
+"a",
+"cw"
+],
+"135": [
+"Gárgula de Basalto",
+"Basalt Gargoyle",
+"m",
+"cw"
+],
+"137": [
+"Fundidor das Correntes",
+"Chain Smelter",
+"h",
+"cl"
+],
+"139": [
+"Vigia das Chaminés",
+"Chimney Watcher",
+"h",
+"sp"
+],
+"140": [
+"Capitão Pele-de-Cinza",
+"Captain Ashskin",
+"h",
+"sw"
+],
+"144": [
+"Mosca das Fundições",
+"Foundry Fly",
+"a",
+"bi"
+],
+"145": [
+"Ladra de Gemas",
+"Gem Thief",
+"h",
+"kn"
+],
+"147": [
+"Carrasco das Minas",
+"Mine Executioner",
+"h",
+"ax"
+],
+"164": [
+"Anã Berserker",
+"Dwarf Berserker Woman",
+"h",
+"ax"
+],
+"165": [
+"Gigante Acorrentado",
+"Chained Giant",
+"m",
+"fi"
+],
+"167": [
+"Escultor de Ossos",
+"Bone Carver",
+"h",
+"kn"
+],
+"170": [
+"Senhor das Aranhas",
+"Spider Lord",
+"h",
+"sp"
+],
+"178": [
+"Urso das Minas",
+"Mine Bear",
+"a",
+"cw"
+],
+"180": [
+"Capitã Lâmina-de-Azeviche",
+"Captain Jetblade",
+"h",
+"sw"
+],
+"182": [
+"Gémeos da Bigorna",
+"Anvil Twins",
+"h",
+"ma"
+],
+"183": [
+"Cobrador das Minas",
+"Mine Debt Collector",
+"h",
+"cl"
+],
+"195": [
+"Aranha Rainha",
+"Spider Queen",
+"a",
+"bi"
+],
+"197": [
+"Cavaleiro do Javali Negro",
+"Black Boar Rider",
+"h",
+"sp"
+],
+"215": [
+"Tarântula Titânica",
+"Titan Tarantula",
+"a",
+"bi"
+],
+"219": [
+"Guarda da Cripta",
+"Crypt Guard",
+"h",
+"sw"
+],
+"151": [
+"Morcego Vampiro Branco",
+"White Vampire Bat",
+"a",
+"bi"
+],
+"152": [
+"Ferreiro Cego",
+"Blind Smith",
+"h",
+"ma"
+],
+"154": [
+"Caçador de Trolls",
+"Troll Hunter",
+"h",
+"sp"
+],
+"155": [
+"Troll das Cavernas",
+"Cave Troll",
+"m",
+"cl"
+],
+"192": [
+"Assassino do Véu Negro",
+"Black Veil Assassin",
+"h",
+"kn"
+],
+"221": [
+"Rei Sob a Pedra",
+"King Under the Stone",
+"h",
+"cl"
+]
+}
