@@ -470,3 +470,11 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - `touch-action:manipulation` em todos os botões: no iPhone dois toques seguidos faziam zoom.
 - Houve uma versão com escolher e confirmar, que não se publicou: o Mestre achou-a confusa.
 - Preço do treino (`trPt`) igual para todos: `25 + 8k + 0,18k²` para o k-ésimo ponto comprado nesse atributo; antes `(10+3×nível)×(1+0,15(k−1))`. Curva ajustada aos preços que os jogadores pagavam a 26-12. A janela do atributo e o Guia explicam-no, sem mostrar a fórmula.
+
+## Conjunto da Aurora (26-12-2026, pedido do Mestre: prenda de Natal; publicado a 26-12-2026 sem aviso, sem ninguém o receber)
+- Nove peças violeta e prata com o veado Eikþyrnir: `aur_elmo`, `aur_armadura`, `aur_luvas`, `aur_botas`, `aur_arma` (machado), `aur_escudo`, `aur_colar`, `aur_anel`, `aur_pulseira` em `UNIQ`, com `ev:1,my:1` (míticas, decisão do Mestre; não caem em lado nenhum; dão-se com `mkMythic(l,k)`). O Mestre disse que ninguém as recebe todas de uma vez. Imagens `img/it/st_aur_*.webp` e recortes das lutas em `img/fx/cut/`.
+- Escudo e armadura refeitos a pedido do Mestre: escudo de tábuas sem céu atrás («fantasioso»), armadura curta com calças em vez de saia (já havia muitas com saia).
+- Feitas no ChatGPT em 4 imagens (2×2, 1×2, 1×3 e a dos dois refeitos) e montadas com `ferramentas/conjunto.py`.
+- **Falta:** a entrega da prenda, que se trata na conversa dos duelos (ninguém recebe o conjunto todo de uma vez).
+- Retratos (26-12-2026): código `a` em `gcode` (`/^aur_/`), nos 15 krigers. `{id}_Aa.webp` é a armadura com a cabeça descoberta; tudo o resto vem **já montado** em `{id}_x{elmo}{armadura}.webp` (elmo da Aurora com qualquer armadura e qualquer elmo com a armadura da Aurora) e `avSrc` devolve o ficheiro direto, sem canvas. O «x» evita nomes que só diferem na maiúscula. Feitos no ChatGPT com uma grelha 2×2 por kriger (só armadura | os dois / só elmo | original) e montados por `ferramentas/retratos.py`, que apaga o cabelo antigo sem comer a armadura. **Elmo ou armadura novos noutros conjuntos: fazer também a combinação com a Aurora.**
+- Machado nas lutas: `btAnim` com `aur` (rasto `.baur`, corte `.bslash.aur`, faíscas violeta), só quando a arma é `st_aur_arma_t`. Som `w_axe`.
