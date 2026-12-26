@@ -469,3 +469,4 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Painel novo, igual no PC e no telemóvel (`atrHtml`): um número por atributo (pontos do jogador: livres usados + treinados) e um só botão (`atup`, `atrUp`). Com pontos livres, «+1» gasta-os e não mostra prata; sem eles mostra o preço. `PTW`: depois do último ponto livre a prata só é aceite 1,2 s depois. Tocar no nome mostra livres/treinados/equipamento/total (`atrInfo`). Saíram as ações `pt` e `trbuy`.
 - `touch-action:manipulation` em todos os botões: no iPhone dois toques seguidos faziam zoom.
 - Houve uma versão com escolher e confirmar, que não se publicou: o Mestre achou-a confusa.
+- Preço do treino (`trPt`) igual para todos: `25 + 8k + 0,18k²` para o k-ésimo ponto comprado nesse atributo; antes `(10+3×nível)×(1+0,15(k−1))`. Curva ajustada aos preços que os jogadores pagavam a 26-12. A janela do atributo e o Guia explicam-no, sem mostrar a fórmula.
