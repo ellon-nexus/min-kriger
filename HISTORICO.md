@@ -540,3 +540,25 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Arma do adversário nos duelos (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - O kriger do lado direito aparecia sempre com uma espada (`atkB`: retratos `img/av` = `sw`), por isso quem era desafiado via-se no relatório com a arma errada. As contas da luta estavam certas. Agora `doHolm0` guarda em `bt.ow` a arma, o som e o escudo do adversário (`foeGear`, do `eqf` do ranking); `owOf` valida. Sem arma, luta de punhos.
 - Relatórios antigos de quem foi desafiado (`m.def`, sem `ow`): mostra-se a arma que o jogador tem agora. As Sombras continuam com a espada.
+
+## Calendário de festas para eventos em 2027 (pesquisa de 27-12-2026, pedido do Mestre)
+Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar o Mestre e pensar com ele num evento. Nada disto está decidido. O Jötunn vem às quartas e sábados: (J) = a data calha num desses dias.
+**Festas nórdicas e vikings**
+- 22-1 (sex) Þorrablót / bóndadagur, começo do mês de Þorri; lua cheia no mesmo dia (blót do meio do inverno pela regra da lua, 22 a 24-1).
+- 26-1 (ter) Up Helly Aa, em Lerwick (Shetland): procissão de tochas e queima de um drakkar.
+- 8 a 14-2 Festival Viking de Jorvik (York). 21-2 (dom) konudagur, começo do mês de Góa.
+- 20-3 (sáb, J) equinócio da primavera. 22-3 (seg) Dísablót pela regra da lua cheia (dísir e valquírias).
+- 20 a 22-4 Sigrblót, o blót da vitória (lua cheia 20-4); 22-4 (qui) primeiro dia de verão na Islândia.
+- 30-4 (sex) Noite de Valpúrgis: fogueiras. 3 a 9-5 mercado viking de Ribe.
+- 8-6 (ter) saque de Lindisfarne (793), início tradicional da Era Viking.
+- 21-6 (seg) solstício de verão; 25 e 26-6 Midsommar na Suécia e Finlândia; 23-6 Sankt Hans na Noruega e Dinamarca.
+- 28 e 29-7 Olsok / Ólavsøka: batalha de Stiklestad (1030). 29-7 a 1-8 Moesgaard. 1-8 (dom) Romaria Viking de Catoira (Galiza).
+- 2-8 (seg) eclipse do sol, 92% em Lisboa às 9h44 (8h40 a 10h54): Sköll, o lobo que persegue o sol.
+- 23-9 (qui) equinócio do outono. 25-9 (sáb, J) batalha de Stamford Bridge (1066), fim tradicional da Era Viking.
+- 9-10 (sáb, J) Dia de Leif Erikson. 15 a 17-10 Vetrnætr (Noites de Inverno) pela lua; 23-10 (sáb, J) primeiro dia de inverno na Islândia. 14-11 (dom) Álfablót pela lua.
+- 13-12 (seg) Lussinatt / Santa Lúcia. 22-12 (qua, J) solstício de inverno e Yule.
+**Resto do mundo**
+- 6-1 Reis. 6-2 Ano Novo Lunar (Cabra). 9-2 Carnaval. 14-2 São Valentim. 17-3 São Patrício. 22-3 Holi. 28-3 Páscoa. 1-4 Dia das Mentiras. 1-5 Dia do Trabalhador. 12-13-6 Santo António, 23-24-6 São João. 15-9 festa da Lua (meio do outono, calculada; há sites com 25-9, errado). 18-9 Oktoberfest (por confirmar). 29-10 Diwali. 31-10 Halloween. 1-2-11 Dia dos Mortos. 11-11 São Martinho. 24-25-12 Natal. 31-12 Ano Novo.
+- 9-3 fim do Ramadão e 16-17-5 Eid al-Adha: festas religiosas, melhor não fazer jogo com elas.
+**As mais fortes para eventos (sugestão da Claude):** Up Helly Aa/Þorrablót (22 a 26-1), Sigrblót (20 a 22-4), Lindisfarne (8-6), solstício (21 a 26-6), eclipse (2-8), Stamford Bridge (25-9), Noites de Inverno até Halloween (15 a 31-10), Lussinatt e Yule (13 a 22-12).
+**Certeza das datas:** as dos blóts antigos variam conforme a fonte; as «pela lua» seguem a regra da Nordic Asa-Community (asa-samfundet.se) com luas cheias calculadas. Confirmar outra vez antes de anunciar.

@@ -28,6 +28,7 @@ Supabase `pftadbudnhjomkiynyrj`. Gravações em `docs` (`col like 'data/users/%'
 ## Regras do Mestre para o jogo
 - Nunca mostrar probabilidades nem fórmulas aos jogadores. Não usar a palavra «escalões». Não dar pistas da melhor distribuição de atributos.
 - Na Taberna não se perde (só a SS). Dificuldade fica para masmorras, Árvore, eventos e clã.
+- Eventos de 2027: o calendário de festas está no `HISTORICO.md` («Calendário de festas para eventos em 2027»). Cerca de 3 semanas antes de cada data forte, lembrar o Mestre para se pensar no evento.
 - Sem repetições: masmorras e eventos acabam quando vencidos (só o clã repete). Prémios sem peças repetidas. Nada se perde com o armazém cheio (Árvore usa a fila `G.ygq`).
 - Armas nunca aparecem no retrato.
 - Raridade por nível (`QLV`): Raro 11, Épico 21, Lendário 36, Mítico 71; regra única de bloqueio em `lockMsgs`/`canUse`.
