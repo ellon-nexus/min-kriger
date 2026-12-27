@@ -773,10 +773,64 @@
 "h",
 "ax"
 ],
+"242": [
+"Apicultora Selvagem",
+"Wild Beekeeper",
+"h",
+"tc"
+],
+"243": [
+"Cavaleiro das Folhas",
+"Knight of Leaves",
+"h",
+"sw"
+],
+"244": [
+"Cavalo Selvagem",
+"Wild Stallion",
+"a",
+"ch"
+],
 "245": [
 "Afogada dos Juncos",
 "Drowned Woman of the Reeds",
 "m",
+"cw"
+],
+"246": [
+"Gato-Bravo",
+"Wildcat",
+"a",
+"cw"
+],
+"247": [
+"Arqueiro das Copas",
+"Canopy Archer",
+"h",
+"ar"
+],
+"248": [
+"Enxame de Vespas",
+"Wasp Swarm",
+"a",
+"bi"
+],
+"249": [
+"Homem-Árvore Jovem",
+"Young Tree-Man",
+"m",
+"fi"
+],
+"250": [
+"Dançarina das Facas",
+"Knife Dancer",
+"h",
+"kn"
+],
+"251": [
+"Urso do Musgo",
+"Moss Bear",
+"a",
 "cw"
 ],
 "332": [
