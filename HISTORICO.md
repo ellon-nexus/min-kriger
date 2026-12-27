@@ -568,3 +568,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Poder atrasado na lista do clã (27-12-2026, erro visto pelo Mestre; por publicar)
 - A ficha de cada membro (`mem[u].pw`, e a de quem aceitou a guerra, `war.acc[u].s`) só se atualizava com mais de 5% de diferença (`clAfter`): o Ellonson tinha 29 mil e a lista dizia 27 979. Agora basta 1%, e a lista mostra o poder ao momento (`clPwOf`: o próprio por `clPw`, os outros por `rkPw`).
+- Bênção dos erros ×1 ao Ellonson (o Mestre), `erros20`, por este erro e pelos outros que encontrou hoje.
