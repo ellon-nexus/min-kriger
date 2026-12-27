@@ -569,3 +569,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Poder atrasado na lista do clã (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - A ficha de cada membro (`mem[u].pw`, e a de quem aceitou a guerra, `war.acc[u].s`) só se atualizava com mais de 5% de diferença (`clAfter`): o Ellonson tinha 29 mil e a lista dizia 27 979. Agora basta 1%, e a lista mostra o poder ao momento (`clPwOf`: o próprio por `clPw`, os outros por `rkPw`).
 - Bênção dos erros ×1 ao Ellonson (o Mestre), `erros20`, por este erro e pelos outros que encontrou hoje.
+
+## Elmo devolvido ao Mestre (27-12-2026, a pedido dele; publicado sem aviso)
+- `elmoBack` (`GIFTS`, `elmo27`): Elmo de Ferro Negro de nível 54, +3, ganho ao Guardião de Midgard às 21h53 e partido na forja logo a seguir. Os bónus foram sorteados de novo, porque só existe a última gravação. A arma do Zack (partida entre 24 e 26-12) não foi devolvida; a decisão é do Mestre.
