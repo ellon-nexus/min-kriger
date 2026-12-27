@@ -1726,7 +1726,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261227103255";
+var BUILD="20261227104900";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2418,8 +2418,8 @@ function nyVis(){var n=now();return n>=NY_SHOW&&n<NY_END;}
 function nyFoe(k){var S=JSON.parse(JSON.stringify(heroStats()));S.mech=null;if(k!==1){S.hp=Math.max(1,Math.round(S.hp*k));S.d=[S.d[0]*k,S.d[1]*k];}S.lvl=G.lvl;return S;} /* o dano não se arredonda aqui: nos níveis baixos o arredondamento fazia saltos de 25% na hipótese de vencer */
 function nyK(i){if(i>=11)return 1;var lo=.2,hi=1,H=heroStats(),t=NYP[i];for(var n=0;n<8;n++){var k=(lo+hi)/2,E=nyFoe(k),w=0,N_=n<4?200:500;for(var j=0;j<N_;j++)if(fight(H,E,{coin:1}).win)w++;if(w/N_>t)lo=k;else hi=k;}return (lo+hi)/2;}
 function nyPay(i){var l=clamp(G.lvl+GOFF[4],1,MAXL),m=GRATE[4]*13*NYM[i]*diffF(l);return {o:Math.max(1,Math.round((4+l*1.8)*m*(1+heroStats().ouro)*BX)),x:Math.max(1,Math.round(xpBase(l)*m))};}
-/* 27-12-2026, pedido do Mestre: recursos de uma missão S, a triplicar de janeiro a agosto e a dobrar de setembro a dezembro. NYR = [base, por nível]: a média medida nas missões S (animais, monstros e homens), em quantidade certa */
-var NYR={ferro:[9,.15],madeira:[3.3,.09],peles:[6.2,.13],dentes:[1.4,.025],ambar:[.4,0]};
+/* 27-12-2026, pedido do Mestre: recursos de uma missão S, a triplicar de janeiro a agosto e a dobrar de setembro a dezembro. NYR = [base, por nível]: a média medida nas missões S (animais, monstros e homens), em quantidade certa. A madeira iguala o ferro (27-12-2026, pedido do Mestre: é o recurso que mais falta) */
+var NYR={ferro:[9,.15],madeira:[9,.15],peles:[6.2,.13],dentes:[1.4,.025],ambar:[.4,0]};
 function nyMul(i){return i<8?3:2;}
 function nyMats(i){return Object.keys(NYR).map(function(k){return ["mat",k,Math.max(1,Math.round((NYR[k][0]+NYR[k][1]*G.lvl)*nyMul(i))),0];});}
 function nyX(i){return i===5?[["rune",pick(RKEYS),1,2]]:i===7?[["chis","c",1]]:i===8?[["embr","e",1]]:i===9?[["chis","c",2]]:i===10?[["embr","e",1]]:i===11?[["seal","s",1]]:[];}
