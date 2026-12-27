@@ -556,10 +556,10 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - 2-8 (seg) eclipse do sol, 92% em Lisboa às 9h44 (8h40 a 10h54): Sköll, o lobo que persegue o sol.
 - 23-9 (qui) equinócio do outono. 25-9 (sáb, J) batalha de Stamford Bridge (1066), fim tradicional da Era Viking.
 - 9-10 (sáb, J) Dia de Leif Erikson. 15 a 17-10 Vetrnætr (Noites de Inverno) pela lua; 23-10 (sáb, J) primeiro dia de inverno na Islândia. 14-11 (dom) Álfablót pela lua.
-- 13-12 (seg) Lussinatt / Santa Lúcia. 22-12 (qua, J) solstício de inverno e Yule.
+- 13-12 (seg) Lussinatt (Noite de Lussi, folclore nórdico; não usar a Santa Lúcia). 22-12 (qua, J) solstício de inverno e Yule.
 **Resto do mundo**
-- 6-1 Reis. 6-2 Ano Novo Lunar (Cabra). 9-2 Carnaval. 14-2 São Valentim. 17-3 São Patrício. 22-3 Holi. 1-4 Dia das Mentiras. 1-5 Dia do Trabalhador. 12-13-6 Santo António, 23-24-6 São João. 15-9 festa da Lua (meio do outono, calculada; há sites com 25-9, errado). 18-9 Oktoberfest (por confirmar). 29-10 Diwali. 31-10 Halloween. 1-2-11 Dia dos Mortos. 11-11 São Martinho. 24-25-12 Natal. 31-12 Ano Novo.
-- **Páscoa: não fazer evento** (decisão do Mestre, 27-12-2026: é uma festa cristã e o jogo é viking). O Mestre também acha que o Natal talvez não devesse ter entrado; sugestão da Claude, por decidir: em 2027 chamar-lhe só Yule.
+- 6-2 Ano Novo Lunar (Cabra). 9-2 Carnaval. 22-3 Holi. 1-4 Dia das Mentiras. 1-5 Dia do Trabalhador. 15-9 festa da Lua (meio do outono, calculada; há sites com 25-9, errado). 18-9 Oktoberfest (por confirmar). 29-10 Diwali. 31-10 Halloween. 1-2-11 Dia dos Mortos. 31-12 Ano Novo.
+- **Sem festas cristãs** (decisão do Mestre, 27-12-2026: o jogo é viking): saíram a Páscoa, Reis, São Valentim, São Patrício, Santo António, São João e São Martinho. O Olsok fica só como a batalha de Stiklestad. O Mestre também acha que o Natal talvez não devesse ter entrado; sugestão da Claude, por decidir: em 2027 chamar-lhe só Yule.
 - 9-3 fim do Ramadão e 16-17-5 Eid al-Adha: festas religiosas, melhor não fazer jogo com elas.
 **As mais fortes para eventos (sugestão da Claude):** Up Helly Aa/Þorrablót (22 a 26-1), Sigrblót (20 a 22-4), Lindisfarne (8-6), solstício (21 a 26-6), eclipse (2-8), Stamford Bridge (25-9), Noites de Inverno até Halloween (15 a 31-10), Lussinatt e Yule (13 a 22-12).
 **Certeza das datas:** as dos blóts antigos variam conforme a fonte; as «pela lua» seguem a regra da Nordic Asa-Community (asa-samfundet.se) com luas cheias calculadas. Confirmar outra vez antes de anunciar.
