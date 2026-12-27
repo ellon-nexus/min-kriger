@@ -520,3 +520,6 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 
 ## Barra de vida do Jötunn a piscar cheia (26-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `vTita`: até o servidor responder (`TT.dk!==dk`) a barra fica vazia com «A ver como ele está…» e o botão de atacar não aparece; antes mostrava-se cheia com «Ninguém o atacou ainda hoje». `titaLoad`: se a leitura falhar, tenta outra vez 5 s depois.
+
+## Árvore: Svartalfheim completo (27-12-2026, por publicar, ramo `arvore`)
+- Feitos os 7 que faltavam (212–214, 216–218, 220). O ChatGPT bloqueou a fila automática («Unusual activity»): **não voltar a pôr pedidos em fila**. O Mestre cola e envia cada pedido; a Claude vai buscar a grelha, corta, revê e junta. Pedidos por ordem em `ferramentas/arvore_fila.json` (grelha 1 feita; 2 a 11 fecham Alfheim).

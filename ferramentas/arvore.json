@@ -599,17 +599,59 @@
 "h",
 "mn"
 ],
+"212": [
+"Serpente Albina",
+"Albino Serpent",
+"a",
+"bi"
+],
+"213": [
+"Três Mineiros Mortos",
+"Three Dead Miners",
+"m",
+"pi"
+],
+"214": [
+"Mestre-Espadeiro Cinzento",
+"Grey Swordmaster",
+"h",
+"sw"
+],
 "215": [
 "Campeão do Abismo",
 "Champion of the Abyss",
 "h",
 "ax"
 ],
+"216": [
+"Troll Couraçado dos Anões",
+"Dwarven War Troll",
+"m",
+"mn"
+],
+"217": [
+"Herdeiro das Minas",
+"Heir of the Mines",
+"h",
+"sw"
+],
+"218": [
+"Serpente da Montanha",
+"Mountain Serpent",
+"a",
+"bi"
+],
 "219": [
 "Guarda da Cripta",
 "Crypt Guard",
 "h",
 "sw"
+],
+"220": [
+"Wyrm das Profundezas",
+"Wyrm of the Deep",
+"a",
+"bi"
 ],
 "221": [
 "Rei Sob a Pedra",
