@@ -508,4 +508,33 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Arranque: sem língua guardada, quem já tem jogo no aparelho fica em português; numa primeira visita com `navigator.language` que não comece por `pt`, o jogo abre em inglês. Fica gravado em `minkriger-v1-lang`.
 - `registo.html`: PT e EN (`.pt`/`.en`, botões `#lgpt`/`#lgen`, `L(pt,en)` nas mensagens), com Termos e Privacidade traduzidos (vale a versão portuguesa).
 - `index.html`: descrição e imagem de partilha (`img/app/partilha.jpg`, a da Play Store) para os links em Reddit, Discord e WhatsApp.
-- Falta: os emails do Supabase (confirmar conta, palavra-passe) e `apagar-conta.html` continuam só em português.
+- Emails da conta (confirmar, palavra-passe, mudar email) em PT e EN no mesmo email, assunto incluído; já ativos no Supabase desde 26-12-2026, cópia em `supabase/emails/`.
+- Candidaturas a 26-12-2026: pbbg.com (conta do Mestre, à espera de revisão) e browsergames.top (por email). O Reddit fica a cargo do Mestre.
+- Falta: `apagar-conta.html` continua só em português.
+
+## Caixas dos eventos a piscar (26-12-2026, pedido do Mestre: passavam despercebidas; publicado sem aviso)
+- A caixa de um evento que o jogador ainda não abriu pisca (`.evnew`, `evblk`); para quando a abre. `evNew`/`evSee`/`evKey` com `G.evSeen` (segue a conta). O do Titã volta a piscar em cada quarta e sábado, até ser aberto ou o Titã cair. Com «reduzir movimento» fica acesa sem piscar. Evento novo: juntar `evNew("nome")` à caixa em `evBan`, `evSee("nome")` à ação e a chave em `evKey`.
+
+## O Titã passa a chamar-se Jötunn (26-12-2026, pedido do Mestre: há outro jogo que usa o termo «Titã»; publicado sem aviso)
+- «Bergrisi, o Jötunn da Montanha» / «the Mountain Jötunn» em todos os textos (caixa do evento, página, mensagens, relatórios, Guia e fichas antigas). `Bergrisi`, o título «Caçador de Bergrisi» e o «Jötunn do Solstício» (Yule) não mudaram. Os nomes no código e no servidor continuam `tita*`. Mensagens já recebidas ficam com o texto antigo.
+
+## Árvore: monstros novos com os pés na terra e ataques novos (26-12-2026, pedido do Mestre; publicado sem aviso)
+- **Estilo dos monstros da Árvore:** sombrio e realista, como Midgard (referência no ChatGPT: `ygg/m/10, 19, 56, 11`). Nada de divindades, brilhos, cristais, robôs nem armas de luz; armas direitas e mãos certas. O que sair deformado refaz-se.
+- Trocados por parecerem divindades: 91 «Gigante da Tempestade» → «Carrasco do Thing»; 333 «Guardiã de Alfheim» → «Caçador-Mor de Alfheim». Tiradas riscas claras das bordas de algumas imagens antigas.
+- `ferramentas/arvore.py` (tira do browser e junta a `YGD`/`ATKI`), `ferramentas/arvore.json` (monstros de Svartalfheim já aceites, ainda fora do jogo), `ferramentas/ataques.py` (corta folhas de armas em fundo magenta).
+- **Ataques novos** em `btAnim`: martelo `ma`, tronco `to`, picareta `pi`, remo `re`, pedregulho `rk`, punho de pedra `gp`, corrente `co`, tentáculo `te`, veneno `ve`, fogo `fo`. Imagens em `img/fx/cut/` (`martelo_t`, `tronco_t`, `picareta_t`, `remo_t`, `corrente_t`, `tentaculo_t`, `veneno_t`, `fogo_t`); a `moca_t` foi refeita (tinha o cabo partido). Os 117 da Árvore foram vistos um a um e acertados em `ATKI`.
+- **Svartalfheim (112–221) feito menos 212–214, 216–218 e 220** (esses mostram o monstro de reserva até haver imagem). Arrumado por zonas: galerias, túneis das raízes, lago subterrâneo, forjas, grutas dos trolls, cidade dos anões. Cada mundo tem o seu cenário e a sua gente (Alfheim floresta, Vanaheim pântano, Jötunheim montanha, Niflheim costa gelada, Muspelheim lava e cinza, Helheim campas, Asgard fortaleza nas alturas).
+- `ferramentas/arvore_ordem.py`: `arrumar(ordem)` por zonas e `espelhar(números)`; o que já está espelhado fica em `ferramentas/arvore_espelho.json` (também se espelhou parte de Midgard).
+- Mais armas: foice `fc`, pá `pa`, mangual `mn`, tocha `tc`, alabarda `al`, cajado `ca`, tridente `td`, chicote `cc`, rede `rd`. As armas compridas dos inimigos acertam agora no meio do cartão do kriger.
+- A fila das grelhas por fazer (89) está no separador do ChatGPT do Mac: `localStorage.mk_g`.
+
+## Barra de vida do Jötunn a piscar cheia (26-12-2026, erro visto pelo Mestre; publicado sem aviso)
+- `vTita`: até o servidor responder (`TT.dk!==dk`) a barra fica vazia com «A ver como ele está…» e o botão de atacar não aparece; antes mostrava-se cheia com «Ninguém o atacou ainda hoje». `titaLoad`: se a leitura falhar, tenta outra vez 5 s depois.
+
+## Árvore: Svartalfheim completo e mais 9 de Alfheim (27-12-2026, publicado sem aviso)
+- Feitos os 7 que faltavam (212–214, 216–218, 220). O ChatGPT bloqueou a fila automática («Unusual activity»): **não voltar a pôr pedidos em fila**. O Mestre cola e envia cada pedido; a Claude vai buscar a grelha, corta, revê e junta. Pedidos por ordem em `ferramentas/arvore_fila.json` (grelhas 1 e 2 feitas; 3 a 11 fecham Alfheim).
+
+## Mais vida por ponto de Vigor (27-12-2026, pedido do Mestre: o dano estava alto para a vida; no ramo `duelos`, sai com a estreia dos duelos a 28-12-2026)
+- `VIG_HP`=15 (antes 10) em `heroStats`. Os monstros batem mais na mesma medida: `vgK(nível)` dentro de `enemy()` (também vale para os deuses, por `clBoss`). Os adversários de referência do poder (`fixed===2`) não mudaram, por isso o poder dos krigers sobe. O Jötunn não precisou de nada (`titaFoe` usa a vida do próprio).
+- Fichas guardadas: `rankPush` e `clSnap` gravam `v`=15; as que não têm `v` passam por `vgSnap` ao ler o ranking e em `clFight`. Guerra só com fichas antigas: o deus luta como antes, para os relatórios antigos não mudarem.
+- Medido com as gravações reais: do nível 26 para cima, os duelos passam de 5 para 7 golpes; masmorras, Árvore e guerras do clã ficam iguais (menos de 1 ponto de diferença). Novidade na ficha `NOTES`.
