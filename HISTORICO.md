@@ -571,4 +571,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Bênção dos erros ×1 ao Ellonson (o Mestre), `erros20`, por este erro e pelos outros que encontrou hoje.
 
 ## Elmo devolvido ao Mestre (27-12-2026, a pedido dele; publicado sem aviso)
-- `elmoBack` (`GIFTS`, `elmo27`): Elmo de Ferro Negro de nível 54, +3, ganho ao Guardião de Midgard às 21h53 e partido na forja logo a seguir. Os bónus foram sorteados de novo, porque só existe a última gravação. A arma do Zack (partida entre 24 e 26-12) não foi devolvida; a decisão é do Mestre.
+- `elmoBack` (`GIFTS`, `elmo27`): Elmo de Ferro Negro de nível 54, +3, ganho ao Guardião de Midgard às 21h53 e partido na forja logo a seguir. Os valores dos bónus foram sorteados de novo, porque só existe a última gravação, mas nos atributos que o Mestre disse que tinha: força, destreza e vigor (`elmoAtr`; `elmo27b`/`elmoFix` acerta-o se já o tiver recebido). A arma do Zack (partida entre 24 e 26-12) não foi devolvida; a decisão é do Mestre.
