@@ -524,5 +524,5 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Árvore: Svartalfheim completo e mais 9 de Alfheim (27-12-2026, publicado sem aviso)
 - Feitos os 7 que faltavam (212–214, 216–218, 220). O ChatGPT bloqueou a fila automática («Unusual activity»): **não voltar a pôr pedidos em fila**. O Mestre cola e envia cada pedido; a Claude vai buscar a grelha, corta, revê e junta. Pedidos por ordem em `ferramentas/arvore_fila.json` (grelhas 1 e 2 feitas; 3 a 11 fecham Alfheim).
 
-## Símbolos dos separadores a desaparecer no Mac (27-12-2026, erro visto pelo Mestre; por publicar)
+## Símbolos dos separadores a desaparecer no Mac (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - Na app do Safari no Mac, 7 dos 10 símbolos do menu (`.nv .ni img`) só apareciam com o rato por cima ou no separador aberto. Causa: `filter` no `.ni` e outra vez na imagem, que o Safari deixa por desenhar quando o `render()` refaz o menu. No telemóvel já estavam desligados; agora saíram em todos os ecrãs, e as imagens levam `decoding="sync"`. Não voltar a pôr `filter` nesses símbolos.
