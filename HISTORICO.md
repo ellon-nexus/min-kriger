@@ -566,6 +566,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 **As mais fortes para eventos (sugestão da Claude):** Up Helly Aa/Þorrablót (22 a 26-1), Sigrblót (20 a 22-4), Lindisfarne (8-6), solstício (21 a 26-6), eclipse (2-8), Stamford Bridge (25-9), Noites de Inverno até Halloween (15 a 31-10), Lussinatt e Yule (13 a 22-12).
 **Certeza das datas:** as dos blóts antigos variam conforme a fonte; as «pela lua» seguem a regra da Nordic Asa-Community (asa-samfundet.se) com luas cheias calculadas. Confirmar outra vez antes de anunciar.
 
-## Poder atrasado na lista do clã (27-12-2026, erro visto pelo Mestre; por publicar)
+## Poder atrasado na lista do clã (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - A ficha de cada membro (`mem[u].pw`, e a de quem aceitou a guerra, `war.acc[u].s`) só se atualizava com mais de 5% de diferença (`clAfter`): o Ellonson tinha 29 mil e a lista dizia 27 979. Agora basta 1%, e a lista mostra o poder ao momento (`clPwOf`: o próprio por `clPw`, os outros por `rkPw`).
 - Bênção dos erros ×1 ao Ellonson (o Mestre), `erros20`, por este erro e pelos outros que encontrou hoje.
