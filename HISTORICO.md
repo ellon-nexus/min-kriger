@@ -527,10 +527,11 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Símbolos dos separadores a desaparecer no Mac (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - Na app do Safari no Mac, 7 dos 10 símbolos do menu (`.nv .ni img`) só apareciam com o rato por cima ou no separador aberto. Causa: `filter` no `.ni` e outra vez na imagem, que o Safari deixa por desenhar quando o `render()` refaz o menu. No telemóvel já estavam desligados; agora saíram em todos os ecrãs, e as imagens levam `decoding="sync"`. Não voltar a pôr `filter` nesses símbolos.
 
-## Títulos à escolha (27-12-2026, pedido do Mestre; por publicar)
+## Títulos à escolha (27-12-2026, pedido do Mestre; publicado sem aviso)
 - Cada kriger escolhe um título na página do Kriger (`ttPick`, `#ttsel`, `G.tsel`; "" = nenhum; por escolher = o mais recente). Os outros veem só esse, por baixo do retrato no perfil (`ttHtml`, campo `ts` no documento do ranking); saiu a lista de títulos do perfil. Na tabela do ranking não aparece. `ttN` traduz os títulos PT/EN.
 
-## As Doze Sombras (27-12-2026, ideia do Mestre; por publicar)
+## As Doze Sombras (27-12-2026, ideia do Mestre; publicado a 27-12-2026 sem aviso)
+- **Falta:** o anúncio do evento, mais perto da data (o Mestre, 27-12-2026).
 - Evento das 15h de 31-12 às 10h de 1-1 (`NY_START`, `NY_END`; a caixa aparece às 0h de 31 com contagem, `NY_SHOW`). Página `vSombras` (TAB `sombras`), estado `G.ny26` {f: mês, cd, n}. Doze lutas contra a própria Sombra, uma por mês; a força (`nyK`) é procurada por simulação para cada kriger ter a hipótese `NYP` (97% em janeiro … 50% em dezembro, que é igual a ele). Testado com 21 gravações: a mesma hipótese a ±8 pontos.
 - Espera de 30 min ganhe ou perca (`NY_CD`), sem Pedras do Sol para a saltar, sem energia e sem prender o kriger. Perder não dá nada e repete o mês.
 - Prémios do Mestre: prata e XP em missões S (`NYM`), 1 Pedra do Sol por mês; junho runa verde, agosto 1 cinzel, setembro 1 Pedra do Ferreiro, outubro 2 cinzéis, novembro e dezembro o prémio das SS com peça (`nyItem`, sem pontos de atributo) + Pedra do Ferreiro / Selo de Thor; dezembro dá o título «Vencedor das Doze Sombras 2026». Recursos (ferro, madeira, peles, dentes, âmbar) de uma missão S: o triplo de janeiro a agosto, o dobro de setembro a dezembro (`NYR`, `nyMul`, `nyMats`). Armazém cheio: `yuleHold`.
