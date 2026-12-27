@@ -338,7 +338,8 @@ body[data-bg=taberna]{--bgimg:url(img/bg/taberna_fundo.webp?v=2)}
 .nv button{position:relative;display:flex;align-items:center;gap:7px;background:none;border:0;color:#b9a27e;padding:9px 12px 8px;font:600 13.5px Grenze,serif;letter-spacing:.03em;cursor:pointer;border-bottom:3px solid transparent;transition:color .15s,background .15s;white-space:nowrap}
 .nv button:hover{color:#f0d9a8;background:rgba(224,180,90,.07)}
 .nv button.on{color:var(--gold);border-bottom-color:var(--gold);background:linear-gradient(transparent,rgba(224,180,90,.12))}
-.ni{position:relative;font-size:17px;line-height:1;filter:saturate(.75) drop-shadow(0 1px 1px #000)}.nv button.on .ni{filter:drop-shadow(0 0 6px rgba(255,200,90,.6))}
+/* 27-12-2026: sem filter nos símbolos dos separadores: no Safari (e na app do Mac) o filter dentro de filter deixava-os por desenhar até passar o rato */
+.ni{position:relative;font-size:17px;line-height:1}
 .nb{position:static;margin-left:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--blood2);color:#fff;font:700 10px/16px Alegreya Sans,serif;text-align:center;box-shadow:0 0 0 1px #000}
 @media(max-width:1180px){.hset .sync{display:none}.hbars .bar{width:160px}.hlogo{font-size:20px}}
 @media(max-width:1000px){.hlogo{display:none}.nv button{padding:9px 8px 8px;font-size:12.5px}}
@@ -359,7 +360,6 @@ body[data-bg=taberna]{--bgimg:url(img/bg/taberna_fundo.webp?v=2)}
  body{padding-bottom:72px}
 }
 .ni img{width:22px;height:22px;display:block;object-fit:contain}
-.nv button:not(.on) .ni img{filter:saturate(.9)}
 @media(max-width:760px){.nv button{min-width:74px;padding:8px 6px 6px;font-size:11.5px;gap:4px}.ni img{width:30px;height:30px}.ni{font-size:25px}body{padding-bottom:84px}}
 .aic img{width:30px;height:30px;display:block}.qi{width:18px;height:18px;vertical-align:-4px}
 .bsnd{text-align:center;font-size:12px;color:#9fd3ff;margin:-4px 0 8px}
@@ -615,7 +615,7 @@ table.clls td:last-child:not([colspan]){display:flex;gap:8px;padding-top:0}table
 /* 30-11-2026: partes do jogo que abrem com o nível */
 .nv button.lk{opacity:.55}
 /* iPhone (Safari e Chrome): ícones com filter dentro de uma barra com scroll horizontal são desenhados fora do sítio (amontoados à esquerda). No telemóvel, o menu não usa filter nem opacity nos ícones. */
-@media(max-width:760px){.nv .ni,.nv .ni img,.nv button.on .ni,.nv button:not(.on) .ni img{filter:none!important}.nv button.lk{opacity:1;color:#7d6c55}}.nlk{font:700 10px/1 Alegreya Sans,serif;color:#d8c6a0;margin-left:2px;white-space:nowrap}
+@media(max-width:760px){.nv button.lk{opacity:1;color:#7d6c55}}.nlk{font:700 10px/1 Alegreya Sans,serif;color:#d8c6a0;margin-left:2px;white-space:nowrap}
 .nv button.pulse{color:var(--gold);animation:tpulse 1.4s ease-in-out infinite}
 @keyframes tpulse{0%,100%{box-shadow:inset 0 -3px 0 var(--gold),0 0 0 rgba(224,180,90,0)}50%{box-shadow:inset 0 -3px 0 var(--gold),0 0 18px rgba(224,180,90,.75)}}
 .pnpc.lk{filter:grayscale(.85) brightness(.7)}
@@ -2083,7 +2083,7 @@ function topbar(){var nd=G.lvl>=MAXL?1:need(G.lvl),xpP=G.lvl>=MAXL?100:Math.floo
  +actWidget()
  +'<div class="hcur"><span class="chip" title="'+t("ouro")+'"><span class="coin"></span>'+F(G.ouro)+'</span><span class="chip sol" title="'+L("Pedras do Sol","Sun Stones")+'"><img src="img/it/sol.webp" alt="">'+F(G.sol||0)+'</span><span class="chip en" title="'+L("Energia","Energy")+'" data-a="tab" data-t="saques"><img src="img/ui/energia.webp" alt="">'+Math.round(energy())+"%</span></div>"
  +'<div class="hset"><button class="hgear" data-a="cfg" title="'+L("Definições","Settings")+'">⚙</button><div class="lang"><button data-a="lang" data-l="pt" class="'+(EN?"":"on")+'">PT</button><button data-a="lang" data-l="en" class="'+(EN?"on":"")+'">EN</button><button data-a="snd" title="'+L("Som","Sound")+'">'+(SND?ICO("som"):ICO("som","off"))+'</button>'+(RANK.db&&RANK.uid?'<button data-a="supgo" title="'+L("Suporte: erros, dúvidas e sugestões","Support: bugs, questions and ideas")+'">'+ICO("carta")+'</button>':"")+''+(!window.claude&&window.MKSB&&MKSB.on?'<button data-a="conta" class="'+(CLOUD?"on":"")+'" title="'+(CLOUD?L("A tua conta","Your account"):L("Entrar na conta","Sign in"))+'">👤</button>':"")+'</div><div class="sync" id="sync"'+(!window.claude&&window.MKSB&&MKSB.on?' data-a="conta" style="cursor:pointer;text-decoration:underline" title="'+L("Conta","Account")+'"':"")+'>'+(CLOUD?t("nuvem"):(!window.claude&&window.MKSB&&MKSB.on?L("Entrar na conta","Sign in"):t("local")))+"</div></div>"+evBan()+"</div>"
- +'<nav class="nv">'+tabs.map(function(k){var lk=UNL[k]&&!unl(k);return '<button data-a="tab" data-t="'+k+'" class="'+(TAB===k||(k==="porto"&&PORTO[TAB])?"on":"")+(lk?" lk":"")+(k==="saques"&&G.tutTav?" pulse":"")+'"'+(lk?' title="'+L("Abre no nível ","Opens at level ")+UNL[k][0]+'"':"")+'><span class="ni"><img src="img/ui/nav_'+k+'.webp?v=1" alt="" onerror="this.replaceWith(document.createTextNode(\''+TICO[k]+'\'))"></span><span class="nl">'+t(k)+"</span>"+(UNL[k]&&!unl(k)?'<span class="nlk">'+ICO("cadeado")+UNL[k][0]+"</span>":badge[k]?'<span class="nb">'+(badge[k]>99?"99+":badge[k])+"</span>":"")+"</button>";}).join("")+"</nav></header>";}
+ +'<nav class="nv">'+tabs.map(function(k){var lk=UNL[k]&&!unl(k);return '<button data-a="tab" data-t="'+k+'" class="'+(TAB===k||(k==="porto"&&PORTO[TAB])?"on":"")+(lk?" lk":"")+(k==="saques"&&G.tutTav?" pulse":"")+'"'+(lk?' title="'+L("Abre no nível ","Opens at level ")+UNL[k][0]+'"':"")+'><span class="ni"><img src="img/ui/nav_'+k+'.webp?v=1" alt="" width="22" height="22" decoding="sync" onerror="this.replaceWith(document.createTextNode(\''+TICO[k]+'\'))"></span><span class="nl">'+t(k)+"</span>"+(UNL[k]&&!unl(k)?'<span class="nlk">'+ICO("cadeado")+UNL[k][0]+"</span>":badge[k]?'<span class="nb">'+(badge[k]>99?"99+":badge[k])+"</span>":"")+"</button>";}).join("")+"</nav></header>";}
 /* Telemóvel: o menu do rodapé vive fora do cabeçalho (que é sticky). No iPhone (Safari e Chrome) um position:fixed dentro de um
    antepassado sticky fica mal colocado e deixa ícones "fantasma" ao fazer scroll. O menu passa a ser um só elemento fixo no body,
    que só é atualizado quando muda, e só centra o separador ativo quando o separador muda. */
