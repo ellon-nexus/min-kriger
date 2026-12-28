@@ -625,5 +625,26 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Poções: a ficha avisa que não contam no Holmgang (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Com poções ativas, os números que elas aumentam ficam a verde na ficha do kriger (`potVal`) e uma nota diz com que vida, dano, defesa e poder se luta no Holmgang (`potNote`, no Kriger e no Holmgang). Sem poções não aparece nada. As contas dos duelos não mudaram (`hgMe`, `NOBUF`).
 
+<<<<<<< HEAD
 ## Clã: recompensas sem percentagens (28-12-2026, pedido do Mestre)
 - Em «Os adversários e as recompensas» a hipótese de mítico e de Selo de Thor passou a palavras («pode ser mítico», «pode dar um Selo de Thor»). As contas (`CLMY`, `CLSEAL`) não mudaram.
+=======
+## Fundo parado e janelas que não arrastam a página (28-12-2026, pedido do Mestre; publicado sem aviso)
+- **Imagem de fundo:** até 600 px andava com a página e esticava-se à altura dela (`background-attachment:scroll`, porque o iPhone não faz `fixed`). Agora vive em `body[data-bg]::before`, uma camada fixa em todos os ecrãs. O `body[data-bg]` tem de ficar sem fundo próprio, senão tapa-a.
+- **Janelas** (`#modal`, `#battle`, `#mksb`): enquanto há uma aberta, o dedo e a roda só deslizam o que está dentro dela (função anónima a seguir a `fitH`, com `MutationObserver`). O chat do clã (`.alpbox`) também não puxa a página quando chega ao fim. As listas dentro das páginas (Aldeia, Forja, Taberna no PC) continuam a passar o deslize à página.
+
+## Poder do ranking sem poções (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
+- `rankPush` já gravava o poder sem poções, mas a própria linha (`rkPw`) e o poder do clã (`clPw`: lista, ranking de clãs, candidaturas) contavam-nas. Passam a usar `hgMe()`. Nas guerras do clã (`clSnap`) as poções continuam a contar.
+- Os adversários do Holmgang não eram afetados: as Sombras (`hgGhost`) saem de `hgMe()` e os krigers da aldeia (`botBuild`) só dependem do nível.
+
+## Prémios do clã sem sorte (28-12-2026, pedido do Mestre: «não pode haver diferenças»; publicado a 28-12-2026 sem anúncio)
+- Antes, a peça, o mítico e o Selo de Thor eram sorteados a cada membro e a prata dependia do nível. Agora todos os que foram à guerra recebem o mesmo (`clPay`): prata `CLPRATA`, Pedras do Sol `clSun` (repetições sempre 5, `CLSOLR`; primeira vitória o dobro de `CLSOL`, no mínimo 10), Selos de Thor `CLSELO`, Pedras do Ferreiro `CLEMB`. Primeira vitória do clã (`fw`): tudo a dobrar e uma peça; repetições sem peça.
+- Peça (`clPiece`, tipo por adversário em `CLPC`): do nível do kriger e na melhor raridade que ele já pode usar (`qMax`): lendária nos 6 primeiros, Valquíria mítica do Njörðr ao Odin; quem não tem nível recebe a raridade abaixo, e assim por diante. Abaixo do 71, do Njörðr em diante sai o conjunto lendário de Jörmungandr (`serp_`), para não repetir as peças do Lobo; abaixo do 36, desenho do Corvo (6 primeiros) ou do Urso. Atributos fixos, no máximo da raridade.
+- Armazém cheio: fica guardado (`yuleHold`). Guerras acabadas antes de `CL_FIX` (28-12-2026, 12h) seguem a regra antiga, para quem ainda não abriu o jogo receber como os outros.
+- Na página do Clã há dois quadros (`clPrizes`): «Prémios da primeira vitória» (já a dobrar, com a peça ao nível de quem vê) e «Prémios das repetições»; sem probabilidades. Guia atualizado. `verificar.js` testa os prémios dos 15 adversários.
+- Compensação (`clComp`, em `giftTick` depois de `SYNCED`; uma vez, `G.clcV`): por cada uma das 4 vitórias anteriores (`CLCOMP`, lidas de `G.clw`), metade da prata do prémio novo, os Selos, as Pedras do Ferreiro e, nas primeiras vitórias, a peça ao nível de agora. Quem já tem a peça lendária recebe outra do Lobo de Sangue (ou de Jörmungandr) que lhe falte. Mensagem própria a cada um: «O clã luta junto, o clã recebe igual».
+- Guerras de 72 em 72 horas em vez de 4 dias (`CL_CD`, `x.cdv=3`; `clCd` desconta 1 dia às marcadas com `cdv` 4). Com 60 horas a hora de marcar alternava entre a tarde e a madrugada.
+>>>>>>> origin/main
+
+## Cinzel à venda mais vezes (28-12-2026, pedido do Mestre)
+- Mercador: `CHIS_MERC` 6% por dia nos recursos do dia, por prata (antes 2%, `RARE_MERC`), e `CHIS_SHOP` 5% na Banca do Sol (antes 4%). Pedra do Ferreiro e Selo de Thor sem mudança.
