@@ -650,3 +650,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Poder do perfil igual ao do ranking (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - O perfil de cada kriger no ranking (`openProf`) fazia a sua própria conta e esquecia o bloqueio do escudo: mostrava cerca de 6% a menos (RDSA: 27 672 em vez de 29 545). Passa a usar `rkPw`, a mesma conta da lista.
 - `verificar.js`: a compensação do clã só se verifica quanto a peças repetidas em quem ainda não a recebeu (`G.clcV`); dava falso alarme no HURGAN, que já a tinha.
+- Bênção dos erros ×1 ao RDSA, `erros21`, por ter reparado nisto. Conferido antes com 25 gravações: ficha sem poções, lista, perfil, clã e duelos dão o mesmo poder em 24; o XELUX difere 5 pontos por ter a ficha do ranking antiga.
