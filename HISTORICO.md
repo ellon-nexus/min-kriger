@@ -609,3 +609,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Frasco de proteção que não se podia comprar (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `buyFrasco` chamava `ask` sem o texto do botão: aparecia código no botão e carregar nele não fazia nada (nem cobrava). Agora diz «Beber». `verificar.js` passa a recusar qualquer `ask` sem botão.
 - **Passou a guardar-se** (28-12-2026, pedido do Mestre; publicado sem aviso): compra-se no Mercador (um por dia, `G.frB`), fica no armazém como poção `prot` (`POTS`, `img/it/pot_prot.webp`) e bebe-se quando se quiser (`drinkFrasco`), sem limite por dia; cada um soma 4 horas (`hg_frasco` em `supabase/duelos.sql`; a tabela `hg_frascos` deixou de ser usada). Se o servidor falhar, o frasco não se gasta.
+
+## Estrelas das ligas fora da lista do ranking (28-12-2026, pedido do Mestre; publicado sem aviso)
+- As estrelas (`r.lt`) eram da liga da temporada passada e, ao lado da liga desta semana (`lgTag`), pareciam um erro. Saíram da lista e a informação passou para o perfil: «Liga da temporada passada», com a estrela e o nome.
