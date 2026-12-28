@@ -412,3 +412,8 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 - Caixas do Jarl (ideia do Mestre), sem sorteio: `JBOX` = armaduras (elmo, armadura, escudo), joias (colar, anel, pulseira), arma (arma, botas, luvas). Cada Tesouro do Jarl dá uma, escolhida na Loja (`jbxOpen`; `G.jbx` por abrir, `G.jbxGot` abertas). Peças com valores fixos (`jarlItem`). Só repete uma caixa quem já tem as três. Armazém cheio: a caixa fica guardada.
 - Reembolso (`rf`): `packBack` tira Pedras, caixa, peças e moldura; Pedras já gastas ficam em `G.solDeb` e descontam na compra seguinte.
 - Testes: `simulador/loja.js` e `HTML=../teste-loja.html node verificar.js`.
+
+## Regra de abertura da Loja (28-12-2026, decisão do Mestre)
+- **A Loja só abre quando puder abrir nos dois sítios no mesmo dia:** site (Paddle) e app da Play Store (Google Play Billing). Até lá fica fechada em ambos, mesmo que um esteja pronto primeiro. Substitui a ordem antiga (site primeiro, app depois).
+- Na app só pode aparecer o pagamento da Google. O registo de cada compra deve dizer onde foi paga; cada transação entrega-se uma só vez, seja qual for o sítio.
+- Falta: aprovação do Paddle, app em produção, compras da Google (produtos, confirmação no servidor, reembolsos, pacote novo da app com faturação).
