@@ -572,3 +572,10 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Elmo devolvido ao Mestre (27-12-2026, a pedido dele; publicado sem aviso)
 - `elmoBack` (`GIFTS`, `elmo27`): Elmo de Ferro Negro de nível 54, +3, ganho ao Guardião de Midgard às 21h53 e partido na forja logo a seguir. Os valores dos bónus foram sorteados de novo, porque só existe a última gravação, mas nos atributos que o Mestre disse que tinha: força, destreza e vigor (`elmoAtr`; `elmo27b`/`elmoFix` acerta-o se já o tiver recebido). A arma do Zack (partida entre 24 e 26-12) não foi devolvida; a decisão é do Mestre.
+
+## Mercado negro só a prata (28-12-2026, decisão do Mestre, ramo `mercado-prata`, NÃO publicado)
+- Porquê: o Paddle só aceita vender Pedras do Sol se não passarem entre jogadores.
+- Muda sozinho a 1-1-2027 (`MKP_T`; a mesma data em `supabase/mercado_prata.sql`): `mkPrata`, `mkEnd`. Os anúncios com preço em Pedras acabam e o jogo do dono recolhe o item (`mkSettle`, com 5 min de folga; armazém cheio: espera). As vendas em Pedras já feitas pagam-se na mesma.
+- Anúncio único a todos nas Mensagens (`mkAnun`, `G.mkAnV`). Guia e texto de desbloqueio atualizados.
+- Corrigido: um item já vendido dizia «Precisas do nível 20» (`mkErr`: «indisponivel» contém «nivel»).
+- **Ao publicar:** aplicar primeiro `supabase/mercado_prata.sql`. Teste: `simulador/mercado.js`.
