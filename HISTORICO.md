@@ -606,5 +606,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - `supabase/duelos.sql` aplicado (migração `duelos_novos`), `fazer_ligas(true)` corrido uma vez: `liga/51` com 23 krigers (8 Valhalla, 7 Ouro, 8 Bronze). A semana 50 paga-se pelas regras antigas (`WK_OLD`).
 - `ensaio.html` ficou só como atalho para o jogo.
 
-## Frasco de proteção que não se podia comprar (28-12-2026, erro visto pelo Mestre; por publicar)
+## Frasco de proteção que não se podia comprar (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `buyFrasco` chamava `ask` sem o texto do botão: aparecia código no botão e carregar nele não fazia nada (nem cobrava). Agora diz «Beber». `verificar.js` passa a recusar qualquer `ask` sem botão.
