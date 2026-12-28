@@ -624,3 +624,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Poções: a ficha avisa que não contam no Holmgang (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Com poções ativas, os números que elas aumentam ficam a verde na ficha do kriger (`potVal`) e uma nota diz com que vida, dano, defesa e poder se luta no Holmgang (`potNote`, no Kriger e no Holmgang). Sem poções não aparece nada. As contas dos duelos não mudaram (`hgMe`, `NOBUF`).
+
+## Clã: recompensas sem percentagens (28-12-2026, pedido do Mestre)
+- Em «Os adversários e as recompensas» a hipótese de mítico e de Selo de Thor passou a palavras («pode ser mítico», «pode dar um Selo de Thor»). As contas (`CLMY`, `CLSEAL`) não mudaram.
