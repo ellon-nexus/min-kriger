@@ -48,15 +48,13 @@ create table if not exists public.hg_frascos(uid uuid not null, dia date not nul
 alter table public.hg_frascos enable row level security;
 revoke all on public.hg_frascos from anon, authenticated;
 grant select, insert, update, delete on public.hg_frascos to service_role;
+-- 28-12-2026 (Mestre): bebem-se todos os que se tiver; cada um soma 4 horas (hg_frascos deixou de ser usada)
 create or replace function public.hg_frasco() returns jsonb language plpgsql security definer set search_path=public as $$
 declare u uuid := auth.uid(); a timestamptz;
 begin
   if u is null then return jsonb_build_object('err','conta'); end if;
-  begin
-    insert into hg_frascos(uid,dia) values (u,(now() at time zone 'Europe/Lisbon')::date);
-  exception when unique_violation then return jsonb_build_object('err','hoje'); end;
   insert into hg_prot(uid,ate) values (u, now() + interval '4 hours')
-    on conflict (uid) do update set ate = greatest(hg_prot.ate, excluded.ate) returning ate into a;
+    on conflict (uid) do update set ate = greatest(hg_prot.ate, now()) + interval '4 hours' returning ate into a;
   return jsonb_build_object('ok',true,'ate',(extract(epoch from a)*1000)::bigint);
 end $$;
 revoke all on function public.hg_frasco() from public, anon;
