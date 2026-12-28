@@ -640,3 +640,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Na página do Clã há dois quadros (`clPrizes`): «Prémios da primeira vitória» (já a dobrar, com a peça ao nível de quem vê) e «Prémios das repetições»; sem probabilidades. Guia atualizado. `verificar.js` testa os prémios dos 15 adversários.
 - Compensação (`clComp`, em `giftTick` depois de `SYNCED`; uma vez, `G.clcV`): por cada uma das 4 vitórias anteriores (`CLCOMP`, lidas de `G.clw`), metade da prata do prémio novo, os Selos, as Pedras do Ferreiro e, nas primeiras vitórias, a peça ao nível de agora. Quem já tem a peça lendária recebe outra do Lobo de Sangue (ou de Jörmungandr) que lhe falte. Mensagem própria a cada um: «O clã luta junto, o clã recebe igual».
 - Guerras de 72 em 72 horas em vez de 4 dias (`CL_CD`, `x.cdv=3`; `clCd` desconta 1 dia às marcadas com `cdv` 4). Com 60 horas a hora de marcar alternava entre a tarde e a madrugada.
+
+## Cinzel à venda mais vezes (28-12-2026, pedido do Mestre)
+- Mercador: `CHIS_MERC` 6% por dia nos recursos do dia, por prata (antes 2%, `RARE_MERC`), e `CHIS_SHOP` 5% na Banca do Sol (antes 4%). Pedra do Ferreiro e Selo de Thor sem mudança.

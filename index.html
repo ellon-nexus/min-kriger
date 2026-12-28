@@ -1685,9 +1685,9 @@ function buy(i){var s=shop(),it=s.items[i];if(!it)return;var p=bprice(shopPrice(
 function matPrice(k){return MATS[k][3]*4;}
 /* recursos do dia: 1 a 4 lotes ao acaso (todos os materiais com a mesma hipótese), de 1 a 4 unidades */
 function matShop(){var sh=shop();if(!sh.mats||sh.mv4!==3){var n=ri(1,4),ks=["ferro","peles","madeira","dentes","ambar"].sort(function(){return Math.random()-.5;});sh.mv4=3;sh.mats=ks.slice(0,n).map(function(k){return {k:k,n:ri(1,4)};});dirty=true;}
- if(sh.rv!==1){sh.rv=1;if(Math.random()<RARE_MERC)sh.mats.push({k:"embr",n:1,p:Math.round(150*G.lvl/50)*50});if(Math.random()<RARE_MERC)sh.mats.push({k:"seal",n:1,p:Math.round(250*G.lvl/50)*50});dirty=true;}if(sh.cv!==1){sh.cv=1;if(Math.random()<RARE_MERC)sh.mats.push({k:"chis",n:1,p:Math.round(200*G.lvl/50)*50});dirty=true;}return sh.mats;}
+ if(sh.rv!==1){sh.rv=1;if(Math.random()<RARE_MERC)sh.mats.push({k:"embr",n:1,p:Math.round(150*G.lvl/50)*50});if(Math.random()<RARE_MERC)sh.mats.push({k:"seal",n:1,p:Math.round(250*G.lvl/50)*50});dirty=true;}if(sh.cv!==1){sh.cv=1;if(Math.random()<CHIS_MERC)sh.mats.push({k:"chis",n:1,p:Math.round(200*G.lvl/50)*50});dirty=true;}return sh.mats;}
 /* raros à venda, só na Banca do Sol e com a mesma hipótese: Pedra do Ferreiro e Selo de Thor (podem aparecer os dois) */
-var CHIS_SHOP=.04,CHIS_SOL=2,EMBR_SHOP=.04,EMBR_PRICE=400,RARE_MERC=.02,EMBR_SOL=2,SEAL_SHOP=.04,SEAL_SOL=3;
+var CHIS_MERC=.06,CHIS_SHOP=.05,CHIS_SOL=2,EMBR_SHOP=.04,EMBR_PRICE=400,RARE_MERC=.02,EMBR_SOL=2,SEAL_SHOP=.04,SEAL_SOL=3;
 function lotIt(o){return o.k==="chis"?{t:"chis",k:"c"}:o.k==="embr"?{t:"embr",k:"e"}:o.k==="seal"?{t:"seal",k:"s"}:{t:"mat",k:o.k};}
 function lotName(o){return o.k==="chis"?N(CHIS):o.k==="embr"?N(EMBR):o.k==="seal"?N(SEAL):N(MATS[o.k]);}
 function lotPrice(o){if(o.k==="embr"||o.k==="seal"||o.k==="chis"){if(o.p==null)o.p=Math.round((o.k==="embr"?150:o.k==="chis"?200:250)*G.lvl/50)*50;return o.p*o.n;}return matPrice(o.k)*o.n;} /* o preço fica fixo a partir do momento em que o lote aparece */
