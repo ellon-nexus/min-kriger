@@ -593,6 +593,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## 20 Pedras do Sol ao Calas (28-12-2026, pedido do Mestre)
 - `GIFTS`, `refjs1`: o Joca e o Sapas chegaram ao nível 10 a 23-12, antes de o evento dos recrutas começar, e o limite antigo de 3 amigos já estava gasto (`refGot` = -1). Não voltar a pagar estas duas recomendações.
+- 28-12-2026, pedido do Mestre: o Myushi (nível 1, criado a 23-12) ficou como recruta do Ellonson. Posto à mão na gravação dele (`ref`, `refT`, com `t` e `pt` mais 1 s para o aparelho adotar a nuvem). Os prémios saem sozinhos por `refTick` quando chegar ao nível 10; não pagar à mão.
 
 ## Mais vida por ponto de Vigor (27-12-2026, pedido do Mestre: o dano estava alto para a vida; publicado a 28-12-2026 com os duelos novos)
 - `VIG_HP`=15 (antes 10) em `heroStats`. Os monstros batem mais na mesma medida: `vgK(nível)` dentro de `enemy()` (também vale para os deuses, por `clBoss`). Os adversários de referência do poder (`fixed===2`) não mudaram, por isso o poder dos krigers sobe. O Jötunn não precisou de nada (`titaFoe` usa a vida do próprio).
