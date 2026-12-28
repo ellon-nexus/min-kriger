@@ -3003,7 +3003,7 @@ var CL_DX=.25,CL_HX=3.75; /* simulado: equipas iguais ganham como antes; numa eq
 function clBoss(g){var k=CLGK[g],E=enemy(clGodN(g),CLGOD[g][2],1,null,true);E.hp=Math.round(E.hp*k[0]*CL_HX);E.d=[Math.round(E.d[0]*k[1]*CL_DX),Math.round(E.d[1]*k[1]*CL_DX)];E.des=Math.round(E.des*1.3);return E;}
 function clGodN(g){return EN?CLGOD[g][1]:CLGOD[g][0];}
 function clSnap(){var s=heroStats();return {v:VIG_HP,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen};}
-function clPw(){return power(heroStats());}
+function clPw(){return power(hgMe());} /* 28-12-2026: sem poções, como no ranking (na guerra, clSnap, contam) */
 /* 27-12-2026: poder certo na lista do clã: o meu ao momento, o dos outros igual ao do ranking (a ficha do clã podia ficar atrás) */
 function clPwOf(k,m){if(k===RANK.uid)return clPw();var r=(RANK.rows||[]).filter(function(x){return x.id===k;})[0];return (r&&rkPw(r))||+(m&&m.pw)||0;}
 function clMe(){return {nm:String(G.nome).slice(0,20),lvl:G.lvl,pw:clPw(),t:now()};}
@@ -3186,7 +3186,7 @@ function chatSend(){var el=$("alpin");if(!el||!RANK.db||!G.cla)return;var x=Stri
 /* 07-12-2026: a abreviatura no ranking vem da lista dos clãs (quem é membro agora), não do que cada jogador gravou — assim não há atrasos */
 function rkTag(r){var L_=CLAN.list,id=r.me?RANK.uid:r.id;if(L_){for(var i=0;i<L_.length;i++){if(L_[i].tag&&(L_[i].mids||[]).indexOf(id)>=0)return L_[i].tag;}if(L_.length&&L_[0].mids)return "";}return r.ct||"";}
 /* poder de cada kriger no ranking (da ficha guardada no ranking; o próprio, ao vivo) */
-function rkPw(r){if(r.me)return power(heroStats());if(!r.snap||!r.snap.hp)return 0;RANK.pwc=RANK.pwc||{};var k=r.id+"_"+RANK.at;if(RANK.pwc[k]==null){try{RANK.pwc[k]=power(r.snap);}catch(e){RANK.pwc[k]=0;}}return RANK.pwc[k];}
+function rkPw(r){if(r.me)return power(hgMe());if(!r.snap||!r.snap.hp)return 0;RANK.pwc=RANK.pwc||{};var k=r.id+"_"+RANK.at;if(RANK.pwc[k]==null){try{RANK.pwc[k]=power(r.snap);}catch(e){RANK.pwc[k]=0;}}return RANK.pwc[k];}
 function rkPos(uid){if(!RANK.rows||!RANK.rows.length)return 0;if(!RANK.pos||RANK.posAt!==RANK.at){var r=RANK.rows.filter(function(x){return !x.bot;}).sort(function(a,b){return b.lvl-a.lvl||(b.xp||0)-(a.xp||0);});RANK.pos={}; /* 16-12-2026: os bots não contam nas posições */r.forEach(function(x,i){RANK.pos[x.id]=i+1;});RANK.posAt=RANK.at;}return RANK.pos[uid]||0;}
 function clBadge(){var c=CLAN.doc,u=RANK.uid;if(!c)return 0;var b=chatUnread();if(c.war&&now()<c.war.end&&!(c.war.acc||{})[u])b++;if(clLead(c,u))b+=Object.keys(c.app||{}).length;return b;}
 /* página */

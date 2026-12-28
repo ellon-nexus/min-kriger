@@ -628,3 +628,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Fundo parado e janelas que não arrastam a página (28-12-2026, pedido do Mestre; por publicar)
 - **Imagem de fundo:** até 600 px andava com a página e esticava-se à altura dela (`background-attachment:scroll`, porque o iPhone não faz `fixed`). Agora vive em `body[data-bg]::before`, uma camada fixa em todos os ecrãs. O `body[data-bg]` tem de ficar sem fundo próprio, senão tapa-a.
 - **Janelas** (`#modal`, `#battle`, `#mksb`): enquanto há uma aberta, o dedo e a roda só deslizam o que está dentro dela (função anónima a seguir a `fitH`, com `MutationObserver`). O chat do clã (`.alpbox`) também não puxa a página quando chega ao fim. As listas dentro das páginas (Aldeia, Forja, Taberna no PC) continuam a passar o deslize à página.
+
+## Poder do ranking sem poções (28-12-2026, erro visto pelo Mestre; por publicar)
+- `rankPush` já gravava o poder sem poções, mas a própria linha (`rkPw`) e o poder do clã (`clPw`: lista, ranking de clãs, candidaturas) contavam-nas. Passam a usar `hgMe()`. Nas guerras do clã (`clSnap`) as poções continuam a contar.
+- Os adversários do Holmgang não eram afetados: as Sombras (`hgGhost`) saem de `hgMe()` e os krigers da aldeia (`botBuild`) só dependem do nível.
