@@ -1329,16 +1329,17 @@ var MKLVL=20,MKMAX=10,MK={list:null,mine:null,t:0,busy:false,tab:"comprar",f:"to
 /* 28-12-2026 (decisão do Mestre): a partir de MKP_T o mercado negro é só a prata e as Pedras do Sol deixam de passar entre jogadores. Os anúncios com preço em Pedras param sozinhos nessa hora e o item volta ao dono (mkEnd). A mesma data está em supabase/mercado_prata.sql */
 var MKP_T=Date.UTC(2027,0,1);
 function mkPrata(){return now()>=MKP_T;}
-/* 28-12-2026 (Mestre): +10% de prata ganha em combate, saques e missões do dia, desde o mesmo dia, para compensar o mercado só a prata. Não mexe na venda de itens nem nos prémios fixos */
-var PRATA_X=.1;
+/* 28-12-2026 (Mestre): +3% de prata ganha em combate, saques e missões do dia, desde o mesmo dia, para compensar o mercado só a prata. Não mexe na venda de itens nem nos prémios fixos */
+var PRATA_X=.03;
 function prataUp(){return mkPrata()?PRATA_X:0;}
 /* o anúncio já acabou: passou o prazo, ou tem preço em Pedras e o mercado já é só a prata */
 function mkEnd(x){return new Date(x.expira).getTime()<=now()||(+x.preco_sol>0&&mkPrata());}
-function mkAnun(){if(!G||G.mkAnV||now()>=MKP_T+14*864e5)return;G.mkAnV=now();var d=mkPrata();msg({k:"sup",nota:1,ic:"⚖",ti:L("O mercado negro vai mudar","The black market is changing"),win:true,log:[],rw:[
+function mkAnun(){if(G&&G.mkAnV&&!G.mkAn3){G.mkAn3=1;(G.msgs||[]).forEach(function(m){if(m.nota&&m.rw)m.rw=m.rw.map(function(x){return String(x).replace("mais 10% de prata","mais 3% de prata").replace("10% more silver","3% more silver");});});dirty=true;} /* os primeiros anúncios saíram com 10% */
+ if(!G||G.mkAnV||now()>=MKP_T+14*864e5)return;G.mkAnV=now();var d=mkPrata();msg({k:"sup",nota:1,ic:"⚖",ti:L("O mercado negro vai mudar","The black market is changing"),win:true,log:[],rw:[
  d?L("Desde 1 de janeiro, no mercado negro compra-se e vende-se <b>só por prata</b>. As Pedras do Sol passam a ser só de quem as ganha.","Since 1 January, the black market works <b>with silver only</b>. Sun Stones now belong only to whoever earns them."):L("A partir de <b>1 de janeiro</b>, no mercado negro compra-se e vende-se <b>só por prata</b>. As Pedras do Sol passam a ser só de quem as ganha.","From <b>1 January</b>, the black market will work <b>with silver only</b>. Sun Stones will belong only to whoever earns them."),
  L("<b>Ninguém perde nada:</b> as Pedras que tens continuam tuas e gastam-se no resto do jogo como até aqui.","<b>Nobody loses anything:</b> the Stones you have stay yours and are spent in the rest of the game as before."),
  L("<b>Tens itens à venda por Pedras?</b> Nesse dia os anúncios acabam e os itens voltam sozinhos ao teu armazém. Podes pô-los outra vez à venda, a prata. Se o armazém estiver cheio, esperam por ti até haver espaço.","<b>Selling items for Stones?</b> On that day the listings end and the items come back to your storage on their own. You can list them again, for silver. If your storage is full, they wait until there is room."),
- d?L("<b>Mais prata para todos:</b> desde esse dia, ganhas mais 10% de prata nas missões, masmorras, saques, duelos e missões do dia.","<b>More silver for everyone:</b> since that day, you earn 10% more silver from missions, dungeons, raids, duels and daily quests."):L("<b>Mais prata para todos:</b> a partir desse dia, ganhas mais 10% de prata nas missões, masmorras, saques, duelos e missões do dia.","<b>More silver for everyone:</b> from that day on, you earn 10% more silver from missions, dungeons, raids, duels and daily quests."),
+ d?L("<b>Mais prata para todos:</b> desde esse dia, ganhas mais 3% de prata nas missões, masmorras, saques, duelos e missões do dia.","<b>More silver for everyone:</b> since that day, you earn 3% more silver from missions, dungeons, raids, duels and daily quests."):L("<b>Mais prata para todos:</b> a partir desse dia, ganhas mais 3% de prata nas missões, masmorras, saques, duelos e missões do dia.","<b>More silver for everyone:</b> from that day on, you earn 3% more silver from missions, dungeons, raids, duels and daily quests."),
  L("Fazemos isto para as regras das Pedras do Sol ficarem claras e iguais para todos. Dúvidas? Escreve-nos pelo Suporte.","We are doing this so the Sun Stone rules are clear and the same for everyone. Questions? Write to us through Support.")]});save();render();}
 function mkOn(){return !!(window.MKSB&&MKSB.mk&&RANK.uid&&G&&SYNCED);}
 /* 14-12-2026: peça antiga = peça normal (não de evento) com nível abaixo do que a raridade pede (ex.: lendário de nível 24). Só existem de antes da regra de 10-12; ficam protegidas para todos e não vão ao mercado negro */
@@ -1740,7 +1741,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20261228013430";
+var BUILD="20261228013622";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}

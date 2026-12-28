@@ -18,10 +18,11 @@ const r=await p.evaluate(()=>__E(`(async function(){var R=[],T=function(n,c){R.p
  T("item já vendido: aviso certo",/já não está à venda/.test(mkErr("indisponivel"))&&/nível/.test(mkErr("nivel")));
  MKP_T=now()-400000;G.bag=[];for(var i=0;i<400;i++)if(!bagAdd({t:"mat",k:"ferro",n:STACK,id:G.nid++}))break;var n=G.bag.length;await go();T("armazém cheio: espera, não se perde",G.bag.length===n&&!G.mkGot.r1);
  G.bag=[];await go();T("voltam os 2 em Pedras",G.bag.length===2&&G.mkGot.r1&&G.mkGot.r3);T("o de prata fica à venda",!G.mkGot.r2);T("mensagem explica",G.msgs.filter(function(m){return /O teu item voltou/.test(m.ti);}).length===2);await go();T("não voltam duas vezes",G.bag.length===2);
- /* +10% de prata desde a mesma data */
+ /* +3% de prata desde a mesma data */
  var med=function(){var s=0;for(var i=0;i<20000;i++)s+=goldFor(40,2);return s/20000;};MKP_T=now()+864e5;var b0=heroStats().ouro,g0=med(),q0=saqGold(8);MKP_T=now()-1000;var b1=heroStats().ouro,g1=med(),q1=saqGold(8);
- T("bónus sobe 0,1",Math.abs(b1-b0-.1)<1e-9);T("prata do combate sobe como o bónus ("+(g1/g0).toFixed(3)+")",Math.abs(g1/g0-(1+b1)/(1+b0))<.02);T("saque sobe ("+q0+" → "+q1+")",q1>q0);
- var dm=function(){G.dq=null;var q=dq().list[0];q.ouro=1000;q.done=true;var o=G.ouro;dqClaim(0);return G.ouro-o;};var dY=yuleOn()?100:0;T("missão do dia: +10%",dm()===1100+dY);MKP_T=now()+864e5;T("antes da data: igual",dm()===1000+dY);
+ T("bónus sobe 0,03",Math.abs(b1-b0-.03)<1e-9);T("prata do combate sobe como o bónus ("+(g1/g0).toFixed(3)+")",Math.abs(g1/g0-(1+b1)/(1+b0))<.02);T("saque sobe ("+q0+" → "+q1+")",q1>q0);
+ var dm=function(){G.dq=null;var q=dq().list[0];q.ouro=1000;q.done=true;var o=G.ouro;dqClaim(0);return G.ouro-o;};var dY=yuleOn()?100:0;T("missão do dia: +3%",dm()===1030+dY);MKP_T=now()+864e5;T("antes da data: igual",dm()===1000+dY);
+ var an=G.msgs.filter(function(m){return m.nota;})[0];an.rw=an.rw.map(function(x){return x.replace("mais 3% de prata","mais 10% de prata");});G.mkAn3=0;mkAnun();T("anúncio antigo corrigido para 3%",an.rw.join().indexOf("mais 3% de prata")>0&&an.rw.join().indexOf("10%")<0);
  MKP_T=Date.UTC(2027,0,1);TAB="mensagens";G.msgs=G.msgs.filter(function(m){return /vai mudar/.test(m.ti);});render();return R;})()`));
 r.forEach(x=>{if(!x[1])bad++;console.log(w,x[1]?'ok':'FALHA',x[0]);});if(er.length){bad++;console.log(er);}
 if(process.argv[2]){await p.evaluate(()=>{const b=[...document.querySelectorAll('#app *')].filter(e=>e.children.length===0&&/vai mudar/.test(e.textContent))[0];if(b)b.click();});await p.waitForTimeout(500);await p.screenshot({path:process.argv[2]+'/mk'+w+'.png',fullPage:true});}await p.close();}
