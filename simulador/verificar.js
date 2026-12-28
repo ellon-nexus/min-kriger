@@ -78,6 +78,15 @@ const srv = http.createServer((q, r) => {
         (function(){var a=NY_START,b=NY_END;NY_START=0;NY_END=9e15;[1,0].forEach(function(ganha){for(var i=0;i<12;i++){try{load();G.ny26={f:i,cd:0,n:0};PENDB=null;fight=function(A,B,o){var r=F0(A,B,o);r.win=!!ganha;return r;};var nk=nyK;nyK=function(){return .8;};var id=((G.bats||[])[0]||{}).id;nyFight();nyK=nk;fight=F0;
           if(((G.bats||[])[0]||{}).id===id)out.push("sombra "+(i+1)+": sem relatório");if(G.ny26.f!==i+(ganha?1:0))out.push("sombra "+(i+1)+": mês errado");TAB="sombras";render();}catch(e){fight=F0;out.push("sombra "+(i+1)+(ganha?" ganha":" perde")+": "+e.message);}}});NY_START=a;NY_END=b;PENDB=null;})();
         ["lvl","honra","hw","ligas","clas"].forEach(function(k){try{load();var lo=LIG.m,lw=LIG.wk,rr=RANK.rows;LIG.m={a:4,b:2,c:0};LIG.lo=0;LIG.s={4:{up:0,dn:1},2:{up:1,dn:1},0:{up:1,dn:0}};LIG.wk=wkId(now());RANK.rows=["a","b","c"].map(function(u,i){return {id:u,nm:u,lvl:9,xp:0,hw:i,honra:1000,tt:[],eq:[]};});TAB="ranking";RKMODE=k;var h=vRank();if(k==="ligas"&&RANK.db&&h.split('class="rklg"').length!==4)out.push("ranking das ligas: faltam ligas");render();LIG.m=lo;LIG.wk=lw;RANK.rows=rr;RKMODE="lvl";}catch(e){out.push("ranking "+k+": "+e.message);}});
+        /* prémios do clã (28-12-2026): iguais para todos, peça só na 1.ª vitória, na melhor raridade do nível, nada se perde com o armazém cheio */
+        (function(){for(var g=0;g<CLGOD.length;g++)[1,0].forEach(function(fw){try{load();var cheio=g%2,velhas={};G.bag.forEach(function(i){velhas[i.id]=1;});if(cheio){var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z);}else G.bag=[];G.ygq=[];
+          var p0=G.ouro,s0=G.sol||0,rw=clPay(g,!!fw),k=fw?2:1,q=function(t_){return countOf(t_[0],t_[1])-(q0[t_[0]]||0)+G.ygq.reduce(function(a,e){return a+(e.st&&e.st[0]===t_[0]?e.st[2]:0);},0);},q0={},its=G.bag.filter(function(i){return i.t==="eq";}).concat(G.ygq.filter(function(e){return e.it;}).map(function(e){return e.it;}));if(cheio)its=its.filter(function(i){return !velhas[i.id];});
+          if(cheio)q0={};var sl=q(["seal","s"]),em=q(["embr","e"]);
+          if(G.ouro-p0!==CLPRATA[g]*k||G.sol-s0!==CLSOL[g]*k)out.push("clã "+g+": prata ou Pedras do Sol erradas");
+          if(!cheio&&(sl!==CLSELO[g]*k||em!==CLEMB[g]*k)||cheio&&(sl<CLSELO[g]*k||em<CLEMB[g]*k))out.push("clã "+g+": materiais errados "+sl+"/"+em);
+          if(its.length!==(fw?1:0))out.push("clã "+g+": peças a mais ou a menos");
+          if(fw){var x=its[0],y=clPiece(g);["s","d","a","b","q","l","u","st"].forEach(function(f){if(JSON.stringify(x[f])!==JSON.stringify(y[f]))out.push("clã "+g+": peça com sorte em "+f);});if(x.l!==G.lvl||!canUse(x)||x.q!==Math.min(g>5?5:4,qMax(G.lvl)))out.push("clã "+g+": peça que não se pode usar");}
+        }catch(e){out.push("prémio do clã "+g+": "+e.message);}});})();
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));

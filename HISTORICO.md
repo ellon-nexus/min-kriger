@@ -632,3 +632,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Poder do ranking sem poções (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `rankPush` já gravava o poder sem poções, mas a própria linha (`rkPw`) e o poder do clã (`clPw`: lista, ranking de clãs, candidaturas) contavam-nas. Passam a usar `hgMe()`. Nas guerras do clã (`clSnap`) as poções continuam a contar.
 - Os adversários do Holmgang não eram afetados: as Sombras (`hgGhost`) saem de `hgMe()` e os krigers da aldeia (`botBuild`) só dependem do nível.
+
+## Prémios do clã sem sorte (28-12-2026, pedido do Mestre: «não pode haver diferenças»; por publicar, ramo `cla-premios`)
+- Antes, a peça, o mítico e o Selo de Thor eram sorteados a cada membro e a prata dependia do nível. Agora todos os que foram à guerra recebem o mesmo (`clPay`): prata `CLPRATA`, Pedras do Sol `CLSOL`, Selos de Thor `CLSELO`, Pedras do Ferreiro `CLEMB`. Primeira vitória do clã (`fw`): tudo a dobrar e uma peça; repetições sem peça.
+- Peça (`clPiece`, tipo por adversário em `CLPC`): do nível do kriger e na melhor raridade que ele já pode usar (`qMax`): lendária nos 6 primeiros, Valquíria mítica do Njörðr ao Odin; quem não tem nível recebe a raridade abaixo, e assim por diante. Atributos fixos, no máximo da raridade.
+- Armazém cheio: fica guardado (`yuleHold`). Guerras acabadas antes de `CL_FIX` (28-12-2026, 12h) seguem a regra antiga, para quem ainda não abriu o jogo receber como os outros.
+- Quadro dos adversários mostra a peça ao nível de quem vê, sem probabilidades. Guia atualizado. `verificar.js` testa os prémios dos 15 adversários.
