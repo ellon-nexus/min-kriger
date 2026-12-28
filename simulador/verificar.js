@@ -24,6 +24,20 @@ function mal(t) { falhas++; console.log('✗ ' + t); }
   }
 }
 
+// 1b) perguntas de confirmação: ask(título, texto, botão, função[, perigo]). Sem o botão, aparece código no ecrã (frasco de proteção, 28-12-2026)
+for (const m of src.matchAll(/(?<![\w.])(?<!function )ask\(/g)) {
+  const args = []; let k = m.index + m[0].length, st = k, d = 0, q = null;
+  for (; k < src.length; k++) {
+    const c = src[k];
+    if (q) { if (c === '\\') k++; else if (c === q) q = null; }
+    else if (c === '"' || c === "'") q = c;
+    else if ('([{'.includes(c)) d++;
+    else if (')]}'.includes(c)) { if (!d) { args.push(src.slice(st, k)); break; } d--; }
+    else if (c === ',' && !d) { args.push(src.slice(st, k)); st = k + 1; }
+  }
+  if (args.length < 4 || /^\s*function\b/.test(args[2])) mal('pergunta sem texto no botão, linha ' + src.slice(0, m.index).split('\n').length + ': ' + (args[0] || '').slice(0, 50));
+}
+
 src = src.replace('/* ============ arranque ============ */', 'window.__E=function(e){return eval(e)};\n/* ============ arranque ============ */')
   .replace('else gate(true)', 'else boot()')
   .replace('else if(window.MKSB&&MKSB.on)MKSB.ready.then(function(s){if(s)boot();else gate();});', 'else if(0){}');
