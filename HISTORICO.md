@@ -580,3 +580,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - +3% de prata desde o mesmo dia (saiu primeiro com 10%; o Mestre baixou minutos depois, `mkAnun` corrige as mensagens já entregues) (`PRATA_X`, `prataUp`, pedido do Mestre): no bónus `ouro` de `heroStats` (`goldFor`, `saqGold`, `nyPay`: missões, masmorras, saques, duelos, Jötunn, Árvore, eventos) e em `dqClaim`. Não mexe na venda de itens, no prémio das guerras do clã nem no mercado. Antes da mudança: 133 de 184 vendas eram só a prata; lendário ~2500, épico ~500. Rever em meados de janeiro.
 - Corrigido: um item já vendido dizia «Precisas do nível 20» (`mkErr`: «indisponivel» contém «nivel»).
 - `supabase/mercado_prata.sql` aplicado no Supabase. Teste: `simulador/mercado.js`.
+
+## 20 Pedras do Sol ao Calas (28-12-2026, pedido do Mestre)
+- `GIFTS`, `refjs1`: o Joca e o Sapas chegaram ao nível 10 a 23-12, antes de o evento dos recrutas começar, e o limite antigo de 3 amigos já estava gasto (`refGot` = -1). Não voltar a pagar estas duas recomendações.
