@@ -594,10 +594,14 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## 20 Pedras do Sol ao Calas (28-12-2026, pedido do Mestre)
 - `GIFTS`, `refjs1`: o Joca e o Sapas chegaram ao nível 10 a 23-12, antes de o evento dos recrutas começar, e o limite antigo de 3 amigos já estava gasto (`refGot` = -1). Não voltar a pagar estas duas recomendações.
 
-## Mais vida por ponto de Vigor (27-12-2026, pedido do Mestre: o dano estava alto para a vida; no ramo `duelos`, sai com a estreia dos duelos a 28-12-2026)
+## Mais vida por ponto de Vigor (27-12-2026, pedido do Mestre: o dano estava alto para a vida; publicado a 28-12-2026 com os duelos novos)
 - `VIG_HP`=15 (antes 10) em `heroStats`. Os monstros batem mais na mesma medida: `vgK(nível)` dentro de `enemy()` (também vale para os deuses, por `clBoss`). Os adversários de referência do poder (`fixed===2`) não mudaram, por isso o poder dos krigers sobe. O Jötunn não precisou de nada (`titaFoe` usa a vida do próprio).
 - Fichas guardadas: `rankPush` e `clSnap` gravam `v`=15; as que não têm `v` passam por `vgSnap` ao ler o ranking e em `clFight`. Guerra só com fichas antigas: o deus luta como antes, para os relatórios antigos não mudarem.
 - Medido com as gravações reais: do nível 26 para cima, os duelos passam de 5 para 7 golpes; masmorras, Árvore e guerras do clã ficam iguais (menos de 1 ponto de diferença). Anunciado como ajuste da vida e do dano, na ficha `NOTES` e no aviso do WhatsApp dos duelos.
 
 ## Título escolhido visível aos outros (28-12-2026, com a estreia dos duelos)
 - No documento do ranking o título ia no campo `ts`, que também leva a hora da gravação e a gravava por cima: os outros viam sempre o título mais recente. Passou para o campo `tl` (`rankPush`, `rankLoad`).
+
+## Estreia dos duelos novos (28-12-2026, publicado a 28-12 de manhã, com ficha de novidades)
+- `supabase/duelos.sql` aplicado (migração `duelos_novos`), `fazer_ligas(true)` corrido uma vez: `liga/51` com 23 krigers (8 Valhalla, 7 Ouro, 8 Bronze). A semana 50 paga-se pelas regras antigas (`WK_OLD`).
+- `ensaio.html` ficou só como atalho para o jogo.
