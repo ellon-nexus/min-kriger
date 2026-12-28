@@ -1331,7 +1331,7 @@ var MKP_T=Date.UTC(2027,0,1);
 function mkPrata(){return now()>=MKP_T;}
 /* o anúncio já acabou: passou o prazo, ou tem preço em Pedras e o mercado já é só a prata */
 function mkEnd(x){return new Date(x.expira).getTime()<=now()||(+x.preco_sol>0&&mkPrata());}
-function mkAnun(){if(!G||G.mkAnV||now()>=MKP_T+14*864e5)return;G.mkAnV=now();var d=mkPrata();msg({k:"sup",ic:"⚖",ti:L("O mercado negro vai mudar","The black market is changing"),win:true,log:[],rw:[
+function mkAnun(){if(!G||G.mkAnV||now()>=MKP_T+14*864e5)return;G.mkAnV=now();var d=mkPrata();msg({k:"sup",nota:1,ic:"⚖",ti:L("O mercado negro vai mudar","The black market is changing"),win:true,log:[],rw:[
  d?L("Desde 1 de janeiro, no mercado negro compra-se e vende-se <b>só por prata</b>. As Pedras do Sol passam a ser só de quem as ganha.","Since 1 January, the black market works <b>with silver only</b>. Sun Stones now belong only to whoever earns them."):L("A partir de <b>1 de janeiro</b>, no mercado negro compra-se e vende-se <b>só por prata</b>. As Pedras do Sol passam a ser só de quem as ganha.","From <b>1 January</b>, the black market will work <b>with silver only</b>. Sun Stones will belong only to whoever earns them."),
  L("<b>Ninguém perde nada:</b> as Pedras que tens continuam tuas e gastam-se no resto do jogo como até aqui.","<b>Nobody loses anything:</b> the Stones you have stay yours and are spent in the rest of the game as before."),
  L("<b>Tens itens à venda por Pedras?</b> Nesse dia os anúncios acabam e os itens voltam sozinhos ao teu armazém. Podes pô-los outra vez à venda, a prata. Se o armazém estiver cheio, esperam por ti até haver espaço.","<b>Selling items for Stones?</b> On that day the listings end and the items come back to your storage on their own. You can list them again, for silver. If your storage is full, they wait until there is room."),
@@ -2004,9 +2004,9 @@ function mxBtn(xa){return '<button class="evx mx" data-a="'+(xa||"close")+'" tit
 /* 21-12-2026 (pedido do Mestre): todas as janelas têm uma cruz no canto de cima à direita para fechar */
 function modal(html,xa){closeModal();var m=document.createElement("div");m.id="modal";m.className="modal";m.innerHTML='<div class="box">'+(html.indexOf('class="evx')>=0?"":mxBtn(xa))+html+"</div>";m.addEventListener("click",function(e){if(e.target===m)closeModal();});document.body.appendChild(m);}
 function openMsg(id){var m=G.msgs.filter(function(x){return x.id===id;})[0];if(!m)return;m.read=true;save();
- var h="<h2>"+m.ic+" "+esc(m.ti)+"</h2>"+(m.vs?"<p class='muted small'>"+esc(G.nome)+" "+L("contra","vs")+" "+esc(m.vs)+"</p>":"");
+ var h='<h2 style="padding-right:36px">'+m.ic+" "+esc(m.ti)+"</h2>"+(m.vs?"<p class='muted small'>"+esc(G.nome)+" "+L("contra","vs")+" "+esc(m.vs)+"</p>":"");
  if(m.log&&m.log.length)h+='<div class="log">'+m.log.map(function(l){return '<p class="'+(l.big?"big":l.c)+'">'+esc(l.x)+"</p>";}).join("")+"</div>";
- var pw_=m.puls&&findItem(m.puls);h+="<h3>"+(m.wel?L("Do Rei Sigvald","From Rei Sigvald"):m.win?L("Recompensas","Rewards"):L("Resultado","Result"))+"</h3><p>"+m.rw.join("<br>")+"</p>";
+ var pw_=m.puls&&findItem(m.puls);h+="<h3>"+(m.nota?L("Aviso","Notice"):m.wel?L("Do Rei Sigvald","From Rei Sigvald"):m.win?L("Recompensas","Rewards"):L("Resultado","Result"))+"</h3><p>"+m.rw.join("<br>")+"</p>";
  if(pw_&&!pw_.eq)h+='<div class="row" style="justify-content:center;margin:6px 0 2px"><button class="btn red" data-a="eqpuls" data-id="'+m.puls+'">'+L("Equipar a pulseira","Equip the bracelet")+"</button></div>";
  if(m.lost!=null)h+="<p class='small muted'>"+(m.lost?L("Feridas: −","Wounds: −")+F(m.lost)+" "+L("de vida","health"):L("Voltaste sem um arranhão.","You came back without a scratch."))+"</p>";
  if(m.ups&&m.ups.length)h+="<p style='color:var(--gold)'>"+L("Subiste ao nível ","You reached level ")+m.ups[m.ups.length-1]+"! +"+3*m.ups.length+L(" pontos de atributo."," attribute points.")+"</p>";
