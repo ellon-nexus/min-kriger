@@ -534,7 +534,70 @@ Plano: publicar com GitHub Pages, ligar o domínio do Mestre, e trocar essas qua
 ## Árvore: Svartalfheim completo e mais 9 de Alfheim (27-12-2026, publicado sem aviso)
 - Feitos os 7 que faltavam (212–214, 216–218, 220). O ChatGPT bloqueou a fila automática («Unusual activity»): **não voltar a pôr pedidos em fila**. O Mestre cola e envia cada pedido; a Claude vai buscar a grelha, corta, revê e junta. Pedidos por ordem em `ferramentas/arvore_fila.json` (grelhas 1 e 2 feitas; 3 a 11 fecham Alfheim).
 
+## Símbolos dos separadores a desaparecer no Mac (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
+- Na app do Safari no Mac, 7 dos 10 símbolos do menu (`.nv .ni img`) só apareciam com o rato por cima ou no separador aberto. Causa: `filter` no `.ni` e outra vez na imagem, que o Safari deixa por desenhar quando o `render()` refaz o menu. No telemóvel já estavam desligados; agora saíram em todos os ecrãs, e as imagens levam `decoding="sync"`. Não voltar a pôr `filter` nesses símbolos.
+
+## Títulos à escolha (27-12-2026, pedido do Mestre; publicado sem aviso)
+- Cada kriger escolhe um título na página do Kriger (`ttPick`, `#ttsel`, `G.tsel`; "" = nenhum; por escolher = o mais recente). Os outros veem só esse, por baixo do retrato no perfil (`ttHtml`, campo `ts` no documento do ranking); saiu a lista de títulos do perfil. Na tabela do ranking não aparece. `ttN` traduz os títulos PT/EN.
+
+## As Doze Sombras (27-12-2026, ideia do Mestre; publicado a 27-12-2026 sem aviso)
+- Anúncio com data marcada (27-12-2026, pedido do Mestre): a ficha `NOTES_N` abre sozinha a 30-12 às 8h (`notesSched`) e, depois de o evento acabar, fica só no histórico das Atualizações. **Quem publicar uma ficha nova a partir de 30-12:** passar esta para `NOTES_H` e apagar `NOTES_N`. Uma ficha nova antes de 30-12 com `NOTES_V` menor do que "2026-12-30" não a estraga.
+- Evento das 15h de 31-12 às 10h de 1-1 (`NY_START`, `NY_END`; a caixa aparece às 0h de 31 com contagem, `NY_SHOW`). Página `vSombras` (TAB `sombras`), estado `G.ny26` {f: mês, cd, n}. Doze lutas contra a própria Sombra, uma por mês; a força (`nyK`) é procurada por simulação para cada kriger ter a hipótese `NYP` (97% em janeiro … 50% em dezembro, que é igual a ele). Testado com 21 gravações: a mesma hipótese a ±8 pontos.
+- Espera de 30 min ganhe ou perca (`NY_CD`), sem Pedras do Sol para a saltar, sem energia e sem prender o kriger. Perder não dá nada e repete o mês.
+- Prémios do Mestre: prata e XP em missões S (`NYM`), 1 Pedra do Sol por mês; junho runa verde, agosto 1 cinzel, setembro 1 Pedra do Ferreiro, outubro 2 cinzéis, novembro e dezembro o prémio das SS com peça (`nyItem`, sem pontos de atributo) + Pedra do Ferreiro / Selo de Thor; dezembro dá o título «Vencedor das Doze Sombras 2026». Recursos (ferro, madeira, peles, dentes, âmbar) de uma missão S: o triplo de janeiro a agosto, o dobro de setembro a dezembro (`NYR`, `nyMul`, `nyMats`). A madeira iguala o ferro (27-12-2026). Armazém cheio: `yuleHold`.
+- Cenários por mês em `img/ny/01..11.webp` e `sol.webp` (`nyImg`), pintados no ChatGPT em 3 grelhas 2×2 (27-12-2026, a pedido do Mestre, enviados um a um pela Claude no browser do Mac, sem fila e sem bloqueio); cor em `NYC`. O `sol` é o primeiro nascer do sol de 2027: quem vence as doze vê lá o seu retrato a cores. A figura respira, o cenário desliza e sai fumo dos ombros (`nySmoke`). A Sombra é tingida com a cor do mês na página (`.nyw.sh`) e na luta (`b.nc`, `.bsh.nys`); dezembro fica como nas SS (`.dz`). Por cima pinta-se um canvas (`nyPaint`, `nyBase`, `nyFx`, `nyLoop`): o kriger é separado do fundo do retrato (`nyCut`, testado nos 15 krigers) e fica em silhueta no cenário do mês, com efeitos a mexer (neve, cristais, degelo, chuva, pétalas, raios de sol, pirilampos, brasas, folhas, corvos, relâmpago). Com «reduzir movimento» fica parado. `verificar.js` testa as doze lutas a ganhar e a perder e a página.
+
+## Arma do adversário nos duelos (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
+- O kriger do lado direito aparecia sempre com uma espada (`atkB`: retratos `img/av` = `sw`), por isso quem era desafiado via-se no relatório com a arma errada. As contas da luta estavam certas. Agora `doHolm0` guarda em `bt.ow` a arma, o som e o escudo do adversário (`foeGear`, do `eqf` do ranking); `owOf` valida. Sem arma, luta de punhos.
+- Relatórios antigos de quem foi desafiado (`m.def`, sem `ow`): mostra-se a arma que o jogador tem agora. As Sombras continuam com a espada.
+
+## Calendário de festas para eventos em 2027 (pesquisa de 27-12-2026, pedido do Mestre)
+Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar o Mestre e pensar com ele num evento. Nada disto está decidido. O Jötunn vem às quartas e sábados: (J) = a data calha num desses dias.
+**Festas nórdicas e vikings**
+- 22-1 (sex) Þorrablót / bóndadagur, começo do mês de Þorri; lua cheia no mesmo dia (blót do meio do inverno pela regra da lua, 22 a 24-1).
+- 26-1 (ter) Up Helly Aa, em Lerwick (Shetland): procissão de tochas e queima de um drakkar.
+- 8 a 14-2 Festival Viking de Jorvik (York). 21-2 (dom) konudagur, começo do mês de Góa.
+- 20-3 (sáb, J) equinócio da primavera. 22-3 (seg) Dísablót pela regra da lua cheia (dísir e valquírias).
+- 20 a 22-4 Sigrblót, o blót da vitória (lua cheia 20-4); 22-4 (qui) primeiro dia de verão na Islândia.
+- 30-4 (sex) Noite de Valpúrgis: fogueiras. 3 a 9-5 mercado viking de Ribe.
+- 8-6 (ter) saque de Lindisfarne (793), início tradicional da Era Viking.
+- 21-6 (seg) solstício de verão; 25 e 26-6 Midsommar na Suécia e Finlândia; 23-6 Sankt Hans na Noruega e Dinamarca.
+- 28 e 29-7 Olsok / Ólavsøka: batalha de Stiklestad (1030). 29-7 a 1-8 Moesgaard. 1-8 (dom) Romaria Viking de Catoira (Galiza).
+- 2-8 (seg) eclipse do sol, 92% em Lisboa às 9h44 (8h40 a 10h54): Sköll, o lobo que persegue o sol.
+- 23-9 (qui) equinócio do outono. 25-9 (sáb, J) batalha de Stamford Bridge (1066), fim tradicional da Era Viking.
+- 9-10 (sáb, J) Dia de Leif Erikson. 15 a 17-10 Vetrnætr (Noites de Inverno) pela lua; 23-10 (sáb, J) primeiro dia de inverno na Islândia. 14-11 (dom) Álfablót pela lua.
+- 13-12 (seg) Lussinatt (Noite de Lussi, folclore nórdico; não usar a Santa Lúcia). 22-12 (qua, J) solstício de inverno e Yule.
+**Resto do mundo**
+- 6-2 Ano Novo Lunar (Cabra). 9-2 Carnaval. 22-3 Holi. 1-4 Dia das Mentiras. 1-5 Dia do Trabalhador. 15-9 festa da Lua (meio do outono, calculada; há sites com 25-9, errado). 18-9 Oktoberfest (por confirmar). 29-10 Diwali. 31-10 Halloween. 1-2-11 Dia dos Mortos. 31-12 Ano Novo.
+- **Sem festas cristãs** (decisão do Mestre, 27-12-2026: o jogo é viking): saíram a Páscoa, Reis, São Valentim, São Patrício, Santo António, São João e São Martinho. O Olsok fica só como a batalha de Stiklestad. O Mestre também acha que o Natal talvez não devesse ter entrado; sugestão da Claude, por decidir: em 2027 chamar-lhe só Yule.
+- **Eventos não gastam madeira** (o Mestre, 27-12-2026): já faz falta para o drakkar do clã, as armas e os escudos. A 27-12, 4 dos 10 krigers de nível 40 ou mais tinham menos de 80; sobram peles, dentes e ferro. O evento deve dar madeira em vez de a pedir.
+- **Ideia do Mestre para o Up Helly Aa (27-12-2026, a fechar a 4-1):** o Rei mandou construir um drakkar gigante. Durante o evento, cada missão pode deixar cair, além dos espólios normais, uma madeira especial só do evento (não é a do armazém). Os krigers doam-na para construir o barco, e quem doar mais recebe recompensas maiores. A quantidade de madeira especial depende só da dificuldade da missão, nunca do nível: uma missão A dá o mesmo a um kriger de nível 10 e a um de nível 100 (o Mestre, 27-12-2026). O Carvalho do Rei (nome provisório) cai sempre nas missões durante o evento. O barco constrói-se por fases, uma de cada vez: o casco é a que pede mais; os mastros, a seguir, também pedem muito, mas menos do que o casco. A classificação é de quem doar mais no total. Proposta por missão, ainda por confirmar: D 1, C 2, B 4, A 6, S 8, SS 10. Sem limite de doação por dia (a energia já trava). Fases propostas para cerca de 20 krigers ativos: casco 1400, mastros 900, convés 500, escudos 400 (acertar em janeiro com os krigers ativos; o que passar de uma fase entra na seguinte). **Com o barco pronto continua-se a doar, sem limite, até ao fim:** é lenha para a fogueira da última noite, conta para a classificação, e quanto mais lenha, maior a fogueira (o Mestre, 27-12-2026). A pilha de lenha vê-se ao lado do barco desde o primeiro dia e cresce ao mesmo tempo que ele, com cada doação, sem limite (aprovado pelo Mestre). Por fechar a 4-1: prémios por fase, prémios da classificação, nome da madeira e imagens.
+- 9-3 fim do Ramadão e 16-17-5 Eid al-Adha: festas religiosas, melhor não fazer jogo com elas.
+**As mais fortes para eventos (sugestão da Claude):** Up Helly Aa/Þorrablót (22 a 26-1), Sigrblót (20 a 22-4), Lindisfarne (8-6), solstício (21 a 26-6), eclipse (2-8), Stamford Bridge (25-9), Noites de Inverno até Halloween (15 a 31-10), Lussinatt e Yule (13 a 22-12).
+**Certeza das datas:** as dos blóts antigos variam conforme a fonte; as «pela lua» seguem a regra da Nordic Asa-Community (asa-samfundet.se) com luas cheias calculadas. Confirmar outra vez antes de anunciar.
+
+## Poder atrasado na lista do clã (27-12-2026, erro visto pelo Mestre; publicado sem aviso)
+- A ficha de cada membro (`mem[u].pw`, e a de quem aceitou a guerra, `war.acc[u].s`) só se atualizava com mais de 5% de diferença (`clAfter`): o Ellonson tinha 29 mil e a lista dizia 27 979. Agora basta 1%, e a lista mostra o poder ao momento (`clPwOf`: o próprio por `clPw`, os outros por `rkPw`).
+- Bênção dos erros ×1 ao Ellonson (o Mestre), `erros20`, por este erro e pelos outros que encontrou hoje.
+
+## Elmo devolvido ao Mestre (27-12-2026, a pedido dele; publicado sem aviso)
+- `elmoBack` (`GIFTS`, `elmo27`): Elmo de Ferro Negro de nível 54, +3, ganho ao Guardião de Midgard às 21h53 e partido na forja logo a seguir. Os valores dos bónus foram sorteados de novo, porque só existe a última gravação, mas nos atributos que o Mestre disse que tinha: força, destreza e vigor (`elmoAtr`; `elmo27b`/`elmoFix` acerta-o se já o tiver recebido). A arma do Zack (partida entre 24 e 26-12) não foi devolvida; a decisão é do Mestre.
+
+## Mercado negro só a prata (28-12-2026, decisão do Mestre, publicado a 28-12; muda a 1-1-2027)
+- Porquê: o Paddle só aceita vender Pedras do Sol se não passarem entre jogadores.
+- Muda sozinho a 1-1-2027 (`MKP_T`; a mesma data em `supabase/mercado_prata.sql`): `mkPrata`, `mkEnd`. Os anúncios com preço em Pedras acabam e o jogo do dono recolhe o item (`mkSettle`, com 5 min de folga; armazém cheio: espera). As vendas em Pedras já feitas pagam-se na mesma.
+- Anúncio único a todos nas Mensagens (`mkAnun`, `G.mkAnV`). Guia e texto de desbloqueio atualizados.
+- +3% de prata desde o mesmo dia (saiu primeiro com 10%; o Mestre baixou minutos depois, `mkAnun` corrige as mensagens já entregues) (`PRATA_X`, `prataUp`, pedido do Mestre): no bónus `ouro` de `heroStats` (`goldFor`, `saqGold`, `nyPay`: missões, masmorras, saques, duelos, Jötunn, Árvore, eventos) e em `dqClaim`. Não mexe na venda de itens, no prémio das guerras do clã nem no mercado. Antes da mudança: 133 de 184 vendas eram só a prata; lendário ~2500, épico ~500. Rever em meados de janeiro.
+- Corrigido: um item já vendido dizia «Precisas do nível 20» (`mkErr`: «indisponivel» contém «nivel»).
+- `supabase/mercado_prata.sql` aplicado no Supabase. Teste: `simulador/mercado.js`.
+
+## 20 Pedras do Sol ao Calas (28-12-2026, pedido do Mestre)
+- `GIFTS`, `refjs1`: o Joca e o Sapas chegaram ao nível 10 a 23-12, antes de o evento dos recrutas começar, e o limite antigo de 3 amigos já estava gasto (`refGot` = -1). Não voltar a pagar estas duas recomendações.
+
 ## Mais vida por ponto de Vigor (27-12-2026, pedido do Mestre: o dano estava alto para a vida; no ramo `duelos`, sai com a estreia dos duelos a 28-12-2026)
 - `VIG_HP`=15 (antes 10) em `heroStats`. Os monstros batem mais na mesma medida: `vgK(nível)` dentro de `enemy()` (também vale para os deuses, por `clBoss`). Os adversários de referência do poder (`fixed===2`) não mudaram, por isso o poder dos krigers sobe. O Jötunn não precisou de nada (`titaFoe` usa a vida do próprio).
 - Fichas guardadas: `rankPush` e `clSnap` gravam `v`=15; as que não têm `v` passam por `vgSnap` ao ler o ranking e em `clFight`. Guerra só com fichas antigas: o deus luta como antes, para os relatórios antigos não mudarem.
 - Medido com as gravações reais: do nível 26 para cima, os duelos passam de 5 para 7 golpes; masmorras, Árvore e guerras do clã ficam iguais (menos de 1 ponto de diferença). Anunciado como ajuste da vida e do dano, na ficha `NOTES` e no aviso do WhatsApp dos duelos.
+
+## Título escolhido visível aos outros (28-12-2026, com a estreia dos duelos)
+- No documento do ranking o título ia no campo `ts`, que também leva a hora da gravação e a gravava por cima: os outros viam sempre o título mais recente. Passou para o campo `tl` (`rankPush`, `rankLoad`).

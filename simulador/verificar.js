@@ -59,8 +59,10 @@ const srv = http.createServer((q, r) => {
         }catch(e){out.push(a[0]+(ganha?" ganha":" perde")+": "+e.message);}});});
         fight=F0;
         load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
-        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita"].forEach(function(t){
+        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita","sombras"].forEach(function(t){
           var vs=subs[t]?subs[t][1]:[null];vs.forEach(function(v){try{TAB=t;if(v)eval(subs[t][0]+"=v");render();}catch(e){out.push("página "+t+(v?"/"+v:"")+": "+e.message);}});});
+        (function(){var a=NY_START,b=NY_END;NY_START=0;NY_END=9e15;[1,0].forEach(function(ganha){for(var i=0;i<12;i++){try{load();G.ny26={f:i,cd:0,n:0};PENDB=null;fight=function(A,B,o){var r=F0(A,B,o);r.win=!!ganha;return r;};var nk=nyK;nyK=function(){return .8;};var id=((G.bats||[])[0]||{}).id;nyFight();nyK=nk;fight=F0;
+          if(((G.bats||[])[0]||{}).id===id)out.push("sombra "+(i+1)+": sem relatório");if(G.ny26.f!==i+(ganha?1:0))out.push("sombra "+(i+1)+": mês errado");TAB="sombras";render();}catch(e){fight=F0;out.push("sombra "+(i+1)+(ganha?" ganha":" perde")+": "+e.message);}}});NY_START=a;NY_END=b;PENDB=null;})();
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));
