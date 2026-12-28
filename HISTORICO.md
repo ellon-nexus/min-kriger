@@ -608,3 +608,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Frasco de proteção que não se podia comprar (28-12-2026, erro visto pelo Mestre; publicado sem aviso)
 - `buyFrasco` chamava `ask` sem o texto do botão: aparecia código no botão e carregar nele não fazia nada (nem cobrava). Agora diz «Beber». `verificar.js` passa a recusar qualquer `ask` sem botão.
+- **Passou a guardar-se** (28-12-2026, pedido do Mestre; por publicar): compra-se no Mercador (um por dia, `G.frB`), fica no armazém como poção `prot` (`POTS`, `img/it/pot_prot.webp`) e bebe-se quando se quiser (`drinkFrasco`, um por dia, `G.frD` e `hg_frasco`). Se o servidor falhar ou já se tiver bebido um nesse dia, o frasco não se gasta.
