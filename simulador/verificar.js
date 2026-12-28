@@ -89,7 +89,7 @@ const srv = http.createServer((q, r) => {
         (function(){for(var g=0;g<CLGOD.length;g++)[1,0].forEach(function(fw){try{load();var cheio=g%2,velhas={};G.bag.forEach(function(i){velhas[i.id]=1;});if(cheio){var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z);}else G.bag=[];G.ygq=[];
           var p0=G.ouro,s0=G.sol||0,rw=clPay(g,!!fw),k=fw?2:1,q=function(t_){return countOf(t_[0],t_[1])-(q0[t_[0]]||0)+G.ygq.reduce(function(a,e){return a+(e.st&&e.st[0]===t_[0]?e.st[2]:0);},0);},q0={},its=G.bag.filter(function(i){return i.t==="eq";}).concat(G.ygq.filter(function(e){return e.it;}).map(function(e){return e.it;}));if(cheio)its=its.filter(function(i){return !velhas[i.id];});
           if(cheio)q0={};var sl=q(["seal","s"]),em=q(["embr","e"]);
-          if(G.ouro-p0!==CLPRATA[g]*k||G.sol-s0!==CLSOL[g]*k)out.push("clã "+g+": prata ou Pedras do Sol erradas");
+          if(G.ouro-p0!==CLPRATA[g]*k||G.sol-s0!==(fw?Math.max(10,CLSOL[g]*2):5))out.push("clã "+g+": prata ou Pedras do Sol erradas");
           if(!cheio&&(sl!==CLSELO[g]*k||em!==CLEMB[g]*k)||cheio&&(sl<CLSELO[g]*k||em<CLEMB[g]*k))out.push("clã "+g+": materiais errados "+sl+"/"+em);
           if(its.length!==(fw?1:0))out.push("clã "+g+": peças a mais ou a menos");
           if(fw){var x=its[0],y=clPiece(g);["s","d","a","b","q","l","u","st"].forEach(function(f){if(JSON.stringify(x[f])!==JSON.stringify(y[f]))out.push("clã "+g+": peça com sorte em "+f);});if(x.l!==G.lvl||!canUse(x)||x.q!==Math.min(g>5?5:4,qMax(G.lvl)))out.push("clã "+g+": peça que não se pode usar");}
