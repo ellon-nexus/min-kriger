@@ -616,3 +616,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Botão «Ligas» no ranking (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Ranking → Jogadores → «Ligas» (`RKMODE` "ligas", `rkLigas`, `ligKs`): os 3 primeiros de cada liga pela honra da semana, o prémio de cada uma e um botão para a ver toda (`RKLG`, ação `rklg`). Página acrescentada ao `verificar.js`.
+
+## Subir e descer uma liga por semana (28-12-2026, pedido do Mestre)
+- Só se sobe ou desce uma liga de cada vez, pela honra da semana. Em cada fronteira sobem e descem cerca de 20% da liga mais pequena (mínimo 1); se uma liga estiver cheia ou vazia demais, mais alguns. Simulado com 23, 45 e 200 krigers: com 25% ou mais, muitos andavam a subir e a descer todas as semanas.
+- Servidor (`supabase/ligas.sql`): `fazer_ligas(alvo)`, `liga_contas`, `liga_chaves`; `fechar_semana` faz logo as ligas da semana seguinte com as contas do fecho (a tarefa das 0h01 é só rede de segurança). `liga/<wk>.s` = {liga:{up,dn}}, certo desde segunda-feira. Para subir é preciso ter ganho honra; sai da lista quem está na mais baixa sem duelar há 14 dias.
+- Jogo: `ligCut`, `ligLn` (linha verde e vermelha, no Holmgang e em Ranking → Ligas com a liga aberta), `ligSt` («Se a semana acabasse agora…»), `ligMsg` (mensagem a quem muda de liga). Guia e ficha de 28-12 corrigidos. Aos jogadores não se diz a percentagem.
