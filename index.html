@@ -21,9 +21,11 @@
 --q0:#a7a9ab;--q1:#4fc46f;--q2:#4a90ff;--q3:#a866ff;--q4:#f0b01e;--q5:#ff3b30;--cell:64px}
 *{box-sizing:border-box}
 html,body{margin:0}html{background:#0d0906}
-body[data-bg]{background:linear-gradient(rgba(12,8,5,.28),rgba(12,8,5,.55)),var(--bgimg) center/cover fixed,#0d0906}
+/* 28-12-2026: a imagem de fundo fica parada em todos os ecrãs, numa camada própria (o iPhone não sabe fazer background fixed: o fundo andava com a página e esticava-se à altura dela) */
+body[data-bg]{background:none}
+body[data-bg]::before{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,8,5,.28),rgba(12,8,5,.55)),var(--bgimg) center/cover,#0d0906}
 body[data-bg=porto]{--bgimg:var(--porto,url(img/bg/porto.webp))}
-body[data-bg=portonpc]{--bgimg:url(img/bg/porto_npc.webp)}body[data-bg=aldeia]{--bgimg:url(img/bg/salao.webp)}body[data-bg=aldeia]{background:linear-gradient(rgba(12,8,5,.86),rgba(12,8,5,.93)),var(--bgimg) center/cover fixed,#0d0906}body[data-bg=bosque]{--bgimg:url(img/bg/bosque.webp)}body[data-bg=gruta]{--bgimg:url(img/bg/gruta.webp)}body[data-bg=salao]{--bgimg:url(img/bg/salao.webp)}
+body[data-bg=portonpc]{--bgimg:url(img/bg/porto_npc.webp)}body[data-bg=aldeia]{--bgimg:url(img/bg/salao.webp)}body[data-bg=aldeia]::before{background:linear-gradient(rgba(12,8,5,.86),rgba(12,8,5,.93)),var(--bgimg) center/cover,#0d0906}body[data-bg=bosque]{--bgimg:url(img/bg/bosque.webp)}body[data-bg=gruta]{--bgimg:url(img/bg/gruta.webp)}body[data-bg=salao]{--bgimg:url(img/bg/salao.webp)}
 .card{background:linear-gradient(rgba(42,28,19,.80),rgba(30,20,13,.84))!important}
 .card,.modal .box{border:16px solid transparent!important;border-image:url(img/ui/knot.svg) 20 round!important;border-radius:0!important;text-shadow:0 1px 2px rgba(0,0,0,.85)}
 .card{box-shadow:inset 0 0 26px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.55)!important;padding:10px 12px!important}
@@ -163,8 +165,8 @@ input[type=text]{width:100%;background:#120c08;border:1px solid var(--bronze2);c
 @media(max-width:600px){:root{--cell:min(46px,calc((100vw - 92px)/10))}.bag{gap:2px!important}.invp{padding:8px!important}.dollw{--cell:min(64px,calc((100vw - 120px)/4.6))}.dollw .doll2,.dollw .dollfoot{gap:6px}.dollw{display:flex;flex-direction:column;align-items:flex-end;width:max-content;margin:0 auto}.bar{width:150px}
 nav.tabs{flex-wrap:wrap;justify-content:center;overflow:visible;padding:2px 4px}nav.tabs button{padding:7px 8px 6px;font-size:13px}
 .cards{gap:10px}.cards .kcard,.cards .cwrap{width:calc(50vw - 44px)!important}header.top{position:static}.cards .kcard .krow{font-size:12px}.cards .kcard .kh{font-size:11px}
-.card,.modal .box{border-width:12px!important}.card{padding:8px!important}
-body[data-bg]{background-attachment:scroll}}
+.card,.modal .box{border-width:12px!important}.card{padding:8px!important}}
+.modal .box,.bwin,.mksb .bx,.alpbox{overscroll-behavior:contain}
 .tok{touch-action:none}
 /* cartas (como no Ozryn) */
 .avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}.avt{padding:0;border:2px solid #5a4630;border-radius:10px;overflow:hidden;background:#1b1712;cursor:pointer;aspect-ratio:1}.avt img{width:100%;height:100%;object-fit:cover;display:block}.avt.on{border-color:#e8b64c;box-shadow:0 0 0 2px #e8b64c66}.avt:hover{border-color:#c99a45}
@@ -3333,6 +3335,16 @@ function fitH(){var m=document.querySelector("main");if(!m)return;var top=m.getB
   if(ov<=.5||b2<=28)break;m.style.setProperty("--bcell",Math.max(28,Math.floor(b2-ov/16.5))+"px");}
  m.classList.remove("fitm");var kbr=m.querySelector(".kbr");if(kbb&&kbr&&kbs){var kw2=Math.floor(Math.min(kbb.clientHeight-kbr.offsetHeight-16,kbb.clientWidth*.5));if(kw2>parseFloat(getComputedStyle(m).getPropertyValue("--kw")))m.style.setProperty("--kw",kw2+"px");}}
 var FITT=null;window.addEventListener("resize",fitH);
+/* 28-12-2026: com uma janela aberta (modal, luta, entrar na conta) a página de trás não desliza. Só se ouve o dedo e a roda enquanto há janela, para não pesar no resto. */
+(function(){var on=false,x0=0,y0=0;
+ function top_(){return $("mksb")||$("battle")||$("modal");}
+ function can(el,ov,dx,dy){var h=Math.abs(dx)>Math.abs(dy);for(;el&&el.nodeType===1;el=el.parentNode){var c=getComputedStyle(el);if(h){if(/auto|scroll/.test(c.overflowX)&&el.scrollWidth>el.clientWidth+1&&(dx<0?el.scrollLeft>0:el.scrollLeft+el.clientWidth<el.scrollWidth-1))return true;}else if(/auto|scroll/.test(c.overflowY)&&el.scrollHeight>el.clientHeight+1&&(dy<0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1))return true;if(el===ov)break;}return false;}
+ function chk(e,dx,dy){var ov=top_();if(!ov||!e.cancelable||(!dx&&!dy))return;if(!ov.contains(e.target)||!can(e.target,ov,dx,dy))e.preventDefault();}
+ function ts(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}
+ function tm(e){if(e.touches.length>1||(e.target.type==="range"))return;chk(e,x0-e.touches[0].clientX,y0-e.touches[0].clientY);}
+ function wh(e){if(!e.ctrlKey)chk(e,e.deltaX,e.deltaY);}
+ function set(){var w=!!top_();if(w===on)return;on=w;var f=w?"addEventListener":"removeEventListener";document[f]("touchstart",ts,{passive:true});document[f]("touchmove",tm,{passive:false});document[f]("wheel",wh,{passive:false});}
+ new MutationObserver(set).observe(document.body,{childList:true});set();})();
 /* só muda o texto dos contadores; nunca redesenha a página inteira */
 function timers(){giftTick();var n=now();var due=false;document.querySelectorAll("[data-end]").forEach(function(el){var left=+el.dataset.end-n;el.textContent=dur(left);if(left>0)el.dataset.pos=1;else if(el.dataset.pos&&!el.dataset.done){el.dataset.done=1;due=true;}});
  if(due&&!$("modal")&&!DR)setTimeout(render,600); /* um contador chegou a zero: atualiza a página para os botões ficarem ativos */

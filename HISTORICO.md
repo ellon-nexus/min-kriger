@@ -624,3 +624,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Poções: a ficha avisa que não contam no Holmgang (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Com poções ativas, os números que elas aumentam ficam a verde na ficha do kriger (`potVal`) e uma nota diz com que vida, dano, defesa e poder se luta no Holmgang (`potNote`, no Kriger e no Holmgang). Sem poções não aparece nada. As contas dos duelos não mudaram (`hgMe`, `NOBUF`).
+
+## Fundo parado e janelas que não arrastam a página (28-12-2026, pedido do Mestre; por publicar)
+- **Imagem de fundo:** até 600 px andava com a página e esticava-se à altura dela (`background-attachment:scroll`, porque o iPhone não faz `fixed`). Agora vive em `body[data-bg]::before`, uma camada fixa em todos os ecrãs. O `body[data-bg]` tem de ficar sem fundo próprio, senão tapa-a.
+- **Janelas** (`#modal`, `#battle`, `#mksb`): enquanto há uma aberta, o dedo e a roda só deslizam o que está dentro dela (função anónima a seguir a `fitH`, com `MutationObserver`). O chat do clã (`.alpbox`) também não puxa a página quando chega ao fim. As listas dentro das páginas (Aldeia, Forja, Taberna no PC) continuam a passar o deslize à página.
