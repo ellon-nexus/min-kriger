@@ -622,5 +622,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Servidor (`supabase/ligas.sql`): `fazer_ligas(alvo)`, `liga_contas`, `liga_chaves`; `fechar_semana` faz logo as ligas da semana seguinte com as contas do fecho (a tarefa das 0h01 é só rede de segurança). `liga/<wk>.s` = {liga:{up,dn}}, certo desde segunda-feira. Para subir é preciso ter ganho honra; sai da lista quem está na mais baixa sem duelar há 14 dias.
 - Jogo: `ligCut`, `ligLn` (linha verde e vermelha, no Holmgang e em Ranking → Ligas com a liga aberta), `ligSt` («Se a semana acabasse agora…»), `ligMsg` (mensagem a quem muda de liga). Guia e ficha de 28-12 corrigidos. Aos jogadores não se diz a percentagem.
 
-## Poções: a ficha avisa que não contam no Holmgang (28-12-2026, pedido do Mestre)
+## Poções: a ficha avisa que não contam no Holmgang (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Com poções ativas, os números que elas aumentam ficam a verde na ficha do kriger (`potVal`) e uma nota diz com que vida, dano, defesa e poder se luta no Holmgang (`potNote`, no Kriger e no Holmgang). Sem poções não aparece nada. As contas dos duelos não mudaram (`hgMe`, `NOBUF`).
