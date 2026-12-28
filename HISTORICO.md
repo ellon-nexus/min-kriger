@@ -644,5 +644,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Cinzel à venda mais vezes (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Mercador: `CHIS_MERC` 6% por dia nos recursos do dia, por prata (antes 2%, `RARE_MERC`), e `CHIS_SHOP` 5% na Banca do Sol (antes 4%). Pedra do Ferreiro e Selo de Thor sem mudança.
 
-## Recursos do Mercador conforme o nível (28-12-2026, pedido do Mestre)
+## Recursos do Mercador conforme o nível (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Cada lote dos recursos do dia traz uma quantidade conforme o nível (`MERCQ`, `mercQ`): até ao 25, 3 a 10; 26 a 50, 10 a 25; 51 a 100, 20 a 50; acima de 100, 40 a 100 (antes 1 a 4 para todos). O âmbar, muito mais caro, vem em menos: 1 a 4, 3 a 8, 5 a 12, 10 a 25. Continuam 1 a 4 lotes por dia e o mesmo preço por unidade. As lojas de hoje refazem os recursos (`mv4`=4) sem perder os raros.
