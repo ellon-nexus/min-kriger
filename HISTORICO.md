@@ -613,3 +613,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Estrelas das ligas fora da lista do ranking (28-12-2026, pedido do Mestre; publicado sem aviso)
 - As estrelas (`r.lt`) eram da liga da temporada passada e, ao lado da liga desta semana (`lgTag`), pareciam um erro. Saíram da lista e a informação passou para o perfil: «Liga da temporada passada», com a estrela e o nome.
+
+## Botão «Ligas» no ranking (28-12-2026, pedido do Mestre)
+- Ranking → Jogadores → «Ligas» (`RKMODE` "ligas", `rkLigas`, `ligKs`): os 3 primeiros de cada liga pela honra da semana, o prémio de cada uma e um botão para a ver toda (`RKLG`, ação `rklg`). Página acrescentada ao `verificar.js`.
