@@ -646,3 +646,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Recursos do Mercador conforme o nível (28-12-2026, pedido do Mestre; publicado sem aviso)
 - Cada lote dos recursos do dia traz uma quantidade conforme o nível (`MERCQ`, `mercQ`): até ao 25, 3 a 10; 26 a 50, 10 a 25; 51 a 100, 20 a 50; acima de 100, 40 a 100 (antes 1 a 4 para todos). O âmbar, muito mais caro, vem em menos: 1 a 4, 3 a 8, 5 a 12, 10 a 25. Continuam 1 a 4 lotes por dia e o mesmo preço por unidade. As lojas de hoje refazem os recursos (`mv4`=4) sem perder os raros.
+
+## Poder do perfil igual ao do ranking (28-12-2026, erro visto pelo Mestre; por publicar)
+- O perfil de cada kriger no ranking (`openProf`) fazia a sua própria conta e esquecia o bloqueio do escudo: mostrava cerca de 6% a menos (RDSA: 27 672 em vez de 29 545). Passa a usar `rkPw`, a mesma conta da lista.
+- `verificar.js`: a compensação do clã só se verifica quanto a peças repetidas em quem ainda não a recebeu (`G.clcV`); dava falso alarme no HURGAN, que já a tinha.
