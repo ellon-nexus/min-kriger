@@ -668,3 +668,11 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Som de derrota das krigers (29-12-2026, pedido do Mestre; publicado sem aviso)
 - `snd/derrota_f.mp3` (`SNDF.lose_f`): «Female Character Death Vocal 3», de freesound_gamestudio (Pixabay, licença livre, escolha do Mestre), com a mesma espada a cair do `derrota.mp3`. Toca em `btEnd` quando o retrato do kriger é de mulher (`G.av` começa por `f`). O grito dos críticos continua igual para todos.
+
+## Combate novo em todo o jogo (29-12-2026, pedido do Mestre: «não era só nos duelos, era em tudo»; por publicar)
+- As regras dos duelos passam a valer em todas as lutas (`fight`, `LUTA`; `DUEL` acabou): crítico ×1,5 (era ×2), golpe de abertura a metade, Destreza ×1,35 no crítico e na esquiva, até 30 rondas. A defesa que a Inteligência não fura (`luArm`, `df`) passou a depender da armadura para o nível: a regra anterior (90%) arrastava as lutas acima do nível 100. O ritmo pela vida (`duP`) continua só no Holmgang.
+- Vida dos krigers (`heroStats`, `vgHp`): 70% da conta antiga mais metade da vida típica do nível. Sobe para quase todos. Fichas guardadas com `v`=16 (`VG_V`); `vgSnap` acerta as antigas e põe-lhes o nível.
+- Monstros (`enemy`, `NVK`/`nvK`): força e ritmo por nível, afinados com as gravações reais para cada jogador ficar na mesma «parede» das masmorras e da Árvore. Médias de 23 jogadores nos combates em que estão agora: 39% antes, 38% depois; 78% e 80% nos mais fáceis; 13% e 11% nos mais difíceis. O crítico dos monstros tira 15% da vida (era 21%). Missões na mesma a 100%.
+- Deuses do clã: acerto próprio (`CLNV`), sem `NVK`. Guerras só com fichas de antes desta versão usam as contas antigas (`ant`, `NVOFF`): os relatórios antigos não mudam. Jötunn: `TITA_R`=24 rondas, mesmo dano por ataque (±3%).
+- Poder: usa as contas novas (`pwHit`=`luHit`), `PW_C` 161 para a mediana ficar igual; quem vive do dano desce até 10%, quem é equilibrado sobe até 7%.
+- Ficha de novidades corrigida (dizia que contra monstros ficava tudo igual) e `NOTES_V="2026-12-29b"` para voltar a abrir.

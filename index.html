@@ -1055,23 +1055,29 @@ function apFrac(v,a){var t=a.for+a.des+a.vig+a.sab;return t>0?clamp(v/t,0,1):0;}
    As fichas guardadas antes disto (ranking e guerra do clã) não têm «v»: vgSnap acerta-lhes a vida. */
 var VIG_HP=15;
 function vgK(l){return 1.46-.2*Math.exp(-(l||1)/10);}
-function vgSnap(s,l){return s&&s.hp&&!s.v?Object.assign({},s,{hp:Math.round(s.hp*vgK(l)),v:VIG_HP}):s;}
+/* 29-12-2026 (Mestre: «era em tudo»): a vida passa a ser 70% da conta antiga mais metade da vida típica do nível (duHp), para o Vigor valer o mesmo que os outros atributos.
+   VG_V = versão das fichas guardadas (sem v: antes de 27-12; 15: até 29-12; 16: esta conta). vgSnap acerta as antigas. */
+var VG_V=16;
+function duHp(l){l=l||1;return 40+30*l+2.9*l*l;}
+function vgHp(h,l){return h*.7+duHp(l)*.5;}
+function vgSnap(s,l){if(!s||!s.hp)return s;var h=s.hp;if(!s.v)h*=vgK(l);if(!(s.v>=16))h=vgHp(h,l);return Object.assign({},s,{hp:Math.round(h),v:Math.max(VG_V,s.v||0),lvl:l||1});}
 function heroStats(){var T0=tot(),a=T0.a,sp=T0.sp,ru=T0.ru,sab=a.sab,fd=apFrac(a.des,a),fs=apFrac(a.sab,a);
  var rb=function(k,per){return (ru[k]||0)*per;};
  var w=G.eq.arma,d=w?idmg(w):[1,3],dm=(1+a.for/40+a.des*AP.dd+a.sab*AP.sd)*(1+.08*(sp.furia||0)+rb("thurisaz",.04)+(bufOn("dP")?BUF_X:0));
  var def=0;SLOTS.forEach(function(s){var it=G.eq[s];if(it&&it.a)def+=idef(it);});def*=1+rb("algiz",.04)+(bufOn("defP")?BUF_X:0);
- var hp=(40+a.vig*VIG_HP+G.lvl*6)*(1+.08*(sp.muralha||0)+rb("uruz",.04)+(bufOn("hpP")?BUF_X:0));
+ var hp=vgHp((40+a.vig*VIG_HP+G.lvl*6)*(1+.08*(sp.muralha||0)+rb("uruz",.04)+(bufOn("hpP")?BUF_X:0)),G.lvl);
  return {nm:G.nome,lvl:G.lvl,hp:Math.round(hp),d:[Math.round(d[0]*dm),Math.round(d[1]*dm)],arm:Math.round(def),des:a.des,sab:sab,crit:.04*(sp.golpe||0)+rb("sowilo",.02)+AP.dc*fd,dodge:AP.dg*fd,pen:AP.sp*fs,blk:G.eq.escudo?Math.min(.22,.06+G.eq.escudo.n*.02+G.eq.escudo.q*.012):0,vamp:.06*(sp.vamp||0),
   hpP:.08*(sp.muralha||0)+rb("uruz",.04)+(bufOn("hpP")?BUF_X:0),dP:.08*(sp.furia||0)+rb("thurisaz",.04)+(bufOn("dP")?BUF_X:0),defP:rb("algiz",.04)+(bufOn("defP")?BUF_X:0),ouro:.1*(sp.ouro||0)+rb("fehu",.05)+(yuleOn()?.1:0)+prataUp(),xpb:.08*(sp.xp||0),dr:Math.min(.5,rb("raidho",.04)),a:a};}
+var LUTA={cr:1.5,ab:.5,dx:1.35,df:30,max:30,n:9};
+function luArm(X,Y){var l=Y.lvl||1;return (Y.arm||0)*(1-X.sab/(X.sab+60))*(1-(X.pen||0))+LUTA.df*Math.min(2,(Y.arm||0)/(2*l+.25*l*l+4));}
 /* 02-12-2026: o poder mede a força real na luta. Compara o kriger (ou monstro) com um adversário de referência do mesmo nível:
    quanto aguenta e quanto fere, com crítico, esquiva, bloqueio, defesa e furar a defesa. Escala igual à antiga (o adversário de referência vale o mesmo que valia). */
 function powBase(s){return s.hp/4+(s.d[0]+s.d[1])*1.5+s.arm/2+s.des+s.sab;}
 var PWREF={};function powRef(l){return PWREF[l]||(PWREF[l]=enemy("ref",l,1,null,2));}
-function pwHit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5),
- eff=(Y.arm||0)*(1-X.sab/(X.sab+60))*(1-(X.pen||0)),dm=(X.d[0]+X.d[1])/2*100/(100+eff)-eff*.02;return Math.max(1,dm)*(1+ce)*(1-de)*(1-(Y.blk||0));}
+function pwHit(X,Y){return Math.max(1,luHit(X,Y));}
 /* 04-12-2026: os adversários de referência são sempre os mesmos (níveis 20, 60 e 120), para o poder não descer ao subir de nível sem mudar nada.
    O expoente 0,66 deixa a escala parecida com a antiga. */
-var PW_REF=[20,60,120],PW_C=166,PW_E=.66;
+var PW_REF=[20,60,120],PW_C=161,PW_E=.66;
 function power(s){var lg=0;PW_REF.forEach(function(l){var R=powRef(l);lg+=Math.log(Math.max(1e-9,(s.hp/pwHit(R,s))*pwHit(s,R)));});var raw=Math.sqrt(Math.exp(lg/PW_REF.length));return Math.round(PW_C*Math.pow(raw,PW_E));}
 function regenPerMin(){return heroStats().hp/60*(1+tot().a.vig/300);} /* cheia em ~1 hora */
 
@@ -1079,37 +1085,38 @@ function regenPerMin(){return heroStats().hp/60*(1+tot().a.vig/300);} /* cheia e
 var EK=window.__EK||{h:110,d:140,a:170};
 function enemy(name,l,mult,mech,fixed){mult=mult||1;var v=fixed?1:rnd(.95,1.05),gh=1+l/EK.h,gd=1+l/EK.d,ga=1+l/EK.a;
  if(fixed===2||window.__EOLD)return {nm:name,lvl:l,hp:Math.round((34+l*15)*gh*mult*v),d:[Math.round((1.5+l*1.7)*gd*mult),Math.round((3.5+l*2.6)*gd*mult)],arm:Math.round(l*4.2*ga*mult),des:Math.round((4+l*1.55)*Math.sqrt(mult)),sab:Math.round(2+l*.9),crit:0,vamp:0,mech:mech||null};
+ var N_=NVOFF?[1,1]:nvK(l);
  /* 11-12-2026, pedido do Mestre: os monstros também sobem a Destreza e a Inteligência com o nível, como um kriger, e têm crítico; a vida e o dano descem um pouco (enC) para a dificuldade de cada sítio ficar igual */
  var am=Math.pow(mult,EA.p),c=enC(l,mult),cd=c*vgK(l);
- return {nm:name,lvl:l,hp:Math.round((34+l*15)*gh*mult*v*c),d:[Math.round((1.5+l*1.7)*gd*mult*cd),Math.round((3.5+l*2.6)*gd*mult*cd)],arm:Math.round(l*4.2*ga*mult),des:Math.round((EA.d0+l*EA.d)*am),sab:Math.round((EA.s0+l*EA.s)*am),crit:EA.c,vamp:0,mech:mech||null};}
+ return {nm:name,lvl:l,hp:Math.max(1,Math.round((34+l*15)*gh*mult*v*c*N_[0]*N_[1])),d:[Math.round((1.5+l*1.7)*gd*mult*cd*N_[0]/N_[1]),Math.round((3.5+l*2.6)*gd*mult*cd*N_[0]/N_[1])],arm:Math.round(l*4.2*ga*mult),des:Math.round((EA.d0+l*EA.d)*am),sab:Math.round((EA.s0+l*EA.s)*am),crit:EA.c,vamp:0,mech:mech||null};}
+/* 29-12-2026: com as regras novas (LUTA) e a vida nova dos krigers, os monstros levam [força, ritmo] por nível: a mesma dificuldade de antes para os krigers reais e lutas renhidas de cerca de 10 rondas.
+   Vida × força × ritmo; dano × força ÷ ritmo. NVOFF: contas antigas, só para rever guerras do clã de antes. */
+var NVOFF=false,NVK=[[1,.9,.42],[7,1,.56],[15,1.03,.75],[30,1.06,.85],[45,1.13,.86],[60,1.15,.88],[72,1.18,.88],[85,1.17,.87],[95,1.16,.87],[110,1.2,.86],[150,1.3,.92],[200,1.43,.92],[240,1.5,.92]];
+function nvK(l){for(var i=1;i<NVK.length;i++){var a=NVK[i-1],b=NVK[i];if(l<=b[0]){var f=Math.max(0,l-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}}var z=NVK[NVK.length-1];return [z[1],z[2]];}
 var EA=window.__EA||{d0:6,d:7,s0:4,s:7,c:.04,p:.25};
 function enC(l,m){if(window.__ENC)return window.__ENC(l,m);return clamp(1.17-.146*Math.log(Math.max(l,1))-.051*Math.log(Math.max(m,.1)),.25,1.6);} /* afinado no simulador: com a mesma força de antes, um kriger típico ganha tantas vezes como antes */
-/* 29-12-2026 (Mestre: «o dano conta muito, um crítico quase acaba o duelo»): regras só dos duelos, afinadas com as gravações reais para os quatro atributos valerem o mesmo.
-   cr = crítico (nas outras lutas ×2); sab = parte da defesa que a Inteligência pode anular; ab = golpe de abertura; dx = peso da Destreza no crítico e na esquiva; max = rondas;
-   hp/hb = a vida do duelo é uma parte da do kriger mais uma parte da vida típica do nível (duHp). O poder, os monstros e o clã não mudam. */
-var DUEL={cr:1.5,sab:.9,ab:.5,dx:1.35,max:30,hp:.7,hb:.5,n:9};
-function duHp(l){l=l||1;return 40+30*l+2.9*l*l;}
-function duK(s){return Object.assign({},s,{hp:Math.max(1,Math.round((s.hp||1)*DUEL.hp+duHp(s.lvl)*DUEL.hb))});}
-/* ritmo (duP): a vida dos DOIS leva o mesmo fator, para um duelo renhido durar cerca de 9 rondas em qualquer nível (sem isto: 6 nos altos, 30 nos baixos); os golpes são os do dano da ficha */
-function duHit(X,Y){var q=(X.des-Y.des)/(X.des+Y.des+10),ce=clamp(.05+(q*.3+(X.crit||0))*DUEL.dx,.03,.6),de=clamp(.04+(-q*.25+(Y.dodge||0))*DUEL.dx,.02,.5),eff=(Y.arm||0)*(1-DUEL.sab*X.sab/(X.sab+60))*(1-(X.pen||0));
- return Math.max(.2,(X.d[0]+X.d[1])/2*100/(100+eff)-eff*.02)*(1+ce*(DUEL.cr-1))*(1-de)*(1-(Y.blk||0));}
-function duPace(A,B){return clamp(Math.min(B.hp/duHit(A,B),A.hp/duHit(B,A))/DUEL.n,.5,5);}
-function duP(A,B){var a=duK(A),b=duK(B),k=1/duPace(a,b);a.hp=Math.max(1,Math.round(a.hp*k));b.hp=Math.max(1,Math.round(b.hp*k));return [a,b];}
-function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hpA:A.hp,hb=B.hp,r,first=A.des>B.des?0:A.des<B.des?1:opt.coin?(Math.random()<.5?0:1):0,berserk=false,dealtA=0,D=opt.duel?DUEL:null,R_=D?D.max:20;
+/* 29-12-2026 (Mestre: «o dano conta muito, um crítico quase acaba o duelo»; «era em tudo»): regras de TODAS as lutas, afinadas com as gravações reais para os quatro atributos valerem o mesmo.
+   cr = crítico (era ×2); ab = golpe de abertura; dx = peso da Destreza no crítico e na esquiva; df = defesa que a Inteligência não fura, conforme a armadura para o nível (defK); max = rondas.
+   Só no Holmgang (duP): a vida dos DOIS leva o mesmo fator, para um duelo renhido durar cerca de 9 rondas em qualquer nível. Os monstros têm o ritmo certo em enemy() (NVK). */
+function luHit(X,Y){var q=(X.des-Y.des)/(X.des+Y.des+10),ce=clamp(.05+(q*.3+(X.crit||0))*LUTA.dx,.03,.6),de=clamp(.04+(-q*.25+(Y.dodge||0))*LUTA.dx,.02,.5),eff=luArm(X,Y);
+ return Math.max(.2,(X.d[0]+X.d[1])/2*100/(100+eff)-eff*.02)*(1+ce*(LUTA.cr-1))*(1-de)*(1-(Y.blk||0));}
+function duPace(A,B){return clamp(Math.min(B.hp/luHit(A,B),A.hp/luHit(B,A))/LUTA.n,.5,5);}
+function duP(A,B){var a=Object.assign({},A),b=Object.assign({},B),k=1/duPace(a,b);a.hp=Math.max(1,Math.round(a.hp*k));b.hp=Math.max(1,Math.round(b.hp*k));return [a,b];}
+function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hpA:A.hp,hb=B.hp,r,first=A.des>B.des?0:A.des<B.des?1:opt.coin?(Math.random()<.5?0:1):0,berserk=false,dealtA=0,D=LUTA,R_=opt.max||D.max;
  function hit(X,Y,round,isA){
-  var dx=D?D.dx:1,ce=clamp(.05+((X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit)*dx,.03,D?.6:.5),de=Y.nodg?0:clamp(.04+((Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0))*dx,.02,.5);
+  var dx=D.dx,ce=clamp(.05+((X.des-Y.des)/(X.des+Y.des+10)*.3+X.crit)*dx,.03,.6),de=Y.nodg?0:clamp(.04+((Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0))*dx,.02,.5);
   if(Math.random()<de)return {dmg:0,miss:1};
   if(Y.blk&&Math.random()<Y.blk)return {dmg:0,blk:1};
   var dm=rnd(X.d[0],X.d[1]);if(!isA&&B.mech==="furia"&&berserk)dm*=1.3;
-  var eff=Y.arm*(1-(D?D.sab:1)*X.sab/(X.sab+60))*(1-(X.pen||0));dm=dm*100/(100+eff)-eff*.02;
+  var eff=luArm(X,Y);dm=dm*100/(100+eff)-eff*.02;
   /* sem barreira de nível: o dano depende só dos atributos e do equipamento */
-  var c=Math.random()<ce;if(c)dm*=D?D.cr:2;
+  var c=Math.random()<ce;if(c)dm*=D.cr;
   if(isA&&B.mech==="escudo"&&round%3===0)dm*=.5;
   return {dmg:Math.max(0,Math.round(dm)),c:c};}
  for(r=1;r<=R_;r++){var order=first===0?[0,1]:[1,0];
   for(var k=0;k<2;k++){var isA=order[k]===0;
    if(isA&&B.mech==="gelo"&&r===1){log.push({c:"en",s:"B",ev:"frz",ha:Math.round(ha),hb:Math.round(hb),x:B.nm+L(" gela-te: perdes a primeira ronda."," freezes you: you lose the first round.")});continue;}
-   var X=isA?A:B,Y=isA?B:A,h=hit(X,Y,r,isA);if(D&&r===1&&k===0&&h.dmg)h.dmg=Math.max(1,Math.round(h.dmg*D.ab));
+   var X=isA?A:B,Y=isA?B:A,h=hit(X,Y,r,isA);if(r===1&&k===0&&h.dmg)h.dmg=Math.max(1,Math.round(h.dmg*D.ab));
    if(h.miss){log.push({c:isA?"me":"en",s:isA?"A":"B",mi:1,ha:Math.round(ha),hb:Math.round(hb),x:r+". "+X.nm+L(" falha: "," misses: ")+Y.nm+L(" esquiva-se."," dodges.")});continue;}
    if(h.blk){log.push({c:isA?"me":"en",s:isA?"A":"B",bk:1,ha:Math.round(ha),hb:Math.round(hb),x:r+". "+Y.nm+L(" bloqueia o golpe de "," blocks the blow of ")+X.nm+"."});continue;}
    if(isA){hb-=h.dmg;dealtA+=h.dmg;if(A.vamp)ha=Math.min(maxA,ha+Math.round(h.dmg*A.vamp));}else{ha-=h.dmg;if(opt.coin&&B.vamp)hb=Math.min(B.hp,hb+Math.round(h.dmg*B.vamp));}
@@ -1125,12 +1132,13 @@ function fight(A,B,opt){opt=opt||{};var log=[],maxA=A.hp,ha=opt.hpA!=null?opt.hp
 
 /* ===== 18-12-2026 (pedido do Mestre): Bergrisi, o Jötunn da Montanha — boss do mundo às quartas e sábados (dia inteiro, hora de Lisboa) =====
    - Vida partilhada no servidor (docs tita/<AAAA-MM-DD>, função public.tita_atacar, supabase/tita.sql). A vida máxima depende dos jogadores ativos.
-   - Cada ataque: luta de até 20 rondas; o Jötunn tira 8–12% da vida de cada kriger por golpe, por isso todos aguentam ~10 golpes e chegam a bater.
+   - Cada ataque: luta de até TITA_R rondas; o Jötunn tira 8–12% da vida de cada kriger por golpe, por isso todos aguentam ~10 golpes e chegam a bater.
      A defesa do Jötunn acompanha o nível de quem ataca. O dano conta para a barra partilhada.
    - 3 ataques grátis por dia (TITA_FREE), 20 min de espera (TITA_CD), extra por 1 Pedra do Sol, no máximo TITA_MAX.
    - Prémio de cada ataque igual para todos à sua medida: prata e XP de uma missão A de 10 min do próprio nível (sem depender do dano).
    - Se o Jötunn cair: arca para quem atacou (3 Pedras do Sol, 1 Selo de Thor, 1 peça do nível, nunca mítica). Sem míticos (decisão do Mestre).
    - Glória: o 1.º do dano fica com o título «Caçador de Bergrisi»; o clã com mais dano fica com ⛰ no ranking dos clãs até ao Jötunn seguinte. */
+var TITA_R=24; /* 29-12-2026: rondas por ataque, para o dano por ataque ficar igual com as regras novas */
 var TITA_DOW=[3,6],TITA_FREE=3,TITA_MAX=15,TITA_CD=20*60000,TITA_IMG="img/npc/tita.webp",TT={at:0,doc:null,dk:"",busy:false,clan:null,chk:{}};
 function lisDate(t){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));}catch(e){return new Date(t).toISOString().slice(0,10);}}
 function titaDk(t){var d=lisDate(t),w=new Date(d+"T12:00:00Z").getUTCDay();return TITA_DOW.indexOf(w)>=0?d:"";}
@@ -1146,7 +1154,7 @@ function titaAtk(){var dk=titaDk(now());if(!dk){toast(L("O Jötunn já se foi em
  var me=titaMe();if(me.cd>now()){toast(L("Ainda estás a recuperar do último ataque.","You are still recovering from the last attack."));return;}if(me.n>=TITA_MAX){toast(L("Já atacaste o máximo de vezes hoje.","You already attacked the maximum times today."));return;}
  var paid=me.n>=TITA_FREE;if(paid&&(G.sol||0)<1){toast(L("Precisas de 1 Pedra do Sol para mais um ataque.","You need 1 Sun Stone for another attack."));return;}
  var doc=TT.doc||{},hp0=doc.hp!=null?+doc.hp:0;if(doc.morto){toast(L("Bergrisi já caiu hoje!","Bergrisi has already fallen today!"));return;}
- var H=heroStats(),T=titaFoe(hp0>0?hp0:5e6),res=fight(H,T),dano=Math.max(0,Math.round(T.hp-res.hb));TT.busy=true;
+ var H=heroStats(),T=titaFoe(hp0>0?hp0:5e6),res=fight(H,T,{max:TITA_R}),dano=Math.max(0,Math.round(T.hp-res.hb));TT.busy=true;
  MKSB.mk.rpc("tita_atacar",{p_dk:dk,p_dano:dano,p_nm:String(G.nome).slice(0,20),p_tag:(G.cla&&G.claTag)||""}).then(function(r){TT.busy=false;r=r||{};
   if(paid)G.sol-=1;me.n++;me.cd=now()+TITA_CD;var rw_=titaReward(),rw=[];G.ouro+=rw_.o;var xm=gainXP(rw_.x);rw.push(L("Dano no Jötunn: ","Damage to the Jötunn: ")+F(+r.dealt||dano),"+"+F(rw_.o)+" "+t("ouro"),"+"+xm.x+" XP");
   if(r.morto)rw.push(ICO("tita")+" "+L("Bergrisi caiu! A arca chega por mensagem.","Bergrisi has fallen! The chest arrives by message."));
@@ -1369,7 +1377,7 @@ function hgAnun(){if(!G||G.hgAn29||now()>=HG_TEST||(G.lvl||1)<UNL.holmgang[0])re
  L("• A honra ganha-se só contra outros krigers e sai de quem perde.","• Honour is won only against other krigers and comes out of the loser's."),
  L("• Já não há limites por dia. Quem perde ao ser atacado fica 1 hora protegido.","• There are no daily limits any more. Whoever loses when attacked is protected for 1 hour."),
  L("• Os guerreiros da aldeia dão prata e experiência e contam para as vitórias seguidas, sem honra.","• Village warriors give silver and experience and count towards your streak, with no honour."),
- L("• Os duelos são mais longos: os críticos são mais leves e a defesa conta mais.","• Duels last longer: criticals are lighter and defence counts more."),
+ L("• Todas as lutas são mais longas: os críticos são mais leves e a defesa conta mais.","• All fights last longer: criticals are lighter and defence counts more."),
  L("Diz-nos o que achas pelo Suporte.","Tell us what you think through Support.")]});}
 function mkAnun(){if(G&&G.mkAnV&&!G.mkAn3){G.mkAn3=1;(G.msgs||[]).forEach(function(m){if(m.nota&&m.rw)m.rw=m.rw.map(function(x){return String(x).replace("mais 10% de prata","mais 3% de prata").replace("10% more silver","3% more silver");});});dirty=true;} /* os primeiros anúncios saíram com 10% */
  if(!G||G.mkAnV||now()>=MKP_T+14*864e5)return;G.mkAnV=now();var d=mkPrata();msg({k:"sup",nota:1,ic:"⚖",ti:L("O mercado negro vai mudar","The black market is changing"),win:true,log:[],rw:[
@@ -1480,7 +1488,7 @@ var HG_P=[.75,.5,.3],HG_BAND=[[.66,.84],[.42,.58],[.2,.4]],HG_TEST=Date.UTC(2027
 function hgPart(h,c){return clamp(Math.round(Math.max(0,h||0)*(.002+.028*(1-c))),1,60);}
 function hgSlot(p){for(var k=0;k<3;k++)if(p>=HG_BAND[k][0]&&p<=HG_BAND[k][1])return k;return -1;}
 function hgSig(m){return [m.hp,m.d,m.arm,m.des,m.sab,m.crit,m.blk,m.vamp,m.dodge,m.pen].join("|");}
-function hgChance(me,o,n){var w=0;var P=duP(me,o);for(var i=0;i<n;i++)if(fight(P[0],P[1],{duel:1}).win)w++;return w/n;}
+function hgChance(me,o,n){var w=0;var P=duP(me,o);for(var i=0;i<n;i++)if(fight(P[0],P[1]).win)w++;return w/n;}
 function hgFoe(r){var s=r.snap;return {nm:r.nm,av:r.av,g:r.g,lvl:r.lvl,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit||0,blk:s.blk||0,vamp:s.vamp||0,dodge:s.dodge||0,pen:s.pen||0,honra:r.honra==null?1000:r.honra,id:r.id,bot:r.bot?1:0};}
 /* chance contra um kriger, guardada enquanto nenhum dos dois mudar */
 function hgCh(me,o){var sg=hgSig(me);if(HGC.sig!==sg)HGC={sig:sg,p:{}};var k=o.id+"|"+hgSig(o),v=HGC.p[k];if(v!=null)return v;var q=power(o)/Math.max(1,power(me));v=q>3?0:q<.3?1:hgChance(me,o,120);HGC.p[k]=v;return v;}
@@ -1578,7 +1586,7 @@ function hgSettle(){if(!window.MKSB||!MKSB.mk||!MKSB.mk.hgMine||!RANK.uid||!G||n
   if(ch){G.bats.sort(function(a,b){return b.t-a.t;});save();render();}
   MKSB.mk.rpc("hg_aplicar",{ids:ids}).catch(function(){});}).catch(function(){});}
 function doHolm0(o){tick();if(now()<G.hgT){toast(L("Ainda não podes desafiar ninguém.","You cannot challenge anyone yet."));return;}if(busy()){toast(L("O teu kriger está fora da aldeia.","Your kriger is away from the village."));return;}
- if(!o.ghost)G.hgLast=o.id;var DP=duP(hgMe(),o),H=DP[0],st=hgStake(o),gn=hgGain(o),res=fight(H,DP[1],{duel:1}),rw=[],ups=[],dd=hgDay(); /* as poções não contam no Holmgang */res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
+ if(!o.ghost)G.hgLast=o.id;var DP=duP(hgMe(),o),H=DP[0],st=hgStake(o),gn=hgGain(o),res=fight(H,DP[1]),rw=[],ups=[],dd=hgDay(); /* as poções não contam no Holmgang */res.lost=0;/* no holmgang ambos lutam com a vida cheia e ninguém fica ferido */
  G.hgT=now()+HG_CD;G.hgD=now();dd.n=(dd.n||0)+1;if(!o.ghost)dd.c[o.id]=(dd.c[o.id]||0)+1;
  var d=res.win?st.w:-Math.min(st.l,Math.max(0,G.honra));
  if(res.win){dqHit("hg");G.hgW++;G.ouro+=gn.go;var xp=gainXP(gn.xp);ups=xp.ups;var ex=0;
@@ -1843,12 +1851,12 @@ function avisoHtml(){var d=AVISO.d;if(!d||!(d.pt||d.en)||(d.ate&&now()>d.ate)||(
  return '<div class="aviso"><div class="avtr"><span>📣 '+tx+'</span><span aria-hidden="true">📣 '+tx+'</span></div><button data-a="avisox" title="'+L("Fechar","Close")+'">✕</button></div>';}
 /* ============ ficha da atualização (04-12-2026) ============
    Quem entra pela primeira vez depois de uma versão nova vê esta ficha e tem de carregar em «Li tudo». Para a próxima: mudar NOTES_V e o texto. */
-var NOTES_V="2026-12-29";
+var NOTES_V="2026-12-29b";
 var NOTES=[
  ["⚔",["Holmgang: uma semana de testes","Holmgang: a test week"],["Ouvimos o que disseram dos duelos e vamos experimentar regras novas até 5 de janeiro. No fim, vemos convosco o que fica e o que muda. A honra que já têm mantém-se.","We listened to what you said about the duels and we are trying out new rules until 5 January. At the end, we will see with you what stays and what changes. You keep the honour you have."]],
  ["🏆",["Honra só entre krigers","Honour only between krigers"],["Quando vences outro kriger, a honra que ganhas sai da dele. Se perderes, ele fica com parte da tua. Vencer alguém muito mais fraco rende pouco; vencer alguém mais forte rende muito mais.","When you beat another kriger, the honour you win comes out of theirs. If you lose, they take part of yours. Beating someone much weaker gives little; beating someone stronger gives much more."]],
  ["🔥",["Acabaram os limites do dia","No more daily limits"],["Podes lutar as vezes que quiseres, com 10 minutos entre desafios, e a honra conta sempre, mesmo contra o mesmo kriger. Quem perde ao ser atacado continua protegido durante 1 hora.","Fight as often as you like, with 10 minutes between challenges, and honour always counts, even against the same kriger. Whoever loses when attacked is still protected for 1 hour."]],
- ["🛡",["Duelos mais longos e mais justos","Longer, fairer duels"],["Um golpe crítico já não decide um duelo: os críticos são mais leves, a defesa conta mais e quem ataca primeiro tem menos vantagem. Força, Destreza, Vigor e Inteligência contam todos. Só muda nos duelos; contra monstros fica tudo igual.","A single critical no longer decides a duel: criticals are lighter, defence counts more and striking first gives less of an advantage. Strength, Dexterity, Vigour and Intelligence all count. This only changes duels; against monsters everything stays the same."]],
+ ["🛡",["Lutas mais longas e mais justas","Longer, fairer fights"],["Um golpe crítico já não decide uma luta: os críticos são mais leves, a defesa conta mais e quem ataca primeiro tem menos vantagem. Força, Destreza, Vigor e Inteligência contam todos. Vale em todas as lutas: duelos, missões, masmorras, Árvore e clã. Os monstros foram acertados para a dificuldade ficar parecida.","A single critical no longer decides a fight: criticals are lighter, defence counts more and striking first gives less of an advantage. Strength, Dexterity, Vigour and Intelligence all count. This applies to every fight: duels, missions, dungeons, the Tree and the clan. Monsters were adjusted so the difficulty stays about the same."]],
  ["🎯",["Guerreiros da aldeia para treinar","Village warriors for training"],["Dão prata e experiência e contam para as vitórias seguidas, mas já não dão nem tiram honra. O prémio das vitórias seguidas recebe-se ao vencer outro kriger.","They give silver and experience and count towards your winning streak, but no longer give or take honour. The streak prize is paid when you beat another kriger."]],
  ["✉",["Diz-nos o que achas","Tell us what you think"],["Alguma coisa não está bem ou tens uma ideia? Escreve-nos pelo Suporte, dentro do jogo.","Something not right, or have an idea? Write to us through Support, in the game."]]
 ];
@@ -2069,7 +2077,7 @@ function ttHtml(x){return x?'<div class="ttl">'+ICO("coroa")+" "+esc(ttN(x))+"</
 function ttPick(){var a=ttAll(),c=ttCur();if(!a.length)return "";return '<label class="ttp"><span>'+ICO("coroa")+" "+L("Título","Title")+'</span><select id="ttsel"><option value="">'+L("Sem título","No title")+"</option>"+a.slice().reverse().map(function(x){return '<option value="'+esc(x)+'"'+(x===c?" selected":"")+">"+esc(ttN(x))+"</option>";}).join("")+"</select></label>";}
 function rankPush(){if(!RANK.db||!RANK.uid||!G)return;NOBUF=true;var s=heroStats();NOBUF=false;
  RANK.db.doc("ranking/"+RANK.uid).set({nm:String(G.nome).slice(0,20),lvl:G.lvl,xp:G.xp||0,hs:G.hsz==null?seasonId(now()):G.hsz,lt:G.lgLast||0,tt:(G.titles||[]).slice(-5),tl:ttCur(),honra:G.honra,hw:G.hw,wk:G.wk,hv:G.hgv||0,hgD:G.hgD||0,rec:G.hgRec||null,ct:(G.cla&&G.claTag)||"",chefes:Object.keys(G.bosses).reduce(function(a,k){return a+G.bosses[k];},0),
-  snap:{v:VIG_HP,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen},av:G.av,g:gearOf(),eq:SLOTS.map(function(k){var it=G.eq[k];return it?[k,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),eqf:SLOTS.map(function(k){return G.eq[k]?eqPub(G.eq[k]):null;}).filter(Boolean),hgW:G.hgW||0,gift:G.giftOut||null,ts:now()}).catch(function(){});}
+  snap:{v:VG_V,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen},av:G.av,g:gearOf(),eq:SLOTS.map(function(k){var it=G.eq[k];return it?[k,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),eqf:SLOTS.map(function(k){return G.eq[k]?eqPub(G.eq[k]):null;}).filter(Boolean),hgW:G.hgW||0,gift:G.giftOut||null,ts:now()}).catch(function(){});}
 /* ===== 16-12-2026 (pedido do Mestre): 30 krigers da aldeia (bots) =====
    Aparecem no ranking e nos duelos como qualquer jogador. Tudo se calcula no próprio jogo, igual em todos os aparelhos
    (sorteio com semente fixa): o nível sobe com os dias desde BOT_T0; o equipamento e os atributos são de um kriger desse nível.
@@ -2091,7 +2099,7 @@ function botBuild(i,l){var k=i+"_"+l;if(BOTC[k])return BOTC[k];var b=BOTS[i],G0=
   var mx=qMax(l),ns=clamp(2+Math.floor(l*[.35,.5,.7][t]),2,9),ord=["arma","armadura","elmo","botas","luvas","escudo","colar","anel","pulseira"];SLOTS.forEach(function(s){if(s==="pulseira"&&l>=BOT_PUL)return;if(ord.indexOf(s)>=ns)return;var q=Math.max(0,Math.min(mx,mx-[1,0,0][t]-(Math.random()<[.4,.3,.1][t]?1:0)));if(q>3)q=t===2?q:3;
    var it=null,uk=q>=4?Object.keys(UNIQ).filter(function(k){var U=UNIQ[k];return U.s===s&&!U.ev&&!U.any&&!U.jarl&&(q>=5?!!U.my:!U.my);}):[];if(uk.length){var kk=uk[Math.floor(Math.random()*uk.length)];it=q>=5?mkMythic(l,kk,ri(2,4)):mkLegend(l,kk);if(it)it.f=ri(1,4);}else it=mkItem(s,l,Math.min(q,3),[ri(0,1),ri(0,3),ri(2,5)][t]);if(it&&it.s===s){it.l=l;G.eq[s]=it;}else{var c=mkItem(s,l,Math.min(q,3),ri(0,3));c.l=l;G.eq[s]=c;}});
   if(l>=BOT_PUL)G.eq.pulseira=betaB(mkMythic(50,"safira",6));
-  NOBUF=true;var h=heroStats();r={id:"bot_"+i,bot:1,nm:b[0],av:b[1],g:gearOf(),lvl:l,snap:{v:VIG_HP,hp:h.hp,d:h.d,arm:h.arm,des:h.des,sab:h.sab,crit:h.crit,vamp:h.vamp,dodge:h.dodge,pen:h.pen,blk:h.blk},eq:SLOTS.map(function(s){var it=G.eq[s];return it?[s,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),eqf:SLOTS.map(function(s){return G.eq[s]?eqPub(G.eq[s]):null;}).filter(Boolean)};}
+  NOBUF=true;var h=heroStats();r={id:"bot_"+i,bot:1,nm:b[0],av:b[1],g:gearOf(),lvl:l,snap:{v:VG_V,hp:h.hp,d:h.d,arm:h.arm,des:h.des,sab:h.sab,crit:h.crit,vamp:h.vamp,dodge:h.dodge,pen:h.pen,blk:h.blk},eq:SLOTS.map(function(s){var it=G.eq[s];return it?[s,it.n,it.q,it.f,it.u||0,it.st||0]:null;}).filter(Boolean),eqf:SLOTS.map(function(s){return G.eq[s]?eqPub(G.eq[s]):null;}).filter(Boolean)};}
  catch(e){r=null;}finally{G=G0;Math.random=R0;NOBUF=NB;}
  if(r)BOTC[k]=r;return r;}
 var BOT_PUL=12; /* do nível 12 para cima têm a pulseira dos testadores, como os jogadores mais antigos; os pequenos não, como os krigers novos depois de 19-12 */
@@ -2906,9 +2914,9 @@ var FAQ=[
   [["O que faz cada atributo?","What does each attribute do?"],["Força: mais dano com a arma. Destreza: atacas primeiro, dás mais críticos e esquivas-te mais. Vigor: mais vida. Inteligência: lês a luta e furas a defesa do adversário.","Strength: more weapon damage. Dexterity: you strike first, land more criticals and dodge more. Vigour: more health. Intelligence: you read the fight and pierce the enemy's defence."]],
   [["Como ganho pontos?","How do I get points?"],["Cada nível dá 3 pontos. Cada vitória numa missão SS, contra a tua Sombra, dá mais 3 pontos. Na janela dos Atributos carrega em «+1» para subir um atributo: enquanto tiveres pontos livres, são eles que se gastam. Sem pontos livres, o botão mostra o preço em prata, que sobe a cada ponto treinado nesse atributo e é igual para todos os krigers. O número são os teus pontos nesse atributo; toca no nome para veres também os do equipamento.","Each level gives 3 points. Each win in an SS mission, against your Shadow, gives 3 more points. In the Attributes window press «+1» to raise an attribute: while you have free points, those are spent. With none left, the button shows the price in silver, which rises with each point trained in that attribute and is the same for every kriger. The number is your own points in that attribute; tap the name to also see those from gear."]]]],
  [["Combate","Combat"],[
-  [["Como funciona uma luta?","How does a fight work?"],["Os dois atacam à vez, até 20 rondas. Quem tem mais Destreza ataca primeiro. Se ninguém cair, ganha quem tiver mais vida em percentagem.","Both attack in turns, up to 20 rounds. Whoever has more Dexterity strikes first. If no one falls, the one with the higher health percentage wins."]],
+  [["Como funciona uma luta?","How does a fight work?"],["Os dois atacam à vez, até 30 rondas. Quem tem mais Destreza ataca primeiro, mas o golpe de abertura tem menos força. Se ninguém cair, ganha quem tiver mais vida em percentagem.","Both attack in turns, up to 30 rounds. Whoever has more Dexterity strikes first, but the opening blow is weaker. If no one falls, the one with the higher health percentage wins."]],
   [["O que é «Bloqueado»?","What does \"Blocked\" mean?"],["Com um escudo equipado tens hipótese de bloquear um golpe inteiro. Escudos melhores bloqueiam mais vezes. Alguns guerreiros inimigos também bloqueiam.","With a shield equipped you may block a whole blow. Better shields block more often. Some enemy warriors block too."]],
-  [["Os críticos e as esquivas?","Criticals and dodges?"],["Um crítico dá o dobro do dano (nos duelos do Holmgang, metade a mais) e aparece a vermelho. A esquiva faz o golpe falhar. Ambos dependem sobretudo da Destreza.","A critical deals double damage (in Holmgang duels, half as much again) and shows in red. A dodge makes the blow miss. Both depend mostly on Dexterity."]],
+  [["Os críticos e as esquivas?","Criticals and dodges?"],["Um crítico dá metade a mais de dano e aparece a vermelho. A esquiva faz o golpe falhar. Ambos dependem sobretudo da Destreza.","A critical deals half as much damage again and shows in red. A dodge makes the blow miss. Both depend mostly on Dexterity."]],
   [["Perco vida depois das lutas?","Do I lose health after fights?"],["As lutas não deixam feridas: ganhes ou percas, o kriger volta sempre com a vida cheia.","Fights leave no wounds: win or lose, the kriger always comes back at full health."]],
   [["Os monstros ficam mais fortes?","Do monsters get stronger?"],["Nunca com o teu equipamento. Nas missões, os inimigos acompanham o teu nível; nas masmorras, na Árvore e nos eventos, cada monstro tem o seu nível e não muda. Por isso, melhores peças tornam tudo mais fácil.","Never with your gear. In missions, enemies follow your level; in dungeons, the Tree and events, each monster has its own level that never changes. So better pieces make everything easier."]]]],
  [["Taberna","Tavern"],[
@@ -2938,7 +2946,7 @@ var FAQ=[
   [["O que é a Pedra do Sol?","What is the Sun Stone?"],["Uma pedra rara. Ao completares as 3 missões do dia recebes 1 (no máximo 1 por dia). Também cai, muito raramente, nas missões da Taberna (mais nas A e S; no máximo 1 por missão) e nos chefes das masmorras. Ganhas mais nos prémios da Árvore de Yggdrasil, no saque de 8 horas, na arca do Jötunn, nos prémios da semana e das ligas, e nas guerras do clã.","A rare stone. Completing all 3 daily quests gives 1 (at most 1 per day). It also drops, very rarely, in Tavern missions (more in A and S) and from dungeon bosses. You get more from the Tree of Yggdrasil's prizes, the 8-hour raid, the Jötunn's chest, the weekly and league prizes, and clan wars."]],
   [["Para que serve?","What is it for?"],["Comprar peças melhores na Banca do Sol do Mercador, renovar a mercadoria, trocar as missões da Taberna, acabar já uma missão ou um piso de masmorra, tentar já outra vez na Árvore, beber mais hidromel, atacar mais vezes o Jötunn, mudar de nome, fundar um clã e comprar no mercado negro.","Buy better pieces at the Merchant's Sun stall, restock the shop, swap the Tavern missions, finish a mission or dungeon floor at once, try again right away in the Tree, drink more mead, attack the Jötunn more times, change your name, found a clan and buy on the black market."]]]],
  [["Aldeia, Holmgang e Ranking","Village, Holmgang and Ranking"],[
-  [["O que é o Holmgang?","What is Holmgang?"],["Um duelo de um contra um, honra contra honra. Os dois lutam com a vida cheia e ninguém fica ferido. As lutas são mais longas do que contra monstros: a vida dos dois é acertada para o duelo não acabar em poucos golpes, os críticos são mais leves, a defesa conta mais e o golpe de abertura tem menos força. Aparecem sempre três adversários à tua medida: um fácil, um médio e um difícil. Entram primeiro os outros jogadores; quando não há ninguém para um dos lugares, aparece um guerreiro da aldeia com essa força, para treinares sem honra em jogo. Quanto mais forte for quem venceres, mais honra, prata e experiência ganhas, e menos honra perdes se a luta correr mal: cada cartão mostra o que está em jogo. Mais abaixo tens os rivais da tua liga, que podes desafiar seja qual for o nível deles. Podes lançar um desafio a cada 10 minutos. Se não gostares dos três adversários, «Procurar outros» troca-os por 100 de prata, e só pagas se houver alguém novo.","A one on one duel, honour against honour. Both fight at full health and nobody gets hurt. Fights last longer than against monsters: both krigers' health is adjusted so the duel is not over in a few blows, criticals are lighter, defence counts more and the opening blow is weaker. There are always three opponents to your measure: one easy, one medium and one hard. Other players come first; when there is nobody for one of the places, a village warrior of that strength shows up, for training with no honour at stake. The stronger the kriger you beat, the more honour, silver and experience you win, and the less honour you lose if the fight goes badly: each card shows what is at stake. Further down are the rivals from your league, whom you can challenge whatever their level. You can challenge once every 10 minutes. If you don't like the three opponents, «Find others» swaps them for 100 silver, and you only pay if there is someone new."]],
+  [["O que é o Holmgang?","What is Holmgang?"],["Um duelo de um contra um, honra contra honra. Os dois lutam com a vida cheia e ninguém fica ferido. A vida dos dois é acertada para o duelo não acabar em poucos golpes, por isso pode ser diferente da tua ficha. Aparecem sempre três adversários à tua medida: um fácil, um médio e um difícil. Entram primeiro os outros jogadores; quando não há ninguém para um dos lugares, aparece um guerreiro da aldeia com essa força, para treinares sem honra em jogo. Quanto mais forte for quem venceres, mais honra, prata e experiência ganhas, e menos honra perdes se a luta correr mal: cada cartão mostra o que está em jogo. Mais abaixo tens os rivais da tua liga, que podes desafiar seja qual for o nível deles. Podes lançar um desafio a cada 10 minutos. Se não gostares dos três adversários, «Procurar outros» troca-os por 100 de prata, e só pagas se houver alguém novo.","A one on one duel, honour against honour. Both fight at full health and nobody gets hurt. Both krigers' health is adjusted so the duel is not over in a few blows, so it may differ from your sheet. There are always three opponents to your measure: one easy, one medium and one hard. Other players come first; when there is nobody for one of the places, a village warrior of that strength shows up, for training with no honour at stake. The stronger the kriger you beat, the more honour, silver and experience you win, and the less honour you lose if the fight goes badly: each card shows what is at stake. Further down are the rivals from your league, whom you can challenge whatever their level. You can challenge once every 10 minutes. If you don't like the three opponents, «Find others» swaps them for 100 silver, and you only pay if there is someone new."]],
   [["Apagar a conta?","Delete my account?"],["Na janela do teu retrato (toca no retrato, no topo) há o botão «Apagar a conta». Primeiro sai do clã. Apaga para sempre o kriger, o progresso e a conta de entrada. Também podes fazê-lo em minkriger.com/apagar-conta.html.","In your portrait window (tap your portrait at the top) there is a «Delete account» button. Leave your clan first. It permanently deletes your kriger, your progress and your login account. You can also do it at minkriger.com/apagar-conta.html."]],
   [["O Jötunn?","The Jötunn?"],["Às quartas e aos sábados, durante o dia inteiro, Bergrisi, o Jötunn da Montanha, levanta-se do fiorde (botão «Evento · Jötunn» no topo). Todos os krigers atacam a mesma barra de vida. A força do Jötunn muda de cada vez e depende dos krigers que andam por Hrafnvik: nunca se sabe se vai cair, por isso cada ataque conta. O Jötunn é tão grande que só te arranca um pedaço da vida a cada golpe, por isso qualquer kriger aguenta vários golpes e chega a bater. Tens 3 ataques grátis por dia, com 20 minutos de espera entre eles; os seguintes custam 1 Pedra do Sol. Cada ataque dá prata e XP do teu nível, seja qual for o dano. Se o Jötunn cair nesse dia, todos os que o atacaram recebem uma arca. Se não cair, recebem ferro e madeira, mais para quem fez mais dano, e os dois primeiros também levam Pedras do Sol. Quem fizer mais dano ganha o título «Caçador de Bergrisi», e o clã com mais dano fica com ⛰ no ranking dos clãs até ao Jötunn seguinte.","On Wednesdays and Saturdays, all day long, Bergrisi, the Mountain Jötunn, rises from the fjord (the «Event · Jötunn» button at the top). Every kriger attacks the same health bar. The Jötunn’s strength changes every time and depends on the krigers roaming Hrafnvik: you never know if it will fall, so every attack counts. The Jötunn is so huge that each blow only takes a piece of your health, so any kriger survives several blows and gets to strike. You have 3 free attacks a day, 20 minutes apart; more cost 1 Sun Stone each. Each attack gives silver and XP for your level, whatever the damage. If the Jötunn falls that day, everyone who attacked gets a chest. If it does not fall, they get iron and wood, more for those who dealt more damage, and the top two also get Sun Stones. The top damage dealer wins the title «Bergrisi Hunter», and the clan with most damage gets ⛰ in the clan ranking until the next Jötunn."]],
   [["Como se ganha honra?","How is honour won?"],["A honra ganha-se só contra outros krigers. Se venceres, tiras ao outro uma parte da honra dele; se perderes, ele fica com uma parte da tua. Vencer alguém muito mais fraco rende pouco, vencer alguém mais forte rende muito mais. Não há limites por dia: podes lançar um desafio a cada 10 minutos, as vezes que quiseres. Os guerreiros da aldeia dão prata e experiência, mas não dão nem tiram honra. Todas as vitórias contam para a série: com 3 seguidas ganhas honra extra e com 5 ainda mais, pagas quando venceres outro kriger; depois a conta recomeça, e uma derrota também a põe a zero. Vencer o líder da tua liga, marcado com a coroa, vale mais.","Honour is won only against other krigers. If you win, you take part of the other kriger's honour; if you lose, they take part of yours. Beating someone much weaker gives little, beating someone stronger gives much more. There are no daily limits: you can challenge once every 10 minutes, as often as you like. Village warriors give silver and experience, but neither give nor take honour. Every win counts towards your streak: 3 in a row give extra honour and 5 even more, paid when you beat another kriger; then the count starts over, and a loss also resets it. Beating the leader of your league, marked with the crown, is worth more."]],
@@ -3031,9 +3039,11 @@ var CLGK=[[35.1,53.1],[46.3,58.7],[36.7,66.5],[54.5,98.2],[85.8,122.1],[133.1,12
 var CLNEED=[3,3,4,4,5,5,6,6,7,7,8,8,9,10,12],CLMIN=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]; /* 29-11-2026: sem mínimo de krigers, a pedido do Mestre */
 /* 18-12-2026 (pedido do Mestre): os deuses batem muito menos (CL_DX) e têm muito mais vida (CL_HX), para os krigers mais fracos aguentarem vários golpes e chegarem a fazer dano; afinado no simulador para as hipóteses de vitória ficarem iguais */
 var CL_DX=.25,CL_HX=3.75; /* simulado: equipas iguais ganham como antes; numa equipa mista os mais fracos que chegam a fazer dano passam de ~45% para ~90% */
-function clBoss(g){var k=CLGK[g],E=enemy(clGodN(g),CLGOD[g][2],1,null,true);E.hp=Math.round(E.hp*k[0]*CL_HX);E.d=[Math.round(E.d[0]*k[1]*CL_DX),Math.round(E.d[1]*k[1]*CL_DX)];E.des=Math.round(E.des*1.3);return E;}
+/* 29-12-2026: acerto dos deuses às regras novas da luta [vida, dano]: mesma vida tirada por kriger e mesmo tempo de pé */
+var CLNV=[[.82,1.37],[.81,1.4],[.82,1.42],[.77,1.66],[.79,1.79],[.79,1.84],[.79,1.9],[.81,2.02],[.77,2.23],[.77,2.39],[.75,2.16],[.67,2.34],[.64,2.04],[.65,1.9],[.61,1.8]];
+function clBoss(g){var k=CLGK[g],o_=NVOFF,E;NVOFF=true;try{E=enemy(clGodN(g),CLGOD[g][2],1,null,true);}finally{NVOFF=o_;}/* os deuses têm o acerto próprio (CLNV), não o dos monstros (NVK) */E.hp=Math.round(E.hp*k[0]*CL_HX);E.d=[Math.round(E.d[0]*k[1]*CL_DX),Math.round(E.d[1]*k[1]*CL_DX)];E.des=Math.round(E.des*1.3);if(!NVOFF&&CLNV[g]){E.hp=Math.round(E.hp*CLNV[g][0]);E.d=[Math.round(E.d[0]*CLNV[g][1]),Math.round(E.d[1]*CLNV[g][1])];}return E;}
 function clGodN(g){return EN?CLGOD[g][1]:CLGOD[g][0];}
-function clSnap(){var s=heroStats();return {v:VIG_HP,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen};}
+function clSnap(){var s=heroStats();return {v:VG_V,hp:s.hp,d:s.d,arm:s.arm,des:s.des,sab:s.sab,crit:s.crit,blk:s.blk,vamp:s.vamp,dodge:s.dodge,pen:s.pen};}
 function clPw(){return power(hgMe());} /* 28-12-2026: sem poções, como no ranking (na guerra, clSnap, contam) */
 /* 27-12-2026: poder certo na lista do clã: o meu ao momento, o dos outros igual ao do ranking (a ficha do clã podia ficar atrás) */
 function clPwOf(k,m){if(k===RANK.uid)return clPw();var r=(RANK.rows||[]).filter(function(x){return x.id===k;})[0];return (r&&rkPw(r))||+(m&&m.pw)||0;}
@@ -3160,18 +3170,19 @@ function clFight(war){var ids=Object.keys(war.acc||{});if(!ids.length)return {wi
  if(!war.test&&ids.length<CLMIN[war.g])return {win:false,log:[clGodN(war.g)+L(" não se dignou a lutar: só aparece contra "," would not deign to fight: they only face ")+CLMIN[war.g]+L(" krigers ou mais, e só foram "," krigers or more, and only ")+ids.length+L("."," went.")]};
  var R0=Math.random;Math.random=clSeed(war.id);try{
  /* 29-11-2026: como nas masmorras — os krigers lutam um a um contra o adversário, do mais fraco ao mais forte; a vida do adversário não volta a encher */
- var g=war.g,E=clBoss(g),old=ids.every(function(u){return !((war.acc[u]||{}).s||{}).v;});
- /* guerra só com fichas de antes de 27-12-2026: vale como era, para o resultado e o relatório não mudarem */if(old){var ok_=vgK(CLGOD[g][2]);E.d=[Math.round(E.d[0]/ok_),Math.round(E.d[1]/ok_)];}var hb=E.hp,log=[],ev=[],DMG={};
- var M=ids.map(function(u){var a=war.acc[u],s=old?a.s||{}:vgSnap(a.s,+a.lvl||1)||{};return {u:u,nm:a.nm,lvl:+a.lvl||1,av:a.av||"",hp:+s.hp||1,max:+s.hp||1,d:s.d||[1,2],arm:+s.arm||0,des:+s.des||0,sab:+s.sab||0,crit:+s.crit||0,blk:+s.blk||0,vamp:+s.vamp||0,dodge:+s.dodge||0,pen:+s.pen||0};});
+ var g=war.g,V=ids.map(function(u){return ((war.acc[u]||{}).s||{}).v||0;}),old=V.every(function(v){return !v;}),ant=V.every(function(v){return v<16;});
+ /* guerra só com fichas de antes de 29-12-2026: vale como era, com as contas antigas, para o resultado e o relatório não mudarem (old: antes de 27-12) */
+ NVOFF=ant;var E;try{E=clBoss(g);}finally{NVOFF=false;}if(old){var ok_=vgK(CLGOD[g][2]);E.d=[Math.round(E.d[0]/ok_),Math.round(E.d[1]/ok_)];}var hb=E.hp,log=[],ev=[],DMG={};
+ var M=ids.map(function(u){var a=war.acc[u],s=ant?(old||(a.s||{}).v?a.s||{}:Object.assign({},a.s,{hp:Math.round((+(a.s||{}).hp||1)*vgK(+a.lvl||1))})):vgSnap(a.s,+a.lvl||1)||{};return {u:u,nm:a.nm,lvl:+a.lvl||1,av:a.av||"",hp:+s.hp||1,max:+s.hp||1,d:s.d||[1,2],arm:+s.arm||0,des:+s.des||0,sab:+s.sab||0,crit:+s.crit||0,blk:+s.blk||0,vamp:+s.vamp||0,dodge:+s.dodge||0,pen:+s.pen||0};});
  M.forEach(function(m){m.pw=power(m);});M.sort(function(a,b){return a.pw-b.pw;});
- function hit(X,Y){var ce=clamp(.05+(X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0),.03,.5),de=clamp(.04+(Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0),.02,.5);
+ function hit(X,Y,ab){var dx=ant?1:LUTA.dx,ce=clamp(.05+((X.des-Y.des)/(X.des+Y.des+10)*.3+(X.crit||0))*dx,.03,ant?.5:.6),de=clamp(.04+((Y.des-X.des)/(X.des+Y.des+10)*.25+(Y.dodge||0))*dx,.02,.5);
   if(Math.random()<de)return {dmg:0,miss:1};if(Y.blk&&Math.random()<Y.blk)return {dmg:0,blk:1};
-  var dm=rnd(X.d[0],X.d[1]),eff=Y.arm*(1-X.sab/(X.sab+60))*(1-(X.pen||0));dm=dm*100/(100+eff)-eff*.02;var c=Math.random()<ce;if(c)dm*=2;return {dmg:Math.max(0,Math.round(dm)),c:c};}
+  var dm=rnd(X.d[0],X.d[1]),eff=ant?Y.arm*(1-X.sab/(X.sab+60))*(1-(X.pen||0)):luArm(X,Y);dm=dm*100/(100+eff)-eff*.02;var c=Math.random()<ce;if(c)dm*=ant?2:LUTA.cr;if(ab&&!ant)dm*=LUTA.ab;return {dmg:Math.max(0,Math.round(dm)),c:c};}
  function hpL(v){return " · "+F(Math.max(0,Math.round(v)))+" "+L("de vida","health");}
  M.forEach(function(m,i){if(hb<=0)return;var dealt=0;
   ev.push({c:"big",big:1,sw:{nm:m.nm,l:m.lvl,av:m.av,mx:m.max,i:i+1,n:M.length},ha:m.max,hb:Math.max(0,Math.round(hb)),x:(i+1)+"/"+M.length+" · "+m.nm+L(" avança contra "," steps up against ")+E.nm+"."});
   var kf=m.des>=E.des;
-  for(var r=1;r<=30&&hb>0&&m.hp>0;r++){for(var t=0;t<2&&hb>0&&m.hp>0;t++){var me=(t===0)===kf,X=me?m:E,Y=me?E:m,h=hit(X,Y),e={c:me?"me":"en",s:me?"A":"B"};
+  for(var r=1;r<=30&&hb>0&&m.hp>0;r++){for(var t=0;t<2&&hb>0&&m.hp>0;t++){var me=(t===0)===kf,X=me?m:E,Y=me?E:m,h=hit(X,Y,r===1&&t===0),e={c:me?"me":"en",s:me?"A":"B"};
     if(h.miss){e.mi=1;e.x=r+". "+X.nm+L(" falha: "," misses: ")+Y.nm+L(" esquiva-se."," dodges.");}
     else if(h.blk){e.bk=1;e.x=r+". "+Y.nm+L(" bloqueia o golpe de "," blocks the blow of ")+X.nm+".";}
     else{if(me){hb-=h.dmg;dealt+=h.dmg;if(m.vamp)m.hp=Math.min(m.max,m.hp+Math.round(h.dmg*m.vamp));}else m.hp-=h.dmg;
