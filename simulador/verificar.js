@@ -94,6 +94,11 @@ const srv = http.createServer((q, r) => {
           if(its.length!==(fw?1:0))out.push("clã "+g+": peças a mais ou a menos");
           if(fw){var x=its[0],y=clPiece(g);["s","d","a","b","q","l","u","st"].forEach(function(f){if(JSON.stringify(x[f])!==JSON.stringify(y[f]))out.push("clã "+g+": peça com sorte em "+f);});if(x.l!==G.lvl||!canUse(x)||x.q!==Math.min(g>5?5:4,qMax(G.lvl)))out.push("clã "+g+": peça que não se pode usar");}
         }catch(e){out.push("prémio do clã "+g+": "+e.message);}});})();
+        /* duelos (29-12-2026): vida igual à da ficha nos dois lados, 10 rondas no máximo, e os números da ficha sempre sem poções */
+        try{load();if(G.lvl>=4){var bo=bufOn;[0,1].forEach(function(pot){bufOn=function(k){return pot&&!NOBUF?true:false;};var po=potOn;potOn=function(){return !!pot;};HGCUR=null;G.act=null;G.hgT=0;G.hgv=2;var me=hgMe(),o=hgCards()[0],oh=o.hp,rr=stRows();
+          if(rr[0][1].indexOf(F(me.hp))!==0||rr[2][1].indexOf(F(me.arm))!==0||rr[3][1].indexOf(F(power(me)))!==0)out.push("ficha: números diferentes dos do Holmgang");if(!!pot!==rr[0][1].indexOf("potv")>=0)out.push("ficha: parte das poções errada");
+          TAB="kriger";render();TAB="holmgang";render();doHolm(0);var bt=G.bats[0]&&G.bats[0].bt,lg=G.bats[0].log.filter(function(x){return /^[0-9]+[.]/.test(x.x||"");}),R=parseInt(lg[lg.length-1].x,10);
+          if(!bt||bt.ma!==me.hp||bt.mb!==oh)out.push("duelo: vida diferente da ficha");if(R>10)out.push("duelo: "+R+" rondas");potOn=po;});bufOn=bo;}}catch(e){out.push("duelo: "+e.message);}
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));

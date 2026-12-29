@@ -677,7 +677,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Poder: usa as contas novas (`pwHit`=`luHit`), `PW_C` 161 para a mediana ficar igual; quem vive do dano desce até 10%, quem é equilibrado sobe até 7%.
 - Sem anúncio, a pedido do Mestre: da ficha de 29-12 só saiu a frase que dizia que contra monstros ficava tudo igual. O Guia já descreve as regras novas.
 
-## A mesma vida em todo o lado (29-12-2026, erro visto pelo Mestre; por publicar)
-- No Holmgang a vida da luta não era a da ficha (`duP`). Agora é: o ritmo vai aos golpes dos dois (`duPace`, 0,5 a 1; `duF`, `fight(...,{pc})`). Nunca aumenta os golpes, para não passarem do dano da ficha; entre krigers fracos o duelo pode chegar às 30 rondas e ganha quem tem mais vida em percentagem.
-- As poções continuam a contar na ficha e não no Holmgang nem no perfil do ranking.
-- Texto da proteção no Holmgang mais claro (`vHolm`): protegido pode desafiar na mesma e perde logo a proteção. A regra já era essa (`hg_atacar`, `hg_largar`).
+## Duelos de 10 rondas e os mesmos números em todo o lado (29-12-2026, pedido do Mestre; por publicar)
+- Duelo no Holmgang: até `HG_R`=10 rondas; se ninguém cair, perde quem tiver a menor percentagem de vida (o relatório mostra as duas, `fPct`). Golpe de abertura 0,75 só no duelo (`opt.ab`), para quem começa não sair prejudicado. As outras lutas ficam com 30.
+- A vida do duelo já não é mudada (saiu `duP`): o ritmo vai aos golpes dos dois (`duPace`, 0,5 a 1; `duF`). Nunca aumenta os golpes. Medido com 23 krigers reais: entre fortes cerca de 8,6 rondas e crítico de 21% da vida; sem o ritmo seriam 5,5 rondas e 34%.
+- Vida, dano, defesa e poder são sempre sem poções na ficha, na Taberna, nas masmorras, no ranking e no Holmgang; o que as poções dão aparece à parte, a verde (`stRows`, `myPw`, `potPlus`). A ficha deixou de mostrar «vida atual / máxima» (não há feridas).
+- Aviso no Holmgang, no Guia e mensagem a todos (`hgAnun10`, `G.hgAn10`).
+- Texto da proteção mais claro (`vHolm`): protegido pode desafiar na mesma e perde logo a proteção. A regra já era essa.
