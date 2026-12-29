@@ -675,4 +675,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Monstros (`enemy`, `NVK`/`nvK`): força e ritmo por nível, afinados com as gravações reais para cada jogador ficar na mesma «parede» das masmorras e da Árvore. Médias de 23 jogadores nos combates em que estão agora: 39% antes, 38% depois; 78% e 80% nos mais fáceis; 13% e 11% nos mais difíceis. O crítico dos monstros tira 15% da vida (era 21%). Missões na mesma a 100%.
 - Deuses do clã: acerto próprio (`CLNV`), sem `NVK`. Guerras só com fichas de antes desta versão usam as contas antigas (`ant`, `NVOFF`): os relatórios antigos não mudam. Jötunn: `TITA_R`=24 rondas, mesmo dano por ataque (±3%).
 - Poder: usa as contas novas (`pwHit`=`luHit`), `PW_C` 161 para a mediana ficar igual; quem vive do dano desce até 10%, quem é equilibrado sobe até 7%.
-- Ficha de novidades corrigida (dizia que contra monstros ficava tudo igual) e `NOTES_V="2026-12-29b"` para voltar a abrir.
+- Sem anúncio, a pedido do Mestre: da ficha de 29-12 só saiu a frase que dizia que contra monstros ficava tudo igual. O Guia já descreve as regras novas.
