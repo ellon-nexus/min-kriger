@@ -688,3 +688,10 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Entre jogadores a honra depende do lugar do adversário na liga dele (`hgPlace`, `HG_PL`, `HG_PR`): 1.º +12/−6, 2.º +10/−5, 3.º +8/−4, 4.º e 5.º +6/−3, restantes +4/−2. Continua a passar de um para o outro (`hg_atacar` não mudou). Quem não ganhou honra esta semana conta como «restantes». Saíram `hgPart` e `HG_LEAD`.
 - Guerreiros da aldeia (`HG_BT`): fácil +2/−1, médio +4/−2, difícil +8/−2 (o Mestre pensou em −4, mas em média perdia-se honra).
 - Sem anúncio: corrigidos a página, o Guia, a ficha de 29-12 e a mensagem já entregue (`hgAnFix`, `G.hgAnX`). O cartão mostra o lugar do adversário.
+
+## Suporte: responder, «Testar a app» e links (29-12-2026, pedido do Mestre; publicado sem aviso)
+- Botão «Responder» nas respostas do suporte (`supIsRe`) e em cada pedido respondido e por resolver da lista; «Quero testar» no convite da app (`supIsTst`). Abre o Suporte já no tipo certo (`supRe`, `SUP.tp`, `SUP.re`). O pedido novo guarda em `data.re` o pedido a que responde.
+- Tipo novo `app` («Testar a app para Android»): só pede o email da conta Google e confirma que está completo. Desaparece em `TST_END`. Quem vê o Suporte deve procurar também `tipo='app'`.
+- Links das nossas respostas passam a tocar-se (`supLnk`, só ao mostrar; também nas mensagens antigas). Os anúncios (`k:"sup"` com outro título) ficam como estavam.
+- O texto que se está a escrever já não se perde quando a página se redesenha (`suptx` em `KEEP_IN`). Os convites da equipa apareciam como «Erro no jogo»; agora «Convite».
+- Teste: `simulador/suporte.js`. O `recrutas.js` passou a correr em português.
