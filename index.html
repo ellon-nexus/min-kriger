@@ -2395,7 +2395,7 @@ function startMis(k){tick();if(busy()){toast(L("O teu kriger ainda não voltou."
  if(G.hp<hpMax()*.1){toast(L("Estás muito ferido. Descansa um pouco.","You are badly hurt. Rest a little."));return;}
  var m=tav().list[k];if(!m)return;G.tutTav=0;var ec=misCost(m);if(!BETA){if(energy()<ec){toast(L("Não tens energia suficiente. Bebe um hidromel ou espera.","Not enough energy. Drink a mead or wait."));return;}G.en-=ec;}G.act={k:"mis",m:m,start:now(),end:now()+misMins(m)*60000};sfx("horn");dirty=true;save();render();}
 /* 29-12-2026 (Mestre): refinados ao acaso (aço, couro, teixo, marfim) nas masmorras, missões A a SS, saques de 4 e 8 h e top 3 de Valhalla. O que não couber fica guardado (G.ygq) */
-var REFK=["aco","couro","teixo","marfim"],WK_REF=[5,3,2],DG_EMBR=.25,DG_SEAL=.15,DG_CHIS=.3,MIS_REF=[0,0,0,.5,1,2];
+var REFK=["aco","couro","teixo","marfim"],WK_REF=[5,3,2],DG_EMBR=.10,DG_SEAL=.06,DG_CHIS=.15,MIS_REF=[0,0,0,.5,1,2];
 function keepAdd(t_,k,q,nm,cl){var g=addStack(t_,k,q)||0,o=[];if(g)o.push('<span class="'+cl+'">+'+g+" "+nm+"</span>");if(g<q)o.push(yuleHold({st:[t_,k,q-g,0,nm,cl]},(q-g)+" "+nm));return o;}
 function refGive(n){var c={},o=[];for(var i=0;i<n;i++){var k=pick(REFK);c[k]=(c[k]||0)+1;}Object.keys(c).forEach(function(k){o=o.concat(keepAdd("mat",k,c[k],N(MATS[k]),"q2"));});return o;}
 function dgExtra(pr,boss){ /* 10-12-2026 (Mestre): o Selo de Thor é o mais raro, depois a Pedra do Ferreiro, o Cinzel o mais comum. 29-12-2026: hipóteses muito maiores, porque cada piso só se vence uma vez; o chefe dá sempre os três e 3 refinados, os outros pisos 1 refinado */

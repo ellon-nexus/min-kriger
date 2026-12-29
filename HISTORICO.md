@@ -704,3 +704,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Mercador: sempre 3 lotes de recursos normais diferentes (antes 1 a 4); `mv4`=5 refaz os de hoje.
 - Masmorras: prata e XP a triplicar nos pisos e a dobrar no chefe. Compensação (`dgComp29`, uma vez, `G.dgc29`): por cada masmorra já vencida 1 Selo, 1 Pedra do Ferreiro e 5 refinados, com mensagem só a quem recebe.
 - Contrato do Rei (`kc`, `kcHit`, `kcOpen`, `vContrato`, `G.kc`): por semana, a partir do nível 6, 5 lutas em masmorras ou na Árvore, 10 duelos e 15 missões, ganhas ou perdidas; 1 arca à escolha (5 refinados e 1 Selo; 3 runas verdes; 5 Pedras do Sol).
+- Masmorras, pisos normais (29-12-2026, o Mestre achou demais; por publicar): Cinzel 15%, Pedra do Ferreiro 10%, Selo de Thor 6%. O chefe continua a dar sempre um de cada.
