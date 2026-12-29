@@ -684,7 +684,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Aviso no Holmgang, no Guia e mensagem a todos (`hgAnun10`, `G.hgAn10`).
 - Texto da proteção mais claro (`vHolm`): protegido pode desafiar na mesma e perde logo a proteção. A regra já era essa.
 
-## Honra pelo lugar na liga e bots com honra (29-12-2026, pedido do Mestre; por publicar)
+## Honra pelo lugar na liga e bots com honra (29-12-2026, pedido do Mestre; publicado sem aviso)
 - Entre jogadores a honra depende do lugar do adversário na liga dele (`hgPlace`, `HG_PL`, `HG_PR`): 1.º +12/−6, 2.º +10/−5, 3.º +8/−4, 4.º e 5.º +6/−3, restantes +4/−2. Continua a passar de um para o outro (`hg_atacar` não mudou). Quem não ganhou honra esta semana conta como «restantes». Saíram `hgPart` e `HG_LEAD`.
 - Guerreiros da aldeia (`HG_BT`): fácil +2/−1, médio +4/−2, difícil +8/−2 (o Mestre pensou em −4, mas em média perdia-se honra).
 - Sem anúncio: corrigidos a página, o Guia, a ficha de 29-12 e a mensagem já entregue (`hgAnFix`, `G.hgAnX`). O cartão mostra o lugar do adversário.
