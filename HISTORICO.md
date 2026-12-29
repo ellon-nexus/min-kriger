@@ -676,3 +676,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Deuses do clã: acerto próprio (`CLNV`), sem `NVK`. Guerras só com fichas de antes desta versão usam as contas antigas (`ant`, `NVOFF`): os relatórios antigos não mudam. Jötunn: `TITA_R`=24 rondas, mesmo dano por ataque (±3%).
 - Poder: usa as contas novas (`pwHit`=`luHit`), `PW_C` 161 para a mediana ficar igual; quem vive do dano desce até 10%, quem é equilibrado sobe até 7%.
 - Sem anúncio, a pedido do Mestre: da ficha de 29-12 só saiu a frase que dizia que contra monstros ficava tudo igual. O Guia já descreve as regras novas.
+
+## A mesma vida em todo o lado (29-12-2026, erro visto pelo Mestre; por publicar)
+- No Holmgang a vida da luta não era a da ficha (`duP`). Agora é: o ritmo vai aos golpes dos dois (`duPace`, 0,5 a 1; `duF`, `fight(...,{pc})`). Nunca aumenta os golpes, para não passarem do dano da ficha; entre krigers fracos o duelo pode chegar às 30 rondas e ganha quem tem mais vida em percentagem.
+- As poções continuam a contar na ficha e não no Holmgang nem no perfil do ranking.
