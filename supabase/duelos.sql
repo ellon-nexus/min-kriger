@@ -9,20 +9,25 @@ create or replace function public.dia_lisboa() returns timestamptz language sql 
 
 create or replace function public.hg_atacar(alvo uuid, ganhou boolean, pts int, nm text, rel jsonb) returns jsonb
 language plpgsql security definer set search_path=public as $$
+-- 29-12-2026 (Mestre, semana de testes): com rel.r = 3 o atacado perde (ou ganha) o mesmo que o atacante ganha (ou perde), sem limites por dia.
+-- Sem rel.r (página antiga ainda aberta) vale a regra anterior: metade, 3 derrotas por dia e 3 duelos por par.
 declare u uuid := auth.uid(); a timestamptz; gid bigint; n text := left(coalesce(nm,'Um kriger'),20); k int; q int;
-  p int := ceil(least(greatest(coalesce(pts,0),0),30) / 2.0)::int;      -- metade, a ganhar e a perder
+  novo boolean := coalesce(rel->>'r','') = '3';
+  p int := case when coalesce(rel->>'r','') = '3' then least(greatest(coalesce(pts,0),0),60) else ceil(least(greatest(coalesce(pts,0),0),30) / 2.0)::int end;
 begin
   if u is null or alvo is null or alvo = u then return jsonb_build_object('err','alvo'); end if;
   perform pg_advisory_xact_lock(hashtext('hg'||alvo::text));            -- dois ataques ao mesmo tempo contam um de cada vez
   select ate into a from hg_prot where uid = alvo;
   if a is not null and a > now() then return jsonb_build_object('err','protegido','ate',(extract(epoch from a)*1000)::bigint); end if;
-  select count(*) into k from hg_golpes g where g.atk = u and g.alvo = hg_atacar.alvo and g.t >= dia_lisboa();
-  if k >= 3 then p := 0; end if;
-  if ganhou and p > 0 then
-    select count(*) into q from hg_golpes g where g.alvo = hg_atacar.alvo and g.ganhou and g.pts > 0 and g.t >= dia_lisboa();
-    if q >= 3 then p := 0; end if;
+  if not novo then
+    select count(*) into k from hg_golpes g where g.atk = u and g.alvo = hg_atacar.alvo and g.t >= dia_lisboa();
+    if k >= 3 then p := 0; end if;
+    if ganhou and p > 0 then
+      select count(*) into q from hg_golpes g where g.alvo = hg_atacar.alvo and g.ganhou and g.pts > 0 and g.t >= dia_lisboa();
+      if q >= 3 then p := 0; end if;
+    end if;
   end if;
-  if length(coalesce(rel,'{}'::jsonb)::text) > 24000 then rel := jsonb_build_object('hv',rel->'hv','hs',rel->'hs','vs',left(rel->>'vs',40)); end if;
+  if length(coalesce(rel,'{}'::jsonb)::text) > 24000 then rel := jsonb_build_object('hv',rel->'hv','hs',rel->'hs','r',rel->'r','vs',left(rel->>'vs',40)); end if;
   delete from hg_prot where uid = u;                                    -- quem ataca perde a proteção
   insert into hg_golpes(atk,alvo,atk_nm,ganhou,pts,rel) values (u,alvo,n,ganhou,p,coalesce(rel,'{}'::jsonb)) returning id into gid;
   if ganhou then

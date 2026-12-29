@@ -651,3 +651,11 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - O perfil de cada kriger no ranking (`openProf`) fazia a sua própria conta e esquecia o bloqueio do escudo: mostrava cerca de 6% a menos (RDSA: 27 672 em vez de 29 545). Passa a usar `rkPw`, a mesma conta da lista.
 - `verificar.js`: a compensação do clã só se verifica quanto a peças repetidas em quem ainda não a recebeu (`G.clcV`); dava falso alarme no HURGAN, que já a tinha.
 - Bênção dos erros ×1 ao RDSA, `erros21`, por ter reparado nisto. Conferido antes com 25 gravações: ficha sem poções, lista, perfil, clã e duelos dão o mesmo poder em 24; o XELUX difere 5 pontos por ter a ficha do ranking antiga.
+
+## Holmgang: semana de testes (29-12-2026, pedido do Mestre; por publicar)
+- Honra só entre jogadores e sem limites por dia (saíram `HG_PAIR`, `HG_FULL`, `HG_W`, `HG_L` e a `hgCurve`). O vencedor tira ao vencido exatamente o que ganha: `hgPart(honra de quem perde, chance que o vencedor tinha)`, de 1 a 60. Extras que não saem a ninguém: líder (`HG_LEAD`) e série.
+- Bots (krigers da aldeia e Sombras): prata e XP como antes, contam para a série, sem honra (nem a ganhar nem a perder). O prémio da série (`HG_S3`, `HG_S5`) só se paga ao vencer um jogador; `G.hgSp` marca que o dos 3 já foi pago.
+- Mantêm-se os 10 minutos entre desafios, a hora de proteção de quem perde ao ser atacado, os frascos e as ligas.
+- Servidor (`hg_atacar`, em `supabase/duelos.sql`): com `rel.r=3` desconta o valor inteiro e sem limites; sem isso vale a regra antiga (páginas ainda abertas). **Aplicar no Supabase antes de publicar o `index.html`.**
+- Anúncio: ficha `NOTES_V="2026-12-29"` e mensagem a cada kriger (`hgAnun`, uma vez, até `HG_TEST`), porque a ficha das Doze Sombras passa à frente a 30-12. Aviso na página do Holmgang até 5-1-2027 (`HG_TEST`). As regras não voltam atrás sozinhas nessa data: o Mestre decide.
+- Simulado com 23 krigers reais, uma semana: a honra fica entre cerca de 700 e 1600.
