@@ -659,3 +659,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Servidor (`hg_atacar`, em `supabase/duelos.sql`): com `rel.r=3` desconta o valor inteiro e sem limites; sem isso vale a regra antiga (páginas ainda abertas). **Aplicar no Supabase antes de publicar o `index.html`.**
 - Anúncio: ficha `NOTES_V="2026-12-29"` e mensagem a cada kriger (`hgAnun`, uma vez, até `HG_TEST`), porque a ficha das Doze Sombras passa à frente a 30-12. Aviso na página do Holmgang até 5-1-2027 (`HG_TEST`). As regras não voltam atrás sozinhas nessa data: o Mestre decide.
 - Simulado com 23 krigers reais, uma semana: a honra fica entre cerca de 700 e 1600.
+
+## Duelos: combate mais justo (29-12-2026, pedido do Mestre; por publicar, com a semana de testes)
+- Só no Holmgang (`fight(...,{duel:1})`, regras em `DUEL`): crítico ×1,5 (era ×2), a Inteligência anula no máximo 90% da defesa (`sab`), o golpe de abertura faz metade do dano (`ab`), a Destreza pesa mais no crítico e na esquiva (`dx`) e a luta pode ir a 30 rondas. O bloqueio ficou: tirá-lo só tornava as lutas mais curtas. Masmorras, missões, Árvore, clã e poder iguais.
+- Vida do duelo (`duK`, `duP`): 70% da do kriger mais metade da vida típica do nível, e um fator igual para os dois (`duPace`) para um duelo renhido durar cerca de 9 rondas em qualquer nível.
+- Porquê: com as gravações reais, um crítico tirava em média 42% da vida, quem dava o primeiro ganhava 70 a 75%, quem começava ganhava 59%, e 10% de pontos a mais rendiam 67% (Força), 77% (Destreza), 79% (Vigor) e 69% (Inteligência) de vitórias contra o mesmo kriger. Agora: 22%, 62%, 50% e 75 a 77% nos quatro.
+- Não resolve diferenças grandes de nível ou de equipamento, nem é suposto: os pares equilibrados são os mesmos (33).
