@@ -652,19 +652,19 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - `verificar.js`: a compensação do clã só se verifica quanto a peças repetidas em quem ainda não a recebeu (`G.clcV`); dava falso alarme no HURGAN, que já a tinha.
 - Bênção dos erros ×1 ao RDSA, `erros21`, por ter reparado nisto. Conferido antes com 25 gravações: ficha sem poções, lista, perfil, clã e duelos dão o mesmo poder em 24; o XELUX difere 5 pontos por ter a ficha do ranking antiga.
 
-## Holmgang: semana de testes (29-12-2026, pedido do Mestre; por publicar)
+## Holmgang: semana de testes (29-12-2026, pedido do Mestre; publicado com anúncio)
 - Honra só entre jogadores e sem limites por dia (saíram `HG_PAIR`, `HG_FULL`, `HG_W`, `HG_L` e a `hgCurve`). O vencedor tira ao vencido exatamente o que ganha: `hgPart(honra de quem perde, chance que o vencedor tinha)`, de 1 a 60. Extras que não saem a ninguém: líder (`HG_LEAD`) e série.
 - Bots (krigers da aldeia e Sombras): prata e XP como antes, contam para a série, sem honra (nem a ganhar nem a perder). O prémio da série (`HG_S3`, `HG_S5`) só se paga ao vencer um jogador; `G.hgSp` marca que o dos 3 já foi pago.
 - Mantêm-se os 10 minutos entre desafios, a hora de proteção de quem perde ao ser atacado, os frascos e as ligas.
-- Servidor (`hg_atacar`, em `supabase/duelos.sql`): com `rel.r=3` desconta o valor inteiro e sem limites; sem isso vale a regra antiga (páginas ainda abertas). **Aplicar no Supabase antes de publicar o `index.html`.**
+- Servidor (`hg_atacar`, em `supabase/duelos.sql`): com `rel.r=3` desconta o valor inteiro e sem limites; sem isso vale a regra antiga (páginas ainda abertas). Aplicado no Supabase a 29-12-2026 (migração hg_semana_de_testes).
 - Anúncio: ficha `NOTES_V="2026-12-29"` e mensagem a cada kriger (`hgAnun`, uma vez, até `HG_TEST`), porque a ficha das Doze Sombras passa à frente a 30-12. Aviso na página do Holmgang até 5-1-2027 (`HG_TEST`). As regras não voltam atrás sozinhas nessa data: o Mestre decide.
 - Simulado com 23 krigers reais, uma semana: a honra fica entre cerca de 700 e 1600.
 
-## Duelos: combate mais justo (29-12-2026, pedido do Mestre; por publicar, com a semana de testes)
+## Duelos: combate mais justo (29-12-2026, pedido do Mestre; publicado com a semana de testes)
 - Só no Holmgang (`fight(...,{duel:1})`, regras em `DUEL`): crítico ×1,5 (era ×2), a Inteligência anula no máximo 90% da defesa (`sab`), o golpe de abertura faz metade do dano (`ab`), a Destreza pesa mais no crítico e na esquiva (`dx`) e a luta pode ir a 30 rondas. O bloqueio ficou: tirá-lo só tornava as lutas mais curtas. Masmorras, missões, Árvore, clã e poder iguais.
 - Vida do duelo (`duK`, `duP`): 70% da do kriger mais metade da vida típica do nível, e um fator igual para os dois (`duPace`) para um duelo renhido durar cerca de 9 rondas em qualquer nível.
 - Porquê: com as gravações reais, um crítico tirava em média 42% da vida, quem dava o primeiro ganhava 70 a 75%, quem começava ganhava 59%, e 10% de pontos a mais rendiam 67% (Força), 77% (Destreza), 79% (Vigor) e 69% (Inteligência) de vitórias contra o mesmo kriger. Agora: 22%, 62%, 50% e 75 a 77% nos quatro.
 - Não resolve diferenças grandes de nível ou de equipamento, nem é suposto: os pares equilibrados são os mesmos (33).
 
-## Som de derrota das krigers (29-12-2026, pedido do Mestre; por publicar)
+## Som de derrota das krigers (29-12-2026, pedido do Mestre; publicado sem aviso)
 - `snd/derrota_f.mp3` (`SNDF.lose_f`): «Female Character Death Vocal 3», de freesound_gamestudio (Pixabay, licença livre, escolha do Mestre), com a mesma espada a cair do `derrota.mp3`. Toca em `btEnd` quando o retrato do kriger é de mulher (`G.av` começa por `f`). O grito dos críticos continua igual para todos.
