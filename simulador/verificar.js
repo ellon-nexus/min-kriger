@@ -99,6 +99,14 @@ const srv = http.createServer((q, r) => {
           if(rr[0][1].indexOf(F(me.hp))!==0||rr[2][1].indexOf(F(me.arm))!==0||rr[3][1].indexOf(F(power(me)))!==0)out.push("ficha: números diferentes dos do Holmgang");if(!!pot!==rr[0][1].indexOf("potv")>=0)out.push("ficha: parte das poções errada");
           TAB="kriger";render();TAB="holmgang";render();doHolm(0);var bt=G.bats[0]&&G.bats[0].bt,lg=G.bats[0].log.filter(function(x){return /^[0-9]+[.]/.test(x.x||"");}),R=parseInt(lg[lg.length-1].x,10);
           if(!bt||bt.ma!==me.hp||bt.mb!==oh)out.push("duelo: vida diferente da ficha");if(R>10)out.push("duelo: "+R+" rondas");potOn=po;});bufOn=bo;}}catch(e){out.push("duelo: "+e.message);}
+        /* honra pelo lugar na liga (29-12-2026): quem vence tira ao outro o mesmo que ganha; guerreiros da aldeia com valores fixos */
+        try{load();if(G.lvl>=4){var lm=LIG.m,lk_=LIG.wk,rr_=RANK.rows,F1=fight,ids=[1,2,3,4,5,6,7].map(function(i){return "0000000"+i+"-0000-4000-8000-000000000000";});LIG.m={};ids.forEach(function(u){LIG.m[u]=2;});LIG.lo=0;LIG.wk=wkId(now());var sn=hgMe();sn.v=VG_V;
+          RANK.rows=ids.map(function(u,i){return {id:u,nm:"K"+i,av:G.av,g:null,lvl:G.lvl,xp:0,hw:i===6?0:60-i,honra:1000,tt:[],eq:[],snap:sn};});HGP.m={};
+          var q=ids.map(function(u){var x=hgStake(hgRival(u));return x.w+"/"+x.l;}).join(" ");if(q!=="12/6 10/5 8/4 6/3 6/3 4/2 4/2")out.push("honra pelo lugar errada: "+q);
+          [1,0].forEach(function(g){fight=function(A,B,o){var r=F1(A,B,o);r.win=!!g;return r;};
+            G.hgv=2;G.act=null;G.hgT=0;G.hgS=0;G.honra=1000;G.hw=50;var o=hgRival(ids[0]);doHolm0(o);if(G.honra!==(g?1012:994)||G.bats[0].hgp!==(g?12:6))out.push("honra contra o 1.º errada: "+G.honra);
+            [0,1,2].forEach(function(k){G.hgT=0;G.hgS=0;G.honra=1000;var b=hgGhost(k,hgMe());b.k=k;b.p=HG_P[k];doHolm0(b);var e=1000+(g?[2,4,8][k]:-[1,2,2][k]);if(G.honra!==e)out.push("honra do guerreiro da aldeia "+k+": "+G.honra+" em vez de "+e);});});
+          fight=F1;TAB="holmgang";render();LIG.m=lm;LIG.wk=lk_;RANK.rows=rr_;HGCUR=null;}}catch(e){out.push("honra: "+e.message);}
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));
