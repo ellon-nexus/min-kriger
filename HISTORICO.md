@@ -680,3 +680,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## A mesma vida em todo o lado (29-12-2026, erro visto pelo Mestre; por publicar)
 - No Holmgang a vida da luta não era a da ficha (`duP`). Agora é: o ritmo vai aos golpes dos dois (`duPace`, 0,5 a 1; `duF`, `fight(...,{pc})`). Nunca aumenta os golpes, para não passarem do dano da ficha; entre krigers fracos o duelo pode chegar às 30 rondas e ganha quem tem mais vida em percentagem.
 - As poções continuam a contar na ficha e não no Holmgang nem no perfil do ranking.
+- Texto da proteção no Holmgang mais claro (`vHolm`): protegido pode desafiar na mesma e perde logo a proteção. A regra já era essa (`hg_atacar`, `hg_largar`).
