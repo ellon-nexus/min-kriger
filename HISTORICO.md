@@ -696,3 +696,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - O texto que se está a escrever já não se perde quando a página se redesenha (`suptx` em `KEEP_IN`). Os convites da equipa apareciam como «Erro no jogo»; agora «Convite».
 - Teste: `simulador/suporte.js`. O `recrutas.js` passou a correr em português.
 - Bênção dos erros ao Kid.Bengala56 (`erros1` em `GIFTS`, 29-12-2026, pedida pelo Mestre).
+
+## Mais recompensas: refinados, masmorras, Árvore e Mercador (29-12-2026, pedido do Mestre; por publicar)
+- Refinados ao acaso (`refGive`, `REFK`): 1 por piso de masmorra e 3 no chefe; missões A às vezes 1 (`MIS_REF`), S 1, SS 2; saques de 4 e de 8 h 1; os 3 primeiros de Valhalla 5, 3 e 2 na semana (`WK_REF`, `wkPrz`).
+- Masmorras (`dgExtra`): por piso, Cinzel 30%, Pedra do Ferreiro 25%, Selo de Thor 15% (antes 6, 4 e 3,5%); o chefe dá sempre um de cada. Com o armazém cheio ficam guardados (`keepAdd`, `G.ygq`).
+- Árvore: prémio de 7 em 7 (`YG_P`, `ygIsP`), antes de 10 em 10; os grandes passaram do 50 e 100 para o 49 e 98 (`ygBig`). `ygSete` (uma vez, `G.yg7V`) entrega o prémio a quem estava entre o lugar novo e o antigo.
+- Mercador: sempre 3 lotes de recursos normais diferentes (antes 1 a 4); `mv4`=5 refaz os de hoje.
