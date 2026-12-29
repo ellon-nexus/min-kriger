@@ -695,3 +695,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Links das nossas respostas passam a tocar-se (`supLnk`, só ao mostrar; também nas mensagens antigas). Os anúncios (`k:"sup"` com outro título) ficam como estavam.
 - O texto que se está a escrever já não se perde quando a página se redesenha (`suptx` em `KEEP_IN`). Os convites da equipa apareciam como «Erro no jogo»; agora «Convite».
 - Teste: `simulador/suporte.js`. O `recrutas.js` passou a correr em português.
+- Bênção dos erros ao Kid.Bengala56 (`erros1` em `GIFTS`, 29-12-2026, pedida pelo Mestre).
