@@ -665,3 +665,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Vida do duelo (`duK`, `duP`): 70% da do kriger mais metade da vida típica do nível, e um fator igual para os dois (`duPace`) para um duelo renhido durar cerca de 9 rondas em qualquer nível.
 - Porquê: com as gravações reais, um crítico tirava em média 42% da vida, quem dava o primeiro ganhava 70 a 75%, quem começava ganhava 59%, e 10% de pontos a mais rendiam 67% (Força), 77% (Destreza), 79% (Vigor) e 69% (Inteligência) de vitórias contra o mesmo kriger. Agora: 22%, 62%, 50% e 75 a 77% nos quatro.
 - Não resolve diferenças grandes de nível ou de equipamento, nem é suposto: os pares equilibrados são os mesmos (33).
+
+## Som de derrota das krigers (29-12-2026, pedido do Mestre; por publicar)
+- `snd/derrota_f.mp3` (`SNDF.lose_f`): «Female Character Death Vocal 3», de freesound_gamestudio (Pixabay, licença livre, escolha do Mestre), com a mesma espada a cair do `derrota.mp3`. Toca em `btEnd` quando o retrato do kriger é de mulher (`G.av` começa por `f`). O grito dos críticos continua igual para todos.
