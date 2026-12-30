@@ -60,7 +60,7 @@ const srv = http.createServer((q, r) => {
         function load(){if(typeof S==="number"){newGame("Teste","m1");G.lvl=S;G=migrate(G);}else G=migrate(JSON.parse(S));nm=G.nome;}
         var S=${JSON.stringify(s)};
         var acts=[]; [0,1,2,3,4,5].forEach(function(g){acts.push(["missão "+g,function(){var m=mkMission(g);if(g===5)m.sh=1;return {k:"mis",m:m};}]);});
-        acts.push(["masmorra",function(){return {k:"dg",d:0,f:0,i:0};}],["masmorra chefe",function(){return {k:"dg",d:0,f:19,i:null};}],["Bastião",function(){return {k:"dg",d:6,f:0,i:0};}],["Bastião piso 49",function(){return {k:"dg",d:6,f:48,i:11};}],["Bastião chefe",function(){return {k:"dg",d:6,f:49,i:null};}],
+        acts.push(["masmorra",function(){return {k:"dg",d:0,f:0,i:0};}],["masmorra chefe",function(){return {k:"dg",d:0,f:19,i:null};}],["Bastião",function(){return {k:"dg",d:6,f:0,i:0};}],["Bastião piso 49",function(){return {k:"dg",d:6,f:48,i:48};}],["Bastião chefe",function(){return {k:"dg",d:6,f:49,i:null};}],
           ["Hel",function(){return {k:"dg",d:7,f:0,i:0};}],["Hel chefe",function(){return {k:"dg",d:7,f:49,i:null};}],
           ["Árvore",function(){G.ygg=G.ygg||{r:1};return {k:"ygg",n:G.ygg.r||1};}],["Yule",function(){return {k:"yule",i:0};}],
           ["saque 8h",function(){return {k:"saq",h:8,v:0};}],["treino",function(){return {k:"train",attr:"for",n:1};}],
