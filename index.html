@@ -202,6 +202,7 @@ nav.tabs{flex-wrap:wrap;justify-content:center;overflow:visible;padding:2px 4px}
 .sep{height:1px;background:linear-gradient(90deg,transparent,var(--bronze),transparent);margin:12px 0}
 
 #tip{position:fixed;z-index:60;display:none;max-width:280px;pointer-events:none;background:linear-gradient(rgba(36,24,16,.97),rgba(24,16,10,.97));border:10px solid transparent;border-image:url(img/ui/knot.svg) 20 round;padding:6px 8px;box-shadow:0 8px 24px rgba(0,0,0,.7);font-size:14px;line-height:1.35;text-shadow:0 1px 2px #000}#tip .tt{font:700 15px Grenze,serif;margin-bottom:2px}
+#verov{position:fixed;inset:0;z-index:99999;background:rgba(10,6,3,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;color:#e8dcc0}#verov b{color:#e2b64c;font-size:20px}
 .kcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kcs .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;line-height:1.2;padding:8px 6px}.kcs small{font-weight:400;font-size:12px}@media(max-width:560px){.kcs{grid-template-columns:1fr}}
 .dq{margin:8px 0;padding:6px 8px;background:rgba(0,0,0,.25);border:1px solid var(--line)}.dq .prog{margin:4px 0}.trt{width:100%;border-collapse:collapse}.trt td{padding:6px 4px;border-top:1px solid var(--line)}.trt td:last-child{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:62%}.trt td:last-child .btn{width:100%;padding-left:4px;padding-right:4px;white-space:nowrap}
 .vmap{padding:6px!important}.vimg{position:relative;line-height:0}.vimg img{width:100%;display:block}
@@ -1025,7 +1026,7 @@ var DROP_UP=5,DROP_DN=10;function dropL(l){var me=G?G.lvl:1,lo=Math.max(1,me-DRO
    Quem já tinha peças acima do escalão vestidas ficou com elas protegidas (it.gf) até as despir; as que estavam no armazém (it.rf) vendem-se por mais. */
 var QLV=[1,1,11,21,36,71],TIER_NEXT=.05;
 function qMax(l){var q=0;for(var i=0;i<QLV.length;i++)if(QLV[i]<=l)q=i;return q;}
-function evItem(it){return !!(it&&it.u&&((UNIQ[it.u]&&UNIQ[it.u].ev)||it.u==="safira"));}
+function evItem(it){return !!(it&&it.u&&(!UNIQ[it.u]||UNIQ[it.u].ev||it.u==="safira"));} /* 30-12-2026: uma peça que esta versão não conhece é de uma versão mais nova: nunca se bloqueia nem se troca */
 function tierOk(it){return !it||it.t!=="eq"||evItem(it)||it.gf||(QLV[it.q]||1)<=G.lvl;}
 /* 14-12-2026: regra única para «posso usar esta peça?» — nível da peça (lvlOk) e nível da raridade (tierOk). Tudo o resto (armazém, janela da peça, mercado, equipar) usa só lockMsgs/canUse */
 var QNP=[["comuns","common"],["boas","good"],["raras","rare"],["épicas","epic"],["lendárias","legendary"],["míticas","mythic"]];
@@ -1909,14 +1910,15 @@ var saveT=null;
 var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,evento:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1,cfg:1,bufi:1,atinf:1};
 function prog(g){return (g.lvl||1)*1e9+(g.xp||0)*10+(g.wins||0);}
 function wins(a,b){if(!b)return true;if(!a)return false;if(a.pt&&b.pt)return a.pt>b.pt;return prog(a)>prog(b);}
-function save(){if(!G)return;G.t=now();if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
-function adopt(cg){G=migrate(cg);if(!G)return;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}closeModal();render();toast(L("Progresso da conta carregado.","Account progress loaded."));}
+function save(){if(!G)return;G.t=now();if(BUILD.indexOf("__")!==0&&!verOld(G))G.bv=BUILD;if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
+function adopt(cg){if(verOld(cg)&&verGo(cg.bv,"gravação mais nova"))return;G=migrate(cg);if(!G)return;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}closeModal();render();toast(L("Progresso da conta carregado.","Account progress loaded."));}
 function hold(){HOLD=true;clearTimeout(hold.t);hold.t=setTimeout(function(){HOLD=false;},6000);}
 /* 07-12-2026: SYNCT = hora (G.t) da última gravação que este aparelho leu ou escreveu na nuvem. Se a nuvem tem outra, outro aparelho gravou entretanto: este adota-a em vez de a apagar com uma cópia velha (era assim que missões começadas no telemóvel desapareciam depois de se mexer no jogo noutro aparelho). */
 var SYNCT=0,MYT={};
 /* registo curto do que a sincronização fez neste aparelho (vai junto nos pedidos de suporte) */
 function dbg(ev){try{var a=JSON.parse(localStorage.getItem("mk_dbg")||"[]");a.push([new Date().toISOString().slice(5,19),ev]);localStorage.setItem("mk_dbg",JSON.stringify(a.slice(-25)));}catch(e){}}
 function pull(){if(!CLOUD)return Promise.resolve(false);return CLOUD.get().then(function(s){var d=s&&s.exists?s.data():null,cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;var dt=d?+d.t||0:0;
+ if(VGO||verOld(cg)&&verGo(cg.bv,"gravação mais nova"))return true; /* página velha: não grava por cima */
  var other=SYNCT&&dt&&dt!==SYNCT&&!MYT[dt];if(cg&&(other||wins(cg,G))){dbg((other?"outro aparelho":"nuvem mais recente")+" · local:"+(G&&G.act?G.act.k:"-")+" nuvem:"+(cg.act?cg.act.k:"-"));SYNCT=dt;adopt(cg);return true;}return false;});}
 function cloudSave(){if(!CLOUD||!G||!SYNCED)return;pull().then(function(took){if(took||!G)return;rankPush();var gt=G.t;MYT[gt]=1;return CLOUD.set({g:JSON.stringify(G),t:gt,pt:G.pt||0}).then(function(){SYNCT=gt;pushSync();});}).then(function(){setSync(true);}).catch(function(){setSync(false);});} /* 14-12-2026: a ficha do ranking só se envia depois de confirmar que esta gravação é a mais recente (antes um telemóvel/separador desatualizado podia pôr no ranking um poder antigo) */
 function setSync(ok){var e=$("sync");if(e)e.textContent=ok?t("nuvem"):t("local");}
@@ -1946,11 +1948,19 @@ var BUILD="20261231154305";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
-  var q=new URLSearchParams(location.search);if(q.get("b")===v)return;dbg("página velha "+BUILD+" → "+v);location.replace(location.pathname+"?b="+encodeURIComponent(v)+location.hash);}).catch(function(){VEROK=true;});}
+  verGo(v,"página velha");}).catch(function(){VEROK=true;});}
+/* 30-12-2026 (HURGAN): um separador com uma semana voltou ao ecrã com a versão de 23-12, que não conhecia o Escudo de Eikþyrnir: mostrava-o como um escudo vulgar e bloqueado até ao nível 71.
+   verGo tapa o jogo e vai buscar a versão nova (até 3 vezes por versão, para nunca ficar preso se o servidor ainda der a velha); verWake confirma a versão assim que a página volta ao ecrã; a gravação leva a versão que a fez (G.bv) e uma página mais velha do que ela não a usa nem a apaga */
+var VGO=false;
+function verOld(g){return !!(g&&g.bv&&BUILD.indexOf("__")!==0&&String(g.bv)>BUILD);}
+function verGo(v,why){if(VGO)return true;var c=null,n=0;try{c=JSON.parse(sessionStorage.getItem("mk_vt")||"null");}catch(e){}if(c&&c.v===v)n=c.n;if(n>=3)return false;try{sessionStorage.setItem("mk_vt",JSON.stringify({v:v,n:n+1}));}catch(e){if(new URLSearchParams(location.search).get("b")===v)return false;}
+ VGO=true;dbg(why+" "+BUILD+" → "+v);var o=document.createElement("div");o.id="verov";o.innerHTML="<b>"+L("Há uma versão nova do jogo","There is a new version of the game")+"</b><span>"+L("A atualizar…","Updating…")+"</span>";document.body.appendChild(o);
+ var u=location.pathname+"?b="+encodeURIComponent(v)+(n?"&r="+Date.now():""),go=function(){if(go.d)return;go.d=1;location.replace(u+location.hash);};setTimeout(go,6000);setTimeout(function(){fetch(u,{cache:"reload"}).then(function(x){return x.text();}).then(go,go);},n?1500:300);return true;}
+function verWake(){if(Date.now()-VERT>15000)VERT=0;verTick();}
 buildChk();
 function verTick(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0)return;var n=Date.now();if(n-VERT<300000)return;VERT=n;
  fetch("version.txt?t="+n,{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(k){k=(k||"").trim();if(!k||BUILD.indexOf("__")===0)return;
-  if(k!==BUILD){try{save();}catch(e){}dbg("versão nova · act:"+(G&&G.act?G.act.k:"-"));toast(L("Há uma versão nova do jogo. A atualizar…","There is a new version of the game. Updating…"));setTimeout(function(){location.replace(location.pathname+"?b="+encodeURIComponent(k)+location.hash);},1800);}}).catch(function(){});}
+  if(k!==BUILD&&!VGO){if(dirty)try{save();}catch(e){}verGo(k,"versão nova");}}).catch(function(){VERT=Date.now()-270000;/* sem rede: tenta outra vez daqui a 30 s */});}
 function runeTut(){if(!G||G.runeTut||!G.bag.some(function(x){return x.t==="rune";}))return;G.runeTut=now();
  msg({k:"gift",ic:"ᚱ",ti:L("Encontraste uma runa!","You found a rune!"),win:true,log:[],rw:[L("Ørn, o Eremita, explica-te o que é:","Ørn the Hermit explains what it is:"),runeGuide()]});save();}
 /* 04-12-2026: aviso a correr no topo (ex.: «Atualização às 16h»). Fica em docs avisos/geral: {pt, en, ate (ms), id}. Muda-se no Supabase, sem publicar o jogo. */
@@ -2242,7 +2252,7 @@ function modal(html,xa){closeModal();var m=document.createElement("div");m.id="m
 function openMsg(id){var m=G.msgs.filter(function(x){return x.id===id;})[0];if(!m)return;m.read=true;save();
  var h='<h2 style="padding-right:36px">'+m.ic+" "+esc(m.ti)+"</h2>"+(m.vs?"<p class='muted small'>"+esc(G.nome)+" "+L("contra","vs")+" "+esc(m.vs)+"</p>":"");
  if(m.log&&m.log.length)h+='<div class="log">'+m.log.map(function(l){return '<p class="'+(l.big?"big":l.c)+'">'+esc(l.x)+"</p>";}).join("")+"</div>";
- var pw_=m.puls&&findItem(m.puls);h+="<h3>"+(supIsRe(m)?L("A nossa resposta","Our reply"):m.nota?L("Aviso","Notice"):m.wel?L("Do Rei Sigvald","From Rei Sigvald"):m.win?L("Recompensas","Rewards"):L("Resultado","Result"))+"</h3><p>"+(supIsRe(m)?[supLnk(m.rw[0]||"")].concat(m.rw.slice(1)):m.rw).join("<br>")+"</p>";
+ var pw_=m.puls&&findItem(m.puls);h+="<h3>"+(supIsRe(m)?L("A nossa resposta","Our reply"):m.nota?L("Aviso","Notice"):m.fus?L("Resultado","Result"):m.wel?L("Do Rei Sigvald","From Rei Sigvald"):m.win?L("Recompensas","Rewards"):L("Resultado","Result"))+"</h3><p>"+(supIsRe(m)?[supLnk(m.rw[0]||"")].concat(m.rw.slice(1)):m.rw).join("<br>")+"</p>";
  if(pw_&&!pw_.eq)h+='<div class="row" style="justify-content:center;margin:6px 0 2px"><button class="btn red" data-a="eqpuls" data-id="'+m.puls+'">'+L("Equipar a pulseira","Equip the bracelet")+"</button></div>";
  if(m.lost!=null)h+="<p class='small muted'>"+(m.lost?L("Feridas: −","Wounds: −")+F(m.lost)+" "+L("de vida","health"):L("Voltaste sem um arranhão.","You came back without a scratch."))+"</p>";
  if(m.ups&&m.ups.length)h+="<p style='color:var(--gold)'>"+L("Subiste ao nível ","You reached level ")+m.ups[m.ups.length-1]+"! +"+3*m.ups.length+L(" pontos de atributo."," attribute points.")+"</p>";
@@ -3056,9 +3066,12 @@ function vEremita(){var g={};G.bag.forEach(function(x){if(x.t==="rune"){var key=
  h+='<h3 style="margin-top:12px">'+L("As tuas runas","Your runes")+"</h3>"+(keys.length?'<div class="fpick">'+keys.map(function(key){var A=key.split("|");return '<button class="fp bq'+RQ(A[1])+'" data-a="rtin" data-k="'+A[0]+'" data-l="'+A[1]+'" title="'+esc(rn(A[0],+A[1])+" · "+RUNES[A[0]][EN?3:2])+'">'+icoHtml({t:"rune",k:A[0],l:+A[1]},40)+"<i>×"+g[key]+"</i></button>";}).join("")+"</div>":'<p class="small muted">'+L("Não tens runas. Caem nas missões e nas masmorras, e o Eremita vende algumas.","You have no runes. They drop from missions and dungeons, and the Hermit sells a few.")+"</p>");
  var rs=rshop();h+='<h3 style="margin-top:12px">'+L("Runas à venda hoje","Runes for sale today")+'</h3><p class="small muted">'+L("O Eremita grava 6 runas por dia. Novas em ","The Hermit carves 6 runes a day. New ones in ")+'<span class="cd" data-end="'+nextMidnight()+'"></span>.</p><div class="fpick">'+rs.items.map(function(x,i){return '<div class="rsale'+(x.sold?" sold":"")+'">'+icoHtml({t:"rune",k:x.k,l:x.l},48)+'<div class="small">'+esc(rn(x.k,x.l))+"<br>"+esc(runeTxt(x.k,x.l))+"</div>"+(x.sold?'<span class="small muted">'+L("Vendida","Sold")+"</span>":'<button class="btn sm" data-a="rbuy" data-i="'+i+'" '+(G.ouro<bprice(x.p)?"disabled":"")+">"+F(bprice(x.p))+" "+t("ouro")+"</button>")+"</div>";}).join("")+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost sm" data-a="rroll" '+(!solOk(1)?"disabled":"")+'><img src=img/it/sol.webp class=soli> '+L("Outras runas · 1 Pedra do Sol","Other runes · 1 Sun Stone")+"</button></div>";
  return h+"</div>";}
+/* 31-12-2026 (o Toscany não sabia se a fusão tinha falhado): cada fusão fica registada numa mensagem por dia, já lida para não fazer barulho */
+function fuseLog(x){var d=dayKey(now()),m=(G.msgs||[]).filter(function(y){return y.fus===d;})[0],h=new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Lisbon"})+" · "+x;
+ if(m){m.rw.unshift(h);m.rw=m.rw.slice(0,40);m.t=now();G.msgs.splice(G.msgs.indexOf(m),1);G.msgs.unshift(m);}else{var p=d.split("-");msg({k:"gift",fus:d,ic:"ᛝ",ti:L("Fusões de runas de ","Rune fusions of ")+p[2]+"/"+p[1],win:true,log:[],rw:[h]});G.msgs[0].read=true;}}
 function doFuse(){if(!TABLE||TABLE.n<3||TABLE.l>=5)return;var k=TABLE.k,l=TABLE.l,c=fuseCost(l);if(G.ouro<c){toast(L("Não tens prata suficiente.","Not enough silver."));return;}if(runeHave(k,l)<3)return;
- G.ouro-=c;sfx("rune");if(Math.random()<fuseChance(l)){runeTake(k,l,3);addStack("rune",k,1,l+1);RRES={ok:true,k:k,l:l+1,txt:L("A fusão resultou: ","The fusion worked: ")+esc(rn(k,l+1))+"!"};if(l+1===5)saga(G.nome+L(" fundiu uma runa de nível 5: "," fused a level 5 rune: ")+rn(k,5)+".");}
- else{runeTake(k,l,1);RRES={ok:false,txt:L("A fusão falhou. Perdeste uma ","The fusion failed. You lost one ")+esc(rn(k,l))+L(" e a prata."," and the silver.")};}
+ G.ouro-=c;sfx("rune");if(Math.random()<fuseChance(l)){runeTake(k,l,3);var hd=addStack("rune",k,1,l+1)?"":" "+yuleHold({st:["rune",k,1,l+1,rn(k,l+1),"q"+RQ(l+1)]},"");/* armazém cheio: a runa nova fica guardada */RRES={ok:true,k:k,l:l+1,txt:L("A fusão resultou: ","The fusion worked: ")+esc(rn(k,l+1))+"!"+hd};fuseLog('<span class="q1">✓</span> 3 × '+esc(rn(k,l))+" → "+esc(rn(k,l+1))+hd+" (−"+F(c)+" "+t("ouro")+")");if(l+1===5)saga(G.nome+L(" fundiu uma runa de nível 5: "," fused a level 5 rune: ")+rn(k,5)+".");}
+ else{runeTake(k,l,1);RRES={ok:false,txt:L("A fusão falhou. Perdeste uma ","The fusion failed. You lost one ")+esc(rn(k,l))+L(" e a prata."," and the silver.")};fuseLog('<span style="color:#e06060">✗</span> 3 × '+esc(rn(k,l))+L(": falhou, perdeste 1 ",": failed, you lost 1 ")+esc(rn(k,l))+L(" e "," and ")+F(c)+" "+t("ouro"));}
  TABLE=null;save();render();}
 function vMerc(){var s=shop(),h=portoBar()+'<div class="card"><h2>'+t("mercador")+"</h2>"+npcBox("mercador")+betaNote()+'<p class="small muted" style="text-align:center">'+L("Mercadoria nova em ","New stock in ")+'<span class="cd" data-end="'+nextMidnight()+'"></span>. '+L("Para vender, abre um item no armazém.","To sell, open an item in storage.")+'</p><div class="targets">';
  /* 11-12-2026: as poções saíram do jogo (a vida está sempre cheia) */
@@ -3888,9 +3901,9 @@ function boot(){G=migrate(lsGet());
 render();
 setInterval(function(){if(!G)return;var wasBusy=!!G.act,ch=tick();if(ch&&!$("modal")&&!DR)render();timers();chkB();tutTick();},1000);
 setInterval(function(){if(dirty&&G)save();},20000);
-document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();navFix();setTimeout(navFix,400);}});
-window.addEventListener("pageshow",function(){navFix();setTimeout(navFix,400);});window.addEventListener("resize",function(){clearTimeout(navFix.t);navFix.t=setTimeout(navFix,150);});
-window.addEventListener("focus",function(){if(G&&SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}});
+document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{verWake();if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();navFix();setTimeout(navFix,400);}});
+window.addEventListener("pageshow",function(){verWake();navFix();setTimeout(navFix,400);});window.addEventListener("resize",function(){clearTimeout(navFix.t);navFix.t=setTimeout(navFix,150);});
+window.addEventListener("focus",function(){verWake();if(G&&SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}});
 setTimeout(cloud,0);}
 function gate(off){document.body.setAttribute("data-bg","porto");
  var h='<div class="gate"><img class="gatelogo" src="img/ui/logo.webp" alt="Min Kriger"><p class="gatesub">'+L("Sai da aldeia, entra no bosque e torna-te uma lenda.","Leave the village, enter the woods and become a legend.")+'</p><div class="card gatebox">'

@@ -173,6 +173,16 @@ const srv = http.createServer((q, r) => {
           var so=G.sol;nyArca();nyRetry();if(G.sol!==so)out.push("arca do Ano Novo repetida");delete G.ny26.arca;nyArca();nyArca();if(G.sol!==so+10)out.push("arca do Ano Novo por entregar");render();
           load();G.sol=20;G.ny26={f:3,cd:0,n:3};set(1);nyFight();so=G.sol;TAB="sombras";render();if(nyLost()||document.querySelector('[data-a="nyre"]'))out.push("sombras: tentar de novo depois de vencer");nyRetry();if(G.sol!==so||G.ny26.f!==4)out.push("sombras: saltou a espera depois de vencer");
          }catch(e){out.push("arca: "+e.message);}});fight=F3;nyK=nk;ask=as;NY_START=a;NY_END=b;PENDB=null;})();
+        /* peças que esta versão não conhece e páginas velhas (30-12-2026, escudo do HURGAN) */
+        try{load();G.bag.concat(Object.keys(G.eq).map(function(k){return G.eq[k];})).forEach(function(it){if(it&&it.t==="eq"&&it.u&&!UNIQ[it.u])out.push("peça sem definição: "+it.u);});
+          var pf={t:"eq",s:"escudo",q:5,l:G.lvl,f:8,u:"peca_do_futuro",r:[null],b:{}};if(!canUse(pf)||tierCap(pf)!==pf||pf.u!=="peca_do_futuro")out.push("peça de versão mais nova bloqueada ou trocada");
+          if(BUILD.indexOf("__")!==0&&(!verOld({bv:"99990101000000"})||verOld({bv:BUILD})||verOld({})))out.push("verOld errado");}catch(e){out.push("versão: "+e.message);}
+        /* fusão de runas: nada se perde com o armazém cheio e fica registada (31-12-2026) */
+        (function(){var fc=fuseChance;[0,1].forEach(function(cheio){[1,0].forEach(function(ok){try{load();G.ygq=[];G.ouro=1e5;G.msgs=G.msgs.filter(function(m){return !m.fus;});G.bag=G.bag.filter(function(x){return x.t!=="rune";});addStack("rune","fehu",4,1);if(runeHave("fehu",1)<4){G.bag=[];addStack("rune","fehu",4,1);}
+          if(cheio){var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z);}fuseChance=function(){return ok?1:0;};TABLE={k:"fehu",l:1,n:3};doFuse();
+          var g=(G.ygq||[]).filter(function(e){return e.st&&e.st[0]==="rune"&&e.st[1]==="fehu"&&e.st[3]===2;}).length,tn=runeHave("fehu",2)+g;if(runeHave("fehu",1)!==(ok?1:3)||tn!==(ok?1:0)||(cheio&&ok&&g!==1))out.push("fusão errada ("+[cheio,ok,runeHave("fehu",1),tn,g].join("/")+")");
+          TABLE={k:"fehu",l:1,n:3};if(!ok)doFuse();var fm=G.msgs.filter(function(m){return m.fus;});if(fm.length!==1||fm[0].rw.length!==(ok?1:2)||!fm[0].read)out.push("fusão sem registo");TAB="mensagens";render();
+          if(cheio&&ok){G.bag=G.bag.filter(function(x){return x.k!=="zz";});ygqTick();if(runeHave("fehu",2)!==1)out.push("runa guardada não chegou");}}catch(e){out.push("fusão: "+e.message);}});});fuseChance=fc;TABLE=null;RRES=null;})();
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));

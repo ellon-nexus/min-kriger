@@ -791,3 +791,12 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Doze Sombras: arca final e tentar de novo (31-12-2026, pedido do Mestre; publicado sem aviso)
 - Quem vence dezembro recebe também a arca do Ano Novo (`nyArcaRw`, uma vez, `G.ny26.arca`): 10 Pedras do Sol, 1 Selo de Thor, 1 Pedra do Ferreiro e 5 refinados. Quem já tinha acabado recebe-a nas Mensagens (`nyArca`).
 - Depois de perder, «Tentar de novo» salta a espera por `NY_RT`=2 Pedras do Sol, as vezes que quiser (`nyRetry`, `nyLost`, `G.ny26.l`). Depois de vencer espera-se sempre os 30 minutos.
+## Página velha: o escudo do HURGAN (30-12-2026, visto pelo Hugo e pelo Mestre; por publicar)
+- O telemóvel dele abriu um separador com a versão de 23-12 (letra antiga), anterior ao Escudo de Eikþyrnir: aparecia como «Escudo de tília reforçado», bloqueado até ao nível 71. A gravação estava certa; com a página nova voltou ao normal. Reproduzido com o `index.html` dessa data.
+- A versão confirma-se logo que o jogo volta ao ecrã (`verWake`), e não só de 5 em 5 minutos; se houver outra, o jogo fica tapado até atualizar (`verGo`, até 3 tentativas por versão; depois deixa jogar). Sem rede, tenta de novo daqui a 30 s.
+- A gravação leva a versão que a fez (`G.bv`, `verOld`): uma página mais velha não a usa nem grava por cima. Peça com `u` desconhecido nunca é bloqueada nem trocada (`evItem`).
+- Só protege separadores abertos a partir desta versão; os que já estavam abertos com uma versão velha têm de ser fechados.
+
+## Fusão de runas: nada se perde e fica registada (31-12-2026, pergunta do Toscany; por publicar)
+- Com o armazém cheio, a runa nova de uma fusão que resulta fica guardada (`yuleHold`, `G.ygq`); antes perdia-se se sobrassem runas da pilha usada.
+- Cada fusão, certa ou falhada, fica numa mensagem por dia, já lida (`fuseLog`, `m.fus`).
