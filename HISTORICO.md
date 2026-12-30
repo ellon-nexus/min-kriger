@@ -713,3 +713,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Imagens do ChatGPT (3 grelhas 2×2 + chefe + cenário, uma de cada vez): `img/en/r7_1..12`, `b8`, `img/bg/dg7`. A 2 e a 5 estão espelhadas para olharem para o kriger.
 - Ataques novos em `btAnim`: dois machados `a2`, espada e adaga `ed`, pancada de escudo `es`, maça de ferro `mf`, machado do carrasco `mc`, montante `mt` (`img/fx/cut/maca_ferro_t, carrasco_t, montante_t, escudo_bastiao`).
 - `verificar.js` testa os pisos 1, 49 e 50.
+- **Capas das masmorras (30-12-2026, pedido do Mestre):** a capa passou a ser o cenário (`dgCapa`, `img/bg/capa_*.webp`, cortadas dos fundos) em todas as masmorras e na de Yule. A imagem e o nome do chefe e do próximo inimigo já não aparecem antes da luta (página, pergunta de confirmação e página de Yule), para serem sempre surpresa; ficam o piso, o nível e o poder. Masmorra nova: fazer também a capa.
