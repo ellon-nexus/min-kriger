@@ -705,3 +705,11 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Masmorras: prata e XP a triplicar nos pisos e a dobrar no chefe. Compensação (`dgComp29`, uma vez, `G.dgc29`): por cada masmorra já vencida 1 Selo, 1 Pedra do Ferreiro e 5 refinados, com mensagem só a quem recebe.
 - Contrato do Rei (`kc`, `kcHit`, `kcOpen`, `vContrato`, `G.kc`): por semana, a partir do nível 6, 5 lutas em masmorras ou na Árvore, 10 duelos e 15 missões, ganhas ou perdidas; 1 arca à escolha (5 refinados e 1 Selo; 3 runas verdes; 5 Pedras do Sol).
 - Masmorras, pisos normais (29-12-2026, o Mestre achou demais; publicado sem aviso): Cinzel 15%, Pedra do Ferreiro 10%, Selo de Thor 6%. O chefe continua a dar sempre um de cada.
+
+## 8.ª masmorra: Bastião dos Juramentos Quebrados (30-12-2026, pedido do Mestre; feita, POR PUBLICAR, no ramo `bastiao`)
+- Índice 7 em `REGIONS`/`DGN`/`DGLORE`/`DGLV` ([110,135]), `NDG=8`, 50 pisos (`NF`). Só gente, sem criaturas. Zonas em `DGMON`: paliçada, pátio do cerco, casernas, muralha (2 guerreiros cada, alternados), salão (3), O Escudo Inquebrável no piso 49 (mecânica `escudo`) e o chefe Styrkárr.
+- Mecânica nova `perjuro` (`MECH`, `fight`): abaixo de 30% de vida bate mais e aguenta melhor. No Bastião «sobe-se» (`dgVb`).
+- Força por piso em `DGF7`/`dgF7`, afinada para o kriger típico ganhar metade das vezes ao nível ~93 no piso 1, ~118 no 48, ~122 no 49 e ~128 no chefe (na Hel: ~84–92 nos últimos pisos e ~98 no chefe).
+- Imagens do ChatGPT (3 grelhas 2×2 + chefe + cenário, uma de cada vez): `img/en/r7_1..12`, `b8`, `img/bg/dg7`. A 2 e a 5 estão espelhadas para olharem para o kriger.
+- Ataques novos em `btAnim`: dois machados `a2`, espada e adaga `ed`, pancada de escudo `es`, maça de ferro `mf`, machado do carrasco `mc`, montante `mt` (`img/fx/cut/maca_ferro_t, carrasco_t, montante_t, escudo_bastiao`).
+- `verificar.js` testa os pisos 1, 49 e 50.
