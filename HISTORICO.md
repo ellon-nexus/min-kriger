@@ -766,3 +766,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Botão «Acaba já!» (31-12-2026, publicado sem aviso)
 - Pedido do Mestre: «Acabar já» passou a «Acaba já!» («Finish now!» em inglês) no topo, na Taberna em missão e no botão da janela de confirmação (ação `speed`). O título da pergunta continua «Acabar já?».
+
+## Clã: nomes e lista de desafios (31-12-2026, ideias do Mestre, POR PUBLICAR com a guerra de clãs)
+- A luta contra os deuses deixou de se chamar «guerra do clã»: agora é **Desafio do Clã** («Clan Challenge») na página, Guia, mensagens, registo e avisos do telemóvel (`push_cla` em `supabase/push.sql`, a aplicar ao publicar). «Guerra de clãs» é só clã contra clã. No código continua `war`, `clWar`, `clwar`. Separador `drak`: «Drakkar e desafio».
+- Por baixo do campo de batalha, `gwLista`: todos os membros com 3 bolinhas (✓ venceu, ✗ perdeu, vazia por fazer) e os pontos. A do adversário abre com um toque.

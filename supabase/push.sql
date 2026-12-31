@@ -46,8 +46,8 @@ begin
       continue when coalesce(w->'acc','{}'::jsonb) ? m;
       begin
         insert into push_fila(uid,tag,at,txt) values (m::uuid,'w:'||(w->>'id'),now(),
-          jsonb_build_object('pt',jsonb_build_array('Guerra marcada!', left(coalesce(w->>'by','O Jarl'),20)||' marcou guerra contra '||gn||'. Aceita nas próximas 12 horas.'),
-                             'en',jsonb_build_array('War declared!', left(coalesce(w->>'by','The Jarl'),20)||' declared war on '||gne||'. Accept within 12 hours.')))
+          jsonb_build_object('pt',jsonb_build_array('Desafio do Clã!', left(coalesce(w->>'by','O Jarl'),20)||' marcou um Desafio do Clã contra '||gn||'. Aceita nas próximas 12 horas.'),
+                             'en',jsonb_build_array('Clan Challenge!', left(coalesce(w->>'by','The Jarl'),20)||' called a Clan Challenge against '||gne||'. Accept within 12 hours.')))
         on conflict do nothing;
       exception when others then null; end;
     end loop;
@@ -56,8 +56,8 @@ begin
     for m in select jsonb_array_elements_text(l->'acc') loop
       begin
         insert into push_fila(uid,tag,at,txt) values (m::uuid,'r:'||(l->>'id'),now(),
-          case when (l->>'win')::boolean then jsonb_build_object('pt',jsonb_build_array('Vitória!','O teu clã venceu a guerra. Vem buscar o espólio.'),'en',jsonb_build_array('Victory!','Your clan won the war. Come and claim the spoils.'))
-               else jsonb_build_object('pt',jsonb_build_array('A guerra acabou','O teu clã caiu desta vez. Vê a batalha no jogo.'),'en',jsonb_build_array('The war is over','Your clan fell this time. Watch the battle in the game.')) end)
+          case when (l->>'win')::boolean then jsonb_build_object('pt',jsonb_build_array('Vitória!','O teu clã venceu o desafio. Vem buscar o espólio.'),'en',jsonb_build_array('Victory!','Your clan won the challenge. Come and claim the spoils.'))
+               else jsonb_build_object('pt',jsonb_build_array('O desafio acabou','O teu clã caiu desta vez. Vê a batalha no jogo.'),'en',jsonb_build_array('The challenge is over','Your clan fell this time. Watch the battle in the game.')) end)
         on conflict do nothing;
       exception when others then null; end;
     end loop;
