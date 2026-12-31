@@ -735,3 +735,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - **Jötunn às 6h de Lisboa** (antes à meia-noite) e só um pouco mais forte. A vida segue o melhor dano médio de cada um e a 30-12 esse dano quase duplicou: com o fator 3,3 o próximo teria ~3,57 M (o de 30-12 tinha 2,16 M). Passou a 2,7 em `tita_atacar`: ~2,9 M (2,3 a 3,5 M); os ataques grátis de quem costuma lutar somam ~2,8 M. Sem hora mínima para cair (decisão do Mestre). `titaDia` = o dia é dele; `titaDk` = já cá está (`TITA_H`, `lisHour`); os prémios (`titaTick`) usam `titaDia`, para não falharem entre a meia-noite e as 6h.
 - **Menos honra por vencer o último quarto de cada liga** (`HG_LQ`, `HG_LA`, `hgFim`): +2/−1 em vez de +4/−2, pelo menos 1 kriger por liga e nunca os 3 primeiros.
 - **Todas as regras novas das ligas começam só a 4-1-2027** (`LR_W`=52, `lgNova`; no servidor `w > 52`), decisão do Mestre: 0 de honra desce (primeiras descidas a 11-1), últimos valem menos, Valhalla menor.
+
+## Forjar na janela da peça (31-12-2026, ideia do Mestre; POR PUBLICAR, ramo `forjar-janela`)
+- Botão «Forjar» na janela de cada peça até +9, equipada ou no armazém, sem a tirar (`FJ`, `fjCan`, `fjTog`, `fjBox`, `fjRe`, `fjClose`, ação `fjtog`). Abre um quadro com o custo, o que se tem, Pedra do Ferreiro e Selo de Thor (sempre desligados ao abrir), a hipótese e o botão de forjar, com a confirmação de sempre (`askForge`). O resultado aparece na própria janela.
+- O atalho antigo tinha saído porque gastava o Selo sem perguntar. A página da Forja continua a mostrar só as peças do armazém.
+- `doForge`: ao partir-se uma peça com o armazém cheio, as runas já não se perdem (ficam em `G.ygq`).
