@@ -751,3 +751,12 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - `img/ui/anel_{dia,tarde,noite}.webp` (um por luz conforme `portoImg()`) e `img/ui/anel_v.webp` (remoinho), feitos com `ferramentas/anel.py` a partir de um original do ChatGPT em fundo magenta.
 - Arrastar um item para o botão de uma página: conta o dedo e não o canto do item (`dropTarget`); com 5 botões estreitos caía na página ao lado.
 - Ficha de novidades de 31-12 (`NOTES_V` 2026-12-31): só as páginas do armazém e um lembrete das Doze Sombras. As de 29 e 30-12 passaram para `NOTES_H`; `NOTES_N=null`.
+
+## Guerra de clãs: clã contra clã (31-12-2026, POR PUBLICAR, ramo `guerra-clas`)
+- Regras do Mestre: o Jarl ou um Hersir inscreve o clã e o adversário aparece à meia-noite de Lisboa. 2 dias: num ataca um clã, no outro o outro (quem começa é sorteado). Cada kriger escolhe 3 oponentes diferentes, à melhor de 3. Terço mais forte vale 3 pontos, o do meio 2, o mais fraco 1; quem foi vencido continua na fila para os outros. Mínimo 10 membros, máximo 30. Tamanhos diferentes: pontos por kriger. Empate: quem perdeu menos combates. O mesmo clã não se repete em 3 dias.
+- Recusado pelo Mestre: fortaleza e o Jarl a colocar pessoas em posições.
+- Enquanto não há clãs de jogadores parecidos, há 6 clãs do jogo (`guerra_bots`), com o mesmo número de krigers e a mesma força, identificados como «clã do jogo».
+- Prémio igual para todos os que fizerem os 3 desafios: `GW_WIN` (6000 de prata e 2 de cada refinado), `GW_LOSE` (2500 e 1); empate paga como vitória. Entregue por `gwClaim`, uma vez por guerra (`G.gcv`); o que não couber vai para a fila (`yuleHold`).
+- Servidor: `supabase/guerra.sql` (tabelas `guerra_insc`, `guerras`, `guerra_golpes`; `guerra_tick` de minuto a minuto). **Aplicar no Supabase só ao publicar, antes de enviar o jogo.** Testes das regras: `ferramentas/guerra/teste_regras.py` num Postgres local com `teste_base.sql`.
+- Página: `vGuerra` (separador `guerra` do Clã; os deuses ficaram em «Drakkar e deuses»), luta em `gwDuel`, desafio em `gwAtk`. Força com `hgMe` (sem poções) e luta com `duF`, como no Holmgang.
+- Miniaturas em `img/gw/`: 15 retratos × 4 poses (`s` parado, `a` ataca, `h` atingido, `d` caído), cada uma com máscara `_m.png`. `gwMini` pinta escudo e roupa com as cores do drakkar do clã (`clLook`); `GWE` são as elipses dos escudos, postas por `ferramentas/guerra/poe.py`. Folhas do ChatGPT em `ferramentas/guerra/*.webp`; `prepara.py` corta-as.
