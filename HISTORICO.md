@@ -756,5 +756,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Mais 80 monstros (252–331), cada um com o seu ataque: grelhas 3 a 11 de `ferramentas/arvore_fila.json`, pedidas pela Claude no browser do Mac uma de cada vez, sem fila e sem bloqueio. Metade espelhada (`arvore_espelho.json`). Midgard, Svartalfheim e Alfheim têm agora os 111 monstros próprios.
 - Pedidos que resultaram melhor: poses de ataque, lâminas viradas para o inimigo e conversa nova de 3 em 3 grelhas (na mesma conversa a textura vai ficando carregada). Seguinte: Vanaheim, grelhas 12 a 24.
 
-## Botão «Acaba já!» (31-12-2026, por publicar, ramo `acaba-ja`)
+## Botão «Acaba já!» (31-12-2026, publicado sem aviso)
 - Pedido do Mestre: «Acabar já» passou a «Acaba já!» («Finish now!» em inglês) no topo, na Taberna em missão e no botão da janela de confirmação (ação `speed`). O título da pergunta continua «Acabar já?».
