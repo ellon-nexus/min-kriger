@@ -427,7 +427,7 @@
 "501|Cão da Montanha|Mountain Dog|a|bi|huge shaggy herding dog, spiked collar",
 "502|Emboscada da Neve|Snow Ambush|h|ar|white-cloaked archer rising from a snowdrift",
 "503|Gigante Mineiro|Miner Giant|m|pi|dusty giant with an enormous pickaxe",
-"504|Lobo de Orelha Rasgada|Torn-Ear Wolf|a|bi|scarred black wolf close up",
+"504|Lobo Negro da Montanha|Black Mountain Wolf|a|bi|scarred black wolf close up",
 "505|Irmão do Vento Norte|Brother of the North Wind|h|mn|tall gaunt raider with flail in storm",
 "506|Troll Couraçado|Armoured Troll|m|mn|troll in crude iron plates with flail",
 "507|Falcoeira das Alturas|Highland Falconer|h|cw|woman in furs with attacking falcon on glove"
@@ -485,7 +485,7 @@
 "539|Gigante da Forja Fria|Cold Forge Giant|m|ma|grey giant with hammer at a frozen anvil",
 "540|Águia do Trovão|Thunder Eagle|a|cw|titanic dark eagle in storm clouds",
 "541|Gigantes Irmãos|Giant Brothers|m|cl|two giant brothers side by side with clubs",
-"542|Jarl do Machado Azul|Jarl of the Blue Axe|h|ax|old armoured jarl with blue steel axe",
+"542|Jarl do Machado Largo|Jarl of the Broad Axe|h|ax|old armoured jarl with blue steel axe",
 "543|Yeti Ancião|Elder Yeti|m|rk|old giant yeti lifting ice block"
 ]
 ],
@@ -506,7 +506,7 @@
 [
 "a harsh land of giants and mountains: snowfields, black cliffs, blizzards, pine valleys, stone halls, barrows; its people are mountain raiders and huge rough giants in furs",
 [
-"553|O Lobo e a Montanha|The Mountain Howler|a|bi|gigantic grey wolf howling above valleys",
+"553|Uivo da Montanha|Howl of the Mountain|a|bi|gigantic grey wolf howling above valleys",
 "554|Rei do Trono de Granito|King of the Granite Throne|m|cl|crowned rough giant king rising from stone throne with mace club",
 "0|x|x|a|bi|a lone grey wolf",
 "0|x|x|a|bi|a brown bear",

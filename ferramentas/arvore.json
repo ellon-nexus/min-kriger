@@ -1978,5 +1978,665 @@
 "Lord of the Floods",
 "h",
 "mn"
+],
+"445": [
+"Cabra-Montês",
+"Mountain Ibex",
+"a",
+"ch"
+],
+"446": [
+"Pastor da Montanha",
+"Mountain Shepherd",
+"h",
+"ca"
+],
+"447": [
+"Lobo das Avalanches",
+"Avalanche Wolf",
+"a",
+"bi"
+],
+"448": [
+"Troll da Neve",
+"Snow Troll",
+"m",
+"fi"
+],
+"449": [
+"Águia dos Picos",
+"Peak Eagle",
+"a",
+"cw"
+],
+"450": [
+"Gigante Aprendiz",
+"Apprentice Giant",
+"m",
+"to"
+],
+"451": [
+"Urso da Montanha",
+"Mountain Bear",
+"a",
+"cw"
+],
+"452": [
+"Saqueadora das Neves",
+"Snow Raider",
+"h",
+"ax"
+],
+"453": [
+"Iaque Furioso",
+"Furious Yak",
+"a",
+"ch"
+],
+"454": [
+"Gigante Zarolho",
+"One-Eyed Giant",
+"m",
+"cl"
+],
+"455": [
+"Carneiro Selvagem",
+"Wild Ram",
+"a",
+"ch"
+],
+"456": [
+"Atirador de Penedos",
+"Boulder Hurler",
+"m",
+"rk"
+],
+"457": [
+"Leopardo-das-Neves",
+"Snow Leopard",
+"a",
+"cw"
+],
+"458": [
+"Bruxa da Montanha",
+"Mountain Hag",
+"h",
+"mg"
+],
+"459": [
+"Glutão",
+"Wolverine",
+"a",
+"cw"
+],
+"460": [
+"Gigante Pescador",
+"Fisher Giant",
+"m",
+"sp"
+],
+"461": [
+"Alce das Neves",
+"Snow Elk",
+"a",
+"ch"
+],
+"462": [
+"Guarda do Desfiladeiro",
+"Pass Guard",
+"h",
+"al"
+],
+"463": [
+"Corvo das Tempestades",
+"Storm Raven",
+"a",
+"cw"
+],
+"464": [
+"Mercenário Gelado",
+"Frostbitten Mercenary",
+"h",
+"sw"
+],
+"465": [
+"Homem das Neves",
+"Snow Ape",
+"m",
+"fi"
+],
+"466": [
+"Gigante Cozinheiro",
+"Cook Giant",
+"m",
+"kn"
+],
+"467": [
+"Rena Brava",
+"Wild Reindeer",
+"a",
+"ch"
+],
+"468": [
+"Alma do Alpinista",
+"Climber's Soul",
+"m",
+"pi"
+],
+"469": [
+"Gigante de Duas Cabeças",
+"Two-Headed Giant",
+"m",
+"cl"
+],
+"470": [
+"Raposa do Ártico",
+"Arctic Fox",
+"a",
+"bi"
+],
+"471": [
+"Escudeira dos Gigantes",
+"Giants' Handmaid",
+"m",
+"sp"
+],
+"472": [
+"Lebre-Monstro",
+"Monster Hare",
+"a",
+"bi"
+],
+"473": [
+"Rocha Desperta",
+"Awakened Rock",
+"m",
+"gp"
+],
+"474": [
+"Caçador de Mamutes",
+"Mammoth Hunter",
+"h",
+"sp"
+],
+"475": [
+"Mamute da Montanha",
+"Mountain Mammoth",
+"a",
+"ch"
+],
+"476": [
+"Gigante Ferreiro",
+"Smith Giant",
+"m",
+"ma"
+],
+"477": [
+"Coruja do Glaciar",
+"Glacier Owl",
+"a",
+"cw"
+],
+"478": [
+"Xamã das Tempestades",
+"Storm Shaman",
+"h",
+"tc"
+],
+"479": [
+"Troll das Escarpas",
+"Cliff Troll",
+"m",
+"cw"
+],
+"480": [
+"Puma da Montanha",
+"Mountain Cat",
+"a",
+"cw"
+],
+"481": [
+"Gigante das Correntes",
+"Chain Giant",
+"m",
+"co"
+],
+"482": [
+"Víbora das Neves",
+"Snow Viper",
+"a",
+"ve"
+],
+"483": [
+"Giganta Tecelã",
+"Weaver Giantess",
+"m",
+"rd"
+],
+"484": [
+"Bisonte das Neves",
+"Snow Bison",
+"a",
+"ch"
+],
+"485": [
+"Berserker Pele-de-Urso",
+"Bearskin Berserker",
+"h",
+"ax"
+],
+"486": [
+"Gigante Azul",
+"Blue Giant",
+"m",
+"fi"
+],
+"487": [
+"Abutre dos Cumes",
+"Summit Vulture",
+"a",
+"bi"
+],
+"488": [
+"Gigante do Machado Rachado",
+"Split-Axe Giant",
+"m",
+"ax"
+],
+"489": [
+"Lobas do Inverno",
+"Winter She-Wolves",
+"a",
+"bi"
+],
+"490": [
+"Tocador do Corno",
+"Horn Blower",
+"h",
+"cl"
+],
+"491": [
+"Tigre das Neves",
+"Snow Tiger",
+"a",
+"cw"
+],
+"492": [
+"Coveiro dos Gigantes",
+"Giants' Gravedigger",
+"m",
+"pa"
+],
+"493": [
+"Aranha dos Picos",
+"Peak Spider",
+"a",
+"bi"
+],
+"494": [
+"Capitã dos Saqueadores",
+"Raider Captain",
+"h",
+"sw"
+],
+"495": [
+"Gigante Glutão",
+"Glutton Giant",
+"m",
+"fi"
+],
+"496": [
+"Avalanche Viva",
+"Living Avalanche",
+"m",
+"gp"
+],
+"497": [
+"Troll das Barbas Brancas",
+"Whitebeard Troll",
+"m",
+"to"
+],
+"498": [
+"Javali das Alturas",
+"Highland Boar",
+"a",
+"ch"
+],
+"499": [
+"Gigante das Peles",
+"Fur-Clad Giant",
+"m",
+"ax"
+],
+"500": [
+"Bardo Congelado",
+"Frozen Bard",
+"m",
+"mg"
+],
+"501": [
+"Cão da Montanha",
+"Mountain Dog",
+"a",
+"bi"
+],
+"502": [
+"Emboscada da Neve",
+"Snow Ambush",
+"h",
+"ar"
+],
+"503": [
+"Gigante Mineiro",
+"Miner Giant",
+"m",
+"pi"
+],
+"504": [
+"Lobo Negro da Montanha",
+"Black Mountain Wolf",
+"a",
+"bi"
+],
+"505": [
+"Irmão do Vento Norte",
+"Brother of the North Wind",
+"h",
+"mn"
+],
+"506": [
+"Troll Couraçado",
+"Armoured Troll",
+"m",
+"mn"
+],
+"507": [
+"Falcoeira das Alturas",
+"Highland Falconer",
+"h",
+"cw"
+],
+"508": [
+"Urso das Cicatrizes",
+"Scarred Bear",
+"a",
+"cw"
+],
+"509": [
+"Gigante da Ponte",
+"Bridge Giant",
+"m",
+"al"
+],
+"510": [
+"Lobisomem das Neves",
+"Snow Werewolf",
+"m",
+"cw"
+],
+"511": [
+"Sentinela de Ardósia",
+"Slate Sentinel",
+"m",
+"gp"
+],
+"512": [
+"Harpia das Escarpas",
+"Cliff Harpy",
+"m",
+"cw"
+],
+"513": [
+"Jarl Exilado",
+"Exiled Jarl",
+"h",
+"sw"
+],
+"514": [
+"Bode Preto",
+"Black Goat",
+"a",
+"ch"
+],
+"515": [
+"Dama do Lago Gelado",
+"Lady of the Frozen Lake",
+"m",
+"mg"
+],
+"516": [
+"Gigante do Aríete",
+"Battering Ram Giant",
+"m",
+"to"
+],
+"517": [
+"Escaravelho do Gelo",
+"Ice Beetle",
+"a",
+"ch"
+],
+"518": [
+"Arqueiro Gigante",
+"Giant Archer",
+"m",
+"ar"
+],
+"519": [
+"Hiena das Geadas",
+"Frost Hyena",
+"a",
+"bi"
+],
+"520": [
+"Guerreiro de Bronze",
+"Bronze Warrior",
+"m",
+"sw"
+],
+"521": [
+"Druida dos Picos",
+"Druid of the Peaks",
+"h",
+"ca"
+],
+"522": [
+"Touro das Montanhas",
+"Mountain Bull",
+"a",
+"ch"
+],
+"523": [
+"Gigante Carrasco",
+"Executioner Giant",
+"m",
+"ax"
+],
+"524": [
+"Mandíbulas do Glaciar",
+"Glacier Jaws",
+"a",
+"bi"
+],
+"525": [
+"Mastim dos Gigantes",
+"Giants' Mastiff",
+"a",
+"bi"
+],
+"526": [
+"Giganta das Tranças",
+"Braided Giantess",
+"m",
+"fi"
+],
+"527": [
+"Lutador do Gelo",
+"Ice Wrestler",
+"h",
+"fi"
+],
+"528": [
+"Leões da Montanha",
+"Mountain Lions",
+"a",
+"cw"
+],
+"529": [
+"Gigante Cego",
+"Blind Giant",
+"m",
+"ca"
+],
+"530": [
+"Wyrm da Montanha",
+"Mountain Wyrm",
+"a",
+"bi"
+],
+"531": [
+"Rei dos Trolls",
+"Troll King",
+"m",
+"cl"
+],
+"532": [
+"Matilha do Inverno",
+"Winter Pack",
+"a",
+"bi"
+],
+"533": [
+"Gigante do Tridente",
+"Trident Giant",
+"m",
+"td"
+],
+"534": [
+"Campeã das Montanhas",
+"Mountain Champion",
+"h",
+"ma"
+],
+"535": [
+"Ossada de Mamute",
+"Mammoth Bones",
+"m",
+"ch"
+],
+"536": [
+"Gigante do Capuz",
+"Hooded Giant",
+"m",
+"fc"
+],
+"537": [
+"Senhor dos Corvos",
+"Lord of Ravens",
+"h",
+"mg"
+],
+"538": [
+"Serpente do Vale",
+"Vale Serpent",
+"a",
+"bi"
+],
+"539": [
+"Gigante da Forja Fria",
+"Cold Forge Giant",
+"m",
+"ma"
+],
+"540": [
+"Águia do Trovão",
+"Thunder Eagle",
+"a",
+"cw"
+],
+"541": [
+"Gigantes Irmãos",
+"Giant Brothers",
+"m",
+"cl"
+],
+"542": [
+"Jarl do Machado Largo",
+"Jarl of the Broad Axe",
+"h",
+"ax"
+],
+"543": [
+"Yeti Ancião",
+"Elder Yeti",
+"m",
+"rk"
+],
+"544": [
+"Rainha dos Gigantes",
+"Giant Queen",
+"m",
+"sp"
+],
+"545": [
+"Gigante do Pinhal",
+"Pinewood Giant",
+"m",
+"to"
+],
+"546": [
+"Wyrm do Gelo",
+"Ice Wyrm",
+"a",
+"bi"
+],
+"547": [
+"Senescal dos Gigantes",
+"Giants' Seneschal",
+"m",
+"sw"
+],
+"548": [
+"Lobo de Járnvid",
+"Ironwood Wolf",
+"a",
+"bi"
+],
+"549": [
+"Punho de Jötunheim",
+"Fist of Jotunheim",
+"m",
+"gp"
+],
+"550": [
+"Bode da Tempestade",
+"Storm Goat",
+"a",
+"ch"
+],
+"551": [
+"Príncipe dos Gigantes",
+"Prince of Giants",
+"m",
+"sp"
+],
+"552": [
+"Avô das Montanhas",
+"Grandfather of Mountains",
+"m",
+"cl"
+],
+"553": [
+"Uivo da Montanha",
+"Howl of the Mountain",
+"a",
+"bi"
+],
+"554": [
+"Rei do Trono de Granito",
+"King of the Granite Throne",
+"m",
+"cl"
 ]
 }
