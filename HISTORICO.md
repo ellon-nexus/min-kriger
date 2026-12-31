@@ -752,12 +752,12 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Arrastar um item para o botão de uma página: conta o dedo e não o canto do item (`dropTarget`); com 5 botões estreitos caía na página ao lado.
 - Ficha de novidades de 31-12 (`NOTES_V` 2026-12-31): só as páginas do armazém e um lembrete das Doze Sombras. As de 29 e 30-12 passaram para `NOTES_H`; `NOTES_N=null`.
 
-## Guerra de clãs: clã contra clã (31-12-2026, POR PUBLICAR, ramo `guerra-clas`)
+## Guerra de clãs: clã contra clã (31-12-2026, publicado)
 - Regras do Mestre: (a marcação mudou, ver «todos os sábados e domingos» mais abaixo) 2 dias: num ataca um clã, no outro o outro (quem começa é sorteado). Cada kriger escolhe 3 oponentes diferentes, à melhor de 3. Terço mais forte vale 3 pontos, o do meio 2, o mais fraco 1; quem foi vencido continua na fila para os outros. Mínimo 10 membros, máximo 30. Tamanhos diferentes: pontos por kriger. Empate: quem perdeu menos combates.
 - Recusado pelo Mestre: fortaleza e o Jarl a colocar pessoas em posições.
 - Enquanto não há clãs de jogadores parecidos, há 6 clãs do jogo (`guerra_bots`), com o mesmo número de krigers e a mesma força, identificados como «clã do jogo».
 - Prémio igual para todos os que fizerem os 3 desafios: `GW_WIN` (6000 de prata e 2 de cada refinado), `GW_LOSE` (2500 e 1); empate paga como vitória. Entregue por `gwClaim`, uma vez por guerra (`G.gcv`); o que não couber vai para a fila (`yuleHold`).
-- Servidor: `supabase/guerra.sql` (tabelas `guerra_vai`, `guerra_semanas`, `guerras`, `guerra_golpes`; `guerra_tick` de minuto a minuto). **Aplicar no Supabase só ao publicar, antes de enviar o jogo.** Testes das regras: `ferramentas/guerra/teste_regras.py` num Postgres local com `teste_base.sql`.
+- Servidor: `supabase/guerra.sql` (tabelas `guerra_vai`, `guerra_semanas`, `guerras`, `guerra_golpes`; `guerra_tick` de minuto a minuto). Aplicado no Supabase a 31-12-2026. Testes das regras: `ferramentas/guerra/teste_regras.py` num Postgres local com `teste_base.sql`.
 - Página: `vGuerra` (separador `guerra` do Clã; os deuses ficaram em «Drakkar e deuses»), luta em `gwDuel`, desafio em `gwAtk`. Força com `hgMe` (sem poções) e luta com `duF`, como no Holmgang.
 - Miniaturas em `img/gw/`: 15 retratos × 4 poses (`s` parado, `a` ataca, `h` atingido, `d` caído), cada uma com máscara `_m.png`. `gwMini` pinta escudo e roupa com as cores do drakkar do clã (`clLook`); `GWE` são as elipses dos escudos, postas por `ferramentas/guerra/poe.py`. Folhas do ChatGPT em `ferramentas/guerra/*.webp`; `prepara.py` corta-as.
 ## Árvore: Alfheim completo (31-12-2026, publicado sem aviso)
@@ -767,11 +767,11 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Botão «Acaba já!» (31-12-2026, publicado sem aviso)
 - Pedido do Mestre: «Acabar já» passou a «Acaba já!» («Finish now!» em inglês) no topo, na Taberna em missão e no botão da janela de confirmação (ação `speed`). O título da pergunta continua «Acabar já?».
 
-## Clã: nomes e lista de desafios (31-12-2026, ideias do Mestre, POR PUBLICAR com a guerra de clãs)
-- A luta contra os deuses deixou de se chamar «guerra do clã»: agora é **Desafio do Clã** («Clan Challenge») na página, Guia, mensagens, registo e avisos do telemóvel (`push_cla` em `supabase/push.sql`, a aplicar ao publicar). «Guerra de clãs» é só clã contra clã. No código continua `war`, `clWar`, `clwar`. Separador `drak`: «Drakkar e desafio».
+## Clã: nomes e lista de desafios (31-12-2026, ideias do Mestre, publicado)
+- A luta contra os deuses deixou de se chamar «guerra do clã»: agora é **Desafio do Clã** («Clan Challenge») na página, Guia, mensagens, registo e avisos do telemóvel (`push_cla` em `supabase/push.sql`). «Guerra de clãs» é só clã contra clã. No código continua `war`, `clWar`, `clwar`. Separador `drak`: «Drakkar e desafio».
 - Por baixo do campo de batalha, `gwLista`: todos os membros com 3 bolinhas (✓ venceu, ✗ perdeu, vazia por fazer) e os pontos. A do adversário abre com um toque.
 
-## Guerra de clãs: todos os sábados e domingos (31-12-2026, decisão do Mestre, POR PUBLICAR)
+## Guerra de clãs: todos os sábados e domingos (31-12-2026, decisão do Mestre, publicado)
 - Substitui a inscrição pelo Jarl (nunca chegou a ser publicada). O Mestre não quis que fosse o jogo a marcar guerras avulsas; escolheu a guerra semanal com sorteio pela classificação. **Ideia guardada:** quando houver 3 ou 4 clãs, um Jarl poder desafiar outro clã durante a semana, que aceita ou recusa, só pela honra.
 - De segunda a sexta cada membro aceita (`gwAceita`, `guerra_aceitar`, tabela `guerra_vai`) (só o botão «Aceitar a guerra»; o Mestre não quis um «esta semana não posso»); quem já aceitou pode voltar atrás. Só entra na fila quem aceitou; quem fica de fora não é alvo nem conta para a média. Com menos de 10 aceites o clã não vai nessa semana.
 - À meia-noite de sexta para sábado, `guerra_sortear`: do 1.º ao último de `guerra_tabela`, cada clã calha com um dos 3 seguintes, sem repetir o da semana anterior e sem diferenças grandes de força (.3) ou de tamanho (60%). Sem par: clã do jogo. `guerra_semanas` garante um só sorteio e um só aviso por semana (até às 9h, se o servidor falhar à meia-noite).
@@ -780,3 +780,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Árvore: Vanaheim completo (31-12-2026, publicado sem aviso)
 - Mais 110 monstros (334–443), cada um com o seu ataque: grelhas 12 a 24, uma de cada vez. A última foi pedida em 2×2 (serpente do templo, senhor das cheias, e de novo o capitão e o barqueiro, que tinham saído com chapéus asiáticos). Pedir sempre «Iron Age Scandinavian» e casas «turf-roofed Norse», senão o pântano puxa para a Ásia.
 - `ferramentas/arvore_grelhas.py pasta de ate [n=grelha,casa,lado]` corta as grelhas e junta a `arvore.json`; depois `arvore_ordem.espelhar` e `arvore.py juntar`. Seguinte: Jötunheim, grelhas 25 em diante.
+
+## Anúncio da guerra de clãs (31-12-2026, publicado)
+- Ficha `NOTES_V` 2026-12-31b, com 6 pontos, e 4 perguntas no Guia. A ficha da manhã (armazém) passou para `NOTES_31`, em `NOTES_H`.
