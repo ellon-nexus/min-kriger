@@ -777,3 +777,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - À meia-noite de sexta para sábado, `guerra_sortear`: do 1.º ao último de `guerra_tabela`, cada clã calha com um dos 3 seguintes, sem repetir o da semana anterior e sem diferenças grandes de força (.3) ou de tamanho (60%). Sem par: clã do jogo. `guerra_semanas` garante um só sorteio e um só aviso por semana (até às 9h, se o servidor falhar à meia-noite).
 - Avisos (`guerra_lembrar`): segunda às 10h e sexta às 18h, só a quem ainda não disse que vai; às 9h do dia de atacar; às 9h de segunda com o resultado.
 - Onde se vê: separador «Guerra de clãs» e início do clã (`gwVai`, `gwIni`), número no menu Clã (`gwBadge`), mensagem no jogo uma vez por semana (`gwAviso`, `G.gcw`).
+## Árvore: Vanaheim completo (31-12-2026, publicado sem aviso)
+- Mais 110 monstros (334–443), cada um com o seu ataque: grelhas 12 a 24, uma de cada vez. A última foi pedida em 2×2 (serpente do templo, senhor das cheias, e de novo o capitão e o barqueiro, que tinham saído com chapéus asiáticos). Pedir sempre «Iron Age Scandinavian» e casas «turf-roofed Norse», senão o pântano puxa para a Ásia.
+- `ferramentas/arvore_grelhas.py pasta de ate [n=grelha,casa,lado]` corta as grelhas e junta a `arvore.json`; depois `arvore_ordem.espelhar` e `arvore.py juntar`. Seguinte: Jötunheim, grelhas 25 em diante.

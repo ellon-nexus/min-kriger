@@ -1318,5 +1318,665 @@
 "Matriarch of the Hunt",
 "h",
 "sp"
+],
+"334": [
+"Crocodilo do Pântano",
+"Marsh Crocodile",
+"a",
+"bi"
+],
+"335": [
+"Caçador de Garças",
+"Heron Hunter",
+"h",
+"sp"
+],
+"336": [
+"Sanguessuga Gigante",
+"Giant Leech",
+"a",
+"bi"
+],
+"337": [
+"Barqueiro Ladrão",
+"Thieving Boatman",
+"h",
+"re"
+],
+"338": [
+"Rã Venenosa",
+"Poison Frog",
+"a",
+"ve"
+],
+"339": [
+"Pescadora de Enguias",
+"Eel Fisher",
+"h",
+"td"
+],
+"340": [
+"Mosquitos do Paul",
+"Marsh Mosquitoes",
+"a",
+"bi"
+],
+"341": [
+"Homem de Lama",
+"Mud Man",
+"m",
+"fi"
+],
+"342": [
+"Tartaruga Mordedora",
+"Snapping Turtle",
+"a",
+"bi"
+],
+"343": [
+"Curandeira do Paul",
+"Marsh Healer",
+"h",
+"ca"
+],
+"344": [
+"Jiboia do Rio",
+"River Boa",
+"a",
+"bi"
+],
+"345": [
+"Búfalo dos Alagados",
+"Wetland Buffalo",
+"a",
+"ch"
+],
+"346": [
+"Lançador de Redes",
+"Net Thrower",
+"h",
+"rd"
+],
+"347": [
+"Garça Cinzenta Brava",
+"Fierce Grey Heron",
+"a",
+"bi"
+],
+"348": [
+"Homem-Lagarto",
+"Lizard Man",
+"m",
+"sp"
+],
+"349": [
+"Salteador dos Juncos",
+"Reed Bandit",
+"h",
+"kn"
+],
+"350": [
+"Lontra Gigante",
+"Giant Otter",
+"a",
+"bi"
+],
+"351": [
+"Afogador",
+"The Drowner",
+"m",
+"fi"
+],
+"352": [
+"Peixe-Gato Colossal",
+"Colossal Catfish",
+"a",
+"bi"
+],
+"353": [
+"Guerreiro da Máscara",
+"Masked Warrior",
+"h",
+"ax"
+],
+"354": [
+"Caranguejo dos Mangais",
+"Mangrove Crab",
+"a",
+"cw"
+],
+"355": [
+"Arqueiro dos Juncos",
+"Reed Archer",
+"h",
+"ar"
+],
+"356": [
+"Javali do Lodo",
+"Mud Boar",
+"a",
+"ch"
+],
+"357": [
+"Tocador de Tambor",
+"Drummer",
+"h",
+"cl"
+],
+"358": [
+"Enguia Gigante",
+"Giant Eel",
+"a",
+"bi"
+],
+"359": [
+"Troll do Lodo",
+"Mud Troll",
+"m",
+"to"
+],
+"360": [
+"Cobra d'Água Preta",
+"Black Water Snake",
+"a",
+"ve"
+],
+"361": [
+"Viúva do Rio",
+"River Widow",
+"h",
+"fc"
+],
+"362": [
+"Lagarto Gigante",
+"Giant Lizard",
+"a",
+"bi"
+],
+"363": [
+"Batedor de Canoa",
+"Canoe Scout",
+"h",
+"sp"
+],
+"364": [
+"Pelicano Monstruoso",
+"Monstrous Pelican",
+"a",
+"bi"
+],
+"365": [
+"Espírito da Chuva",
+"Rain Spirit",
+"m",
+"mg"
+],
+"366": [
+"Mamute do Paul",
+"Marsh Mammoth",
+"a",
+"ch"
+],
+"367": [
+"Homem-Sapo",
+"Toad Man",
+"m",
+"cl"
+],
+"368": [
+"Caçadora de Crocodilos",
+"Crocodile Hunter",
+"h",
+"sp"
+],
+"369": [
+"Mastins de Caça",
+"Hunting Mastiffs",
+"a",
+"bi"
+],
+"370": [
+"Ídolo Desperto",
+"Awakened Idol",
+"m",
+"gp"
+],
+"371": [
+"Fumeiro",
+"The Smoker",
+"h",
+"tc"
+],
+"372": [
+"Libélula Gigante",
+"Giant Dragonfly",
+"a",
+"bi"
+],
+"373": [
+"Capitão dos Juncos",
+"Reed Captain",
+"h",
+"sw"
+],
+"374": [
+"Texugo-do-Mel",
+"Honey Badger",
+"a",
+"cw"
+],
+"375": [
+"Carpideira do Rio",
+"River Mourner",
+"m",
+"mg"
+],
+"376": [
+"Urso Pescador",
+"Fishing Bear",
+"a",
+"cw"
+],
+"377": [
+"Mercador de Escravos",
+"Slave Trader",
+"h",
+"cc"
+],
+"378": [
+"Aranha-Pescadora",
+"Fishing Spider",
+"a",
+"bi"
+],
+"379": [
+"Cavador de Turfa",
+"Peat Digger",
+"h",
+"pa"
+],
+"380": [
+"Garanhão do Pântano",
+"Marsh Stallion",
+"a",
+"ch"
+],
+"381": [
+"Bruxo do Lodo",
+"Mud Warlock",
+"h",
+"ve"
+],
+"382": [
+"Gralhas-do-Mar",
+"Marsh Gulls",
+"a",
+"cw"
+],
+"383": [
+"Ogre das Algas",
+"Algae Ogre",
+"m",
+"cl"
+],
+"384": [
+"Víbora Cornuda",
+"Horned Viper",
+"a",
+"ve"
+],
+"385": [
+"Remador Tatuado",
+"Tattooed Rower",
+"h",
+"re"
+],
+"386": [
+"Alce do Paul",
+"Marsh Elk",
+"a",
+"ch"
+],
+"387": [
+"Múmia da Turfa",
+"Peat Mummy",
+"m",
+"co"
+],
+"388": [
+"Lobo-Vermelho",
+"Red Wolf",
+"a",
+"bi"
+],
+"389": [
+"Mulher-Lontra",
+"Otter Woman",
+"h",
+"kn"
+],
+"390": [
+"Sapal Vivo",
+"Living Marsh",
+"m",
+"te"
+],
+"391": [
+"Ratos-Almiscarados",
+"Muskrat Horde",
+"a",
+"bi"
+],
+"392": [
+"Guarda da Palafita",
+"Stilt-House Guard",
+"h",
+"al"
+],
+"393": [
+"Águia-Sapeira",
+"Marsh Harrier",
+"a",
+"cw"
+],
+"394": [
+"Lama Faminta",
+"Hungry Mire",
+"m",
+"bi"
+],
+"395": [
+"Rinoceronte Lanudo",
+"Woolly Rhino",
+"a",
+"ch"
+],
+"396": [
+"Lutador de Lama",
+"Mud Wrestler",
+"h",
+"fi"
+],
+"397": [
+"Sapo Velho",
+"Ancient Toad",
+"a",
+"ve"
+],
+"398": [
+"Navegante Perdido",
+"Lost Sailor",
+"h",
+"ax"
+],
+"399": [
+"Lince do Paul",
+"Marsh Lynx",
+"a",
+"cw"
+],
+"400": [
+"Troll-Bruxa do Rio",
+"River Troll Hag",
+"m",
+"ca"
+],
+"401": [
+"Salamandra Gigante",
+"Hellbender",
+"a",
+"bi"
+],
+"402": [
+"Portador da Máscara Negra",
+"Black Mask Bearer",
+"h",
+"mn"
+],
+"403": [
+"Cavalo d'Água Morto",
+"Dead Water Horse",
+"m",
+"ch"
+],
+"404": [
+"Pítons Entrelaçadas",
+"Entwined Pythons",
+"a",
+"bi"
+],
+"405": [
+"Atiradora de Dardos",
+"Javelin Thrower",
+"h",
+"sp"
+],
+"406": [
+"Bisão das Cheias",
+"Flood Bison",
+"a",
+"ch"
+],
+"407": [
+"Fungo Andante",
+"Walking Fungus",
+"m",
+"ve"
+],
+"408": [
+"Lobos do Dique",
+"Dyke Wolves",
+"a",
+"bi"
+],
+"409": [
+"Lenhador das Cheias",
+"Flood Woodman",
+"h",
+"ax"
+],
+"410": [
+"Caimão Branco",
+"White Caiman",
+"a",
+"bi"
+],
+"411": [
+"Guarda-Rios",
+"River Warden",
+"h",
+"td"
+],
+"412": [
+"Cisne Negro",
+"Black Swan",
+"a",
+"bi"
+],
+"413": [
+"Gigante dos Juncos",
+"Reed Giant",
+"m",
+"to"
+],
+"414": [
+"Doninhas Famintas",
+"Hungry Weasels",
+"a",
+"bi"
+],
+"415": [
+"Costureira de Peles",
+"Skin Stitcher",
+"h",
+"kn"
+],
+"416": [
+"Preguiça Gigante",
+"Giant Sloth",
+"a",
+"cw"
+],
+"417": [
+"Pescador Fantasma",
+"Ghost Fisherman",
+"m",
+"rd"
+],
+"418": [
+"Tigre-Dentes-de-Sabre",
+"Sabretooth",
+"a",
+"bi"
+],
+"419": [
+"Chefe da Aldeia Submersa",
+"Sunken Village Chief",
+"h",
+"sw"
+],
+"420": [
+"Serpente do Delta",
+"Delta Serpent",
+"a",
+"bi"
+],
+"421": [
+"Matilha do Paul",
+"Marsh Pack",
+"a",
+"bi"
+],
+"422": [
+"Lançador de Pedras",
+"Stone Slinger",
+"h",
+"rk"
+],
+"423": [
+"Troll das Raízes",
+"Root Troll",
+"m",
+"cw"
+],
+"424": [
+"Ave do Terror",
+"Terror Bird",
+"a",
+"bi"
+],
+"425": [
+"Domadora de Serpentes",
+"Snake Tamer",
+"h",
+"ve"
+],
+"426": [
+"Búfalo Morto",
+"Dead Buffalo",
+"m",
+"ch"
+],
+"427": [
+"Canibal do Paul",
+"Marsh Savage",
+"h",
+"cl"
+],
+"428": [
+"Esturjão Gigante",
+"Giant Sturgeon",
+"a",
+"ch"
+],
+"429": [
+"Mãe dos Crocodilos",
+"Mother of Crocodiles",
+"a",
+"bi"
+],
+"430": [
+"Lutadora do Delta",
+"Delta Fighter",
+"h",
+"sw"
+],
+"431": [
+"Homem de Vime",
+"Wicker Man",
+"m",
+"fo"
+],
+"432": [
+"Ursos do Rio",
+"River Bears",
+"a",
+"cw"
+],
+"433": [
+"Marechal das Canoas",
+"Canoe Marshal",
+"h",
+"sp"
+],
+"434": [
+"Elefante-do-Mar",
+"Elephant Seal",
+"a",
+"bi"
+],
+"435": [
+"Tentáculos do Mangal",
+"Mangrove Tentacles",
+"a",
+"te"
+],
+"436": [
+"Campeão do Paul",
+"Marsh Champion",
+"h",
+"ax"
+],
+"437": [
+"Wyrm do Lodo",
+"Mud Wyrm",
+"a",
+"bi"
+],
+"438": [
+"Lobo do Dilúvio",
+"Flood Wolf",
+"a",
+"bi"
+],
+"439": [
+"Rainha do Paul",
+"Marsh Queen",
+"h",
+"ca"
+],
+"440": [
+"Colosso de Turfa",
+"Peat Colossus",
+"m",
+"gp"
+],
+"441": [
+"Mamute Velho",
+"Old Mammoth",
+"a",
+"ch"
+],
+"442": [
+"Serpente do Templo",
+"Temple Serpent",
+"a",
+"bi"
+],
+"443": [
+"Senhor das Cheias",
+"Lord of the Floods",
+"h",
+"mn"
 ]
 }
