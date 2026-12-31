@@ -741,3 +741,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - O atalho antigo tinha saído porque gastava o Selo sem perguntar. A página da Forja continua a mostrar só as peças do armazém.
 - `doForge`: ao partir-se uma peça com o armazém cheio, as runas já não se perdem (ficam em `G.ygq`).
 - Relatórios: cada luta (duelos, missões, masmorras…) tem agora a cruz para apagar, como os saques e as mensagens (`msgRow`, ação `delrep`).
+
+## Páginas do armazém à venda (31-12-2026, ideia do RDSA; POR PUBLICAR, ramo `forjar-janela`)
+- Os botões passam a «I», «II»… em vez de «Página I». O «+» compra mais uma página de 50 espaços, para sempre: III por 10 Pedras do Sol, IV por 20, V por 50 (`BPR`, `BPN`, `bagBuy`, ação `bagadd`). `G.bpx` = páginas compradas; `bagPages`, `bagW` (substitui o `BW`, que era fixo em 10).
+- No telemóvel vê-se uma página de cada vez; no PC, duas (I II, III IV, V), agora também com botões. Arrastar um item para um botão continua a mudá-lo de página. Entrada no Guia.
