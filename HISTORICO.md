@@ -783,3 +783,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Anúncio da guerra de clãs (31-12-2026, publicado)
 - Ficha `NOTES_V` 2026-12-31b, com 6 pontos, e 4 perguntas no Guia. A ficha da manhã (armazém) passou para `NOTES_31`, em `NOTES_H`.
+- Botão de quem já aceitou a guerra: «Cancelar» em vez de «Afinal não posso ir» (pedido do Mestre).
