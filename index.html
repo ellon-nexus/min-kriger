@@ -2888,7 +2888,7 @@ var FRB=false;
 /* 12-12-2026, pedido do Mestre: separador «Relatórios» nas Mensagens com o histórico das missões, masmorras, Árvore, Holmgang, saques do drakkar e treinos */
 var MSUB="msg",REPK={saq:1,train:1};
 function msgTabs(nr){return '<div class="regs clsub">'+[["msg",t("mensagens")],["rep",L("Relatórios","Reports")+(nr?" ("+nr+")":"")]].map(function(x){return '<button data-a="msub" data-k="'+x[0]+'" class="'+(MSUB===x[0]?"on":"")+'">'+x[1]+"</button>";}).join("")+"</div>";}
-function msgRow(m,act){return '<div class="msg '+(m.read?"":"unread")+'" data-a="'+act+'" data-id="'+m.id+'"><span class="ico">'+icoH(m.ic)+'</span><span class="mt" style="color:'+(m.win?"":"var(--blood2)")+'">'+esc(m.ti)+'</span><span class="d">'+new Date(m.t).toLocaleString(EN?"en-GB":"pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</span>'+(act==="msg"?'<button class="del" data-a="delmsg" data-id="'+m.id+'" title="'+L("Apagar","Delete")+'">✕</button>':"")+"</div>";}
+function msgRow(m,act){return '<div class="msg '+(m.read?"":"unread")+'" data-a="'+act+'" data-id="'+m.id+'"><span class="ico">'+icoH(m.ic)+'</span><span class="mt" style="color:'+(m.win?"":"var(--blood2)")+'">'+esc(m.ti)+'</span><span class="d">'+new Date(m.t).toLocaleString(EN?"en-GB":"pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</span>'+(act==="msg"||act==="rep"?'<button class="del" data-a="'+(act==="rep"?"delrep":"delmsg")+'" data-id="'+m.id+'" title="'+L("Apagar","Delete")+'">✕</button>':"")+"</div>";}
 /* Notificações (22-12-2026, pedido do Mestre): Web Push. O jogo marca no servidor quando a atividade acaba (push_marcar);
    o Supabase (push_tick, de minuto a minuto) chama a função "push", que envia. As guerras do clã são avisadas pelo servidor (push_cla). */
 var PUSH_PUB="BF72BDmUUaP5O0AFyRmAnunAYg0Hw_1iMptOrje-dqSSTPRLkqzCeCMyZx8AGBIZVVVl3bggciQwWXnqh4wRS8M",PUSHSIG=null,PUSHBUSY=false;
@@ -3609,6 +3609,7 @@ case "holm":doHolm(+d.i);break;
  case "msg":openMsg(+d.id);break;
  case "msub":MSUB=d.k;render();break; case "pushon":pushOn();break; case "pushoff":pushOff();break; case "pushk":pushKind(d.k);break;
  case "rep":showBattle(+d.id);break;
+ case "delrep":G.bats=(G.bats||[]).filter(function(m){return m.id!==+d.id;});save();render();break; /* 31-12-2026 (Mestre): cruz também nos relatórios das lutas */
  case "delreps":ask(L("Apagar os relatórios?","Delete the reports?"),L("Apaga o histórico de lutas e saques. As mensagens ficam.","Deletes the history of fights and raids. Messages stay."),L("Apagar","Delete"),function(){G.bats=[];G.msgs=G.msgs.filter(function(m){return !REPK[m.k];});save();render();});break;
  case "delmsg":G.msgs=G.msgs.filter(function(m){return m.id!==+d.id;});save();closeModal();render();break;
  case "delread":G.msgs=G.msgs.filter(function(m){return !m.read||REPK[m.k];});save();render();break;

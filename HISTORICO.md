@@ -740,3 +740,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Botão «Forjar» na janela de cada peça até +9, equipada ou no armazém, sem a tirar (`FJ`, `fjCan`, `fjTog`, `fjBox`, `fjRe`, `fjClose`, ação `fjtog`). Abre um quadro com o custo, o que se tem, Pedra do Ferreiro e Selo de Thor (sempre desligados ao abrir), a hipótese e o botão de forjar, com a confirmação de sempre (`askForge`). O resultado aparece na própria janela.
 - O atalho antigo tinha saído porque gastava o Selo sem perguntar. A página da Forja continua a mostrar só as peças do armazém.
 - `doForge`: ao partir-se uma peça com o armazém cheio, as runas já não se perdem (ficam em `G.ygq`).
+- Relatórios: cada luta (duelos, missões, masmorras…) tem agora a cruz para apagar, como os saques e as mensagens (`msgRow`, ação `delrep`).
