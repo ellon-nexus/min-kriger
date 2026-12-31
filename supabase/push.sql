@@ -100,18 +100,18 @@ begin
 end $$;
 revoke all on function public.push_todos(text,jsonb) from public, anon, authenticated;
 
--- quartas e sábados às 8h de Lisboa, se o Jötunn ainda estiver de pé (aparece à meia-noite, mas não se acorda ninguém)
+-- quartas e sábados às 6h de Lisboa, quando o Jötunn aparece
 create or replace function public.push_jotunn(agora timestamptz default now()) returns int language plpgsql security definer set search_path=public as $$
 declare l timestamp := agora at time zone 'Europe/Lisbon'; d text := to_char(l,'YYYY-MM-DD');
 begin
-  if extract(hour from l) <> 8 or extract(isodow from l) not in (3,6) then return 0; end if;
+  if extract(hour from l) <> 6 or extract(isodow from l) not in (3,6) then return 0; end if;
   if exists (select 1 from docs where path='tita/'||d and data ? 'morto' and data->>'morto' is not null) then return 0; end if;
   return push_todos('j:'||d, jsonb_build_object('pt',jsonb_build_array('O Jötunn apareceu!','Bergrisi desceu da montanha. Vem dar-lhe os teus golpes antes que caia.'),
     'en',jsonb_build_array('The Jötunn is here!','Bergrisi has come down from the mountain. Strike your blows before he falls.')));
 end $$;
 revoke all on function public.push_jotunn(timestamptz) from public, anon, authenticated;
 select cron.unschedule('push_jotunn') where exists(select 1 from cron.job where jobname='push_jotunn');
-select cron.schedule('push_jotunn','0 7,8 * * 3,6','select public.push_jotunn()');   -- 7h e 8h UTC: a função só avisa quando em Lisboa são 8h (verão e inverno)
+select cron.schedule('push_jotunn','0 5,6 * * 3,6','select public.push_jotunn()');   -- 5h e 6h UTC: a função só avisa quando em Lisboa são 6h (verão e inverno)
 
 -- push_tick: também lança os eventos de push_evt à hora marcada
 create or replace function public.push_tick() returns void language plpgsql security definer set search_path=public as $$
