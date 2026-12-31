@@ -83,3 +83,53 @@ select cron.schedule('push_tick','* * * * *','select public.push_tick()');
 
 -- 23-12-2026: cada jogador escolhe que avisos quer (mis, saq, train, raid, tomb, w = guerra marcada, r = fim da guerra, h = duelos); a função push salta os desligados
 alter table public.push_subs add column if not exists off text[] not null default '{}';
+
+
+-- ===== 31-12-2026 (pedido do Mestre): avisos para todos — Jötunn (j) e eventos (e). A função "push" não muda: já salta os tipos que cada um desligou =====
+create table if not exists public.push_evt(id text primary key, at timestamptz not null, txt jsonb not null, feito boolean not null default false);
+alter table public.push_evt enable row level security;
+revoke all on public.push_evt from public, anon, authenticated;
+
+-- põe um aviso na fila de todos os que têm avisos ligados (tag = tipo:qualquer coisa)
+create or replace function public.push_todos(tag_ text, txt_ jsonb) returns int language plpgsql security definer set search_path=public as $$
+declare n int;
+begin
+  insert into push_fila(uid,tag,at,txt) select distinct s.uid, tag_, now(), txt_ from push_subs s
+    where not exists (select 1 from push_fila f where f.uid=s.uid and f.tag=tag_) on conflict do nothing;
+  get diagnostics n = row_count; return n;
+end $$;
+revoke all on function public.push_todos(text,jsonb) from public, anon, authenticated;
+
+-- quartas e sábados às 8h de Lisboa, se o Jötunn ainda estiver de pé (aparece à meia-noite, mas não se acorda ninguém)
+create or replace function public.push_jotunn(agora timestamptz default now()) returns int language plpgsql security definer set search_path=public as $$
+declare l timestamp := agora at time zone 'Europe/Lisbon'; d text := to_char(l,'YYYY-MM-DD');
+begin
+  if extract(hour from l) <> 8 or extract(isodow from l) not in (3,6) then return 0; end if;
+  if exists (select 1 from docs where path='tita/'||d and data ? 'morto' and data->>'morto' is not null) then return 0; end if;
+  return push_todos('j:'||d, jsonb_build_object('pt',jsonb_build_array('O Jötunn apareceu!','Bergrisi desceu da montanha. Vem dar-lhe os teus golpes antes que caia.'),
+    'en',jsonb_build_array('The Jötunn is here!','Bergrisi has come down from the mountain. Strike your blows before he falls.')));
+end $$;
+revoke all on function public.push_jotunn(timestamptz) from public, anon, authenticated;
+select cron.unschedule('push_jotunn') where exists(select 1 from cron.job where jobname='push_jotunn');
+select cron.schedule('push_jotunn','0 7,8 * * 3,6','select public.push_jotunn()');   -- 7h e 8h UTC: a função só avisa quando em Lisboa são 8h (verão e inverno)
+
+-- push_tick: também lança os eventos de push_evt à hora marcada
+create or replace function public.push_tick() returns void language plpgsql security definer set search_path=public as $$
+declare e record;
+begin
+  delete from push_fila where sent and at < now() - interval '2 days';
+  delete from push_fila where not sent and at < now() - interval '1 hour';
+  for e in select * from push_evt where not feito and at <= now() loop
+    if e.at > now() - interval '1 hour' then perform push_todos('e:'||e.id, e.txt); end if;
+    update push_evt set feito=true where id=e.id;
+  end loop;
+  if exists(select 1 from push_fila where not sent and at <= now()) then
+    perform net.http_post(url:='https://pftadbudnhjomkiynyrj.supabase.co/functions/v1/push', body:='{}'::jsonb, headers:='{"Content-Type":"application/json"}'::jsonb);
+  end if;
+end $$;
+revoke all on function public.push_tick() from public, anon, authenticated;
+
+-- cada evento novo: uma linha aqui
+insert into public.push_evt(id,at,txt) values ('sombras26','2026-12-31 15:00+00', jsonb_build_object(
+  'pt',jsonb_build_array('As Doze Sombras chegaram!','Doze meses, doze sombras de ti próprio. Tens até amanhã às 10h para as vencer.'),
+  'en',jsonb_build_array('The Twelve Shadows are here!','Twelve months, twelve shadows of yourself. You have until 10 am tomorrow (Lisbon time) to defeat them.'))) on conflict (id) do nothing;

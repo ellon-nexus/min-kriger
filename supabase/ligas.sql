@@ -2,6 +2,7 @@
 -- Em cada fronteira entre duas ligas sobem e descem cerca de 20% da mais pequena (no mínimo 1). Se uma liga estiver cheia ou vazia demais para o número
 -- de krigers, sobem ou descem mais alguns até acertar. As contas ficam em docs 'liga/<wk>'.s = {liga:{up,dn}} desde segunda-feira: é isso que a linha vermelha mostra.
 -- 31-12-2026, pedido do Mestre: quem acaba a semana com 0 de honra ganha desce sempre uma liga, até chegar à última (além dos que descem pelo lugar).
+-- 31-12-2026, pedido do Mestre: com 3 ligas, Valhalla fica com cerca de 20% dos krigers, Ouro 35% e Bronze 45% (antes um terço cada). Só mexe nas contas da semana seguinte: a linha vermelha mostra-o desde segunda-feira.
 -- A ordem é a da tabela do jogo: honra da semana, honra da temporada, nível, uid.
 drop function if exists public.fazer_ligas(boolean);
 
@@ -17,7 +18,7 @@ declare c int := array_length(ks,1); sz int[]; t numeric[]; up int[] := array_fi
 begin
   select array_agg((select count(*)::int from jsonb_each_text(m) e where e.value::int = ks[g]) order by g) into sz from generate_series(1,c) g;
   select coalesce(sum(x),0) into n from unnest(sz) x;
-  t := case c when 5 then array[.10,.10,.20,.25,.35] when 3 then array[1/3.0,1/3.0,1/3.0] when 2 then array[.5,.5] else array[1.0] end;
+  t := case c when 5 then array[.10,.10,.20,.25,.35] when 3 then array[.20,.35,.45] when 2 then array[.5,.5] else array[1.0] end;
   for i in 1..c-1 loop
     ct := ct + t[i]; cc := cc + sz[i];
     if sz[i] = 0 and sz[i+1] = 0 then continue;

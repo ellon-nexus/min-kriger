@@ -723,3 +723,12 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Quem acaba a semana com `hw` a 0 (não duelou, ou perdeu tudo o que ganhou) desce sempre uma liga, até à mais baixa, além dos que já desciam pelo lugar. Continua a ser uma liga por semana.
 - Servidor: `fazer_ligas` em `supabase/ligas.sql` (coluna `sz`: quem já entrou na semana nova não conta como 0). Testado numa base local. **Ao publicar, aplicar também no Supabase.**
 - Jogo: `ligCut(k,rs)` põe a linha vermelha por cima de quem está a 0 (`z0` = não é a liga mais baixa); aviso em `ligSt`; textos do Holmgang, do ranking e do Guia.
+
+## Avisos do Jötunn e dos eventos, treino no clã, contrato mais longo e Valhalla menor (31-12-2026, pedidos do Mestre com ideias do grupo; POR PUBLICAR, ramo `liga-zero`)
+- **Avisos no telemóvel** (tipos novos `j` Jötunn e `e` Eventos, em `PUSHK`): saem do servidor para todos os que têm avisos ligados (`push_todos`). `push_jotunn` avisa às quartas e sábados às 8h de Lisboa, se ele ainda estiver de pé. Eventos: uma linha em `push_evt` (id, hora, texto PT/EN) por evento; o `push_tick` lança-a à hora. A função `push` (edge) não muda.
+- A 31-12 só 7 de 23 jogadores ativos tinham avisos ligados: `pushInv` manda uma mensagem, uma vez (`G.pshInv`), a quem os pode ligar e não os tem.
+- **Treino amigável**: botão «Treinar» em cada membro no ranking do clã (`clTreino`, `TRB`, `TRN`, ação `cltr`). Contas do Holmgang, sem gravar nada: sem honra, prata, XP, espera, relatório nem contrato, e o outro não é avisado.
+- **Contrato do Rei** a partir da semana `KC_W2`=52 (4-1-2027): 25 lutas, 50 duelos e 70 missões (`KC_N2`, `kcN`); arcas `KC_ARC2`: 10 refinados e 1 Selo; 3 runas azuis; 3 Pedras do Ferreiro e 2 Cinzéis. Sem Pedras do Sol (o Mestre quer vendê-las e já se ganham em muitos sítios). As arcas ganhas antes (`G.kc.a`) mantêm as escolhas antigas; as novas contam em `G.kc.b`.
+- **Valhalla menor** com 3 ligas: 20% / 35% / 45% (`liga_contas`). Simulado com 23 krigers: 8 → 8 → 6 → 5. A linha vermelha mostra-o desde segunda-feira, por isso ninguém desce sem aviso.
+- **Ao publicar, aplicar no Supabase**: `supabase/ligas.sql` (funções `fazer_ligas` e `liga_contas`) e a parte de 31-12 de `supabase/push.sql`.
+- Ficaram por decidir: menos honra ao vencer krigers muito mais fracos e Jötunn não cair antes das 18h.
