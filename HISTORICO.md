@@ -804,3 +804,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Árvore: o que vem depois do combate 999 (31-12-2026)
 - Pedido do Mestre. Não se fala disto no Guia nem em anúncios. `YG_Z`, `YG_T` (último combate), `ygZ`, `ygW`, `ygLen`, `ygGd`; dados em `YGZ` (guardados baralhados de propósito); imagens `img/ygg/z/<n>.webp` e `bg10.webp`; níveis em `ygLvl` e força em `ygMult`.
 - Efeitos dos ataques na cor de cada inimigo: `vgOf`, `VGC` (cores), `vgCharge` (antes do golpe), `vgHit` (no golpe), `vgBolt`/`vgSvg` (raios), `vgFlames` (fogo). Estilos novos em `btAnim`: `s2` (duas espadas) e `sv` (chuva de lâminas). Espada `valhalla_ouro_t`.
+- 31-12-2026, mais tarde (Mestre): passou a ter 21 combates (`YG_Z`), prémios no 7, 14 e 21; cada um leva o número da imagem no fim da linha de `YGZ.d` (há números saltados de propósito).
