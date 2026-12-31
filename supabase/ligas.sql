@@ -1,7 +1,7 @@
 -- Subir e descer uma liga por semana (28-12-2026, pedido do Mestre). Aplicar DEPOIS de duelos.sql (substitui fazer_ligas e fechar_semana).
 -- Em cada fronteira entre duas ligas sobem e descem cerca de 20% da mais pequena (no mínimo 1). Se uma liga estiver cheia ou vazia demais para o número
 -- de krigers, sobem ou descem mais alguns até acertar. As contas ficam em docs 'liga/<wk>'.s = {liga:{up,dn}} desde segunda-feira: é isso que a linha vermelha mostra.
--- 31-12-2026, pedido do Mestre: quem acaba a semana com 0 de honra ganha desce sempre uma liga, até chegar à última (além dos que descem pelo lugar).
+-- 31-12-2026, pedido do Mestre: quem acaba a semana com 0 de honra ganha desce sempre uma liga, até chegar à última (além dos que descem pelo lugar). Conta a partir da semana 52 (4-1-2027): as primeiras descidas por isto são a 11-1.
 -- 31-12-2026, pedido do Mestre: com 3 ligas, Valhalla fica com cerca de 20% dos krigers, Ouro 35% e Bronze 45% (antes um terço cada). Só mexe nas contas da semana seguinte: a linha vermelha mostra-o desde segunda-feira.
 -- A ordem é a da tabela do jogo: honra da semana, honra da temporada, nível, uid.
 drop function if exists public.fazer_ligas(boolean);
@@ -55,7 +55,7 @@ begin
       select split_part(path,'/',2) u, coalesce(lvl,1) l,
         case when coalesce((data->>'hv')::int,0) = 2 and (data->>'wk')::int = w-1 then coalesce((data->>'hw')::int,0) else 0 end hw,
         case when coalesce((data->>'hv')::int,0) = 2 and coalesce((data->>'hs')::int,0) = s then coalesce((data->>'honra')::int,1000) else 1000 end h,
-        coalesce((data->>'wk')::int,0) < w sz,   -- a semana que fecha é mesmo a dele (quem já entrou na nova não conta como 0)
+        w > 52 and coalesce((data->>'wk')::int,0) < w sz,   -- a semana que fecha é mesmo a dele (quem já entrou na nova não conta como 0)
         coalesce((data->>'hgD')::bigint,0) ult
       from docs where col = 'ranking' and coalesce(lvl,1) >= 4) a
     where (pm ? a.u and (coalesce((pm->>a.u)::int,lo) > lo or a.ult > agora - 1209600000))   -- na mais baixa, sai da lista quem não duela há 14 dias

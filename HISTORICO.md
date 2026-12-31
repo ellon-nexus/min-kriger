@@ -719,18 +719,19 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Histórias das masmorras sem o chefe (30-12-2026, pedido do Mestre; publicadas sem anúncio)
 - `DGLORE`: as seis primeiras reescritas (PT/EN) para não dizerem o nome nem darem pistas do chefe final, como as capas. O nome do chefe e a história dele (`boss.s`) só aparecem na Saga depois de vencido. O nome da 1.ª masmorra («Túmulo de Ulfrik») ficou igual.
 
-## Quem faz 0 de honra na semana desce de liga (31-12-2026, pedido do Mestre; POR PUBLICAR, ramo `liga-zero`)
+## Quem faz 0 de honra na semana desce de liga (31-12-2026, pedido do Mestre; publicado sem anúncio a 31-12)
 - Quem acaba a semana com `hw` a 0 (não duelou, ou perdeu tudo o que ganhou) desce sempre uma liga, até à mais baixa, além dos que já desciam pelo lugar. Continua a ser uma liga por semana.
-- Servidor: `fazer_ligas` em `supabase/ligas.sql` (coluna `sz`: quem já entrou na semana nova não conta como 0). Testado numa base local. **Ao publicar, aplicar também no Supabase.**
+- Servidor: `fazer_ligas` em `supabase/ligas.sql` (coluna `sz`: quem já entrou na semana nova não conta como 0). Testado numa base local.
 - Jogo: `ligCut(k,rs)` põe a linha vermelha por cima de quem está a 0 (`z0` = não é a liga mais baixa); aviso em `ligSt`; textos do Holmgang, do ranking e do Guia.
 
-## Avisos do Jötunn e dos eventos, treino no clã, contrato mais longo e Valhalla menor (31-12-2026, pedidos do Mestre com ideias do grupo; POR PUBLICAR, ramo `liga-zero`)
+## Avisos do Jötunn e dos eventos, treino no clã, contrato mais longo e Valhalla menor (31-12-2026, pedidos do Mestre com ideias do grupo; publicado sem anúncio a 31-12, servidor incluído)
 - **Avisos no telemóvel** (tipos novos `j` Jötunn e `e` Eventos, em `PUSHK`): saem do servidor para todos os que têm avisos ligados (`push_todos`). `push_jotunn` avisa às quartas e sábados às 6h de Lisboa, quando ele aparece. Eventos: uma linha em `push_evt` (id, hora, texto PT/EN) por evento; o `push_tick` lança-a à hora. A função `push` (edge) não muda.
 - A 31-12 só 7 de 23 jogadores ativos tinham avisos ligados: `pushInv` manda uma mensagem, uma vez (`G.pshInv`), a quem os pode ligar e não os tem.
 - **Treino amigável**: botão «Treinar» em cada membro no ranking do clã (`clTreino`, `TRB`, `TRN`, ação `cltr`). Contas do Holmgang, sem gravar nada: sem honra, prata, XP, espera, relatório nem contrato, e o outro não é avisado.
 - **Contrato do Rei** a partir da semana `KC_W2`=52 (4-1-2027): 25 lutas, 50 duelos e 70 missões (`KC_N2`, `kcN`); arcas `KC_ARC2`: 10 refinados e 1 Selo; 3 runas azuis; 3 Pedras do Ferreiro e 2 Cinzéis. Sem Pedras do Sol (o Mestre quer vendê-las e já se ganham em muitos sítios). As arcas ganhas antes (`G.kc.a`) mantêm as escolhas antigas; as novas contam em `G.kc.b`.
 - **Valhalla menor** com 3 ligas: 20% / 35% / 45% (`liga_contas`). Simulado com 23 krigers: 8 → 8 → 6 → 5. A linha vermelha mostra-o desde segunda-feira, por isso ninguém desce sem aviso.
 - Tirados os prémios que se viam antes (pedido do Mestre): o «Se venceres: …» de cada Sombra (`vSombras`; `nyPrz` ficou sem uso) e os números no cabeçalho de cada liga em Ranking → Ligas (`rkLigas`). O prémio da semana continua no Holmgang e no Guia.
-- **Ao publicar, aplicar no Supabase**: `supabase/ligas.sql` (funções `fazer_ligas` e `liga_contas`), `supabase/tita.sql` (`tita_atacar`) e a parte de 31-12 de `supabase/push.sql`.
+- Aplicado no Supabase a 31-12 (migrações `ligas_e_jotunn_31_12` e `push_jotunn_e_eventos`): `supabase/ligas.sql` (funções `fazer_ligas` e `liga_contas`), `supabase/tita.sql` (`tita_atacar`) e a parte de 31-12 de `supabase/push.sql`.
 - **Jötunn às 6h de Lisboa** (antes à meia-noite) e só um pouco mais forte. A vida segue o melhor dano médio de cada um e a 30-12 esse dano quase duplicou: com o fator 3,3 o próximo teria ~3,57 M (o de 30-12 tinha 2,16 M). Passou a 2,7 em `tita_atacar`: ~2,9 M (2,3 a 3,5 M); os ataques grátis de quem costuma lutar somam ~2,8 M. Sem hora mínima para cair (decisão do Mestre). `titaDia` = o dia é dele; `titaDk` = já cá está (`TITA_H`, `lisHour`); os prémios (`titaTick`) usam `titaDia`, para não falharem entre a meia-noite e as 6h.
-- **Menos honra por vencer os últimos 5% de cada liga** (`HG_LQ`, `HG_LA`, `hgFim`): +2/−1 em vez de +4/−2, pelo menos 1 kriger por liga e nunca os 3 primeiros.
+- **Menos honra por vencer o último quarto de cada liga** (`HG_LQ`, `HG_LA`, `hgFim`): +2/−1 em vez de +4/−2, pelo menos 1 kriger por liga e nunca os 3 primeiros.
+- **Todas as regras novas das ligas começam só a 4-1-2027** (`LR_W`=52, `lgNova`; no servidor `w > 52`), decisão do Mestre: 0 de honra desce (primeiras descidas a 11-1), últimos valem menos, Valhalla menor.

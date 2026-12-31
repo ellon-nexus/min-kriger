@@ -65,6 +65,7 @@ const srv = http.createServer((q, r) => {
           ["Árvore",function(){G.ygg=G.ygg||{r:1};return {k:"ygg",n:G.ygg.r||1};}],["Yule",function(){return {k:"yule",i:0};}],
           ["saque 8h",function(){return {k:"saq",h:8,v:0};}],["treino",function(){return {k:"train",attr:"for",n:1};}],
           ["gruta",function(){return {k:"raid",r:0,i:0,l:G.lvl};}]);
+        var lr0=LR_W;if(hgFim("x")&&wkId(now())<52)out.push("regras das ligas cedo demais");LR_W=0;/* testa já as regras novas */
         var F0=fight;
         acts.forEach(function(a){[1,0].forEach(function(ganha){try{load();var nb=JSON.stringify((G.bats||[])[0]||0),nm_=JSON.stringify((G.msgs||[])[0]||0);
           fight=function(A,B,o){var r=F0(A,B,o);for(var i=0;i<60&&!!r.win!==!!ganha;i++)r=F0(A,B,o);return r;};
@@ -103,7 +104,7 @@ const srv = http.createServer((q, r) => {
         /* honra pelo lugar na liga (29-12-2026): quem vence tira ao outro o mesmo que ganha; guerreiros da aldeia com valores fixos */
         try{load();if(G.lvl>=4){var lm=LIG.m,lk_=LIG.wk,rr_=RANK.rows,F1=fight,ids=[1,2,3,4,5,6,7].map(function(i){return "0000000"+i+"-0000-4000-8000-000000000000";});LIG.m={};ids.forEach(function(u){LIG.m[u]=2;});LIG.lo=0;LIG.wk=wkId(now());var sn=hgMe();sn.v=VG_V;
           RANK.rows=ids.map(function(u,i){return {id:u,nm:"K"+i,av:G.av,g:null,lvl:G.lvl,xp:0,hw:i===6?0:60-i,honra:1000,tt:[],eq:[],snap:sn};});HGP.m={};
-          var q=ids.map(function(u){var x=hgStake(hgRival(u));return x.w+"/"+x.l;}).join(" ");if(q!=="12/6 10/5 8/4 6/3 6/3 4/2 2/1")out.push("honra pelo lugar errada: "+q);
+          var q=ids.map(function(u){var x=hgStake(hgRival(u));return x.w+"/"+x.l;}).join(" ");if(q!=="12/6 10/5 8/4 6/3 6/3 2/1 2/1")out.push("honra pelo lugar errada: "+q);
           [1,0].forEach(function(g){fight=function(A,B,o){var r=F1(A,B,o);r.win=!!g;return r;};
             G.hgv=2;G.act=null;G.hgT=0;G.hgS=0;G.honra=1000;G.hw=50;var o=hgRival(ids[0]);doHolm0(o);if(G.honra!==(g?1012:994)||G.bats[0].hgp!==(g?12:6))out.push("honra contra o 1.º errada: "+G.honra);
             [0,1,2].forEach(function(k){G.hgT=0;G.hgS=0;G.honra=1000;var b=hgGhost(k,hgMe());b.k=k;b.p=HG_P[k];doHolm0(b);var e=1000+(g?[2,4,8][k]:-[1,2,2][k]);if(G.honra!==e)out.push("honra do guerreiro da aldeia "+k+": "+G.honra+" em vez de "+e);});});
@@ -136,7 +137,7 @@ const srv = http.createServer((q, r) => {
         /* Jötunn às 6h de Lisboa e honra dos últimos da liga (31-12-2026) */
         try{[["2027-01-06T05:59:00Z",""],["2027-01-06T06:00:00Z","2027-01-06"],["2027-01-06T23:59:00Z","2027-01-06"],["2027-01-07T12:00:00Z",""],["2027-07-07T04:59:00Z",""],["2027-07-07T05:00:00Z","2027-07-07"]].forEach(function(x){var g=titaDk(Date.parse(x[0]));if(g!==x[1])out.push("Jötunn às "+x[0]+": «"+g+"»");});if(titaDia(Date.parse("2027-01-06T01:00:00Z"))!=="2027-01-06")out.push("Jötunn: titaDia");
           load();var l0=[LIG.m,LIG.wk,LIG.lo,RANK.rows,RANK.uid];RANK.uid="eu";LIG.wk=wkId(now());LIG.lo=4;LIG.m={eu:4};RANK.rows=[];var rid=function(i){return "0000000"+i+"-0000-0000-0000-000000000000";};for(var i=0;i<8;i++){LIG.m[rid(i)]=4;RANK.rows.push({id:rid(i),nm:"r"+i,lvl:9,hw:900-i*100,honra:1000});}G.hw=1e4;
-          var hv=[0,1,2,3,5,6,7].map(function(i){var z=hgStake({id:rid(i),p:.5});return z.w+"/"+z.l;}).join(" ");if(hv!=="10/5 8/4 6/3 6/3 4/2 4/2 2/1")out.push("honra por lugar: "+hv);LIG.m=l0[0];LIG.wk=l0[1];LIG.lo=l0[2];RANK.rows=l0[3];RANK.uid=l0[4];}catch(e){out.push("Jötunn/últimos: "+e.message);}
+          var hv=[0,1,2,3,5,6,7].map(function(i){var z=hgStake({id:rid(i),p:.5});return z.w+"/"+z.l;}).join(" ");if(hv!=="10/5 8/4 6/3 6/3 4/2 2/1 2/1")out.push("honra por lugar: "+hv);LIG.m=l0[0];LIG.wk=l0[1];LIG.lo=l0[2];RANK.rows=l0[3];RANK.uid=l0[4];}catch(e){out.push("Jötunn/últimos: "+e.message);}
         /* treino amigável no clã: nada pode mudar na gravação */
         try{load();var cd0=CLAN.doc,rr0=RANK.rows,ru0=RANK.uid,H_=hgMe();RANK.uid="eu";RANK.rows=[{id:"ele",nm:"Rival",lvl:G.lvl,av:"m1",honra:1000,hw:5,tt:[],eq:[],snap:Object.assign({},H_)}];CLAN.doc={id:"x",nm:"C",jarl:"eu",mem:{eu:{nm:G.nome,lvl:1},ele:{nm:"Rival",lvl:1}}};
           var st0=JSON.stringify([G.honra,G.hw,G.hgW,G.hgL,G.hgS,G.hgT,G.ouro,G.xp,G.kc,G.dq,(G.bats||[]).length,G.msgs.length,G.nid,G.act]);clTreino("ele");if(!TRB||!$("battle"))out.push("treino: não abriu a luta");btSkip();closeBattle();clTreino("eu");clTreino("fora");
