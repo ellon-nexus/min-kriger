@@ -718,3 +718,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Histórias das masmorras sem o chefe (30-12-2026, pedido do Mestre; publicadas sem anúncio)
 - `DGLORE`: as seis primeiras reescritas (PT/EN) para não dizerem o nome nem darem pistas do chefe final, como as capas. O nome do chefe e a história dele (`boss.s`) só aparecem na Saga depois de vencido. O nome da 1.ª masmorra («Túmulo de Ulfrik») ficou igual.
+
+## Quem faz 0 de honra na semana desce de liga (31-12-2026, pedido do Mestre; POR PUBLICAR, ramo `liga-zero`)
+- Quem acaba a semana com `hw` a 0 (não duelou, ou perdeu tudo o que ganhou) desce sempre uma liga, até à mais baixa, além dos que já desciam pelo lugar. Continua a ser uma liga por semana.
+- Servidor: `fazer_ligas` em `supabase/ligas.sql` (coluna `sz`: quem já entrou na semana nova não conta como 0). Testado numa base local. **Ao publicar, aplicar também no Supabase.**
+- Jogo: `ligCut(k,rs)` põe a linha vermelha por cima de quem está a 0 (`z0` = não é a liga mais baixa); aviso em `ligSt`; textos do Holmgang, do ranking e do Guia.

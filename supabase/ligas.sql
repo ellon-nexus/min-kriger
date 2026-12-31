@@ -1,6 +1,7 @@
 -- Subir e descer uma liga por semana (28-12-2026, pedido do Mestre). Aplicar DEPOIS de duelos.sql (substitui fazer_ligas e fechar_semana).
 -- Em cada fronteira entre duas ligas sobem e descem cerca de 20% da mais pequena (no mínimo 1). Se uma liga estiver cheia ou vazia demais para o número
 -- de krigers, sobem ou descem mais alguns até acertar. As contas ficam em docs 'liga/<wk>'.s = {liga:{up,dn}} desde segunda-feira: é isso que a linha vermelha mostra.
+-- 31-12-2026, pedido do Mestre: quem acaba a semana com 0 de honra ganha desce sempre uma liga, até chegar à última (além dos que descem pelo lugar).
 -- A ordem é a da tabela do jogo: honra da semana, honra da temporada, nível, uid.
 drop function if exists public.fazer_ligas(boolean);
 
@@ -45,14 +46,15 @@ begin
   select array_agg(distinct v.value::int order by v.value::int desc) into pk from jsonb_each_text(pm) v;
   if ps is not null then select array_agg(k::int order by k::int desc) into pk from jsonb_object_keys(ps) k; end if;
   lo := coalesce(pk[array_length(pk,1)], 0);
-  create temp table if not exists lg_tmp(u text, k int, hw int, h int, l int, pos int, z int) on commit drop;
+  create temp table if not exists lg_tmp(u text, k int, hw int, h int, l int, sz boolean, pos int, z int) on commit drop;
   truncate lg_tmp;
   insert into lg_tmp
-  select u, k, hw, h, l, row_number() over (partition by k order by hw desc, h desc, l desc, u), count(*) over (partition by k) from (
+  select u, k, hw, h, l, sz, row_number() over (partition by k order by hw desc, h desc, l desc, u), count(*) over (partition by k) from (
     select a.*, coalesce((pm->>a.u)::int, lo) k from (
       select split_part(path,'/',2) u, coalesce(lvl,1) l,
         case when coalesce((data->>'hv')::int,0) = 2 and (data->>'wk')::int = w-1 then coalesce((data->>'hw')::int,0) else 0 end hw,
         case when coalesce((data->>'hv')::int,0) = 2 and coalesce((data->>'hs')::int,0) = s then coalesce((data->>'honra')::int,1000) else 1000 end h,
+        coalesce((data->>'wk')::int,0) < w sz,   -- a semana que fecha é mesmo a dele (quem já entrou na nova não conta como 0)
         coalesce((data->>'hgD')::bigint,0) ult
       from docs where col = 'ranking' and coalesce(lvl,1) >= 4) a
     where (pm ? a.u and (coalesce((pm->>a.u)::int,lo) > lo or a.ult > agora - 1209600000))   -- na mais baixa, sai da lista quem não duela há 14 dias
@@ -61,7 +63,7 @@ begin
   ks := liga_chaves(n, coalesce(array_length(pk,1),0));
   for r in select * from lg_tmp loop
     d := least(coalesce((ps->r.k::text->>'dn')::int,0), r.z - 1);
-    if r.pos > r.z - d then select max(x) into nk from unnest(ks) x where x < r.k;
+    if r.pos > r.z - d or (r.hw <= 0 and r.sz) then select max(x) into nk from unnest(ks) x where x < r.k;
     elsif r.hw > 0 and r.pos <= coalesce((ps->r.k::text->>'up')::int,0) then select min(x) into nk from unnest(ks) x where x > r.k;
     elsif r.k = any(ks) then nk := r.k;
     elsif r.pos <= ceil(r.z/2.0) then select min(x) into nk from unnest(ks) x where x > r.k;   -- a liga fechou: metade para cada lado
