@@ -736,19 +736,17 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - **Menos honra por vencer o último quarto de cada liga** (`HG_LQ`, `HG_LA`, `hgFim`): +2/−1 em vez de +4/−2, pelo menos 1 kriger por liga e nunca os 3 primeiros.
 - **Todas as regras novas das ligas começam só a 4-1-2027** (`LR_W`=52, `lgNova`; no servidor `w > 52`), decisão do Mestre: 0 de honra desce (primeiras descidas a 11-1), últimos valem menos, Valhalla menor.
 
-## Forjar na janela da peça (31-12-2026, ideia do Mestre; POR PUBLICAR, ramo `forjar-janela`)
-- Botão «Forjar» na janela de cada peça até +9, equipada ou no armazém, sem a tirar (`FJ`, `fjCan`, `fjTog`, `fjBox`, `fjRe`, `fjClose`, ação `fjtog`). Abre um quadro com o custo, o que se tem, Pedra do Ferreiro e Selo de Thor (sempre desligados ao abrir), a hipótese e o botão de forjar, com a confirmação de sempre (`askForge`). O resultado aparece na própria janela.
-- O atalho antigo tinha saído porque gastava o Selo sem perguntar. A página da Forja continua a mostrar só as peças do armazém.
-- `doForge`: ao partir-se uma peça com o armazém cheio, as runas já não se perdem (ficam em `G.ygq`).
-- Relatórios: cada luta (duelos, missões, masmorras…) tem agora a cruz para apagar, como os saques e as mensagens (`msgRow`, ação `delrep`).
+## Relatórios de luta com cruz para apagar (31-12-2026, publicado)
+- Cada luta (duelos, missões, masmorras…) tem agora a cruz para apagar, como os saques e as mensagens (`msgRow`, ação `delrep`).
 
-## Páginas do armazém à venda (31-12-2026, ideia do RDSA; POR PUBLICAR, ramo `forjar-janela`)
+## Páginas do armazém à venda (31-12-2026, ideia do RDSA; publicado)
 - Os botões passam a «I», «II»… em vez de «Página I». O «+» compra mais uma página de 50 espaços, para sempre: III por 10 Pedras do Sol, IV por 20, V por 50 (`BPR`, `BPN`, `bagBuy`, ação `bagadd`). `G.bpx` = páginas compradas; `bagPages`, `bagW` (substitui o `BW`, que era fixo em 10).
 - No telemóvel vê-se uma página de cada vez; no PC, duas (I II, III IV, V), agora também com botões. Arrastar um item para um botão continua a mudá-lo de página. Entrada no Guia.
 
-- 31-12-2026 (Mestre): o botão «Forjar» fica **desligado nas peças equipadas** (`FJ_EQ=0`, `fjWorn`, também em `askForge` e `doForge`) até as peças «protegidas» saírem do jogo: dava para melhorar uma peça vestida acima do nível sem a despir. Nas peças do armazém funciona. Para ligar: `FJ_EQ=1` e repor a frase do Guia.
+## Forjar na janela da peça: FEITO MAS FORA DO JOGO (31-12-2026, decisão do Mestre)
+- Só se trata disto quando as peças «protegidas» (`gf`/`rf`) desaparecerem: dava para melhorar uma peça vestida acima do nível sem a despir. Nada da forja mudou no jogo. O trabalho está nos commits `dabbbd9` e `ed19401`, desfeitos antes de publicar (quadro `FJ` na janela da peça, interruptor `FJ_EQ`, testes, e as runas não se perderem quando uma peça parte com o armazém cheio).
 
-## 31-12-2026 — Entrada das masmorras na Aldeia (POR PUBLICAR, ramo `forjar-janela`)
+## 31-12-2026 — Entrada das masmorras na Aldeia (publicado)
 - Ideia do Mestre: em vez da etiqueta «Cascata: masmorras», um círculo de pedra com runas a flutuar sobre nuvens no fim do fiorde, com luz de sol ou de lua por trás (recusou o rochedo a sair da água; escolheu entre três sítios). O anel sobe e desce devagar e o remoinho roda. Botão `gateHtml`, classe `.dgate`, posto por `vMapa` como o corvo; `tumulos` saiu de `HOTS`.
 - `img/ui/anel_{dia,tarde,noite}.webp` (um por luz conforme `portoImg()`) e `img/ui/anel_v.webp` (remoinho), feitos com `ferramentas/anel.py` a partir de um original do ChatGPT em fundo magenta.
 - Arrastar um item para o botão de uma página: conta o dedo e não o canto do item (`dropTarget`); com 5 botões estreitos caía na página ao lado.
