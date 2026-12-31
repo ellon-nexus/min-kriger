@@ -16,6 +16,8 @@ def cla(id,n,mul=1):
         sq+="insert into docs(path,col,data) values('ranking/%s','ranking','%s');"%(u,json.dumps(dict(nm=f'{id}{i}',lvl=s['l'],av='m1',g=[1,1],snap=z)))
     sq+="insert into docs(path,col,data) values('clans/%s','clans','%s');"%(id,json.dumps(dict(nm='Clã '+id,tag=id[:4],jarl=us[0],off={us[1]:1},mem={u:{} for u in us})))
     q("delete from docs where path='clans/%s';"%id+sq+"select 1");return us
+def todos(id,us,n=99):
+    q("insert into guerra_vai(cla,uid) select '%s',x from unnest(array[%s]) x on conflict do nothing;select 1"%(id,','.join("'%s'"%u for u in us[:n])))
 q("truncate guerras,guerra_golpes,guerra_insc,push_fila,docs cascade;select 1")
 R=cla('rg',19);P=cla('pq',9);
 J=lambda s:json.loads(s) if s else None
@@ -23,6 +25,19 @@ t('membro simples não inscreve',J(q("select guerra_inscrever('rg',true)",R[5],T
 t('clã com 9 não entra',J(q("select guerra_inscrever('pq',true)",P[0],True)).get('err')=='poucos')
 r=J(q("select guerra_inscrever('rg',true)",R[1],True));t('Hersir inscreve',r.get('ok'))
 t('meia-noite de Lisboa',q("select to_char(ini at time zone 'Europe/Lisbon','HH24:MI') from guerra_insc")=='00:00')
+t('pelo menos 12 horas para aceitar',q("select ini-now()>=interval '12 hours' and ini-now()<interval '36 hours' and guerra_meia_noite('2027-01-05 10:00+00'::timestamptz+interval '12 hours',1)='2027-01-06 00:00+00' and guerra_meia_noite('2027-01-05 13:00+00'::timestamptz+interval '12 hours',1)='2027-01-07 00:00+00' from guerra_insc")=='t')
+C=lambda u,s,c='rg':J(q("select guerra_aceitar('%s',%s)"%(c,s),u,True))
+t('quem declara já vai',q("select string_agg(uid,',') from guerra_vai")==R[1]);t('aviso a todos os outros',q("select count(*)||'/'||count(*) filter (where uid='%s') from push_fila where tag like 'w:i%%'"%R[1])=='18/0')
+t('membro aceita, volta atrás e aceita',C(R[7],'true').get('ok') and C(R[7],'false').get('ok') and q("select count(*) from guerra_vai")=='1' and C(R[7],'true').get('ok') and q("select count(*) from guerra_vai")=='2')
+t('de fora não aceita',C(P[0],'true').get('err')=='fora');t('sem guerra declarada não aceita',C(P[0],'true','pq').get('err')=='tarde')
+t('a página diz quem vai',len(J(q("select guerra_ver('rg')",R[3],True))['vai'])==2)
+q("update guerra_insc set ini=guerra_meia_noite(now(),0);select 1");q("select guerra_tick(now())")
+t('com 2 aceites a guerra espera pela noite seguinte',q("select (select count(*) from guerras)||'/'||(select count(*) from guerra_insc where ini=guerra_meia_noite(now(),1))||'/'||(select count(*) from guerra_vai)")=='0/1/2')
+todos('rg',R,12)
+q("update guerra_insc set ini=guerra_meia_noite(now(),0);select 1");q("select guerra_tick(now())")
+t('só entra quem aceitou (12 de 19)',q("select na||'/'||nb||'/'||(select count(*) from guerra_insc)||'/'||(select count(*) from guerra_vai) from guerras")=='12/12/0/0')
+t('quem não aceitou não ataca',J(q("select guerra_atacar(%s,'b1','[1,1]')"%q("select id from guerras"),R[15],True)).get('err')=='fora')
+q("truncate guerras,guerra_golpes,guerra_insc,push_fila cascade;select 1");q("select guerra_inscrever('rg',true)",R[1],True);todos('rg',R)
 q("select guerra_tick(now())");t('antes da meia-noite nada acontece',q("select count(*) from guerras")=='0')
 q("update guerra_insc set ini=guerra_meia_noite(now(),0);select 1");q("select guerra_tick(now())")
 g=J(q("select row_to_json(g) from guerras g"));t('guerra criada contra um clã do jogo',g and g['b'].startswith('bot:') and g['na']==g['nb']==19);print('  rival:',g['ib']['nm'],'· ataca primeiro',g['pri'])
@@ -42,9 +57,9 @@ q("select guerra_tick(now())");n1=int(q("select count(*) from guerra_golpes wher
 q("select guerra_tick(now()+interval '12 hours 1 minute')");res=J(q("select res from guerras"));t('guerra fechada',res and res['w']=='b');print('  ',res);t('avisos do fim',q("select count(*) from push_fila where tag like 'r:g%'")=='19');print('  tabela:',q("select guerra_tabela()",R[0],True))
 # dois clãs de jogadores e a regra dos 3 dias
 q("truncate guerras,guerra_golpes,guerra_insc cascade;select 1");X=cla('xx',23)
-for c,u in(('rg',R),('xx',X)):q("select guerra_inscrever('%s',true)"%c,u[0],True)
+for c,u in(('rg',R),('xx',X)):q("select guerra_inscrever('%s',true)"%c,u[0],True);todos(c,u)
 q("update guerra_insc set ini=guerra_meia_noite(now(),0);select 1");q("select guerra_tick(now())");t('dois clãs parecidos defrontam-se',q("select count(*)||a||b from guerras group by a,b") in('1rgxx','1xxrg'))
-t('não se inscreve com guerra a decorrer',J(q("select guerra_inscrever('rg',true)",R[0],True)).get('err')=='guerra')
-q("update guerras set fim=guerra_meia_noite(now(),0)-interval '1 day',res='{}';insert into guerra_insc select c,guerra_meia_noite(now(),0) from unnest(array['rg','xx']) c;select 1");q("select guerra_tick(now())");t('3 dias sem repetir: vão para clãs do jogo',q("select count(*) from guerras where b like 'bot:%'")=='2')
-q("truncate guerras,guerra_golpes,guerra_insc cascade;select 1");Z=cla('zz',19,1.6);q("insert into guerra_insc select c,guerra_meia_noite(now(),0) from unnest(array['rg','zz']) c;select 1");q("select guerra_tick(now())");t('clã muito mais forte não apanha o fraco',q("select count(*) from guerras where b like 'bot:%'")=='2')
+q("update guerras set fim=now()+interval '3 days';select 1");t('não se inscreve com guerra a decorrer',J(q("select guerra_inscrever('rg',true)",R[0],True)).get('err')=='guerra')
+q("update guerras set fim=guerra_meia_noite(now(),0)-interval '1 day',res='{}';insert into guerra_insc select c,guerra_meia_noite(now(),0) from unnest(array['rg','xx']) c;select 1");todos('rg',R);todos('xx',X);q("select guerra_tick(now())");t('3 dias sem repetir: vão para clãs do jogo',q("select count(*) from guerras where b like 'bot:%'")=='2')
+q("truncate guerras,guerra_golpes,guerra_insc cascade;select 1");Z=cla('zz',19,1.6);q("insert into guerra_insc select c,guerra_meia_noite(now(),0) from unnest(array['rg','zz']) c;select 1");todos('rg',R);todos('zz',Z);q("select guerra_tick(now())");t('clã muito mais forte não apanha o fraco',q("select count(*) from guerras where b like 'bot:%'")=='2')
 print('FALHAS:',ok)

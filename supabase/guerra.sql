@@ -1,5 +1,6 @@
 -- Guerra entre clãs (31-12-2026, pedido do Mestre).
 -- O Jarl ou um Hersir inscreve o clã; à meia-noite de Lisboa o servidor arranja adversário (outro clã inscrito parecido, ou um clã do jogo).
+-- Só entra na fila quem aceitar (guerra_vai): há pelo menos 12 horas para isso, e com menos de 10 aceites a guerra passa para a meia-noite seguinte.
 -- 1.º dia ataca um clã, 2.º dia ataca o outro (sorteado). Cada kriger tem 3 desafios, contra oponentes diferentes, à melhor de 3.
 -- O terço mais forte da fila vale 3 pontos, o do meio 2, o mais fraco 1. Com tamanhos diferentes conta a média por kriger.
 -- Os clãs do jogo têm tantos krigers como o adversário, com a mesma força, e atacam sozinhos ao longo do dia (guerra_tick).
@@ -15,6 +16,7 @@ insert into public.guerra_bots values
 on conflict(id) do update set nm=excluded.nm,tag=excluded.tag,look=excluded.look,hab=excluded.hab;
 
 create table if not exists public.guerra_insc(cla text primary key, ini timestamptz not null, por text not null default '', t timestamptz not null default now());
+create table if not exists public.guerra_vai(cla text not null references public.guerra_insc(cla) on delete cascade, uid text not null, t timestamptz not null default now(), primary key(cla,uid));
 create table if not exists public.guerras(
   id bigserial primary key, a text not null, b text not null, ia jsonb not null, ib jsonb not null, fa jsonb not null, fb jsonb not null,
   na int not null, nb int not null, pri char(1) not null check (pri in ('a','b')),
@@ -29,10 +31,11 @@ create table if not exists public.guerra_golpes(
 
 alter table public.guerra_bots enable row level security;
 alter table public.guerra_insc enable row level security;
+alter table public.guerra_vai enable row level security;
 alter table public.guerras enable row level security;
 alter table public.guerra_golpes enable row level security;
-revoke all on public.guerra_bots, public.guerra_insc, public.guerras, public.guerra_golpes from public, anon, authenticated;
-grant select, insert, update, delete on public.guerra_bots, public.guerra_insc, public.guerras, public.guerra_golpes to service_role;
+revoke all on public.guerra_bots, public.guerra_insc, public.guerra_vai, public.guerras, public.guerra_golpes from public, anon, authenticated;
+grant select, insert, update, delete on public.guerra_bots, public.guerra_insc, public.guerra_vai, public.guerras, public.guerra_golpes to service_role;
 
 -- a meia-noite de Lisboa daqui a n dias
 create or replace function public.guerra_meia_noite(agora timestamptz, n int) returns timestamptz language sql stable set search_path=public as $$
@@ -62,6 +65,11 @@ create or replace function public.guerra_fila(cla text) returns jsonb language s
   where c.path='clans/'||cla and jsonb_typeof(r.data->'snap'->'d')='array' and coalesce((r.data->'snap'->>'hp')::float8,0)>0;
 $$;
 
+-- só os que aceitaram ir (e ainda estão no clã)
+create or replace function public.guerra_fila_vai(cla text) returns jsonb language sql stable security definer set search_path=public as $$
+  select guerra_ordenar(coalesce(jsonb_agg(e),'[]'::jsonb)) from jsonb_array_elements(guerra_fila(guerra_fila_vai.cla)) e join guerra_vai v on v.cla=guerra_fila_vai.cla and v.uid=e->>'k';
+$$;
+
 -- um clã do jogo à medida: a mesma força, com nomes e caras inventados
 create or replace function public.guerra_fila_bot(base jsonb) returns jsonb language plpgsql volatile set search_path=public as $$
 declare hs text[] := array['Hrafn','Ketil','Orm','Gunnar','Skarde','Ulf','Torsten','Bjarne','Leif','Egil','Knut','Sigurd','Halfdan','Eirik','Ivar','Asmund','Grim','Hakon','Rolf','Svein','Toke','Vidkun','Arne','Frode','Styrbjörn','Kolbein','Njal','Snorri','Bersi','Hallvard'];
@@ -86,19 +94,6 @@ create or replace function public.guerra_manda(cla text) returns boolean languag
   select exists(select 1 from docs where path='clans/'||cla and data->'mem' ? auth.uid()::text and (data->>'jarl'=auth.uid()::text or coalesce(data->'off','{}'::jsonb) ? auth.uid()::text));
 $$;
 
--- inscrever o clã na guerra que começa na próxima meia-noite (ou tirar a inscrição)
-create or replace function public.guerra_inscrever(cla text, sim boolean) returns jsonb language plpgsql security definer set search_path=public as $$
-declare i timestamptz := guerra_meia_noite(now(),1); n int;
-begin
-  if auth.uid() is null or not guerra_manda(cla) then return jsonb_build_object('err','manda'); end if;
-  if not sim then delete from guerra_insc where guerra_insc.cla=guerra_inscrever.cla; return jsonb_build_object('ok',true); end if;
-  select jsonb_array_length(guerra_fila(cla)) into n;
-  if n < 10 then return jsonb_build_object('err','poucos','n',n); end if;
-  if exists(select 1 from guerras g where (g.a=cla or g.b=cla) and g.fim > i) then return jsonb_build_object('err','guerra'); end if;
-  insert into guerra_insc(cla,ini,por) values (cla,i,auth.uid()::text) on conflict on constraint guerra_insc_pkey do update set ini=excluded.ini,por=excluded.por,t=now();
-  return jsonb_build_object('ok',true,'ini',(extract(epoch from i)*1000)::bigint);
-end $$;
-
 -- avisos no telemóvel (tipos que já existem: w = guerra, r = resultado)
 create or replace function public.guerra_avisar(f jsonb, tag_ text, at_ timestamptz, pt1 text, pt2 text, en1 text, en2 text) returns void language plpgsql security definer set search_path=public as $$
 declare e jsonb;
@@ -110,10 +105,40 @@ begin
   end loop;
 end $$;
 
-create or replace function public.guerra_criar(ca text, cb text, i timestamptz) returns bigint language plpgsql security definer set search_path=public as $$
-declare x jsonb := guerra_fila(ca); y jsonb; p char(1) := case when random()<.5 then 'a' else 'b' end; m timestamptz := guerra_meia_noite(i,1); f timestamptz := guerra_meia_noite(i,2); gid bigint; ja jsonb := guerra_info(ca); jb jsonb := guerra_info(cb);
+-- declarar guerra: começa na primeira meia-noite que dê pelo menos 12 horas para aceitar (ou retirar a declaração)
+create or replace function public.guerra_inscrever(cla text, sim boolean) returns jsonb language plpgsql security definer set search_path=public as $$
+declare i timestamptz := guerra_meia_noite(now()+interval '12 hours',1); u text := auth.uid()::text; q text; f jsonb; tg text;
 begin
-  y := case when cb like 'bot:%' then guerra_fila_bot(x) else guerra_fila(cb) end;
+  if u is null or not guerra_manda(cla) then return jsonb_build_object('err','manda'); end if;
+  if not sim then delete from guerra_insc x where x.cla=guerra_inscrever.cla; return jsonb_build_object('ok',true); end if;
+  f := guerra_fila(cla);
+  if jsonb_array_length(f) < 10 then return jsonb_build_object('err','poucos','n',jsonb_array_length(f)); end if;
+  if exists(select 1 from guerras g where (g.a=cla or g.b=cla) and g.fim > i) then return jsonb_build_object('err','guerra'); end if;
+  if exists(select 1 from guerra_insc x where x.cla=guerra_inscrever.cla) then return jsonb_build_object('ok',true); end if;
+  insert into guerra_insc(cla,ini,por) values (cla,i,u) on conflict do nothing;
+  insert into guerra_vai(cla,uid) select guerra_inscrever.cla,u where f @> jsonb_build_array(jsonb_build_object('k',u)) on conflict do nothing;
+  select left(coalesce(data->>'nm','O Jarl'),20) into q from docs where path='ranking/'||u; tg := 'w:i'||left(md5(cla),6)||to_char(i,'YYMMDD');
+  perform guerra_avisar((select coalesce(jsonb_agg(e),'[]'::jsonb) from jsonb_array_elements(f) e where e->>'k'<>u),tg,now(),'Guerra de clãs!',coalesce(q,'O Jarl')||' declarou guerra. Aceita se puderes lutar.','Clan war!',coalesce(q,'The Jarl')||' declared war. Accept if you can fight.');
+  return jsonb_build_object('ok',true,'ini',(extract(epoch from i)*1000)::bigint);
+end $$;
+
+-- cada membro aceita ir à guerra declarada, ou volta atrás, até ela começar
+create or replace function public.guerra_aceitar(cla text, sim boolean) returns jsonb language plpgsql security definer set search_path=public as $$
+declare u text := auth.uid()::text;
+begin
+  if u is null or not e_membro_do_cla(cla) then return jsonb_build_object('err','fora'); end if;
+  perform 1 from guerra_insc x where x.cla=guerra_aceitar.cla and x.ini > now() for share;
+  if not found then return jsonb_build_object('err','tarde'); end if;
+  if not sim then delete from guerra_vai v where v.cla=guerra_aceitar.cla and v.uid=u; return jsonb_build_object('ok',true); end if;
+  if not guerra_fila(cla) @> jsonb_build_array(jsonb_build_object('k',u)) then return jsonb_build_object('err','ficha'); end if;
+  insert into guerra_vai(cla,uid) values (guerra_aceitar.cla,u) on conflict do nothing;
+  return jsonb_build_object('ok',true);
+end $$;
+
+create or replace function public.guerra_criar(ca text, cb text, i timestamptz) returns bigint language plpgsql security definer set search_path=public as $$
+declare x jsonb := guerra_fila_vai(ca); y jsonb; p char(1) := case when random()<.5 then 'a' else 'b' end; m timestamptz := guerra_meia_noite(i,1); f timestamptz := guerra_meia_noite(i,2); gid bigint; ja jsonb := guerra_info(ca); jb jsonb := guerra_info(cb);
+begin
+  y := case when cb like 'bot:%' then guerra_fila_bot(x) else guerra_fila_vai(cb) end;
   if jsonb_array_length(x) < 10 or jsonb_array_length(y) < 10 then return null; end if;
   insert into guerras(a,b,ia,ib,fa,fb,na,nb,pri,ini,meio,fim) values (ca,cb,ja,jb,x,y,jsonb_array_length(x),jsonb_array_length(y),p,i,m,f) returning id into gid;
   perform guerra_avisar(x,'w:g'||gid,(case when p='a' then i else m end)+interval '9 hours','É a vez do teu clã atacar!','Guerra contra '||(jb->>'nm')||': tens 3 desafios até à meia-noite.','Your clan attacks today!','War against '||(jb->>'nm')||': you have 3 challenges until midnight.');
@@ -131,8 +156,8 @@ declare c record; o text; n int := 0;
 begin
   create temp table if not exists _gi(cla text, ini timestamptz, n int, f float8) on commit drop;
   delete from _gi;
-  insert into _gi select s.cla, s.ini, jsonb_array_length(q.x), (select avg((e->>'f')::float8) from jsonb_array_elements(q.x) e) from guerra_insc s cross join lateral (select guerra_fila(s.cla) x) q where s.ini <= agora;
-  delete from guerra_insc s where s.ini <= agora;
+  insert into _gi select s.cla, s.ini, jsonb_array_length(q.x), (select avg((e->>'f')::float8) from jsonb_array_elements(q.x) e) from guerra_insc s cross join lateral (select guerra_fila_vai(s.cla) x) q where s.ini <= agora;
+  update guerra_insc s set ini=guerra_meia_noite(agora,1) where s.cla in (select g.cla from _gi g where g.n < 10); -- faltam aceites: fica para a noite seguinte
   delete from _gi g where g.n < 10 or exists(select 1 from guerras w where (w.a=g.cla or w.b=g.cla) and w.fim > g.ini);
   loop
     select * into c from _gi order by f desc limit 1; exit when not found;
@@ -143,6 +168,7 @@ begin
     else select b.id into o from guerra_bots b where not guerra_repetida(c.cla,b.id,c.ini) order by (select max(w.fim) from guerras w where w.a=c.cla and w.b=b.id) nulls first, random() limit 1; end if;
     if guerra_criar(c.cla,o,c.ini) is not null then n := n+1; end if; o := null;
   end loop;
+  delete from guerra_insc s where s.ini <= agora;
   return n;
 end $$;
 
@@ -227,6 +253,8 @@ begin
   if u is null or not e_membro_do_cla(cla) then return null; end if;
   select * into g from guerras w where (w.a=cla or w.b=cla) order by (w.res is null) desc, w.fim desc limit 1;
   o := jsonb_build_object('agora',(extract(epoch from now())*1000)::bigint,'insc',(select (extract(epoch from ini)*1000)::bigint from guerra_insc i where i.cla=guerra_ver.cla),
+    'it',(select (extract(epoch from i.t)*1000)::bigint from guerra_insc i where i.cla=guerra_ver.cla),'por',(select i.por from guerra_insc i where i.cla=guerra_ver.cla),
+    'vai',(select coalesce(jsonb_agg(v.uid order by v.t),'[]'::jsonb) from guerra_vai v where v.cla=guerra_ver.cla),
     'pronta',jsonb_array_length(guerra_fila(cla)),
     'fim',(select coalesce(jsonb_agg(jsonb_build_object('id',w.id,'fim',(extract(epoch from w.fim)*1000)::bigint,'nm',case when w.a=cla then w.ib->>'nm' else w.ia->>'nm' end,'l',case when w.a=cla then 'a' else 'b' end,'na',w.na,'nb',w.nb,'res',w.res,'eu',(case when w.a=cla then w.fa else w.fb end) @> jsonb_build_array(jsonb_build_object('k',u)),
         'n',(select count(*) from guerra_golpes x where x.guerra=w.id and x.atk=u)) order by w.fim desc),'[]'::jsonb) from (select * from guerras w0 where (w0.a=cla or w0.b=cla) and w0.res is not null order by w0.fim desc limit 5) w));
@@ -246,9 +274,9 @@ create or replace function public.guerra_tabela() returns jsonb language sql sta
 $$;
 
 do $$ declare f text; begin
-  foreach f in array array['guerra_meia_noite(timestamptz,int)','guerra_forca(jsonb)','guerra_p(float8,float8)','guerra_ordenar(jsonb)','guerra_fila(text)','guerra_fila_bot(jsonb)','guerra_info(text)','guerra_manda(text)','guerra_avisar(jsonb,text,timestamptz,text,text,text,text)','guerra_criar(text,text,timestamptz)','guerra_repetida(text,text,timestamptz)','guerra_emparelhar(timestamptz)','guerra_ataques_bot(timestamptz)','guerra_contas(bigint)','guerra_fechar(timestamptz)','guerra_tick(timestamptz)'] loop
+  foreach f in array array['guerra_meia_noite(timestamptz,int)','guerra_forca(jsonb)','guerra_p(float8,float8)','guerra_ordenar(jsonb)','guerra_fila(text)','guerra_fila_vai(text)','guerra_fila_bot(jsonb)','guerra_info(text)','guerra_manda(text)','guerra_avisar(jsonb,text,timestamptz,text,text,text,text)','guerra_criar(text,text,timestamptz)','guerra_repetida(text,text,timestamptz)','guerra_emparelhar(timestamptz)','guerra_ataques_bot(timestamptz)','guerra_contas(bigint)','guerra_fechar(timestamptz)','guerra_tick(timestamptz)'] loop
     execute 'revoke all on function public.'||f||' from public, anon, authenticated'; end loop;
-  foreach f in array array['guerra_inscrever(text,boolean)','guerra_atacar(bigint,text,jsonb)','guerra_ver(text)','guerra_tabela()'] loop
+  foreach f in array array['guerra_inscrever(text,boolean)','guerra_aceitar(text,boolean)','guerra_atacar(bigint,text,jsonb)','guerra_ver(text)','guerra_tabela()'] loop
     execute 'revoke all on function public.'||f||' from public, anon'; execute 'grant execute on function public.'||f||' to authenticated'; end loop;
 end $$;
 

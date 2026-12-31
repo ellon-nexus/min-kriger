@@ -770,3 +770,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Clã: nomes e lista de desafios (31-12-2026, ideias do Mestre, POR PUBLICAR com a guerra de clãs)
 - A luta contra os deuses deixou de se chamar «guerra do clã»: agora é **Desafio do Clã** («Clan Challenge») na página, Guia, mensagens, registo e avisos do telemóvel (`push_cla` em `supabase/push.sql`, a aplicar ao publicar). «Guerra de clãs» é só clã contra clã. No código continua `war`, `clWar`, `clwar`. Separador `drak`: «Drakkar e desafio».
 - Por baixo do campo de batalha, `gwLista`: todos os membros com 3 bolinhas (✓ venceu, ✗ perdeu, vazia por fazer) e os pontos. A do adversário abre com um toque.
+
+## Guerra de clãs: declarar e aceitar (31-12-2026, pedido do Mestre, POR PUBLICAR)
+- Só vai à guerra quem aceitar, porque há quem esteja de férias: quem fica de fora não entra na fila, não é alvo e não conta para a média. O Jarl ou um Hersir declara (`gwIns`, `guerra_inscrever`) e fica logo aceite; os outros aceitam ou voltam atrás (`gwAceita`, `guerra_aceitar`, tabela `guerra_vai`).
+- A guerra começa na primeira meia-noite que dê pelo menos 12 horas para aceitar (`gwMeia` faz a mesma conta). Com menos de 10 aceites passa para a noite seguinte e guarda os aceites. A seguinte pode declarar-se a partir do meio-dia do 1.º dia.
+- Onde se vê: separador «Guerra de clãs» (`gwVai`), início do clã (`gwIni`: declarar, aceitar ou desafios por fazer), número no menu Clã (`gwBadge`), mensagem no jogo (`gwAviso`, uma por declaração em `G.gcw`) e aviso no telemóvel (`w:i…`).
