@@ -786,4 +786,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Botão de quem já aceitou a guerra: «Cancelar» em vez de «Afinal não posso ir» (pedido do Mestre; publicado).
 
 ## Árvore: Jötunheim completo (31-12-2026, POR PUBLICAR)
+
+## Árvore: Jötunheim completo (31-12-2026, publicado sem aviso)
 - Mais 110 monstros (445–554), cada um com o seu ataque: grelhas 25 a 37, uma de cada vez; a última em 2×2 (553, 554 e, refeitos, 464 e 487). Gigantes pintados ao pé de pinheiros e casas para se ver o tamanho; fundos e tempo variados. Seguinte: Niflheim, a partir do 556.
