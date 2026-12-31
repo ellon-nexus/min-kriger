@@ -788,6 +788,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Árvore: Jötunheim completo (31-12-2026, publicado sem aviso)
 - Mais 110 monstros (445–554), cada um com o seu ataque: grelhas 25 a 37, uma de cada vez; a última em 2×2 (553, 554 e, refeitos, 464 e 487). Gigantes pintados ao pé de pinheiros e casas para se ver o tamanho; fundos e tempo variados. Seguinte: Niflheim, a partir do 556.
 
-## Doze Sombras: arca final e tentar de novo (31-12-2026, pedido do Mestre; por publicar)
+## Doze Sombras: arca final e tentar de novo (31-12-2026, pedido do Mestre; publicado sem aviso)
 - Quem vence dezembro recebe também a arca do Ano Novo (`nyArcaRw`, uma vez, `G.ny26.arca`): 10 Pedras do Sol, 1 Selo de Thor, 1 Pedra do Ferreiro e 5 refinados. Quem já tinha acabado recebe-a nas Mensagens (`nyArca`).
 - Depois de perder, «Tentar de novo» salta a espera por `NY_RT`=2 Pedras do Sol, as vezes que quiser (`nyRetry`, `nyLost`, `G.ny26.l`). Depois de vencer espera-se sempre os 30 minutos.
