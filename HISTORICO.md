@@ -800,3 +800,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Fusão de runas: nada se perde e fica registada (31-12-2026, pergunta do Toscany; publicado sem aviso)
 - Com o armazém cheio, a runa nova de uma fusão que resulta fica guardada (`yuleHold`, `G.ygq`); antes perdia-se se sobrassem runas da pilha usada.
 - Cada fusão, certa ou falhada, fica numa mensagem por dia, já lida (`fuseLog`, `m.fus`).
+
+## Árvore: o que vem depois do combate 999 (31-12-2026)
+- Pedido do Mestre. Não se fala disto no Guia nem em anúncios. `YG_Z`, `YG_T` (último combate), `ygZ`, `ygW`, `ygLen`, `ygGd`; dados em `YGZ` (guardados baralhados de propósito); imagens `img/ygg/z/<n>.webp` e `bg10.webp`; níveis em `ygLvl` e força em `ygMult`.
+- Efeitos dos ataques na cor de cada inimigo: `vgOf`, `VGC` (cores), `vgCharge` (antes do golpe), `vgHit` (no golpe), `vgBolt`/`vgSvg` (raios), `vgFlames` (fogo). Estilos novos em `btAnim`: `s2` (duas espadas) e `sv` (chuva de lâminas). Espada `valhalla_ouro_t`.
