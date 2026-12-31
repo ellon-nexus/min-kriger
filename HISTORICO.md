@@ -759,8 +759,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Botão «Acaba já!» (31-12-2026, publicado sem aviso)
 - Pedido do Mestre: «Acabar já» passou a «Acaba já!» («Finish now!» em inglês) no topo, na Taberna em missão e no botão da janela de confirmação (ação `speed`). O título da pergunta continua «Acabar já?».
 
-## Árvore: Vanaheim completo (31-12-2026, POR PUBLICAR)
-
 ## Árvore: Vanaheim completo (31-12-2026, publicado sem aviso)
 - Mais 110 monstros (334–443), cada um com o seu ataque: grelhas 12 a 24, uma de cada vez. A última foi pedida em 2×2 (serpente do templo, senhor das cheias, e de novo o capitão e o barqueiro, que tinham saído com chapéus asiáticos). Pedir sempre «Iron Age Scandinavian» e casas «turf-roofed Norse», senão o pântano puxa para a Ásia.
 - `ferramentas/arvore_grelhas.py pasta de ate [n=grelha,casa,lado]` corta as grelhas e junta a `arvore.json`; depois `arvore_ordem.espelhar` e `arvore.py juntar`. Seguinte: Jötunheim, grelhas 25 em diante.
