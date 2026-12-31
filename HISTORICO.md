@@ -745,3 +745,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Páginas do armazém à venda (31-12-2026, ideia do RDSA; POR PUBLICAR, ramo `forjar-janela`)
 - Os botões passam a «I», «II»… em vez de «Página I». O «+» compra mais uma página de 50 espaços, para sempre: III por 10 Pedras do Sol, IV por 20, V por 50 (`BPR`, `BPN`, `bagBuy`, ação `bagadd`). `G.bpx` = páginas compradas; `bagPages`, `bagW` (substitui o `BW`, que era fixo em 10).
 - No telemóvel vê-se uma página de cada vez; no PC, duas (I II, III IV, V), agora também com botões. Arrastar um item para um botão continua a mudá-lo de página. Entrada no Guia.
+
+## 31-12-2026 — Entrada das masmorras na Aldeia (POR PUBLICAR, ramo `forjar-janela`)
+Ideia do Mestre: em vez da etiqueta «Cascata: masmorras», um rochedo com uma porta de runas a sair do fiorde. É um botão (`gateHtml`, classe `.dgate`, brilho `@keyframes dgate`), posto por `vMapa` como o corvo; a entrada `tumulos` saiu de `HOTS`. Imagens `img/ui/entrada_{dia,tarde,noite}.webp`, uma por luz conforme `portoImg()`; feitas no ChatGPT em fundo magenta e recortadas/escurecidas com `ferramentas/entrada.py`. No telemóvel a etiqueta do drakkar foi para a esquerda para não ficarem uma em cima da outra.
