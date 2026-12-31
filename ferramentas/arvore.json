@@ -833,6 +833,486 @@
 "a",
 "cw"
 ],
+"252": [
+"Viúva da Floresta",
+"Forest Widow",
+"h",
+"fc"
+],
+"253": [
+"Falcão Caçador",
+"Hunting Falcon",
+"a",
+"cw"
+],
+"254": [
+"Guarda do Bosque",
+"Grove Guard",
+"h",
+"sp"
+],
+"255": [
+"Caracol Gigante",
+"Giant Snail",
+"a",
+"bi"
+],
+"256": [
+"Afogado do Pântano",
+"Bog Drowned",
+"m",
+"cw"
+],
+"257": [
+"Bruxa das Dedaleiras",
+"Foxglove Witch",
+"h",
+"ve"
+],
+"258": [
+"Cavaleiro das Colinas",
+"Hill Rider",
+"h",
+"sp"
+],
+"259": [
+"Mastim Branco",
+"White Hound",
+"a",
+"bi"
+],
+"260": [
+"Troll dos Cogumelos",
+"Mushroom Troll",
+"m",
+"fi"
+],
+"261": [
+"Assassina da Névoa",
+"Mist Assassin",
+"h",
+"kn"
+],
+"262": [
+"Tetraz Bravo",
+"Wild Grouse",
+"a",
+"cw"
+],
+"263": [
+"Harpista Louco",
+"Mad Harper",
+"h",
+"mg"
+],
+"264": [
+"Salamandra dos Charcos",
+"Pond Salamander",
+"a",
+"bi"
+],
+"265": [
+"Aranha dos Fetos",
+"Fern Spider",
+"a",
+"bi"
+],
+"266": [
+"Lenhador Proscrito",
+"Outcast Woodcutter",
+"h",
+"ax"
+],
+"267": [
+"Bisonte da Floresta",
+"Forest Bison",
+"a",
+"ch"
+],
+"268": [
+"Alma Penada",
+"Restless Soul",
+"m",
+"mg"
+],
+"269": [
+"Capitão dos Batedores",
+"Scout Captain",
+"h",
+"sw"
+],
+"270": [
+"Mãe do Bosque",
+"Mother of the Wood",
+"m",
+"cw"
+],
+"271": [
+"Auroque",
+"Aurochs",
+"a",
+"ch"
+],
+"272": [
+"Cavaleiro sem Rosto",
+"Faceless Rider",
+"h",
+"sw"
+],
+"273": [
+"Lagarta Peluda",
+"Hairy Caterpillar",
+"a",
+"ve"
+],
+"274": [
+"Vidente das Estrelas",
+"Stargazer",
+"h",
+"ca"
+],
+"275": [
+"Marta Gigante",
+"Giant Marten",
+"a",
+"bi"
+],
+"276": [
+"Rei dos Duendes",
+"Goblin King",
+"m",
+"cl"
+],
+"277": [
+"Égua Negra",
+"Black Mare",
+"a",
+"ch"
+],
+"278": [
+"Feiticeira do Crepúsculo",
+"Dusk Sorceress",
+"h",
+"mg"
+],
+"279": [
+"Cobra-de-Água",
+"Water Snake",
+"a",
+"bi"
+],
+"280": [
+"Estátua Musgosa",
+"Mossy Statue",
+"m",
+"gp"
+],
+"281": [
+"Loba Mãe",
+"Mother Wolf",
+"a",
+"bi"
+],
+"282": [
+"Duelista de Cinza",
+"Ash Duellist",
+"h",
+"sw"
+],
+"283": [
+"Raposas Famintas",
+"Starving Foxes",
+"a",
+"bi"
+],
+"284": [
+"Curandeiro Renegado",
+"Renegade Healer",
+"h",
+"kn"
+],
+"285": [
+"Homem-Árvore Queimado",
+"Burnt Tree-Man",
+"m",
+"to"
+],
+"286": [
+"Águia-Pesqueira",
+"Osprey",
+"a",
+"cw"
+],
+"287": [
+"Amazona do Bosque",
+"Forest Horsewoman",
+"h",
+"td"
+],
+"288": [
+"Sapo-Boi",
+"Bull Toad",
+"a",
+"ve"
+],
+"289": [
+"Titereiro",
+"Puppeteer",
+"h",
+"cc"
+],
+"290": [
+"Manada em Fuga",
+"Stampede",
+"a",
+"ch"
+],
+"291": [
+"Sentinela de Madeira",
+"Wooden Sentinel",
+"m",
+"cl"
+],
+"292": [
+"Vespa Rainha",
+"Queen Hornet",
+"a",
+"ve"
+],
+"293": [
+"Machados do Outono",
+"Autumn Axes",
+"h",
+"ax"
+],
+"294": [
+"Lobo Branco",
+"White Wolf",
+"a",
+"bi"
+],
+"295": [
+"Voz do Poço",
+"Voice of the Well",
+"m",
+"cw"
+],
+"296": [
+"Machado do Bosque Velho",
+"Axe of the Old Wood",
+"h",
+"ax"
+],
+"297": [
+"Texugos Enfurecidos",
+"Furious Badgers",
+"a",
+"cw"
+],
+"298": [
+"Jardineiro Louco",
+"Mad Gardener",
+"h",
+"fc"
+],
+"299": [
+"Sombra da Lua",
+"Moon Shade",
+"m",
+"cw"
+],
+"300": [
+"Alce das Brumas",
+"Mist Elk",
+"a",
+"ch"
+],
+"301": [
+"Mestre Arqueiro",
+"Master Archer",
+"h",
+"ar"
+],
+"302": [
+"Troll Cinzento",
+"Grey Troll",
+"m",
+"rk"
+],
+"303": [
+"Aranha Tecedeira",
+"Orb Weaver",
+"a",
+"bi"
+],
+"304": [
+"Cavaleiro do Cisne",
+"Swan Knight",
+"h",
+"sw"
+],
+"305": [
+"Tempestade de Gralhas",
+"Storm of Crows",
+"a",
+"cw"
+],
+"306": [
+"Cobrador de Portagem",
+"Toll Taker",
+"h",
+"mn"
+],
+"307": [
+"Urso Esfomeado",
+"Starved Bear",
+"a",
+"cw"
+],
+"308": [
+"Carrasco de Alfheim",
+"Executioner of Alfheim",
+"h",
+"ax"
+],
+"309": [
+"Garça-Real",
+"Great Heron",
+"a",
+"bi"
+],
+"310": [
+"Sebe Assassina",
+"Killer Hedge",
+"m",
+"cw"
+],
+"311": [
+"Mulher das Gralhas",
+"Crow Woman",
+"h",
+"mg"
+],
+"312": [
+"Touro Branco",
+"White Bull",
+"a",
+"ch"
+],
+"313": [
+"General das Lanças",
+"General of Spears",
+"h",
+"sp"
+],
+"314": [
+"Serpente do Carvalho",
+"Oak Serpent",
+"a",
+"bi"
+],
+"315": [
+"O Condenado da Roda",
+"The Wheelbound",
+"m",
+"co"
+],
+"316": [
+"Domador de Lobos",
+"Wolf Tamer",
+"h",
+"cc"
+],
+"317": [
+"Pantera do Bosque",
+"Black Forest Cat",
+"a",
+"cw"
+],
+"318": [
+"Troll das Presas",
+"Tusked Troll",
+"m",
+"cl"
+],
+"319": [
+"Irmãs do Punhal",
+"Dagger Sisters",
+"h",
+"kn"
+],
+"320": [
+"Águia Real Velha",
+"Old Golden Eagle",
+"a",
+"cw"
+],
+"321": [
+"Fantasma da Noiva",
+"Ghost Bride",
+"m",
+"mg"
+],
+"322": [
+"Homem-Árvore Ancião",
+"Elder Tree-Man",
+"m",
+"fi"
+],
+"323": [
+"Campeã do Bosque",
+"Forest Champion",
+"h",
+"sw"
+],
+"324": [
+"Wyrm das Folhas",
+"Leaf Wyrm",
+"a",
+"bi"
+],
+"325": [
+"Arquidruida",
+"Archdruid",
+"h",
+"ca"
+],
+"326": [
+"Emboscada",
+"The Ambush",
+"h",
+"al"
+],
+"327": [
+"Serpente do Lago Espelho",
+"Mirror Lake Serpent",
+"a",
+"bi"
+],
+"328": [
+"Príncipe Sem Sombra",
+"Prince Without Shadow",
+"h",
+"sw"
+],
+"329": [
+"Lobo Monstruoso",
+"Monstrous Wolf",
+"a",
+"bi"
+],
+"330": [
+"Gigante do Bosque Velho",
+"Giant of the Old Wood",
+"m",
+"to"
+],
+"331": [
+"Rei do Bosque Velho",
+"King of the Old Wood",
+"a",
+"ch"
+],
 "332": [
 "Matriarca da Caçada",
 "Matriarch of the Hunt",

@@ -760,3 +760,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Servidor: `supabase/guerra.sql` (tabelas `guerra_insc`, `guerras`, `guerra_golpes`; `guerra_tick` de minuto a minuto). **Aplicar no Supabase só ao publicar, antes de enviar o jogo.** Testes das regras: `ferramentas/guerra/teste_regras.py` num Postgres local com `teste_base.sql`.
 - Página: `vGuerra` (separador `guerra` do Clã; os deuses ficaram em «Drakkar e deuses»), luta em `gwDuel`, desafio em `gwAtk`. Força com `hgMe` (sem poções) e luta com `duF`, como no Holmgang.
 - Miniaturas em `img/gw/`: 15 retratos × 4 poses (`s` parado, `a` ataca, `h` atingido, `d` caído), cada uma com máscara `_m.png`. `gwMini` pinta escudo e roupa com as cores do drakkar do clã (`clLook`); `GWE` são as elipses dos escudos, postas por `ferramentas/guerra/poe.py`. Folhas do ChatGPT em `ferramentas/guerra/*.webp`; `prepara.py` corta-as.
+## Árvore: Alfheim completo (31-12-2026, publicado sem aviso)
+- Mais 80 monstros (252–331), cada um com o seu ataque: grelhas 3 a 11 de `ferramentas/arvore_fila.json`, pedidas pela Claude no browser do Mac uma de cada vez, sem fila e sem bloqueio. Metade espelhada (`arvore_espelho.json`). Midgard, Svartalfheim e Alfheim têm agora os 111 monstros próprios.
+- Pedidos que resultaram melhor: poses de ataque, lâminas viradas para o inimigo e conversa nova de 3 em 3 grelhas (na mesma conversa a textura vai ficando carregada). Seguinte: Vanaheim, grelhas 12 a 24.
+
+## Botão «Acaba já!» (31-12-2026, publicado sem aviso)
+- Pedido do Mestre: «Acabar já» passou a «Acaba já!» («Finish now!» em inglês) no topo, na Taberna em missão e no botão da janela de confirmação (ação `speed`). O título da pergunta continua «Acabar já?».
