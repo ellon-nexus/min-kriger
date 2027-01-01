@@ -75,7 +75,7 @@ const srv = http.createServer((q, r) => {
         }catch(e){out.push(a[0]+(ganha?" ganha":" perde")+": "+e.message);}});});
         fight=F0;
         load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
-        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita","sombras"].forEach(function(t){
+        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita","sombras","estaleiro"].forEach(function(t){
           var vs=subs[t]?subs[t][1]:[null];vs.forEach(function(v){try{TAB=t;if(v)eval(subs[t][0]+"=v");render();}catch(e){out.push("página "+t+(v?"/"+v:"")+": "+e.message);}});});
         (function(){var a=NY_START,b=NY_END;NY_START=0;NY_END=9e15;[1,0].forEach(function(ganha){for(var i=0;i<12;i++){try{load();G.ny26={f:i,cd:0,n:0};PENDB=null;fight=function(A,B,o){var r=F0(A,B,o);r.win=!!ganha;return r;};var nk=nyK;nyK=function(){return .8;};var id=((G.bats||[])[0]||{}).id;nyFight();nyK=nk;fight=F0;
           if(((G.bats||[])[0]||{}).id===id)out.push("sombra "+(i+1)+": sem relatório");if(G.ny26.f!==i+(ganha?1:0))out.push("sombra "+(i+1)+": mês errado");TAB="sombras";render();}catch(e){fight=F0;out.push("sombra "+(i+1)+(ganha?" ganha":" perde")+": "+e.message);}}});NY_START=a;NY_END=b;PENDB=null;})();
@@ -175,6 +175,29 @@ const srv = http.createServer((q, r) => {
           var so=G.sol;nyArca();nyRetry();if(G.sol!==so)out.push("arca do Ano Novo repetida");delete G.ny26.arca;nyArca();nyArca();if(G.sol!==so+10)out.push("arca do Ano Novo por entregar");render();
           load();tick();G.act=null;PENDB=null;G.sol=20;G.ny26={f:3,cd:0,n:3};set(1);nyFight();so=G.sol;TAB="sombras";render();if(nyLost()||document.querySelector('[data-a="nyre"]'))out.push("sombras: tentar de novo depois de vencer");nyRetry();if(G.sol!==so||G.ny26.f!==4)out.push("sombras: saltou a espera depois de vencer");
          }catch(e){out.push("arca: "+e.message);}});fight=F3;nyK=nk;ask=as;NY_START=a;NY_END=b;PENDB=null;})();
+        /* O Drakkar do Rei (1-1-2027): carvalho das missões, entrega, prendas das fases, fogueira e fecho, com e sem espaço */
+        (function(){var o=[DK_SHOW,DK_START,DK_END,DK_OFF,RANK.uid,RANK.db,window.MKSB,SYNCED,dkLoad],H_=36e5;dkLoad=function(){};
+         var tem=function(t_,k){return G.bag.concat((G.ygq||[]).map(function(e){return e.st?{t:e.st[0],k:e.st[1],n:e.st[2]}:{};})).filter(function(x){return x.t===t_&&(!k||x.k===k);}).reduce(function(p,x){return p+(x.n||0);},0);},pecas=function(){return G.bag.filter(function(x){return x.t==="eq";}).length+(G.ygq||[]).filter(function(e){return e.it;}).length;};
+         [0,1].forEach(function(cheio){try{load();tick();G.act=null;PENDB=null;G.ygq=[];delete G.dk27;RANK.uid="eu";var nd={then:function(){return nd;},"catch":function(){return nd;}},dc={get:function(){return nd;},set:function(){return nd;},update:function(){return nd;}};RANK.db={doc:function(){return dc;},collection:function(){return {get:function(){return nd;},doc:function(){return dc;},orderBy:function(){return this;},limit:function(){return this;},where:function(){return this;}};}};SYNCED=true;if(cheio){var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z),z.id=G.nid++;}
+          DK_SHOW=0;DK_START=now()-H_*50;DK_END=now()+H_*50;DK_OFF=9e15;var so=0;
+          for(var g=0;g<6;g++){var a_={k:"mis",m:{g:g},end:now()-5};dkMis(a_);so+=DKW[g];}if(dkHave()!==so||so!==31)out.push("drakkar: carvalho errado "+dkHave());
+          if(dkMis({m:{g:3},end:DK_START-1}).length||dkMis({m:{g:3},end:DK_END}).length)out.push("drakkar: missão fora do evento deu carvalho");
+          var mk=function(d,f,tot,ft){return {f:[660,420,240,180],tot:tot,ft:ft,k:{eu:{nm:"Eu",d:d,f:f,t:5},b:{nm:"B",d:tot-d,f:[1,1,1,1,1],t:4}}};},pd=null;
+          window.MKSB={mk:{ativos:function(){return nd;},meus:function(){return nd;},rpc:function(fn,x){if(fn!=="drakkar_doar")return nd;pd=[fn,x];return {then:function(f_){f_(mk(x.p_tot,[x.p_tot,0,0,0,0],700,[1]));return {"catch":function(){}};}};}}};
+          var s0=G.sol,m0=tem("mat","madeira"),nm_=G.msgs.length;dkGo();if(!pd||pd[0]!=="drakkar_doar"||pd[1].p_tot!==31||dkHave()!==0)out.push("drakkar: entrega errada");if(G.sol-s0!==1||tem("mat","madeira")-m0!==30)out.push("drakkar: prenda do casco errada "+[G.sol-s0,tem("mat","madeira")-m0]);
+          s0=G.sol;dkPrizes();if(G.sol!==s0)out.push("drakkar: prenda repetida");TAB="estaleiro";render();if(!document.querySelector('[data-a="dkgo"][disabled]'))out.push("drakkar: botão ativo sem carvalho");
+          /* fecho: barco pronto e muita lenha, 1.º lugar, e carvalho por entregar */
+          G.dk27.e+=7;var D=mk(2000,[31,20,20,20,1909],3000,[1,2,3,4]);dkSet(D);if(dkHave()!==0&&dkHave()!==7)out.push("drakkar: sobra "+dkHave());G.dk27.e=2007;
+          DK_START=now()-H_*99;DK_END=now()-H_;DK.at=now();s0=G.sol;m0=tem("mat","madeira");var e0=pecas(),l0=tem("seal","s"),tt=(G.titles||[]).length;dkPrizes();
+          if(G.sol-s0!==17||tem("mat","madeira")-m0!==357||pecas()-e0!==2||tem("seal","s")-l0!==4||(G.titles||[]).length!==tt+1||dkHave()!==0||!G.dk27.x)out.push("drakkar: fecho errado "+[G.sol-s0,tem("mat","madeira")-m0,pecas()-e0,tem("seal","s")-l0,dkHave()].join("/"));
+          s0=G.sol;dkPrizes();dkPrizes();if(G.sol!==s0)out.push("drakkar: fecho repetido");render();TAB="mensagens";render();
+          /* lugares: quem doou mais nunca recebe menos */
+          var v=[1,2,3,4,10,11,20].map(function(p_){var s1=G.sol;dkRank(p_-1);return G.sol-s1;});for(var i=1;i<v.length;i++)if(v[i]>v[i-1])out.push("drakkar: lugar abaixo recebe mais");
+          /* quem não doou e páginas em cada fase */
+          load();delete G.dk27;DK.doc=mk(0,[0,0,0,0,0],900,[1]);delete DK.doc.k.eu;s0=G.sol;dkPrizes();if(G.sol!==s0)out.push("drakkar: prémio a quem não doou");
+          [0,1,2,3,4].forEach(function(n){DK_START=now()-H_;DK_END=now()+H_;DK.doc=mk(50,[50,0,0,0,0],[100,700,1100,1400,4000][n],[1,2,3,4].slice(0,n));TAB="estaleiro";render();});DK.doc=null;render();DK_START=now()+H_;render();
+         }catch(e){out.push("drakkar: "+e.message);}});
+         DK_SHOW=o[0];DK_START=o[1];DK_END=o[2];DK_OFF=o[3];RANK.uid=o[4];RANK.db=o[5];window.MKSB=o[6];SYNCED=o[7];dkLoad=o[8];DK={doc:null,at:0,busy:false,ok:false};PENDB=null;})();
         /* peças que esta versão não conhece e páginas velhas (30-12-2026, escudo do HURGAN) */
         try{load();G.bag.concat(Object.keys(G.eq).map(function(k){return G.eq[k];})).forEach(function(it){if(it&&it.t==="eq"&&it.u&&!UNIQ[it.u])out.push("peça sem definição: "+it.u);});
           var pf={t:"eq",s:"escudo",q:5,l:G.lvl,f:8,u:"peca_do_futuro",r:[null],b:{}};if(!canUse(pf)||tierCap(pf)!==pf||pf.u!=="peca_do_futuro")out.push("peça de versão mais nova bloqueada ou trocada");
