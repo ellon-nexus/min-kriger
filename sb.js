@@ -89,7 +89,7 @@
         if (!e || !p) return msg(L("Escreve o email e a palavra-passe.", "Enter your email and password."));
         msg(L("A entrar…", "Signing in…"), true);
         sb.auth.signInWithPassword({ email: e, password: p }).then(function (r) {
-          if (r.error) return msg(/confirm/i.test(r.error.message) ? L("Ainda não confirmaste o email. Vê a tua caixa de correio.", "You haven't confirmed your email yet. Check your inbox.") : L("Email ou palavra-passe errados.", "Wrong email or password."));
+          if (r.error) return msg(/banned/i.test(r.error.message) ? L("Esta conta está bloqueada, porque cada pessoa só pode ter uma. Se achas que é engano, escreve para suporte@minkriger.com.", "This account is blocked, because each person may have only one. If you think this is a mistake, write to suporte@minkriger.com.") : /confirm/i.test(r.error.message) ? L("Ainda não confirmaste o email. Vê a tua caixa de correio.", "You haven't confirmed your email yet. Check your inbox.") : L("Email ou palavra-passe errados.", "Wrong email or password."));
           location.reload();
         });
       };

@@ -876,3 +876,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Causa: entrar com uma conta nova num aparelho que já tinha um kriger copiava-o para a conta nova (três «Papa selos», com a mesma hora de criação). Agora a gravação tem dono (`G.own`) e a de outra conta é posta de lado (`alheia`, em `cloud()`; cópia em `LS+"-outro"`).
 - Servidor: `supabase/nomes.sql` (**por aplicar**, depois de publicar): tabela `nomes`, gatilho `docs_nome` no ranking (`nome_ocupado`), `nome_livre(p)`. Acentos, maiúsculas, espaços e sinais não contam. O nome fica com a conta mais antiga; os krigers da aldeia (`BOTS`) estão reservados: **bot novo, acrescentar também em `nomes`**.
 - Jogo: `nameForce` (janela que só sai com um nome novo, grátis), `NMDUP`, ação `rnforce`; `nameTaken` pergunta também ao servidor.
+
+## Uma conta por rede e contas bloqueadas (01-01-2027, pedido do Mestre; por publicar)
+- Bloqueadas a 01-01-2027 (`auth.users.banned_until`, nada apagado): Papa_selos1, Papa_cinzeis e Papacinzeis2. Desbloquear: pôr `banned_until` a nulo. Ao entrar, `sb.js` explica porquê.
+- `supabase/registo_rede.sql` (**por aplicar**): `registo_rede` corre antes de criar cada conta e recusa (`rede_ocupada`) se já houver conta nessa rede nos últimos 30 dias. **O Mestre tem de a ligar no painel** (Authentication → Hooks → Before User Created). Pessoa da mesma casa: `select public.rede_libertar('email')`. Só se guarda o IP cifrado. Se a função falhar, deixa criar a conta.
+- Textos em `registo.html` (erro, ponto 2, Privacidade) e nas Leis.

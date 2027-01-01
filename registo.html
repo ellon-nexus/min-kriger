@@ -86,7 +86,7 @@ document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="
   <h3>2. A tua conta</h3>
   <ul>
    <li>Cada pessoa só pode ter uma conta. A conta é pessoal e não pode ser vendida, cedida ou partilhada.</li>
-   <li>Várias pessoas da mesma casa podem jogar, cada uma com a sua própria conta.</li>
+   <li>Várias pessoas da mesma casa podem jogar, cada uma com a sua própria conta. Para evitar contas repetidas, o registo pode recusar uma segunda conta na mesma rede: nesse caso, pede-nos ajuda pelo contacto acima.</li>
    <li>És responsável por manter a palavra-passe em segredo e por tudo o que for feito com a tua conta.</li>
    <li>Tens de ter pelo menos 13 anos (idade de consentimento digital em Portugal), ou a autorização de quem exerce as responsabilidades parentais.</li>
    <li>O nome de utilizador não pode ser ofensivo, enganador nem imitar outra pessoa ou a equipa do jogo.</li>
@@ -125,7 +125,7 @@ document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="
   <ul>
    <li><b>Para a conta:</b> nome de utilizador, email e palavra-passe (guardada apenas em forma cifrada, nunca em texto).</li>
    <li><b>Para o jogo:</b> o teu progresso (kriger, itens, clã, mensagens do jogo) e o ranking público.</li>
-   <li><b>Técnicos:</b> data do último acesso e registos de segurança das sessões, que incluem o endereço IP e o tipo de navegador, para proteger as contas.</li>
+   <li><b>Técnicos:</b> data do último acesso e registos de segurança das sessões, que incluem o endereço IP e o tipo de navegador, para proteger as contas. Ao criares uma conta, guardamos durante 30 dias uma versão cifrada do endereço IP, só para evitar várias contas da mesma pessoa.</li>
   </ul>
   <h3>Para que usamos os dados e com que fundamento</h3>
   <ul>
@@ -152,7 +152,7 @@ document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="
   <h3>2. Your account</h3>
   <ul>
    <li>Each person may have only one account. The account is personal and may not be sold, transferred or shared.</li>
-   <li>Several people in the same home may play, each with their own account.</li>
+   <li>Several people in the same home may play, each with their own account. To prevent duplicate accounts, sign-up may refuse a second account on the same network: in that case, ask us for help through the contact above.</li>
    <li>You are responsible for keeping your password secret and for everything done with your account.</li>
    <li>You must be at least 13 years old (the age of digital consent in Portugal), or have permission from your parent or legal guardian.</li>
    <li>Your username may not be offensive or misleading, nor imitate another person or the game's team.</li>
@@ -191,7 +191,7 @@ document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="
   <ul>
    <li><b>For the account:</b> username, email and password (stored only in encrypted form, never as text).</li>
    <li><b>For the game:</b> your progress (kriger, items, clan, game messages) and the public ranking.</li>
-   <li><b>Technical:</b> date of last access and session security logs, which include the IP address and browser type, to protect accounts.</li>
+   <li><b>Technical:</b> date of last access and session security logs, which include the IP address and browser type, to protect accounts. When you create an account, we keep an encrypted version of the IP address for 30 days, only to prevent several accounts held by the same person.</li>
   </ul>
   <h3>What we use the data for, and on what basis</h3>
   <ul>
@@ -231,7 +231,7 @@ document.documentElement.lang=l==="en"?"en":"pt-PT";if(l==="en")document.title="
   if(!window.MKSB||!MKSB.on){$("msg").innerHTML=L('<span class="ok">Tudo certo com o formulário.</span> Os registos ainda não estão abertos neste endereço: nada foi enviado nem guardado.','<span class="ok">The form is fine.</span> Sign-ups are not open at this address yet: nothing was sent or saved.');$("p").value="";$("p2").value="";return;}
   $("go").disabled=true;$("msg").textContent=L("A criar a conta…","Creating your account…");
   MKSB.signUp($("e").value.trim(),$("p").value,{username:$("u").value.trim(),newsletter:$("nl").checked,terms:new Date().toISOString()}).then(function(r){$("go").disabled=false;
-   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/registered|exists/i.test(r.error.message)?L("Já existe uma conta com esse email. Entra no jogo com ele.","There is already an account with that email. Sign in to the game with it."):/password/i.test(r.error.message)?L("A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.","The password was not accepted: use at least 8 characters, with letters and numbers."):/database error saving new user|email_bloqueado/i.test(r.error.message)?L("Este email pertenceu a uma conta eliminada por inatividade e já não pode ser usado. Usa outro email.","This email belonged to an account deleted for inactivity and can no longer be used. Use another email."):/rate limit|too many/i.test(r.error.message)?L("Foram criadas muitas contas há pouco. Tenta outra vez daqui a uma hora.","Many accounts were created recently. Try again in an hour."):L("Não consegui criar a conta agora (","Could not create the account right now (")+String(r.error.message).replace(/[<>&]/g,"")+L("). Tenta outra vez daqui a pouco.","). Try again shortly."))+"</span>";return;}
+   if(r.error){$("msg").innerHTML='<span style="color:var(--red)">'+(/rede_ocupada/.test(r.error.message)?L("Já há uma conta nesta rede, e cada pessoa só pode ter uma. Se és outra pessoa da mesma casa, escreve para suporte@minkriger.com e tratamos disso.","There is already an account on this network, and each person may have only one. If you are someone else in the same home, write to suporte@minkriger.com and we will sort it out."):/registered|exists/i.test(r.error.message)?L("Já existe uma conta com esse email. Entra no jogo com ele.","There is already an account with that email. Sign in to the game with it."):/password/i.test(r.error.message)?L("A palavra-passe não foi aceite: usa pelo menos 8 caracteres, com letras e números.","The password was not accepted: use at least 8 characters, with letters and numbers."):/database error saving new user|email_bloqueado/i.test(r.error.message)?L("Este email pertenceu a uma conta eliminada por inatividade e já não pode ser usado. Usa outro email.","This email belonged to an account deleted for inactivity and can no longer be used. Use another email."):/rate limit|too many/i.test(r.error.message)?L("Foram criadas muitas contas há pouco. Tenta outra vez daqui a uma hora.","Many accounts were created recently. Try again in an hour."):L("Não consegui criar a conta agora (","Could not create the account right now (")+String(r.error.message).replace(/[<>&]/g,"")+L("). Tenta outra vez daqui a pouco.","). Try again shortly."))+"</span>";return;}
    $("p").value="";$("p2").value="";$("f").style.display="none";
    $("msg").innerHTML=L('<span class="ok">Conta criada!</span> Enviámos-te um email para <b>','<span class="ok">Account created!</span> We sent an email to <b>')+$("e").value.trim().replace(/[<>&]/g,"")+L('</b>. Carrega no link desse email para confirmares a conta e depois entra no jogo com o 👤 no canto de cima.','</b>. Click the link in that email to confirm your account, then sign in to the game with the 👤 in the top corner.');});});
  /* mudar a palavra-passe (link do email "esqueci-me") */
