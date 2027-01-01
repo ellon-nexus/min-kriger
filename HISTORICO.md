@@ -851,3 +851,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Colar lendário para o Bejnardo (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `GIFTS` → `colar1` (`colarBej`): Presa de Fenrir lendária de nível 61, +1, Força 31, Vigor 34, Inteligência 29 (valores normais de uma lendária deste nível). Com o armazém cheio fica em `G.ygq`.
+
+## Mercado negro: faixa de preços e limite por par (01-01-2027, pedido do Mestre; por publicar)
+- Porquê: três contas passaram 379 lotes quase de graça (1 de prata) ao mesmo comprador em 5 dias.
+- `mkBand(it)` = mínimo e máximo por unidade, mostrado ao vender (`mkBandTxt`). Equipamento: 1 a 8 vezes o valor do Mercador até épico, 2 a 20 lendário, 3 a 40 mítico (`MKB_Q`); cinzel 1 000–10 000; Pedra do Ferreiro e Selo 300–7 500; chave 2 000–20 000; runas 0,3 a 5 × 50·3^(nível−1); recursos 1 a 8 vezes, refinados 1 a 10.
+- Servidor: `supabase/mercado_faixas.sql` (`mk_faixa`, `mk_vender`, `mk_comprar`) recusa fora da faixa (`preco_faixa`) e mais de 10 negócios em 24 h entre as mesmas duas contas, nos dois sentidos (`par`). **Aplicar ao publicar, depois de o site estar no ar.** Mudar sempre nos dois sítios. Os anúncios que já existem ficam até acabarem.
+- `GIFTS` `pedras1`: o Ellonson devolve ao Joca 10 Pedras do Ferreiro compradas sem querer por 1 de prata (`pedrasDa`, `pedrasRec`).
