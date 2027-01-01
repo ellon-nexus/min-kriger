@@ -3298,7 +3298,7 @@ function vPorto(){return '<div class="card pcard"><h2>'+t("porto")+'</h2><p clas
 function vForja(){return portoBar()+ '<div class="fgrid fm-'+FMODE+'"><div class="fcol fcol-f">'+vFerreiro()+'</div><div class="fcol fcol-e">'+vEremita()+"</div></div>";}
 function statCol(it,title){return '<div class="fprev"><div class="small muted">'+title+'</div><div class="q'+it.q+'" style="font-weight:700">'+esc(iname(it))+'</div><div class="small">'+idesc(it).map(esc).join("<br>")+"</div></div>";}
 /* 01-01-2027 (Mestre): mesa de criação. O jogador escolhe a lendária e ela sai ao nível dele, a +0, com os bónus ao acaso. Nunca falha e não tem limite por dia. Os míticos ficam de fora */
-var MESA_R=20,MESA_A=50,MESA_L=1,MESAS="arma";
+var MESA_R=10,MESA_A=50,MESA_L=1,MESAS="arma";
 function mesaKeys(s){return Object.keys(UNIQ).filter(function(k){var U=UNIQ[k];return !U.ev&&!U.any&&!U.my&&(!s||U.s===s);});}
 function mesaCost(s){var o=[["mat",RSLOT[s],MESA_R]];if(s==="colar"||s==="anel"||s==="pulseira")o.push(["mat","ambar",MESA_A]);o.push(["ling","p",MESA_L]);return o;}
 function mesaN(c){return c[0]==="ling"?(c[2]>1?L("Lingotes de prata","Silver ingots"):N(LING)):N(MATS[c[1]]);}
