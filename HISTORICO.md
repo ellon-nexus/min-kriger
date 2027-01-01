@@ -897,7 +897,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Olho do Abismo do Ellonson (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `GIFTS` → `colar59` (`olhoBack`): nível 59, +0. Partiu na primeira forja (sabe-se pelo marfim gasto: 10 na mesa e 1 na forja); os bónus não ficaram gravados e saíram de novo.
 
-## A hora do jogo é a do servidor (01-01-2027, pedido do Mestre; por publicar)
-- `now()` usava o relógio do aparelho: adiantá-lo acabava missões mais cedo. Agora `horaSync` pergunta a hora ao servidor (`supabase/hora.sql`, **por aplicar, antes de publicar**) e conta pelo cronómetro do browser. Repete de 5 em 5 minutos e quando o relógio salta (`horaTick`).
+## A hora do jogo é a do servidor (01-01-2027, pedido do Mestre; publicado a 01-01-2027 sem aviso)
+- `now()` usava o relógio do aparelho: adiantá-lo acabava missões mais cedo. Agora `horaSync` pergunta a hora ao servidor (`supabase/hora.sql`, migração `hora`) e conta pelo cronómetro do browser. Repete de 5 em 5 minutos e quando o relógio salta (`horaTick`).
 - `TOK` falso = hora por acertar: `tick` e `giftTick` param e as ações que não são passivas dizem «A acertar a hora com o servidor…». Sem rede, só recomeça quando ela voltar.
 - `horaFix` corrige atividades marcadas no futuro; `ptOk`: uma gravação do futuro não ganha às outras em `wins`. **Nunca usar `Date.now()` para regras do jogo, só `now()`.**
