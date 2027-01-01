@@ -26,7 +26,7 @@ const r=await p.evaluate(()=>__E(`(async function(){var R=[],T=function(n,c){R.p
 r.forEach(x=>{if(!x[1])bad++;console.log(w,x[1]?'ok':'FALHA',x[0]);});
 if(process.argv[2]){const o=process.argv[2]+'/';await p.waitForTimeout(500);const v=p.locator('.mkform');await v.scrollIntoViewIfNeeded();await p.evaluate(()=>{document.getElementById('mku').value='l';document.getElementById('mkp').value='3';});await p.waitForTimeout(600);await p.screenshot({path:o+'ml_v'+w+'.png'});
 await p.evaluate(()=>__E('MK.tab="comprar";render();window.scrollTo(0,0)'));await p.waitForTimeout(500);await p.locator('.mklist').scrollIntoViewIfNeeded();await p.screenshot({path:o+'ml_c'+w+'.png'});
-await p.evaluate(()=>__E('TAB="ferreiro";FSUB="mesa";MESAS="arma";render()'));await p.waitForTimeout(500);
+await p.evaluate(()=>__E('TAB="forja";FSUB="mesa";MESAS="arma";render()'));await p.waitForTimeout(500);
 await p.evaluate(()=>__E('modal(notesHtml(),"notesok",true)'));await p.waitForTimeout(900);await p.screenshot({path:o+'ml_n'+w+'.png'});await p.evaluate(()=>{const a=[...document.querySelectorAll('.avbox')].pop();let e=a;while(e&&e.scrollHeight<=e.clientHeight+4)e=e.parentElement;if(e)e.scrollTop=9999;});await p.waitForTimeout(300);await p.screenshot({path:o+'ml_f'+w+'.png'});}
 if(er.length){bad++;console.log(er);}await p.close();}
 await b.close();srv.close();console.log(bad?'NÃO publicar':'Tudo bem');process.exit(bad?1:0);})();
