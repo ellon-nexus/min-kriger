@@ -1,5 +1,5 @@
 -- 01-01-2027 (pedido do Mestre): fechar o mercado negro a um só jogador durante uns dias (segunda sanção das Leis de Hrafnvik).
--- POR APLICAR: ao publicar as Leis. mk_vender e mk_comprar passam a ser estas (substituem as de mercado_minimo.sql).
+-- Aplicado a 01-01-2027 (migração mercado_castigos). mk_vender e mk_comprar passam a ser estas (substituem as de mercado_minimo.sql).
 -- Castigar (só no painel do Supabase, nunca pelo jogo):  select public.mk_castigar('<uid>', 7, 'motivo');
 -- Levantar o castigo:                                    select public.mk_castigar('<uid>', 0, 'motivo');
 create table if not exists public.castigos (

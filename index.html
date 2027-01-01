@@ -2013,7 +2013,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20270101203525";
+var BUILD="20270101205930";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2039,7 +2039,7 @@ function avisoHtml(){var d=AVISO.d;if(!d||!(d.pt||d.en)||(d.ate&&now()>d.ate)||(
  return '<div class="aviso"><div class="avtr"><span>📣 '+tx+'</span><span aria-hidden="true">📣 '+tx+'</span></div><button data-a="avisox" title="'+L("Fechar","Close")+'">✕</button></div>';}
 /* ============ ficha da atualização (04-12-2026) ============
    Quem entra pela primeira vez depois de uma versão nova vê esta ficha e tem de carregar em «Li tudo». Para a próxima: mudar NOTES_V e o texto. */
-var NOTES_V="2027-01-03";
+var NOTES_V="2027-01-01";
 var NOTES_31B=[
  ["⚔",["Guerra de clãs","Clan war"],["A partir de agora há guerra entre clãs todos os sábados e domingos. Num dia ataca o teu clã, no outro atacam eles. O sorteio diz quem começa.","From now on there is a war between clans every Saturday and Sunday. Your clan attacks on one day, they attack on the other. A draw decides who starts."]],
  ["✋",["Aceita até sexta-feira","Accept by Friday"],["De segunda a sexta, carrega em «Aceitar a guerra» na página do Clã. Só luta quem aceitar, e são precisos pelo menos 10 krigers. Se não puderes, não faças nada: quem fica de fora não prejudica o clã.","From Monday to Friday, press «Accept the war» on the Clan page. Only those who accept will fight, and at least 10 krigers are needed. If you can't, do nothing: staying out does not harm the clan."]],
@@ -2082,25 +2082,15 @@ var NOTES_20=[
  ["🔈",["Os sons da guerra","The sounds of war"],["Cornos e tambores celebram cada vitória, ecoam no início das grandes batalhas e despedem o teu drakkar. Os teus guerreiros gritam nos golpes críticos e, na derrota, ouves a espada cair.","Horns and drums celebrate every victory, echo at the start of great battles and send off your drakkar. Your warriors roar at critical blows and, in defeat, you hear the sword fall."]]
 ];
 /* 01-01-2027 (Mestre): «O olho que tudo vê». Ficha em modo aviso: NOTES.av = {ti,im,alt,p,fim}; imagem, texto corrido, as regras em linhas e, só no fim do texto, o botão «Li tudo». Sem ✕ e sem fechar ao carregar fora (modal «lock»). */
-var NOTES_0101=[
+var NOTES=[
  ["⚖",["Cada item tem agora um preço mínimo","Every item now has a minimum price"],["Vês o mínimo ao pôr o item à venda no mercado negro.","You see the minimum when you list the item on the black market."]],
  ["✋",["No máximo 10 negócios por dia","At most 10 deals a day"],["Com o mesmo kriger.","With the same kriger."]]
 ];
-NOTES_0101.av={ti:["O olho que tudo vê","The all-seeing eye"],im:"img/ui/odin_olho.webp",alt:["Odin espreita o mercado negro","Odin peers at the black market"],
+NOTES.av={ti:["O olho que tudo vê","The all-seeing eye"],im:"img/ui/odin_olho.webp",alt:["Odin espreita o mercado negro","Odin peers at the black market"],
  p:[["Odin deu um olho em troca da sabedoria. Com o que lhe sobrou, andou a espreitar o mercado negro.","Odin gave up an eye in exchange for wisdom. With the one he had left, he has been peeking at the black market."],
   ["Viu Pedras do Ferreiro vendidas por 1 de prata. Viu Selos de Thor quase dados. Os corvos juram que nunca viram krigers tão generosos.","He saw Smith's stones sold for 1 silver. He saw Thor's seals all but given away. The ravens swear they have never seen such generous krigers."],
   ["Odin trovejou, bebeu um corno de hidromel, acalmou-se e decidiu não castigar ninguém. Mas teve uma conversa com o Thorfinn:","Odin thundered, drank a horn of mead, calmed down and decided to punish no one. But he did have a word with Thorfinn:"]],
  fim:[["O que lá vai, lá vai. Bons negócios, krigers.","What's done is done. Good trading, krigers."],["Ele continua a ver.","He is still watching."]]};
-/* 03-01-2027 (Mestre): aviso das Leis de Hrafnvik, também em modo aviso (sem imagem) */
-var NOTES=[
- ["👤",["Um kriger, uma conta","One kriger, one account"],["Tens mais do que uma? Escolhe uma e apaga as outras até 10 de janeiro, sem castigo: na janela do retrato, «Apagar a conta».","Do you have more than one? Pick one and delete the others by 10 January, with no punishment: in the portrait window, «Delete account»."]],
- ["⚖",["Negócios limpos","Clean deals"],["Podes negociar com amigos. Não podes usar outras contas para encher um kriger de itens ou de prata.","You can trade with friends. You may not use other accounts to fill a kriger with items or silver."]],
- ["🔨",["Quem quebrar as leis","Those who break the laws"],["Primeiro há um aviso, salvo nos casos graves. Se voltar a acontecer, vêm as sanções, sempre decididas por uma pessoa.","First comes a warning, except in serious cases. If it happens again, sanctions follow, always decided by a person."]],
- ["🔒",["Privacidade mais clara","Clearer privacy"],["Os Termos dizem agora que guardamos o endereço IP das sessões, para proteger as contas.","The Terms now say that we keep the IP address of sessions, to protect accounts."]]
-];
-NOTES.av={ic:"📜",ti:["As Leis de Hrafnvik","The Laws of Hrafnvik"],
- p:[["Depois da conversa com Odin, os anciãos reuniram-se e puseram as leis por escrito. Valem a partir de 10 de janeiro.","After the talk with Odin, the elders gathered and put the laws in writing. They apply from 10 January."]],
- fim:[["Irmãos, casais e amigos da mesma casa podem jogar, cada um com a sua conta.","Siblings, couples and friends in the same home can play, each with their own account."],["Lê tudo no Guia, em «Leis».","Read it all in the Guide, under «Laws»."]]};
 function noteRows(ns){return ns.map(function(n){return '<div class="note"><span class="nic">'+icoH(n[0])+'</span><div><b>'+N(n[1])+"</b><br>"+esc(N(n[2]))+"</div></div>";}).join("");}
 function noteBody(ns){var v=ns.av;if(!v)return noteRows(ns);return (v.im?'<img class="avim" src="'+v.im+'" alt="'+N(v.alt)+'">':"")+v.p.map(function(x){return '<p class="avp">'+esc(N(x))+"</p>";}).join("")+noteRows(ns)+'<p class="avp">'+esc(N(v.fim[0]))+" <i>"+esc(N(v.fim[1]))+"</i></p>";}
 function notesHtml(){if(NOTES.av)return '<div class="avbox"><h2>'+(NOTES.av.ic||"👁")+' '+N(NOTES.av.ti)+'</h2>'+noteBody(NOTES)+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="notesok">'+L("Li tudo","I have read it all")+"</button></div></div>";return '<h2>'+ICO("pergaminho")+' '+L("Novidades de Hrafnvik","News from Hrafnvik")+'</h2><p class="small muted" style="text-align:center;margin-top:-6px">'+L("Atualização de "+NOTES_D[0],"Update of "+NOTES_D[1])+'</p><div class="notes">'+noteBody(NOTES)+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="notesok">'+L("Li tudo, vamos lá!","Read it all, let's go!")+"</button></div>";}
@@ -2125,8 +2115,7 @@ NOTES_H.push(["26 de dezembro","26 December",NOTES_26]);
 NOTES_H.push(["28 de dezembro","28 December",NOTES_28]);
 NOTES_H.push(["31 de dezembro","31 December",NOTES_31]);
 NOTES_H.push(["31 de dezembro","31 December",NOTES_31B]);
-NOTES_H.push(["1 de janeiro","1 January",NOTES_0101]);
-var NOTES_D=["3 de janeiro","3 January"];
+var NOTES_D=["1 de janeiro","1 January"];
 /* 27-12-2026: ficha com data marcada (abre sozinha a partir de NOTES_N.t). A das Doze Sombras (30-12) passou para NOTES_H a 31-12-2026. Para marcar outra: {t:hora UTC,v:"AAAA-MM-DD",d:["…","…"],n:[…]} */
 var NOTES_N={t:Date.UTC(2027,0,20,18),v:"2027-01-20",e:Date.UTC(2027,0,27,18),d:["20 de janeiro","20 January"],n:[
  ["⛵",["Evento: O Drakkar do Rei","Event: The King's Drakkar"],["Os deuses andam descontentes: os saques têm sido pequenos e os krigers têm tido pouca sorte. Para os acalmar, o Rei Sigvald vai oferecer-lhes o maior drakkar que o Norte já viu, e precisa de todos para o construir. Começa sexta-feira, 22 de janeiro, às 6h, e acaba terça-feira, dia 26, às 21h (hora de Lisboa). Procura a caixa «Evento · Drakkar do Rei» no topo.","The gods are displeased: the raids have been poor and the krigers have had little luck. To appease them, King Sigvald will offer them the greatest drakkar the North has ever seen, and he needs everyone to build it. It starts on Friday 22 January at 6 am and ends on Tuesday the 26th at 9 pm (Lisbon time). Look for the «Event · King's Drakkar» box at the top."]],

@@ -865,9 +865,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Guerra de clãs: força fechada no início (1-1-2027, pedido do Mestre)
 - Quem ataca luta com a ficha que o servidor guardou no sorteio (`gwFoe(v.eu)` em `gwAtk`), como quem defende. Antes usava a força do momento (`hgMe`): dava vantagem a quem atacava no domingo e permitia despir o equipamento antes da meia-noite para valer menos pontos. Explicado nas regras, no Guia e ao aceitar.
 
-## Leis de Hrafnvik e sanções (01-01-2027, pedido do Mestre; por publicar)
+## Leis de Hrafnvik e sanções (01-01-2027, pedido do Mestre; publicado a 01-01-2027 sem aviso)
 - Guia → «Leis» (`leisHtml`, `LEIS`, `SANC`, `FAQOPEN=-2`): seis regras simples, as quatro sanções e a ligação para os Termos.
 - `registo.html` (PT e EN): pontos 2 (pessoas da mesma casa), 3 (outras contas para favorecer um kriger, prémios de recomendação) e 5 (aviso; 7 dias sem mercado negro e retirada do que se ganhou; conta suspensa até 30 dias; encerramento; casos graves à primeira; nada automático; 14 dias para contestar). Privacidade: endereço IP e tipo de navegador. Saiu a plataforma europeia de litígios, que fechou em 2025.
-- Datas no texto: atualizado a 3 de janeiro, a valer a partir de 10 de janeiro de 2027. **Acertar ao publicar** e avisar no jogo (os Termos prometem avisar antes).
-- Servidor: `supabase/mercado_castigos.sql` (**por aplicar**, ao publicar): tabela `castigos` (sem grants, de propósito) e `mk_castigar(uid, dias, motivo)`, que só se corre no painel; `mk_vender`/`mk_comprar` recusam (`castigo DD/MM`, texto em `mkErr`) e os anúncios do castigado acabam e voltam ao dono. 0 dias levanta o castigo.
-- Ficha `NOTES_V="2027-01-03"` em modo aviso sem imagem (`av.im` passou a ser opcional; `av.ic` = símbolo do título): até 10 de janeiro, quem tem várias contas escolhe uma e apaga as outras, sem castigo. A do Odin é `NOTES_0101`.
+- **Falta o aviso no jogo**: o Mestre só o quer depois de a aplicação ser aceite na Google Play. Está guardado em `ferramentas/aviso_leis.js`. Até lá, as mudanças dos pontos 2, 3 e 5 não se aplicam (é o que diz o texto); «uma conta por pessoa» e a proibição de bots já valiam antes.
+- Servidor: `supabase/mercado_castigos.sql` (aplicado a 01-01-2027, migração `mercado_castigos`): tabela `castigos` (sem grants, de propósito) e `mk_castigar(uid, dias, motivo)`, que só se corre no painel; `mk_vender`/`mk_comprar` recusam (`castigo DD/MM`, texto em `mkErr`) e os anúncios do castigado acabam e voltam ao dono. 0 dias levanta o castigo.
+- `NOTES.av.im` passou a ser opcional e `av.ic` é o símbolo do título.
