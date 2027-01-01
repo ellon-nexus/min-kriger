@@ -864,3 +864,9 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Guerra de clãs: força fechada no início (1-1-2027, pedido do Mestre)
 - Quem ataca luta com a ficha que o servidor guardou no sorteio (`gwFoe(v.eu)` em `gwAtk`), como quem defende. Antes usava a força do momento (`hgMe`): dava vantagem a quem atacava no domingo e permitia despir o equipamento antes da meia-noite para valer menos pontos. Explicado nas regras, no Guia e ao aceitar.
+
+## Leis de Hrafnvik e sanções (01-01-2027, pedido do Mestre; por publicar)
+- Guia → «Leis» (`leisHtml`, `LEIS`, `SANC`, `FAQOPEN=-2`): seis regras simples, as quatro sanções e a ligação para os Termos.
+- `registo.html` (PT e EN): pontos 2 (pessoas da mesma casa), 3 (outras contas para favorecer um kriger, prémios de recomendação) e 5 (aviso; 7 dias sem mercado negro e retirada do que se ganhou; conta suspensa até 30 dias; encerramento; casos graves à primeira; nada automático; 14 dias para contestar). Privacidade: endereço IP e tipo de navegador. Saiu a plataforma europeia de litígios, que fechou em 2025.
+- Datas no texto: atualizado a 3 de janeiro, a valer a partir de 10 de janeiro de 2027. **Acertar ao publicar** e avisar no jogo (os Termos prometem avisar antes).
+- Ainda não existe no servidor nada que feche o mercado negro a uma só conta.

@@ -240,6 +240,8 @@ const srv = http.createServer((q, r) => {
         /* teto do preço dos atributos (01-01-2027) */
         try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
           G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
+        /* Leis de Hrafnvik no Guia (01-01-2027) */
+        try{load();var oe=EN;[false,true].forEach(function(e){EN=e;FAQOPEN=-2;var h=vSagas();if(/undefined|NaN/.test(h)||(h.match(/class="note"/g)||[]).length<LEIS.length||h.indexOf("registo.html#"+(e?"terms":"termos"))<0)out.push("leis: página errada "+(e?"EN":"PT"));});EN=oe;FAQOPEN=0;}catch(e){out.push("leis: "+e.message);}
         /* preço mínimo do mercado negro (01-01-2027) */
         try{load();var its=G.bag.filter(mkOk).concat([{t:"rune",k:"uruz",l:1,n:1},{t:"rune",k:"uruz",l:5,n:1},{t:"seal",k:"s",n:1},{t:"embr",k:"e",n:1},{t:"chis",k:"c",n:1},{t:"key",k:"d3",n:1}],Object.keys(MATS).map(function(k){return {t:"mat",k:k,n:1};}));
           its.forEach(function(it){var b=mkMin(it);if(!(b>=1)||b%1)out.push("mercado: mínimo errado "+iname(it)+" "+b);if(/undefined|NaN/.test(mkMinTxt(it)))out.push("mercado: texto do mínimo "+iname(it));});
