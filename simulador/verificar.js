@@ -185,6 +185,9 @@ const srv = http.createServer((q, r) => {
           var g=(G.ygq||[]).filter(function(e){return e.st&&e.st[0]==="rune"&&e.st[1]==="fehu"&&e.st[3]===2;}).length,tn=runeHave("fehu",2)+g;if(runeHave("fehu",1)!==(ok?1:3)||tn!==(ok?1:0)||(cheio&&ok&&g!==1))out.push("fusão errada ("+[cheio,ok,runeHave("fehu",1),tn,g].join("/")+")");
           TABLE={k:"fehu",l:1,n:3};if(!ok)doFuse();var fm=G.msgs.filter(function(m){return m.fus;});if(fm.length!==1||fm[0].rw.length!==(ok?1:2)||!fm[0].read)out.push("fusão sem registo");TAB="mensagens";render();
           if(cheio&&ok){G.bag=G.bag.filter(function(x){return x.k!=="zz";});ygqTick();if(runeHave("fehu",2)!==1)out.push("runa guardada não chegou");}}catch(e){out.push("fusão: "+e.message);}});});fuseChance=fc;TABLE=null;RRES=null;})();
+        /* teto do preço dos atributos (01-01-2027) */
+        try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
+          G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
         /* raridade do que cai pelo nível do kriger (01-01-2027) */
         try{load();var lv0=G.lvl,mn={20:0,35:0,36:1,70:1,71:2,90:2};Object.keys(mn).forEach(function(L_){L_=+L_;G.lvl=L_;var ws=[0,1,2,3,4,5].map(function(g){return misW(g);}).concat([qW([30,35,24,11,0,0]),qW([45,32,16,7,0,0]),qW([50,32,14,4,0,0]),TTW[qBand()]]);
             ws.forEach(function(w,i){if(w.length!==6||w.some(function(x){return !(x>=0);})||!w.some(function(x){return x>0;})||w.slice(0,mn[L_]).some(function(x){return x>0;}))out.push("raridade: pesos errados no nível "+L_+" ("+i+")");

@@ -815,3 +815,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - `lootItem` passou a fazer lendárias a sério (`mkLegend`); antes a do Jötunn saía épica por causa do `QMAX`.
 - SS, chefes, Árvore e clã iguais. Preços de venda iguais: o Mestre quer mais prata nos níveis altos, para os atributos.
 - `verificar.js`: teste «raridade do que cai»; o teste das Doze Sombras recolhe primeiro o saque pendente (a Pedra do Sol do saque de 8 h baralhava a conta).
+
+## Teto no preço dos atributos (01-01-2027, pedido do Mestre; por publicar)
+- `TR_MAX`=10 000 de prata: `trPt` sobe como antes até ao ponto 214 de cada atributo; do 215 em diante é sempre igual, sem limite de pontos. Ninguém tinha pago acima disto (máximo: 153 pontos). Textos da janela do atributo e do Guia dizem o máximo.
+- Medido de 26-12 a 01-01: os krigers do 52 para cima gastam 18 a 45 mil de prata por dia em atributos. Rever se os pontos por dia crescerem demais.
