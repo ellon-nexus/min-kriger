@@ -1,5 +1,5 @@
 -- 01-01-2027 (pedido do Mestre): sem prémio de recomendação entre contas que usaram a mesma rede, ou se uma delas estiver bloqueada.
--- POR APLICAR: só DEPOIS de publicar a versão do jogo que trata o erro ref_rede (refTick); uma versão antiga repetia o pedido sem parar.
+-- Aplicado a 01-01-2027 (migração refs_rede), depois de publicar o jogo que trata o erro ref_rede (refTick).
 create or replace function public.refs_rede() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare u uuid := auth.uid(); r uuid;
