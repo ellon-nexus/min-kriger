@@ -826,3 +826,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Ocupa 1 espaço; com o armazém cheio fica em `G.ygq`. Só se vende no mercado negro (`noSell`, `mkOk`), e depois volta a poder sair.
 - `keyStart` (uma vez): o que estava aberto fica aberto, e quem já ia a meio da masmorra ou do mundo recebe a chave seguinte.
 - Servidor: `supabase/mercado_chaves.sql` aplicado a 01-01-2027 (aceita o tipo `key`). O combate depois do 999 não tem chave.
+
+## Animação nova a abrir o cadeado (01-01-2027, pedido do Mestre; por publicar)
+- A primeira (chave com fundo escuro, cadeado de uma peça) não agradou. Agora é em ecrã inteiro: portões com correntes, a chave entra por baixo do cadeado e roda, os olhos do lobo acendem, o arco salta, tudo cai e os portões abrem-se para a masmorra ou o mundo. `keyAnim(k)`, CSS `#kporta`/`.kp*`, sons `k_in`, `k_roda`, `k_abre`, `k_cai`, `k_porta` em `sfx`. Cerca de 5,5 s; um toque salta para o fim; com «reduzir movimento» aparece só o fim.
+- Peças em `img/porta/` (`corpo`, `arco`, `corrente`, `pe`, `pd`, `k_<chave>`), originais em `ferramentas/chaves/` e corte em `ferramentas/porta.py`. Só arranca com as imagens carregadas.

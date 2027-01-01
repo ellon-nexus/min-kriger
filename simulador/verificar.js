@@ -201,7 +201,7 @@ const srv = http.createServer((q, r) => {
              TAB="tumulos";YV=false;DGSUB=t_==="d"?"dg":"ygg";YGIN=true;render();var bt=document.querySelector('[data-a="keyuse"]');
              if(t_==="d"){if(dgOpen(i))out.push("chaves: masmorra aberta sem chave");startDg(i);}else startYgg();if(G.act)out.push("chaves: entrou com a porta fechada "+k);
              if(cheio){if(bt)out.push("chaves: botão sem chave no armazém");keyUse(t_);if(KY()[t_]!==i-1)out.push("chaves: abriu com a chave na fila");G.bag.splice(G.bag.findIndex(function(x){return x.k==="zz";}),1);ygqTick();render();bt=document.querySelector('[data-a="keyuse"]');}
-             if(!bt)out.push("chaves: falta o botão "+k);keyUse(t_);if(KY()[t_]!==i||nk(k)!==0||keyDoor(t_))out.push("chaves: não abriu "+k);if(!document.querySelector(".kopen"))out.push("chaves: sem janela da porta");closeModal();keyUse(t_);if(KY()[t_]!==i)out.push("chaves: abriu duas vezes");
+             if(!bt)out.push("chaves: falta o botão "+k);keyUse(t_);if(KY()[t_]!==i||nk(k)!==0||keyDoor(t_))out.push("chaves: não abriu "+k);if(!$("kporta")||/undefined|NaN/.test($("kporta").innerHTML))out.push("chaves: sem animação da porta");if($("kporta"))$("kporta").remove();keyUse(t_);if(KY()[t_]!==i)out.push("chaves: abriu duas vezes");
              if(t_==="d"&&!dgOpen(i))out.push("chaves: masmorra fechada depois de aberta");render();if(cheio){z={t:"seal",k:"zz",n:1};if(bagAdd(z))z.id=G.nid++;}});
            if(keyNext("y")||keyDrop(1).length)out.push("chaves: saem chaves depois da última porta");});
           /* vender e apanhar outra; item em todo o lado */
