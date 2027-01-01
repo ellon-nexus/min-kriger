@@ -833,3 +833,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Nível das peças que caem: intervalo mais apertado (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `dropR()`: 5 níveis abaixo a 5 acima do kriger; a partir do nível 100, 4 e 4; a partir do 200, 2 e 2 (antes `DROP_DN`=10 e `DROP_UP`=5 em todos). Usado em `dropL` e no `tierCap`. Continua a não passar o nível do sítio. As peças que já existem e as garantidas ao nível do kriger (chefes, SS, Árvore) não mudam.
+
+## Colar lendário para o Bejnardo (01-01-2027, pedido do Mestre; por publicar)
+- `GIFTS` → `colar1` (`colarBej`): Presa de Fenrir lendária de nível 61, +1, Força 31, Vigor 34, Inteligência 29 (valores normais de uma lendária deste nível). Com o armazém cheio fica em `G.ygq`.
