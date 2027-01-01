@@ -6,3 +6,6 @@ Reel 1 «Eles já te viram»: `sr.py n...` amplia `img/ygg/m/n.webp` 4x (RealESR
 
 ## Reel 3 (1-1-2027): personagem separado do cenário
 `recorte.py` (ISNet, `mod/isnet.onnx`, releases do rembg) -> `camadas.py` (contornos à mão + GrabCut + PyMatting; LaMa `mod/lama.pt`, releases Sanster/models, pinta o cenário) -> `im/<n>_f.png` e `im/<n>_b.png`; `motor3.py` junta as duas camadas (grava e00.mp4...). O som é o `som2.py`. BiRefNet não cabe na memória (8 GB).
+
+## Reel 4 (1-1-2027): acabamento
+`motor4.py`: desfoque de movimento (8 amostras por fotograma na ação, 3 nas calmas; `SS=1` para pré-ver), luz que bate no personagem (normais tiradas da profundidade), orla, halo e salpicos. `bonecos.py`: `kf` passou a mola (peso e balanço) e `X` tem aproximação, luzes e salpicos por imagem. Grava f00.mp4..., cerca de 10 min ao todo.
