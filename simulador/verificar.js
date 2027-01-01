@@ -214,6 +214,9 @@ const srv = http.createServer((q, r) => {
         /* teto do preço dos atributos (01-01-2027) */
         try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
           G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
+        /* nível do que cai (01-01-2027): -5/+5; do 100, -4/+4; do 200, -2/+2; nunca acima do sítio */
+        try{load();var lr0=G.lvl;[[1,5],[3,5],[59,5],[99,5],[100,4],[199,4],[200,2],[350,2]].forEach(function(c){G.lvl=c[0];var mi=1e9,ma=0;for(var n=0;n<400;n++){var d=dropL(c[0]+20),e=dropL(c[0]-1);mi=Math.min(mi,d);ma=Math.max(ma,d);if(e>Math.max(1,c[0]-1)||e<Math.max(1,c[0]-c[1]))out.push("nível do que cai: passou o do sítio a nível "+c[0]+" ("+e+")");}
+          if(mi!==Math.max(1,c[0]-c[1])||ma!==c[0]+c[1])out.push("nível do que cai errado a nível "+c[0]+": "+mi+" a "+ma);});G.lvl=lr0;}catch(e){out.push("nível do que cai: "+e.message);}
         /* raridade do que cai pelo nível do kriger (01-01-2027) */
         try{load();var lv0=G.lvl,mn={20:0,35:0,36:1,70:1,71:2,90:2};Object.keys(mn).forEach(function(L_){L_=+L_;G.lvl=L_;var ws=[0,1,2,3,4,5].map(function(g){return misW(g);}).concat([qW([30,35,24,11,0,0]),qW([45,32,16,7,0,0]),qW([50,32,14,4,0,0]),TTW[qBand()]]);
             ws.forEach(function(w,i){if(w.length!==6||w.some(function(x){return !(x>=0);})||!w.some(function(x){return x>0;})||w.slice(0,mn[L_]).some(function(x){return x>0;}))out.push("raridade: pesos errados no nível "+L_+" ("+i+")");
