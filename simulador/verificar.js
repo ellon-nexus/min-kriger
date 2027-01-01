@@ -137,7 +137,7 @@ const srv = http.createServer((q, r) => {
           G.kc.b=3;var T_=function(t,k,l){return G.bag.concat((G.ygq||[]).map(function(e){return e.st?{t:e.st[0],k:e.st[1],n:e.st[2],l:e.st[3]}:{};})).filter(function(x){return x.t===t&&(!k||x.k===k)&&(!l||x.l===l);}).reduce(function(a,x){return a+(x.n||0);},0);},R_=function(){return REFK.reduce(function(a,k){return a+T_("mat",k);},0);},
            q0=[R_(),T_("seal","s"),T_("rune",null,3),T_("embr","e"),T_("chis","c")];KC_ARC2.forEach(function(A){kcOpen(A[0]);});var q1=[R_(),T_("seal","s"),T_("rune",null,3),T_("embr","e"),T_("chis","c")].map(function(x,i){return x-q0[i];}).join("/");if(q1!=="10/1/3/3/2"||G.kc.b!==0)out.push("contrato novo: arcas erradas "+q1);render();}catch(e){out.push("contrato novo: "+e.message);}});KC_W2=kw2;
         /* páginas do armazém à venda (31-12-2026): 10, 20 e 50 Pedras do Sol, 50 espaços cada, nada se perde */
-        try{load();G.act=null;TAB="kriger";G.bpx=0;var nb=G.bag.length,ids0=G.bag.map(function(x){return x.id+":"+x.x+","+x.y;}).join(),z,ench=function(){var n=0;while(freeSpot(z={t:"seal",k:"zz",n:1})){bagAdd(z);z.id=G.nid++;n++;}return n;};ench();
+        try{load();KY().v=1;G.act=null;TAB="kriger";G.bpx=0;var nb=G.bag.length,ids0=G.bag.map(function(x){return x.id+":"+x.x+","+x.y;}).join(),z,ench=function(){var n=0;while(freeSpot(z={t:"seal",k:"zz",n:1})){bagAdd(z);z.id=G.nid++;n++;}return n;};ench();
           G.sol=9;closeModal();CONF=null;bagBuy();if(CONF||$("modal"))out.push("armazém: deixou comprar sem Pedras");[10,20,50].forEach(function(c,i){G.sol=c+3;render();if(!document.querySelector('[data-a="bagadd"]'))out.push("armazém: falta o +");CONF=null;bagBuy();var f=CONF;CONF=null;closeModal();f();f();if(G.sol!==3||bagPages()!==3+i)out.push("armazém: compra errada "+[c,G.sol,bagPages()].join("/"));if(ench()!==50)out.push("armazém: a página nova não tem 50 espaços");
             for(var q=0;q<bagPages();q++){BPG=q;render();}});
           CONF=null;bagBuy();if(CONF||bagPages()!==5||document.querySelector('[data-a="bagadd"]'))out.push("armazém: vende páginas a mais");if(G.bag.slice(0,nb).map(function(x){return x.id+":"+x.x+","+x.y;}).join()!==ids0)out.push("armazém: mexeu nos itens");
@@ -185,6 +185,32 @@ const srv = http.createServer((q, r) => {
           var g=(G.ygq||[]).filter(function(e){return e.st&&e.st[0]==="rune"&&e.st[1]==="fehu"&&e.st[3]===2;}).length,tn=runeHave("fehu",2)+g;if(runeHave("fehu",1)!==(ok?1:3)||tn!==(ok?1:0)||(cheio&&ok&&g!==1))out.push("fusão errada ("+[cheio,ok,runeHave("fehu",1),tn,g].join("/")+")");
           TABLE={k:"fehu",l:1,n:3};if(!ok)doFuse();var fm=G.msgs.filter(function(m){return m.fus;});if(fm.length!==1||fm[0].rw.length!==(ok?1:2)||!fm[0].read)out.push("fusão sem registo");TAB="mensagens";render();
           if(cheio&&ok){G.bag=G.bag.filter(function(x){return x.k!=="zz";});ygqTick();if(runeHave("fehu",2)!==1)out.push("runa guardada não chegou");}}catch(e){out.push("fusão: "+e.message);}});});fuseChance=fc;TABLE=null;RRES=null;})();
+        /* chaves das masmorras e da Árvore (01-01-2027) */
+        (function(){var pt=Math.random;var lim=function(){load();tick();G.act=null;PENDB=null;G.ygq=[];G.lvl=Math.max(40,G.lvl);G.bag=G.bag.filter(function(x){return x.t!=="key";});delete G.kyo;G.msgs=G.msgs.filter(function(m){return !/cadeado|locked/.test(m.ti);});},
+          nk=function(k){return countOf("key",k)+(G.ygq||[]).filter(function(e){return e.st&&e.st[1]===k;}).length;};
+         try{/* arranque: nada do que estava aberto fecha; oferta só a quem passou metade */
+          lim();var g=DG(),c0=dgCur(),r0=YG().r;keyStart();if(g.won.every(Boolean)===false&&!dgOpen(c0))out.push("chaves: fechou a masmorra atual");if(keyDoor("d")||keyDoor("y"))out.push("chaves: porta fechada a quem já lá estava");
+          var qd=c0<NDG-1&&g.f[c0]>=NF(c0)/2?1:0,kd="d"+(c0+1);if(c0<NDG-1&&nk(kd)!==qd)out.push("chaves: oferta errada "+kd+" "+nk(kd)+"/"+qd);var b0=G.bag.length;keyStart();if(G.bag.length!==b0)out.push("chaves: oferta repetida");
+          /* ciclo completo em todas as portas, com e sem espaço */
+          [0,1].forEach(function(cheio){lim();G.dg={f:[0,0,0,0,0,0,0,0],cd:[],nx:[],won:[]};G.ygg={r:1,cd:0,max:0};G.kyo={d:0,y:0,nd:0,ny:0,v:1};if(cheio){var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z),z.id=G.nid++;}
+           for(var i=1;i<=8;i++)["d","y"].forEach(function(t_){if(t_==="d"&&i>7){if(keyNext("d"))out.push("chaves: masmorra a mais");return;}var k=t_+i;if(keyNext(t_)!==k)out.push("chaves: seguinte errada "+k);var ou=t_==="d"?"y":"d",sv=KY()[ou];KY()[ou]=9;
+             Math.random=function(){return .999;};var n=0;while(!nk(k)&&n<200){keyDrop(KEY_PM);n++;}Math.random=pt;if(n>KEY_MAX)out.push("chaves: sem garantia "+n);
+             Math.random=function(){return 0;};for(var q=0;q<5;q++)keyDrop(KEY_PD);Math.random=pt;if(nk(k)!==1)out.push("chaves: saiu repetida "+k);KY()[ou]=sv;
+             if(keyDoor(t_))out.push("chaves: porta antes do chefe");keyUse(t_);if(KY()[t_]!==i-1)out.push("chaves: abriu sem chefe");
+             if(t_==="d")DG().won[i-1]=1;else YG().r=i*YG_W+1;if(keyDoor(t_)!==k)out.push("chaves: sem porta "+k);
+             TAB="tumulos";YV=false;DGSUB=t_==="d"?"dg":"ygg";YGIN=true;render();var bt=document.querySelector('[data-a="keyuse"]');
+             if(t_==="d"){if(dgOpen(i))out.push("chaves: masmorra aberta sem chave");startDg(i);}else startYgg();if(G.act)out.push("chaves: entrou com a porta fechada "+k);
+             if(cheio){if(bt)out.push("chaves: botão sem chave no armazém");keyUse(t_);if(KY()[t_]!==i-1)out.push("chaves: abriu com a chave na fila");G.bag.splice(G.bag.findIndex(function(x){return x.k==="zz";}),1);ygqTick();render();bt=document.querySelector('[data-a="keyuse"]');}
+             if(!bt)out.push("chaves: falta o botão "+k);keyUse(t_);if(KY()[t_]!==i||nk(k)!==0||keyDoor(t_))out.push("chaves: não abriu "+k);if(!document.querySelector(".kopen"))out.push("chaves: sem janela da porta");closeModal();keyUse(t_);if(KY()[t_]!==i)out.push("chaves: abriu duas vezes");
+             if(t_==="d"&&!dgOpen(i))out.push("chaves: masmorra fechada depois de aberta");render();if(cheio){z={t:"seal",k:"zz",n:1};if(bagAdd(z))z.id=G.nid++;}});
+           if(keyNext("y")||keyDrop(1).length)out.push("chaves: saem chaves depois da última porta");});
+          /* vender e apanhar outra; item em todo o lado */
+          lim();G.dg={f:[0,0,0,0,0,0,0,0],cd:[],nx:[],won:[]};G.kyo={d:0,y:8,nd:0,ny:0,v:1};G.bag.splice(0,5);addStack("key","d1",1);var it=G.bag.filter(function(x){return x.t==="key";})[0],o0=G.ouro;
+          if(!mkOk(it)||!noSell(it)||mkCat("key")!=="pedras"||size(it).join()!=="1,1")out.push("chaves: regras de venda erradas");sell(it.id);SELM={};SELM[it.id]=1;if(selItems().length)out.push("chaves: vende-se ao Mercador");SELM=null;if(G.ouro!==o0||countOf("key","d1")!==1)out.push("chaves: o Mercador comprou-a");
+          openItem(it.id);if(!$("modal")||/undefined|NaN/.test($("modal").textContent)||document.querySelector('#modal [data-a="sell"]'))out.push("chaves: janela do item");closeModal();
+          take("key","d1",1);if(keyHas("d1")||keyDrop(1).length!==1)out.push("chaves: não volta a sair depois de vendida");
+          Object.keys(KEYS).forEach(function(k){if(/undefined/.test(iname({t:"key",k:k,n:1})+idesc({t:"key",k:k,n:1}).join()+keyPl(k)))out.push("chaves: texto em falta "+k);});
+         }catch(e){out.push("chaves: "+e.message);}Math.random=pt;PENDB=null;YGIN=false;DGSUB="dg";})();
         /* teto do preço dos atributos (01-01-2027) */
         try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
           G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
