@@ -238,10 +238,10 @@ const srv = http.createServer((q, r) => {
         /* teto do preço dos atributos (01-01-2027) */
         try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
           G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
-        /* faixa de preços do mercado negro (01-01-2027) */
+        /* preço mínimo do mercado negro (01-01-2027) */
         try{load();var its=G.bag.filter(mkOk).concat([{t:"rune",k:"uruz",l:1,n:1},{t:"rune",k:"uruz",l:5,n:1},{t:"seal",k:"s",n:1},{t:"embr",k:"e",n:1},{t:"chis",k:"c",n:1},{t:"key",k:"d3",n:1}],Object.keys(MATS).map(function(k){return {t:"mat",k:k,n:1};}));
-          its.forEach(function(it){var b=mkBand(it);if(!(b[0]>=1)||!(b[1]>=b[0]*3)||b[0]%1||b[1]%1)out.push("mercado: faixa errada "+iname(it)+" "+b);if(!noSell(it)&&b[1]<ival({t:it.t,k:it.k,l:it.l,q:it.q,f:it.f,n:1}))out.push("mercado: máximo abaixo do Mercador "+iname(it));if(/undefined|NaN/.test(mkBandTxt(it)))out.push("mercado: texto da faixa "+iname(it));});
-          if(mkBand({t:"eq",q:4,l:58,f:0}).join()!=="2086,20860"||mkBand({t:"embr",k:"e"}).join()!=="300,7500")out.push("mercado: faixa mudou "+mkBand({t:"eq",q:4,l:58,f:0}));}catch(e){out.push("faixa do mercado: "+e.message);}
+          its.forEach(function(it){var b=mkMin(it);if(!(b>=1)||b%1)out.push("mercado: mínimo errado "+iname(it)+" "+b);if(/undefined|NaN/.test(mkMinTxt(it)))out.push("mercado: texto do mínimo "+iname(it));});
+          if(mkMin({t:"eq",q:4,l:58,f:0})!==2086||mkMin({t:"embr",k:"e"})!==300)out.push("mercado: mínimo mudou");}catch(e){out.push("mínimo do mercado: "+e.message);}
         /* nível do que cai (01-01-2027): -5/+5; do 100, -4/+4; do 200, -2/+2; nunca acima do sítio */
         try{load();var lr0=G.lvl;[[1,5],[3,5],[59,5],[99,5],[100,4],[199,4],[200,2],[350,2]].forEach(function(c){G.lvl=c[0];var mi=1e9,ma=0;for(var n=0;n<400;n++){var d=dropL(c[0]+20),e=dropL(c[0]-1);mi=Math.min(mi,d);ma=Math.max(ma,d);if(e>Math.max(1,c[0]-1)||e<Math.max(1,c[0]-c[1]))out.push("nível do que cai: passou o do sítio a nível "+c[0]+" ("+e+")");}
           if(mi!==Math.max(1,c[0]-c[1])||ma!==c[0]+c[1])out.push("nível do que cai errado a nível "+c[0]+": "+mi+" a "+ma);});G.lvl=lr0;}catch(e){out.push("nível do que cai: "+e.message);}

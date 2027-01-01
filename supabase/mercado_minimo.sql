@@ -1,28 +1,24 @@
--- 01-01-2027 (pedido do Mestre): faixa de preço por item e limite de negócios entre as mesmas duas contas no mercado negro.
--- POR APLICAR: só quando a versão do jogo com mkBand for publicada. Mudar sempre aqui e em mkBand (index.html).
-create or replace function public.mk_faixa(p_item jsonb, out minimo numeric, out maximo numeric)
-language plpgsql immutable set search_path = public as $$
+-- 01-01-2027 (pedido do Mestre): preço mínimo por item (sem máximo) e limite de negócios entre as mesmas duas contas no mercado negro.
+-- POR APLICAR: só quando a versão do jogo com mkMin for publicada. Mudar sempre aqui e em mkMin (index.html).
+create or replace function public.mk_minimo(p_item jsonb)
+returns numeric language plpgsql immutable set search_path = public as $$
 declare t text := p_item ->> 't'; k text := p_item ->> 'k'; l int := greatest(1, coalesce((p_item ->> 'l')::int, 1)); q int := coalesce((p_item ->> 'q')::int, 0); f int := coalesce((p_item ->> 'f')::int, 0); v numeric;
 begin
-  if t = 'chis' then minimo := 1000; maximo := 10000; return;
-  elsif t in ('embr','seal') then minimo := 300; maximo := 7500; return;
-  elsif t = 'key' then minimo := 2000; maximo := 20000; return;
-  elsif t = 'rune' then v := 50 * power(3::numeric, least(l, 20) - 1); minimo := v * 0.3; maximo := v * 5;
+  if t = 'chis' then return 1000; elsif t in ('embr','seal') then return 300; elsif t = 'key' then return 2000;
+  elsif t = 'rune' then v := 15 * power(3::numeric, least(l, 20) - 1);
   elsif t = 'mat' then
     v := case k when 'ferro' then 3 when 'peles' then 2 when 'madeira' then 1 when 'dentes' then 2 when 'ambar' then 25 when 'aco' then 300 when 'couro' then 200 when 'teixo' then 100 when 'marfim' then 200 end;
-    if v is null then raise exception 'item'; end if;
-    minimo := v; maximo := v * case when k in ('aco','couro','teixo','marfim') then 10 else 8 end;
   elsif t = 'eq' and q between 0 and 5 and f between 0 and 10 then
-    v := (4 + l * 2.5) * (array[1,1.6,2.6,4.2,7,12])[q + 1] * (1 + f * 0.15);
-    minimo := v * (array[1,1,1,1,2,3])[q + 1]; maximo := v * (array[8,8,8,8,20,40])[q + 1];
-  else raise exception 'item'; end if;
-  minimo := greatest(1, floor(minimo)); maximo := greatest(1, ceil(maximo));
+    v := (4 + l * 2.5) * (array[1,1.6,2.6,4.2,7,12])[q + 1] * (1 + f * 0.15) * (array[1,1,1,1,2,3])[q + 1];
+  end if;
+  if v is null then raise exception 'item'; end if;
+  return greatest(1, floor(v));
 end $$;
-revoke all on function public.mk_faixa(jsonb) from public, anon;
+revoke all on function public.mk_minimo(jsonb) from public, anon;
 
 create or replace function public.mk_vender(p_item jsonb, p_tipo text, p_nome text, p_slot text, p_q integer, p_nivel integer, p_n integer, p_prata bigint, p_sol integer)
 returns bigint language plpgsql security definer set search_path = public as $$
-declare u uuid := auth.uid(); f record; fx record; un int; novo bigint;
+declare u uuid := auth.uid(); f record; un int; novo bigint;
 begin
   if u is null then raise exception 'sem_sessao'; end if;
   select * into f from public.mk_ficha(u);
@@ -34,8 +30,7 @@ begin
   if p_item ->> 'u' = 'safira' then raise exception 'item'; end if;
   if length(p_item::text) > 6000 then raise exception 'item'; end if;
   un := case when p_tipo = 'eq' then 1 else greatest(1, coalesce((p_item ->> 'n')::int, 1)) end;
-  select * into fx from public.mk_faixa(p_item);
-  if p_prata < fx.minimo * un or p_prata > fx.maximo * un then raise exception 'preco_faixa'; end if;
+  if coalesce(p_prata,0) < public.mk_minimo(p_item) * un then raise exception 'preco_min'; end if;
   if (select count(*) from public.mercado where vendedor = u and estado = 'ativo' and expira > now() and not (preco_sol > 0 and now() >= timestamptz '2027-01-01 00:00:00+00')) >= 10 then raise exception 'limite'; end if;
   insert into public.mercado (vendedor, vnome, item, tipo, nome, slot, q, nivel, n, preco_prata, preco_sol)
   values (u, left(f.nm, 24), p_item, p_tipo, left(coalesce(p_nome,''), 60), p_slot, greatest(0, least(9, coalesce(p_q,0))), greatest(1, coalesce(p_nivel,1)), un, coalesce(p_prata,0), coalesce(p_sol,0))
