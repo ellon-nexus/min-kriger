@@ -3297,9 +3297,25 @@ function finishSaq(a){G.act=null;var h=a.h||1,rw=[],go=saqGold(h),si=Math.max(0,
 function vPorto(){return '<div class="card pcard"><h2>'+t("porto")+'</h2><p class="small muted" style="text-align:center;margin-top:-4px">'+L("Os barcos descarregam, a forja fumega e o Eremita grava runas à beira da água. Com quem queres falar?","Ships unload, the forge smokes and the Hermit carves runes by the water. Who do you want to talk to?")+'</p><div class="pnpcs">'+PNPC.map(function(n){var p=NPC[n[0]],fk=n[0]==="drakkar"?"saque":n[0]==="mercador"?"mercador":n[0]==="negro"?"negro":n[0]==="eremita"?"runas":"forja",lk=!unl(fk);return '<button class="pnpc'+(lk?" lk":"")+'" data-a="pgo" data-k="'+n[0]+'">'+card({nm:N(p.n),img:p.img,q:4,sub:lk?"🔒 "+L("Abre no nível ","Opens at level ")+UNL[fk][0]:N(n[3])})+"</button>";}).join("")+"</div></div>";}
 function vForja(){return portoBar()+ '<div class="fgrid fm-'+FMODE+'"><div class="fcol fcol-f">'+vFerreiro()+'</div><div class="fcol fcol-e">'+vEremita()+"</div></div>";}
 function statCol(it,title){return '<div class="fprev"><div class="small muted">'+title+'</div><div class="q'+it.q+'" style="font-weight:700">'+esc(iname(it))+'</div><div class="small">'+idesc(it).map(esc).join("<br>")+"</div></div>";}
+/* 01-01-2027 (Mestre): mesa de criação. O jogador escolhe a lendária e ela sai ao nível dele, a +0, com os bónus ao acaso. Nunca falha e não tem limite por dia. Os míticos ficam de fora */
+var MESA_R=20,MESA_A=50,MESA_L=1,MESAS="arma";
+function mesaKeys(s){return Object.keys(UNIQ).filter(function(k){var U=UNIQ[k];return !U.ev&&!U.any&&!U.my&&(!s||U.s===s);});}
+function mesaCost(s){var o=[["mat",RSLOT[s],MESA_R]];if(s==="colar"||s==="anel"||s==="pulseira")o.push(["mat","ambar",MESA_A]);o.push(["ling","p",MESA_L]);return o;}
+function mesaN(c){return c[0]==="ling"?(c[2]>1?L("Lingotes de prata","Silver ingots"):N(LING)):N(MATS[c[1]]);}
+function mesaCan(s){return G.lvl>=QLV[4]&&mesaCost(s).every(function(c){return countOf(c[0],c[1])>=c[2];});}
+function mesaBox(){var lk=G.lvl<QLV[4],s=MESAS,c=mesaCost(s),ok=mesaCan(s);
+ return '<p class="small muted" style="text-align:center">'+L("Traz-me os materiais e eu faço a peça lendária que escolheres, ao teu nível. Os bónus saem ao acaso.","Bring me the materials and I make the legendary piece you choose, at your level. Its bonuses are random.")+"</p>"+(lk?'<p style="text-align:center;color:#e06060">'+ICO("cadeado")+" "+L("Abre no nível ","Opens at level ")+QLV[4]+".</p>":"")
+ +'<div class="regs clsub">'+SLOTS.map(function(x){return '<button data-a="mesas" data-k="'+x+'" class="'+(x===s?"on":"")+'">'+N(SLN[x])+"</button>";}).join("")+"</div>"
+ +'<div class="refr" style="justify-content:center;margin-bottom:10px">'+c.map(function(x){var h=countOf(x[0],x[1]);return '<span style="display:inline-flex;align-items:center;gap:6px;margin:0 8px">'+icoHtml({t:x[0],k:x[1]},36)+'<span class="small"><b>'+x[2]+"</b> "+mesaN(x)+'<br><span style="color:'+(h>=x[2]?"#8fd28f":"#e06060")+'">'+L("Tens ","You have ")+F(h)+"</span></span></span>";}).join('<span class="fop">+</span>')+"</div>"
+ +'<div class="targets">'+mesaKeys(s).map(function(k){var U=UNIQ[k],o=ownN(k);return '<div class="tg bq4" style="box-shadow:inset 0 0 0 2px var(--qc)"><span class="ico">'+icoHtml({t:"eq",u:k,s:s,q:4},TALL[s]?96:64)+'</span><div class="tn q4">'+esc(N(U.n))+'</div><div class="small">'+N(QN[4])+" · "+L("Nível ","Level ")+Math.max(G.lvl,QLV[4])+'</div><div class="small muted">'+esc(N(U.d))+"</div>"+(o?'<div class="small muted">'+L("Já tens ","You already have ")+o+"</div>":"")+'<button class="btn sm" data-a="mesamk" data-k="'+k+'"'+(ok?"":" disabled")+">"+L("Criar","Craft")+"</button></div>";}).join("")+"</div>";}
+function mesaAsk(k){var U=UNIQ[k];if(!U||mesaKeys().indexOf(k)<0||!mesaCan(U.s))return;ask(L("Criar esta peça?","Craft this piece?"),"<b class=q4>"+esc(N(U.n))+"</b>, "+L("nível ","level ")+G.lvl+".<br>"+L("Gasta ","Uses ")+mesaCost(U.s).map(function(c){return c[2]+" "+mesaN(c);}).join(", ")+".",L("Criar","Craft"),function(){mesaMake(k);});}
+function mesaMake(k){var U=UNIQ[k];if(!U||mesaKeys().indexOf(k)<0||!mesaCan(U.s))return toast(L("Faltam materiais.","Missing materials."));var it=mkLegend(G.lvl,k),b0=JSON.stringify(G.bag);
+ mesaCost(U.s).forEach(function(c){take(c[0],c[1],c[2]);});if(!bagAdd(it)){G.bag=JSON.parse(b0);return toast(L("Liberta espaço no armazém primeiro.","Free some storage space first."));}
+ G.legGot=G.legGot||[];if(G.legGot.indexOf(k)<0)G.legGot.push(k);sfx("anvil");saga(G.nome+L(" mandou fazer ao ferreiro: "," had the smith make: ")+iname(it)+".");save();render();openItem(it.id);}
 function vFerreiro(){var all=[].concat(G.bag.filter(function(x){return x.t==="eq";}).sort(function(a,b){return b.q-a.q||b.l-a.l;}));var seals=countOf("seal","s");
  var w=ANVIL!=null?findItem(ANVIL):null,it=w&&!w.eq&&w.it;if(!it)ANVIL=null;
- var h='<div class="card"><h2>'+t("forja")+"</h2>"+npcBox("ferreiro")+'<div class="regs clsub">'+[["forja",L("Forja","Forge")],["oficina",L("Oficina","Workshop")]].map(function(x){return '<button data-a="fsub" data-k="'+x[0]+'" class="'+(FSUB===x[0]?"on":"")+'">'+x[1]+"</button>";}).join("")+"</div>";
+ var h='<div class="card"><h2>'+t("forja")+"</h2>"+npcBox("ferreiro")+'<div class="regs clsub">'+[["forja",L("Forja","Forge")],["oficina",L("Oficina","Workshop")],["mesa",L("Mesa de criação","Crafting table")]].map(function(x){return '<button data-a="fsub" data-k="'+x[0]+'" class="'+(FSUB===x[0]?"on":"")+'">'+x[1]+"</button>";}).join("")+"</div>";
+ if(FSUB==="mesa")return h+mesaBox()+"</div>";
  if(FSUB==="oficina")return h+refBox()+"</div>"; /* 11-12-2026: separador Oficina, onde se fazem os recursos refinados */
  var sl=function(inner,cls,act,tip){return '<'+(act?'button':'div')+' class="fsl'+(cls?" "+cls:"")+'"'+(act?' data-a="'+act[0]+'"'+(act[1]!=null?' data-id="'+act[1]+'"':""):"")+(tip?' title="'+esc(tip)+'"':"")+">"+inner+"</"+(act?"button":"div")+">";},op=function(x){return '<span class="fop">'+x+"</span>";};
  var c=it&&it.f<10?forgeCost(it):null,nx=null;if(it){nx=JSON.parse(JSON.stringify(it));if(it.f<10)nx.f++;}
@@ -4174,6 +4190,8 @@ case "evnatal":evSee("natal");openNatal();break;
  case "refine":refine(d.k,+d.n);break;
   case "lingote":lingAsk(+d.n);break;
   case "lingtr":lingTrade(+d.n);break;
+  case "mesas":MESAS=d.k;render();break;
+  case "mesamk":mesaAsk(d.k);break;
  case "embtog":USEEMB=!USEEMB;render();break;
  case "rtin":if(!TABLE||TABLE.k!==d.k||TABLE.l!==+d.l)TABLE={k:d.k,l:+d.l,n:0};RRES=null;if(TABLE.n<3&&runeHave(d.k,+d.l)>TABLE.n)TABLE.n++;else if(TABLE.n<3)toast(L("Precisas de 3 runas iguais para fundir. Desta só tens ","You need 3 identical runes to fuse. Of this one you only have ")+runeHave(d.k,+d.l)+".");render();break;
  case "rput3":TABLE={k:d.k,l:+d.l,n:Math.min(3,runeHave(d.k,+d.l))};RRES=null;render();break;

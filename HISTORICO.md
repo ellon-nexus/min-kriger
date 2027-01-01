@@ -886,3 +886,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Para juntar muita prata num só item, a pensar em preços altos no mercado negro. Item `{t:"ling",k:"p"}`, imagem `img/it/ling_p.webp`, `LING`, `LING_V` (10 000) e `LING_F` (100, o trabalho do ferreiro).
 - Oficina: `lingBox`, `lingAsk`, `lingMake`. Troca por prata sem comissão (decisão do Mestre), no Mercador e na janela do lingote: `lingBtns`, `lingTrade`.
 - Não se vende no mercado negro (`mkOk`). Falta: pagar com lingotes no mercado negro (mexe no servidor). Melhorar peças com lingotes: o Mestre não quer pensar nisso para já.
+- Mesa de criação (01-01-2027, pedido do Mestre; POR PUBLICAR): separador novo no ferreiro (`FSUB="mesa"`, `mesaBox`, `mesaAsk`, `mesaMake`, `mesaCost`, `mesaKeys`). O jogador escolhe uma das lendárias; sai ao nível dele, a +0, bónus ao acaso, nunca falha. Custo: `MESA_R` (20) do refinado da peça (`RSLOT`), mais `MESA_A` (50) de âmbar no colar, anel e pulseira, mais 1 lingote. Nível 36. Sem limite por dia (decisão do Mestre). Os míticos ficam de fora.
+- Decidido: no mercado negro, um preço em lingotes só se paga com lingotes feitos.
