@@ -871,3 +871,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - **Falta o aviso no jogo**: o Mestre só o quer depois de a aplicação ser aceite na Google Play. Está guardado em `ferramentas/aviso_leis.js`. Até lá, as mudanças dos pontos 2, 3 e 5 não se aplicam (é o que diz o texto); «uma conta por pessoa» e a proibição de bots já valiam antes.
 - Servidor: `supabase/mercado_castigos.sql` (aplicado a 01-01-2027, migração `mercado_castigos`): tabela `castigos` (sem grants, de propósito) e `mk_castigar(uid, dias, motivo)`, que só se corre no painel; `mk_vender`/`mk_comprar` recusam (`castigo DD/MM`, texto em `mkErr`) e os anúncios do castigado acabam e voltam ao dono. 0 dias levanta o castigo.
 - `NOTES.av.im` passou a ser opcional e `av.ic` é o símbolo do título.
+
+## Nomes repetidos e krigers copiados entre contas (01-01-2027, pedido do Mestre; por publicar)
+- Causa: entrar com uma conta nova num aparelho que já tinha um kriger copiava-o para a conta nova (três «Papa selos», com a mesma hora de criação). Agora a gravação tem dono (`G.own`) e a de outra conta é posta de lado (`alheia`, em `cloud()`; cópia em `LS+"-outro"`).
+- Servidor: `supabase/nomes.sql` (**por aplicar**, depois de publicar): tabela `nomes`, gatilho `docs_nome` no ranking (`nome_ocupado`), `nome_livre(p)`. Acentos, maiúsculas, espaços e sinais não contam. O nome fica com a conta mais antiga; os krigers da aldeia (`BOTS`) estão reservados: **bot novo, acrescentar também em `nomes`**.
+- Jogo: `nameForce` (janela que só sai com um nome novo, grátis), `NMDUP`, ação `rnforce`; `nameTaken` pergunta também ao servidor.
