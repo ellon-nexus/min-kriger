@@ -860,4 +860,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Aviso «O olho que tudo vê» (01-01-2027, pedido do Mestre; por publicar, ficha `NOTES_V="2027-01-01"`)
 - Recado com humor sobre as vendas quase de graça, sem nomes e sem castigos. `NOTES.av` = {ti,im,alt,p,fim}: imagem, texto corrido, as regras em linhas e só no fim o botão «Li tudo». Com `NOTES.av`, `modal(html,xa,lock)` não tem ✕ nem fecha ao carregar fora. Uma ficha normal (sem `av`) fica como antes. `noteBody` desenha as duas, também no Guia. A ficha anterior é `NOTES_31B`.
-- Imagem `img/ui/odin_olho.webp` (1200×800), feita no ChatGPT com o Odin do Desafio do Clã (`img/cl/g15`) como referência.
+- Imagem `img/ui/odin_olho.webp` (1200×800), feita no ChatGPT com o Odin do Desafio do Clã (`img/cl/g15`) como referência. O clarão do olho e o foco até à moeda são postos por `ferramentas/olho_odin.py` (original em `ferramentas/originais/odin_olho.jpg`).
