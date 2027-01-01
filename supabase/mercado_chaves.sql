@@ -1,5 +1,5 @@
 -- 01-01-2027: o mercado negro passa a aceitar as chaves das masmorras e da Árvore (tipo 'key').
--- POR APLICAR: só quando a versão do jogo com as chaves for publicada (ver HISTORICO.md, «Chaves»).
+-- Aplicado a 01-01-2027, com a versão do jogo que traz as chaves (ver HISTORICO.md, «Chaves»).
 -- Igual a mk_vender de mercado_prata.sql, com mais um tipo e uma chave conhecida.
 create or replace function public.mk_vender(p_item jsonb, p_tipo text, p_nome text, p_slot text, p_q integer, p_nivel integer, p_n integer, p_prata bigint, p_sol integer)
 returns bigint language plpgsql security definer set search_path = public as $$

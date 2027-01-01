@@ -809,20 +809,20 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Selo novo: `{t:"seal",k:"y"}`, texto em `YGZ.s`. Regras em `failP` e `doForge`. `useYs`, `sealSet`, `sealNext` (o toque na casa da forja passa ao seguinte), `seN`/`seD` (nome e texto), `noSell`. Só aparece na forja a quem o tem.
 - `verificar.js`: o teste da fusão tira a missão a decorrer (às vezes acabava a meio e dava uma runa a mais).
 
-## Raridade do que cai acompanha o nível do kriger (01-01-2027, pedido do Mestre; por publicar)
+## Raridade do que cai acompanha o nível do kriger (01-01-2027, pedido do Mestre; publicado sem aviso)
 - Do nível 21 ao 35, metade das comuns; do 36 ao 70, sem comuns; do 71 em diante, sem comuns nem boas. Missões: `misW` (`GQW`, `GQW36`, `GQW71`), com lendárias a partir do 36; Jötunn: `TTW`; saques, pisos das masmorras e Mercador: `qW`. Faixa em `qBand`.
 - A partir do 71: lendária nos pisos das masmorras 20% (antes 10/15%) e mítica nas missões a dobrar (`mythP`).
 - `lootItem` passou a fazer lendárias a sério (`mkLegend`); antes a do Jötunn saía épica por causa do `QMAX`.
 - SS, chefes, Árvore e clã iguais. Preços de venda iguais: o Mestre quer mais prata nos níveis altos, para os atributos.
 - `verificar.js`: teste «raridade do que cai»; o teste das Doze Sombras recolhe primeiro o saque pendente (a Pedra do Sol do saque de 8 h baralhava a conta).
 
-## Teto no preço dos atributos (01-01-2027, pedido do Mestre; por publicar)
+## Teto no preço dos atributos (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `TR_MAX`=10 000 de prata: `trPt` sobe como antes até ao ponto 214 de cada atributo; do 215 em diante é sempre igual, sem limite de pontos. Ninguém tinha pago acima disto (máximo: 153 pontos). Textos da janela do atributo e do Guia dizem o máximo.
 - Medido de 26-12 a 01-01: os krigers do 52 para cima gastam 18 a 45 mil de prata por dia em atributos. Rever se os pontos por dia crescerem demais.
 
-## Chaves das masmorras e da Árvore (01-01-2027, pedido do Mestre; por publicar)
+## Chaves das masmorras e da Árvore (01-01-2027, pedido do Mestre; publicado sem aviso)
 - A masmorra seguinte e o mundo seguinte da Árvore têm cadeado: é preciso o chefe/Guardião vencido e a chave certa no armazém (`keyUse`, que a gasta). Porta aberta nunca volta a fechar (`G.kyo.d`, `G.kyo.y`). 15 chaves em `KEYS` (`d1`–`d7`, `y1`–`y8`), item `{t:"key",k}`, imagens `img/it/key_*.webp` (4 grelhas 2×2 no ChatGPT, corte `ferramentas/chaves.py`, originais em `ferramentas/chaves/`).
 - Só sai a chave da porta seguinte (`keyNext`) e só a quem não a tem, no armazém ou na fila (`keyHas`). `keyDrop`: missões `KEY_PM`; pisos, Árvore, saque de 8 h e arca do Jötunn `KEY_PD`; garantida ao fim de `KEY_MAX` atividades (`G.kyo.nd`/`ny`; não se diz aos jogadores). Duelos não dão.
 - Ocupa 1 espaço; com o armazém cheio fica em `G.ygq`. Só se vende no mercado negro (`noSell`, `mkOk`), e depois volta a poder sair.
 - `keyStart` (uma vez): o que estava aberto fica aberto, e quem já ia a meio da masmorra ou do mundo recebe a chave seguinte.
-- **Ao publicar: aplicar `supabase/mercado_chaves.sql`** (o servidor ainda recusa o tipo `key`). O combate depois do 999 não tem chave.
+- Servidor: `supabase/mercado_chaves.sql` aplicado a 01-01-2027 (aceita o tipo `key`). O combate depois do 999 não tem chave.
