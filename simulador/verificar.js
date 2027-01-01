@@ -168,12 +168,12 @@ const srv = http.createServer((q, r) => {
         /* Doze Sombras: arca final e tentar de novo com Pedras do Sol (31-12-2026) */
         (function(){var a=NY_START,b=NY_END,nk=nyK,F3=fight,as=ask,g0=0;NY_START=0;NY_END=9e15;nyK=function(){return 1;};ask=function(t_,x,l_,f){f();};
          var set=function(w){fight=function(A,B,o){var r=F3(A,B,o);r.win=!!w;return r;};},cnt=function(t_){return G.bag.concat((G.ygq||[]).map(function(e){return e.st?{t:e.st[0],k:e.st[1],n:e.st[2]}:{};})).filter(function(x){return t_==="ref"?REFK.indexOf(x.k)>=0:x.t===t_;}).reduce(function(p,x){return p+(x.n||0);},0);};
-         [0,1].forEach(function(cheio){try{load();G.ygq=[];G.sol=20;if(cheio){var z;while(freeSpot(z={t:"mat",k:"zz",n:1}))bagAdd(z);}
+         [0,1].forEach(function(cheio){try{load();tick();G.act=null;PENDB=null;G.ygq=[];G.sol=20;if(cheio){var z;while(freeSpot(z={t:"mat",k:"zz",n:1}))bagAdd(z);}
           G.ny26={f:11,cd:0,n:11};set(0);nyFight();if(G.sol!==20||!nyLost()||G.ny26.f!==11)out.push("sombras: derrota errada");TAB="sombras";render();if(!document.querySelector('[data-a="nyre"]'))out.push("sombras: falta o botão de tentar de novo");
           nyRetry();if(G.sol!==20-NY_RT)out.push("sombras: tentar de novo cobrou "+(20-G.sol));G.sol=NY_RT-1;var n=G.ny26.n;nyRetry();if(G.ny26.n!==n||G.sol!==NY_RT-1)out.push("sombras: lutou sem pedras");
           G.sol=20;set(1);var s0=cnt("seal"),e0=cnt("embr"),r0=cnt("ref");nyRetry();if(G.sol!==20-NY_RT+11||cnt("seal")-s0!==2||cnt("embr")-e0!==1||cnt("ref")-r0!==5)out.push("arca do Ano Novo errada: "+[G.sol,cnt("seal")-s0,cnt("embr")-e0,cnt("ref")-r0].join("/"));
           var so=G.sol;nyArca();nyRetry();if(G.sol!==so)out.push("arca do Ano Novo repetida");delete G.ny26.arca;nyArca();nyArca();if(G.sol!==so+10)out.push("arca do Ano Novo por entregar");render();
-          load();G.sol=20;G.ny26={f:3,cd:0,n:3};set(1);nyFight();so=G.sol;TAB="sombras";render();if(nyLost()||document.querySelector('[data-a="nyre"]'))out.push("sombras: tentar de novo depois de vencer");nyRetry();if(G.sol!==so||G.ny26.f!==4)out.push("sombras: saltou a espera depois de vencer");
+          load();tick();G.act=null;PENDB=null;G.sol=20;G.ny26={f:3,cd:0,n:3};set(1);nyFight();so=G.sol;TAB="sombras";render();if(nyLost()||document.querySelector('[data-a="nyre"]'))out.push("sombras: tentar de novo depois de vencer");nyRetry();if(G.sol!==so||G.ny26.f!==4)out.push("sombras: saltou a espera depois de vencer");
          }catch(e){out.push("arca: "+e.message);}});fight=F3;nyK=nk;ask=as;NY_START=a;NY_END=b;PENDB=null;})();
         /* peças que esta versão não conhece e páginas velhas (30-12-2026, escudo do HURGAN) */
         try{load();G.bag.concat(Object.keys(G.eq).map(function(k){return G.eq[k];})).forEach(function(it){if(it&&it.t==="eq"&&it.u&&!UNIQ[it.u])out.push("peça sem definição: "+it.u);});
@@ -185,6 +185,12 @@ const srv = http.createServer((q, r) => {
           var g=(G.ygq||[]).filter(function(e){return e.st&&e.st[0]==="rune"&&e.st[1]==="fehu"&&e.st[3]===2;}).length,tn=runeHave("fehu",2)+g;if(runeHave("fehu",1)!==(ok?1:3)||tn!==(ok?1:0)||(cheio&&ok&&g!==1))out.push("fusão errada ("+[cheio,ok,runeHave("fehu",1),tn,g].join("/")+")");
           TABLE={k:"fehu",l:1,n:3};if(!ok)doFuse();var fm=G.msgs.filter(function(m){return m.fus;});if(fm.length!==1||fm[0].rw.length!==(ok?1:2)||!fm[0].read)out.push("fusão sem registo");TAB="mensagens";render();
           if(cheio&&ok){G.bag=G.bag.filter(function(x){return x.k!=="zz";});ygqTick();if(runeHave("fehu",2)!==1)out.push("runa guardada não chegou");}}catch(e){out.push("fusão: "+e.message);}});});fuseChance=fc;TABLE=null;RRES=null;})();
+        /* raridade do que cai pelo nível do kriger (01-01-2027) */
+        try{load();var lv0=G.lvl,mn={20:0,35:0,36:1,70:1,71:2,90:2};Object.keys(mn).forEach(function(L_){L_=+L_;G.lvl=L_;var ws=[0,1,2,3,4,5].map(function(g){return misW(g);}).concat([qW([30,35,24,11,0,0]),qW([45,32,16,7,0,0]),qW([50,32,14,4,0,0]),TTW[qBand()]]);
+            ws.forEach(function(w,i){if(w.length!==6||w.some(function(x){return !(x>=0);})||!w.some(function(x){return x>0;})||w.slice(0,mn[L_]).some(function(x){return x>0;}))out.push("raridade: pesos errados no nível "+L_+" ("+i+")");
+              for(var n=0;n<60;n++){var it=lootItem(L_+(n%5)-2,w),q0=it.q;if(it.q<mn[L_]||(it.q===4&&(!it.u||it.l<36||L_<36)))out.push("raridade: peça errada no nível "+L_+" q"+it.q+" n"+it.l);tierCap(it);if(it.q<mn[L_])out.push("raridade: tierCap baixou demais no nível "+L_+" q"+q0);}});
+            G.shop=null;shop().items.forEach(function(it){if(it.q<mn[L_])out.push("Mercador: raridade baixa no nível "+L_);});});
+          G.lvl=71;var m7=mythP();G.lvl=70;if(m7!==2*mythP())out.push("mítico das missões errado");G.lvl=lv0;}catch(e){out.push("raridade: "+e.message);}
         try{openRec();closeModal();}catch(e){out.push("janela do evento dos recrutas: "+e.message);}
         return {nm:nm,out:out};})()`), [s, mob]);
       r.out.forEach(t => mal((mob ? '[telemóvel] ' : '[PC] ') + r.nm + ' — ' + t));

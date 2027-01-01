@@ -808,3 +808,10 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Prémios em `ygPrize` (ramo `ygZ`); `UNIQ.topo_arma` nunca sai ao acaso nem vai ao mercado negro.
 - Selo novo: `{t:"seal",k:"y"}`, texto em `YGZ.s`. Regras em `failP` e `doForge`. `useYs`, `sealSet`, `sealNext` (o toque na casa da forja passa ao seguinte), `seN`/`seD` (nome e texto), `noSell`. Só aparece na forja a quem o tem.
 - `verificar.js`: o teste da fusão tira a missão a decorrer (às vezes acabava a meio e dava uma runa a mais).
+
+## Raridade do que cai acompanha o nível do kriger (01-01-2027, pedido do Mestre; por publicar)
+- Do nível 21 ao 35, metade das comuns; do 36 ao 70, sem comuns; do 71 em diante, sem comuns nem boas. Missões: `misW` (`GQW`, `GQW36`, `GQW71`), com lendárias a partir do 36; Jötunn: `TTW`; saques, pisos das masmorras e Mercador: `qW`. Faixa em `qBand`.
+- A partir do 71: lendária nos pisos das masmorras 20% (antes 10/15%) e mítica nas missões a dobrar (`mythP`).
+- `lootItem` passou a fazer lendárias a sério (`mkLegend`); antes a do Jötunn saía épica por causa do `QMAX`.
+- SS, chefes, Árvore e clã iguais. Preços de venda iguais: o Mestre quer mais prata nos níveis altos, para os atributos.
+- `verificar.js`: teste «raridade do que cai»; o teste das Doze Sombras recolhe primeiro o saque pendente (a Pedra do Sol do saque de 8 h baralhava a conta).
