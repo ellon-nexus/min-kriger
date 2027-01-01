@@ -852,12 +852,12 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Colar lendário para o Bejnardo (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `GIFTS` → `colar1` (`colarBej`): Presa de Fenrir lendária de nível 61, +1, Força 31, Vigor 34, Inteligência 29 (valores normais de uma lendária deste nível). Com o armazém cheio fica em `G.ygq`.
 
-## Mercado negro: preço mínimo e limite por par (01-01-2027, pedido do Mestre; por publicar)
+## Mercado negro: preço mínimo e limite por par (01-01-2027, pedido do Mestre; publicado a 01-01-2027 com a ficha `NOTES_V="2027-01-01"`)
 - Porquê: três contas passaram 379 lotes quase de graça (1 de prata) ao mesmo comprador em 5 dias.
 - `mkMin(it)` = mínimo por unidade, mostrado ao vender (`mkMinTxt`). Sem preço máximo (decisão do Mestre). Equipamento: o valor do Mercador até épico, 2 vezes lendário, 3 vezes mítico (`MKB_Q`); cinzel 850; Pedra do Ferreiro e Selo 1 500; chave 2 000; runas 15·3^(nível−1); recursos o valor do Mercador.
-- Servidor: `supabase/mercado_minimo.sql` (`mk_minimo`, `mk_vender`, `mk_comprar`) recusa abaixo do mínimo (`preco_min`) e mais de 10 negócios em 24 h entre as mesmas duas contas, nos dois sentidos (`par`). **Aplicar ao publicar, depois de o site estar no ar.** Mudar sempre nos dois sítios. Os anúncios que já existem ficam até acabarem.
+- Servidor: `supabase/mercado_minimo.sql` (`mk_minimo`, `mk_vender`, `mk_comprar`) recusa abaixo do mínimo (`preco_min`) e mais de 10 negócios em 24 h entre as mesmas duas contas, nos dois sentidos (`par`). Aplicado no Supabase a 01-01-2027 (migração `mercado_minimo`). Mudar sempre nos dois sítios. Os anúncios que já existem ficam até acabarem.
 - `GIFTS` `pedras1`: o Ellonson devolve ao Joca 10 Pedras do Ferreiro compradas sem querer por 1 de prata (`pedrasDa`, `pedrasRec`).
 
-## Aviso «O olho que tudo vê» (01-01-2027, pedido do Mestre; por publicar, ficha `NOTES_V="2027-01-01"`)
+## Aviso «O olho que tudo vê» (01-01-2027, pedido do Mestre; publicado a 01-01-2027, ficha `NOTES_V="2027-01-01"`)
 - Recado com humor sobre as vendas quase de graça, sem nomes e sem castigos. `NOTES.av` = {ti,im,alt,p,fim}: imagem, texto corrido, as regras em linhas e só no fim o botão «Li tudo». Com `NOTES.av`, `modal(html,xa,lock)` não tem ✕ nem fecha ao carregar fora. Uma ficha normal (sem `av`) fica como antes. `noteBody` desenha as duas, também no Guia. A ficha anterior é `NOTES_31B`.
 - Imagem `img/ui/odin_olho.webp` (1200×800), feita no ChatGPT com o Odin do Desafio do Clã (`img/cl/g15`) como referência. O clarão do olho e o foco até à moeda são postos por `ferramentas/olho_odin.py` (original em `ferramentas/originais/odin_olho.jpg`).

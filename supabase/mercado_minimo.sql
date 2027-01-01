@@ -1,5 +1,5 @@
 -- 01-01-2027 (pedido do Mestre): preço mínimo por item (sem máximo) e limite de negócios entre as mesmas duas contas no mercado negro.
--- POR APLICAR: só quando a versão do jogo com mkMin for publicada. Mudar sempre aqui e em mkMin (index.html).
+-- Aplicado a 01-01-2027 (migração mercado_minimo). Mudar sempre aqui e em mkMin (index.html).
 create or replace function public.mk_minimo(p_item jsonb)
 returns numeric language plpgsql immutable set search_path = public as $$
 declare t text := p_item ->> 't'; k text := p_item ->> 'k'; l int := greatest(1, coalesce((p_item ->> 'l')::int, 1)); q int := coalesce((p_item ->> 'q')::int, 0); f int := coalesce((p_item ->> 'f')::int, 0); v numeric;
