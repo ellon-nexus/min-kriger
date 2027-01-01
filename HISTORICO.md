@@ -831,5 +831,5 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - A primeira (chave com fundo escuro, cadeado de uma peça) não agradou. Agora é em ecrã inteiro: portões com correntes, a chave entra por baixo do cadeado e roda, os olhos do lobo acendem, o arco salta, tudo cai e os portões abrem-se para a masmorra ou o mundo. `keyAnim(k)`, CSS `#kporta`/`.kp*`, sons `k_in`, `k_roda`, `k_abre`, `k_cai`, `k_porta` em `sfx`. Cerca de 5,5 s; um toque salta para o fim; com «reduzir movimento» aparece só o fim.
 - Peças em `img/porta/` (`corpo`, `arco`, `corrente`, `pe`, `pd`, `k_<chave>`), originais em `ferramentas/chaves/` e corte em `ferramentas/porta.py`. Só arranca com as imagens carregadas.
 
-## Nível das peças que caem: intervalo mais apertado (01-01-2027, pedido do Mestre; por publicar)
+## Nível das peças que caem: intervalo mais apertado (01-01-2027, pedido do Mestre; publicado sem aviso)
 - `dropR()`: 5 níveis abaixo a 5 acima do kriger; a partir do nível 100, 4 e 4; a partir do 200, 2 e 2 (antes `DROP_DN`=10 e `DROP_UP`=5 em todos). Usado em `dropL` e no `tierCap`. Continua a não passar o nível do sítio. As peças que já existem e as garantidas ao nível do kriger (chefes, SS, Árvore) não mudam.
