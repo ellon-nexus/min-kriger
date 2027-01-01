@@ -30,7 +30,7 @@ class Parte: # poly, pivot, ângulo, dx, dy, escala, w=largura da transição, p
             nx=x-m*(c*rx-n*ry+tx);ny=y-m*(n*rx+c*ry+ty);px,py=(nx,ny) if i<3 else ((nx+px)/2,(ny+py)/2)
         return px,py
 class Vento: # pelo, capas e barbas a ondular
-    def __init__(s,P,a=.06,f=1.,k=1.1,dir=(1,.35),w=1.2,pin=None): s.m=mascara(P,w,pin);s.a,s.f,s.k,s.d=a,f,k,dir
+    def __init__(s,P,a=.06,f=1.,k=1.1,dir=(1,.35),w=1.2,pin=None): s.m=mascara(P,w,pin);s.a,s.f,s.k,s.d=a*.6,f,k,dir
     def inv(s,x,y,t):
         m=cv2.remap(s.m,x/4,y/4,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*s.a*U;u=(x*s.d[0]+y*s.d[1])/U*s.k;T=6.2832*s.f*t
         g=np.sin(u*2.1-T)+.6*np.sin(u*4.3+y/U*1.3-T*1.7)+.35*np.sin(u*7.7-y/U*2-T*2.3);return x+m*g*.6,y+m*(np.sin(u*2.9-T*1.1+1)+.5*np.sin(u*6-T*2))*.6

@@ -3,3 +3,6 @@ Reel 1 «Eles já te viram»: `sr.py n...` amplia `img/ygg/m/n.webp` 4x (RealESR
 
 ## Reel 2 (1-1-2027): personagens a mexer
 `bonecos.py` = articulações de cada imagem (grelha 0-20: rodar, piscar, vento, água, brilho, bafo, raios). `python3 sr.py g15 193 ...` (g = img/cl), `python3 motor2.py tira 0 1` (8 fotogramas por cena), `python3 motor2.py 0 1 ...` (grava d00.mp4...), `python3 som2.py` (som2.f32); juntar com ffmpeg concat.
+
+## Reel 3 (1-1-2027): personagem separado do cenário
+`recorte.py` (ISNet, `mod/isnet.onnx`, releases do rembg) -> `camadas.py` (contornos à mão + GrabCut + PyMatting; LaMa `mod/lama.pt`, releases Sanster/models, pinta o cenário) -> `im/<n>_f.png` e `im/<n>_b.png`; `motor3.py` junta as duas camadas (grava e00.mp4...). O som é o `som2.py`. BiRefNet não cabe na memória (8 GB).
