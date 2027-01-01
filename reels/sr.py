@@ -27,7 +27,7 @@ mid=ort.InferenceSession('midasL.onnx',so,providers=['CPUExecutionProvider']);in
 os.makedirs('im',exist_ok=True)
 for n in sys.argv[1:]:
     if os.path.exists(f'im/{n}.npy'):continue
-    t=time.time();a=cv2.imread(f'/home/claude/min-kriger/img/ygg/m/{n}.webp')[3:-3,3:-3]
+    t=time.time();a=cv2.imread(f'/home/claude/min-kriger/img/'+('cl/' if n[0]=='g' else 'ygg/m/')+f'{n}.webp')[3:-3,3:-3]
     with torch.inference_mode():
         x=torch.from_numpy(a[:,:,::-1].copy()).permute(2,0,1)[None].float()/255;y=net(x)[0].clamp(0,1).permute(1,2,0).numpy()
     o=(y[:,:,::-1]*255).round().astype(np.uint8);o=cv2.resize(o,(1920,1920),interpolation=cv2.INTER_CUBIC);cv2.imwrite(f'im/{n}.png',o)
