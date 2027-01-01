@@ -881,3 +881,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Bloqueadas a 01-01-2027 (`auth.users.banned_until`, nada apagado): Papa_selos1, Papa_cinzeis e Papacinzeis2. Desbloquear: pôr `banned_until` a nulo. Ao entrar, `sb.js` explica porquê.
 - `supabase/registo_rede.sql` (migração `registo_rede`, 01-01-2027): `registo_rede` corre antes de criar cada conta e recusa (`rede_ocupada`) se já houver conta nessa rede nos últimos 30 dias. **O Mestre tem de a ligar no painel** (Authentication → Hooks → Before User Created). Pessoa da mesma casa: `select public.rede_libertar('email')`. Só se guarda o IP cifrado. Se a função falhar, deixa criar a conta.
 - Textos em `registo.html` (erro, ponto 2, Privacidade) e nas Leis.
+
+## Lingote de prata (01-01-2027, pedido do Mestre; POR PUBLICAR)
+- Para juntar muita prata num só item, a pensar em preços altos no mercado negro. Item `{t:"ling",k:"p"}`, imagem `img/it/ling_p.webp`, `LING`, `LING_V` (10 000) e `LING_F` (100, o trabalho do ferreiro).
+- Oficina: `lingBox`, `lingAsk`, `lingMake`. Troca por prata sem comissão (decisão do Mestre), no Mercador e na janela do lingote: `lingBtns`, `lingTrade`.
+- Não se vende no mercado negro (`mkOk`). Falta: pagar com lingotes no mercado negro (mexe no servidor). Melhorar peças com lingotes: o Mestre não quer pensar nisso para já.
