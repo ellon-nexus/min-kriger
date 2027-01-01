@@ -1,0 +1,2 @@
+# Reels (1-1-2027)
+Reel 1 «Eles já te viram»: `sr.py n...` amplia `img/ygg/m/n.webp` 4x (RealESRGAN_x4plus.pth) e calcula a profundidade (MiDaS model-f6b98070.onnx), ambos das releases do GitHub; `motor.py ver` mostra um fotograma por cena e `motor.py 0 1 …` grava cada cena (lista `S`); `som.py` faz a mistura com os sons de `snd/`. Correr tudo na mesma pasta, com `g700.ttf` (Grenze convertida de `fontes/`) e `logo4.png` (logótipo ampliado). Juntar com ffmpeg concat.
