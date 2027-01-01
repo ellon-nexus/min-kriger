@@ -1,5 +1,5 @@
 -- «O Drakkar do Rei» (Up Helly Aa, 22 a 26-1-2027; ideia do Mestre, feito a 1-1-2027).
--- POR APLICAR: correr só quando o Mestre mandar publicar o evento.
+-- Aplicado a 1-1-2027 (migração drakkar_do_rei).
 -- docs 'drakkar/2027' = {t0, f:[casco,mastros,convés,escudos], tot, ft:[hora em que cada fase acabou], k:{<uid>:{nm,d,f:[por fase, e a 5.ª é a lenha],t}}}
 -- Só se escreve por public.drakkar_doar (security definer). Todos leem (política drakkar_ler).
 -- p_tot é o TOTAL que o kriger já juntou no evento, não a diferença: repetir o pedido nunca conta duas vezes.

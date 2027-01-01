@@ -191,6 +191,7 @@ const srv = http.createServer((q, r) => {
           DK_START=now()-H_*99;DK_END=now()-H_;DK.at=now();s0=G.sol;m0=tem("mat","madeira");var e0=pecas(),l0=tem("seal","s"),tt=(G.titles||[]).length;dkPrizes();
           if(G.sol-s0!==17||tem("mat","madeira")-m0!==357||pecas()-e0!==2||tem("seal","s")-l0!==4||(G.titles||[]).length!==tt+1||dkHave()!==0||!G.dk27.x)out.push("drakkar: fecho errado "+[G.sol-s0,tem("mat","madeira")-m0,pecas()-e0,tem("seal","s")-l0,dkHave()].join("/"));
           s0=G.sol;dkPrizes();dkPrizes();if(G.sol!==s0)out.push("drakkar: fecho repetido");render();TAB="mensagens";render();
+          [[49,0],[50,1]].forEach(function(q){load();tick();G.act=null;G.ygq=[];G.dk27={e:q[0],d:q[0],c:15};DK.doc=mk(q[0],[q[0],0,0,0,0],3000,[1,2,3,4]);var s1=G.sol,m1=G.msgs[0]&&G.msgs[0].id;dkPrizes();if((G.sol>s1?1:0)!==q[1]||!G.msgs[0]||G.msgs[0].id===m1)out.push("drakkar: mínimo de 50 errado com "+q[0]);});
           /* lugares: quem doou mais nunca recebe menos */
           var v=[1,2,3,4,10,11,20].map(function(p_){var s1=G.sol;dkRank(p_-1);return G.sol-s1;});for(var i=1;i<v.length;i++)if(v[i]>v[i-1])out.push("drakkar: lugar abaixo recebe mais");
           /* quem não doou e páginas em cada fase */
