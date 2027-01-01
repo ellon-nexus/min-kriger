@@ -749,7 +749,19 @@ function rnd(a,b){return a+Math.random()*(b-a);}
 function ri(a,b){return Math.floor(rnd(a,b+1));}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
-function now(){return Date.now();}
+/* 01-01-2027 (Mestre): a hora do jogo é a do servidor (supabase/hora.sql), não a do aparelho: adiantar o relógio acabava missões mais cedo.
+   Depois de acertada (horaSync), conta pelo cronómetro do browser, que não muda com o relógio. Se o relógio e o cronómetro se desencontram mais de 4 s (relógio mexido ou aparelho a dormir),
+   TOK fica falso até acertar outra vez: nada avança e só funcionam as ações passivas. Fora do Supabase (página da Claude, testes) usa-se a hora do aparelho. */
+var TOK=true,TM=null,TSB=false,TSY=0;
+function now(){return TM?Math.round(TM.s+(performance.now()-TM.p)):Date.now();}
+function horaSync(){if(TSB)return TSB;var p0=performance.now();TSY=p0;
+ TSB=new Promise(function(ok){var fim=false,x=function(){if(!fim){fim=true;TSB=false;ok();}};setTimeout(x,8000);
+  MKSB.mk.rpc("hora",{}).then(function(r){r=+r;if(!fim&&r>1.7e12){var p1=performance.now();TM={s:r+(p1-p0)/2,p:p1,d:Date.now()};TOK=true;horaFix();}x();})
+   .catch(function(e){if(!fim&&!TM&&e&&e.code)TOK=true;/* o servidor respondeu, mas sem a função: fica a hora do aparelho */x();});});return TSB;}
+function horaTick(){if(!window.MKSB||!MKSB.mk||(!TM&&TOK))return;var p=performance.now();if(TM&&TOK&&Math.abs((Date.now()-TM.d)-(p-TM.p))>4000)TOK=false;if(!TSB&&p-TSY>(TOK?300000:3000))horaSync();}
+/* marcas feitas com um relógio adiantado, antes desta correção: a atividade recomeça a contar agora */
+function horaFix(){if(!G)return;var n=now(),a=G.act;if(a&&a.start>n+60000){a.end=n+Math.max(0,a.end-a.start);a.start=n;dirty=true;}if(G.hpT>n)G.hpT=n;if(G.pt>n+60000)G.pt=n;}
+function waitTx(){return TOK?L("A carregar o progresso da conta…","Loading account progress…"):L("A acertar a hora com o servidor…","Syncing the time with the server…");}
 function F(n){return Math.round(n).toLocaleString(EN?"en-GB":"pt-PT");}
 function L(pt,en){return EN?en:pt;}
 function N(a){return a[EN?1:0];}
@@ -1310,7 +1322,7 @@ function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.
 
 /* ============ tempo ============ */
 function hpMax(){return heroStats().hp;}
-function tick(){var n=now(),ch=false,mx=hpMax();
+function tick(){if(!TOK)return false;var n=now(),ch=false,mx=hpMax();
  if(G.hp==null)G.hp=mx;
  if(G.hp<mx){var gain=(n-G.hpT)/60000*regenPerMin();if(gain>=1){G.hp=Math.min(mx,G.hp+Math.floor(gain));G.hpT=n;dirty=true;}}else{G.hp=mx;G.hpT=n;}
  if(G.act&&n>=G.act.end){finishAct();ch=true;}
@@ -1995,7 +2007,8 @@ function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||"null");}catch(
 var saveT=null;
 var HOLD=false,ACT=false,SYNCED=false,PASSIVE={tab:1,evento:1,lang:1,reg:1,close:1,confno:1,msg:1,seal:0,fmode:1,anvil:1,sealtog:1,embtog:1,rtin:1,rtout:1,rtclear:1,prof:1,snd:1,cfg:1,bufi:1,atinf:1};
 function prog(g){return (g.lvl||1)*1e9+(g.xp||0)*10+(g.wins||0);}
-function wins(a,b){if(!b)return true;if(!a)return false;if(a.pt&&b.pt)return a.pt>b.pt;return prog(a)>prog(b);}
+function ptOk(g){return g.pt&&g.pt<=now()+60000?g.pt:0;} /* uma gravação «do futuro» (relógio adiantado) não ganha por ser mais recente */
+function wins(a,b){if(!b)return true;if(!a)return false;if(ptOk(a)&&ptOk(b))return a.pt>b.pt;return prog(a)>prog(b);}
 /* 01-01-2027: dono da gravação (G.own = conta). Se neste aparelho estiver o kriger de outra conta, não passa para a conta que entrou: antes, uma conta nova ficava com uma cópia dele (três «Papa selos») e a de outra conta podia ser substituída. */
 function alheia(g,cg,id){if(!g)return false;return g.own?g.own!==id:!(cg&&cg.created===g.created);}
 function save(){if(!G)return;if(!G.own&&RANK.uid&&SYNCED)G.own=RANK.uid;G.t=now();if(BUILD.indexOf("__")!==0&&!verOld(G))G.bv=BUILD;if(ACT){G.pt=now();ACT=false;}dirty=false;try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}clearTimeout(saveT);saveT=setTimeout(cloudSave,2500);}
@@ -2174,7 +2187,7 @@ function trComp(c){G.ouro+=c[0];msg({k:"gift",ic:"⚔",ti:L("O preço do treino 
  L("Agora o preço é igual para todos e só sobe com os pontos que compras em cada atributo. Os pontos que já tens ficam como estão.","Now the price is the same for everyone and only rises with the points you buy in each attribute. The points you already have stay as they are."),
  c[1]?L("Pelas nossas contas, gastaste mais do que gastarias agora. O Rei Sigvald devolve-te a diferença:","By our reckoning, you spent more than you would now. Rei Sigvald gives you back the difference:"):L("O Rei Sigvald manda-te esta prata pelo treino que já fizeste:","Rei Sigvald sends you this silver for the training you have already done:"),
  "+"+F(c[0])+" "+t("ouro")]});}
-function giftTick(){if(G&&G.hp<hpMax()){G.hp=hpMax();G.hpT=now();}tierFix();tierFix2();tierFix3();potGone();dgFit();ygFit();balComp();natalTick();chis5();misComp();misMsgFix();regGift();ygSete();dgComp29();keyStart();nyArca();ygqTick();ygComp();verTick();nameForce();notesTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;clComp();tstTick();tstInv();mkAnun();hgAnun();pushInv();refTick();recLoad();recPrize();hgStart();seasonTick();ligTick();wkTick();hgSettle();stTick();titaTick();dkTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(G.cla)gwLoad();if(G.cla&&n-CHAT.at>(TAB==="cla"?(CLSUB==="chat"?12000:30000):180000))chatLoad();if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});var tc=TRC[RANK.uid];if(tc&&!G.gifts.trp1){G.gifts.trp1=n;trComp(tc);save();}godClaim();}
+function giftTick(){if(!TOK)return;if(G&&G.hp<hpMax()){G.hp=hpMax();G.hpT=now();}tierFix();tierFix2();tierFix3();potGone();dgFit();ygFit();balComp();natalTick();chis5();misComp();misMsgFix();regGift();ygSete();dgComp29();keyStart();nyArca();ygqTick();ygComp();verTick();nameForce();notesTick();avisoLoad();runeTut();fixBeta();supNews();mkTick();if(!RANK.uid||!G||!SYNCED)return;clComp();tstTick();tstInv();mkAnun();hgAnun();pushInv();refTick();recLoad();recPrize();hgStart();seasonTick();ligTick();wkTick();hgSettle();stTick();titaTick();dkTick();if(now()-SUP.t>(TAB==="sagas"?60000:900000))supLoad(true);var n=now();if((G.cla||G.claApp)&&n-CLAN.t>(TAB==="cla"||(CLAN.doc&&CLAN.doc.war)?20000:300000))clanLoad(true);if(G.cla)gwLoad();if(G.cla&&n-CHAT.at>(TAB==="cla"?(CLSUB==="chat"?12000:30000):180000))chatLoad();if(n-GTK<30000)return;GTK=n;var g=GIFTS[RANK.uid];G.gifts=G.gifts||{};if(g)g.forEach(function(x){if(!G.gifts[x[0]]&&x[1]()!==false){G.gifts[x[0]]=n;save();}});var tc=TRC[RANK.uid];if(tc&&!G.gifts.trp1){G.gifts.trp1=n;trComp(tc);save();}godClaim();}
 function godClaim(){if(!RANK.db||RANK.uid!==GOD_TO||!G)return;G.gifts=G.gifts||{};if(G.gifts[GOD_ID]&&G.gifts[GOD_ID2])return;
  RANK.db.doc("ranking/"+GOD_FROM).get().then(function(d){var x=d&&d.exists?d.data():null,g=x&&x.gift;if(!g||(g.id!==GOD_ID&&g.id!==GOD_ID2)||g.to!==GOD_TO||!Array.isArray(g.items)||!G||G.gifts[g.id])return;
   if(G.godGotId!==g.id){G.godGotId=g.id;G.godGot=g.id===GOD_ID?(G.godGot||[]):[];}var got=G.godGot||[],rw=[],g2=g.id===GOD_ID2;g.items.forEach(function(it,i){if(got.indexOf(i)>=0||!it||it.t!=="eq")return;var cp=JSON.parse(JSON.stringify(it));cp.id=G.nid++;if(bagAdd(cp)){got.push(i);rw.push(qspan(cp));}});G.godGot=got;
@@ -2255,14 +2268,14 @@ function boost15(){if(!G||G.boost1)return;G.boost1=now();var was=G.lvl,lv=Math.m
 function boost20(){if(!G||G.boost2)return;G.boost2=now();G.pts=(G.pts||0)+20;msg({k:"gift",ic:"ᛟ",ti:L("Mais 20 pontos de atributo","20 more attribute points"),win:true,log:[],rw:[L("O Rei Sigvald deu-te mais 20 pontos para distribuíres na página do Kriger.","Rei Sigvald gave you 20 more points to spend on the Kriger page.")]});save();}
 function boost3(){if(!G||G.boost3)return;G.boost3=now();G.ouro=(G.ouro||0)+5000;msg({k:"gift",ic:"ᛟ",ti:L("+5000 de prata","+5000 silver"),win:true,log:[],rw:[L("O Rei Sigvald abriu o tesouro do salão: recebeste 5000 de prata para os testes.","Rei Sigvald opened the hall's treasury: you received 5000 silver for testing.")]});save();}
 function applyGifts(){/* 30-11-2026: a Bênção de Njörd (20 000 de prata e 100 de cada material) deixou de ser dada */if(G&&G.sagas)G.sagas.forEach(function(x){if(x&&typeof x.x==="string")x.x=x.x.replace(" ganhou o machado lendário "," ganhou o item lendário ").replace(" won the legendary axe "," won the legendary item ");});if(G&&G.msgs)G.msgs.forEach(function(m_){if(m_.rw)m_.rw=m_.rw.map(function(x){return x==="Pode usar-se a partir do nível 45."||x==="Can be worn from level 45."?L("Pulseira especial dos testadores do jogo: pode usar-se em qualquer nível.","Special bracelet for the testers of the game: can be worn at any level."):x;});});/* 30-11-2026: os presentes de nível 15 acabaram; quem cria um kriger recebe a bênção de boas-vindas (boostBeta) */godClaim();var g=RANK.uid&&GIFTS[RANK.uid];if(!g||!G)return;G.gifts=G.gifts||{};var any=false;g.forEach(function(x){if(!G.gifts[x[0]]){if(x[1]()!==false){G.gifts[x[0]]=now();any=true;}}});if(any){ACT=true;save();render();toast("ᚲ "+L("Tens uma mensagem do ferreiro.","You have a message from the smith."));}}
-function cloud(){var CU=window.claude&&claude.use?function(n){return claude.use(n);}:(window.MKSB&&MKSB.on?MKSB.use:null);if(!CU)return;hold(); /* 30-11-2026: fora da Claude, as contas e a base de dados vêm do Supabase (sb.js) */
- Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;return;}
-  return user.id().then(function(id){RANK.db=db;RANK.uid=id;var ref=db.collection("data/users/"+id).doc("min-kriger");
+function cloud(){var CU=window.claude&&claude.use?function(n){return claude.use(n);}:(window.MKSB&&MKSB.on?MKSB.use:null);if(!CU)return;hold();var HS=!window.claude&&window.MKSB&&MKSB.mk&&!TM;if(HS)TOK=false; /* 30-11-2026: fora da Claude, as contas e a base de dados vêm do Supabase (sb.js) */
+ Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;if(HS&&!TM)TOK=true;return;}
+  return (HS?horaSync():Promise.resolve()).then(function(){return user.id();}).then(function(id){RANK.db=db;RANK.uid=id;var ref=db.collection("data/users/"+id).doc("min-kriger");
    return ref.get().then(function(s){var d=s&&s.exists?s.data():null;CLOUD=ref;SYNCT=d?+d.t||0:0;
     var cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;}
     if(!window.claude&&alheia(G,cg,id)){dbg("arranque: gravação de outra conta posta de lado");try{localStorage.setItem(LS+"-outro",JSON.stringify(G));localStorage.removeItem(LS);}catch(e){}clearTimeout(saveT);G=null;closeModal();if(!cg)render();}
     if(cg&&wins(cg,G)){dbg("arranque: nuvem · local:"+(G&&G.act?G.act.k:"-")+" nuvem:"+(cg.act?cg.act.k:"-"));if(G)adopt(cg);else{G=migrate(cg);try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}render();}}
-    if(G)G.own=id;SYNCED=true;HOLD=false;setSync(true);applyGifts();if(G)cloudSave();rankLoad();});});}).catch(function(){HOLD=false;setSync(false);});}
+    if(G){G.own=id;if(TM)horaFix();}SYNCED=true;HOLD=false;setSync(true);applyGifts();if(G)cloudSave();rankLoad();});});}).catch(function(){HOLD=false;setSync(false);});}
 /* gravações da primeira versão: prata passa a ouro, cota a armadura, materiais e runas vão para a mochila */
 function padSock(g){(g.bag||[]).concat(Object.keys(g.eq||{}).map(function(k){return g.eq[k];})).forEach(function(it){if(it&&it.t==="eq"){it.r=it.r||[];while(it.r.length<QSOCK[it.q])it.r.push(null);}});}
 function normItems(g){if(g.iv===3)return;(g.bag||[]).concat(Object.keys(g.eq||{}).map(function(k){return g.eq[k];})).concat(g.shop?g.shop.items||[]:[]).forEach(function(it){if(!it||it.t!=="eq")return;
@@ -4084,7 +4097,7 @@ document.addEventListener("pointermove",function(e){if(!DR)return;if(!DR.on){if(
  var t_=dropTarget(e);if(DR.over&&DR.over!==t_)DR.over.classList.remove("over");if(t_){t_.classList.add("over");}DR.over=t_;},{passive:false});
 /* nos botões das páginas conta o dedo (31-12-2026: com 5 botões estreitos, o canto do item caía na página ao lado); no resto conta o canto do item */
 function dropTarget(e){var pb=document.elementFromPoint(e.clientX,e.clientY);pb=pb&&pb.closest("[data-bagpg]");if(pb)return pb;var el=document.elementFromPoint(e.clientX-(DR?DR.dx:0)+12,e.clientY-(DR?DR.dy:0)+12);return el?el.closest("[data-bagpg],[data-eqslot],.bag [data-drag],[data-cell]"):null;}
-document.addEventListener("pointerup",function(e){if(!DR)return;var d=DR;DR=null;if(!d.on){return;}if(HOLD){if(d.ghost)d.ghost.remove();toast(L("A carregar o progresso da conta…","Loading account progress…"));render();return;}ACT=true;
+document.addEventListener("pointerup",function(e){if(!DR)return;var d=DR;DR=null;if(!d.on){return;}if(HOLD||!TOK){if(d.ghost)d.ghost.remove();toast(waitTx());render();return;}ACT=true;
  if(d.ghost)d.ghost.remove();d.el.classList.remove("drag");if(d.over)d.over.classList.remove("over");d.clickBlock=true;suppressClick=true;setTimeout(function(){suppressClick=false;},0);
  var tg=d.over,w=findItem(d.id);if(!tg||!w){render();return;}
  if(w.it.t==="rune"){var tid=tg.dataset.eqslot?(G.eq[tg.dataset.eqslot]||{}).id:tg.dataset.drag?+tg.dataset.drag:null,ti=tid!=null?findItem(tid):null;if(ti&&ti.it.t==="eq"){render();askSock(tid,d.id);return;}if(tg.dataset.eqslot){toast(L("Não há nada equipado aí.","Nothing equipped there."));render();return;}}
@@ -4098,7 +4111,7 @@ var suppressClick=false;
 
 document.addEventListener("click",function(e){if(suppressClick){suppressClick=false;return;}var b=e.target.closest("[data-a],[data-drag]");if(!b)return;
  if(b.dataset.drag&&!b.dataset.a){var did=+b.dataset.drag;if(SELM){var fw=findItem(did);if(fw&&!fw.eq&&!noSell(fw.it)){if(SELM[did])delete SELM[did];else SELM[did]=1;render();}return;}openItem(did);return;}
- var a=b.dataset.a,d=b.dataset;if(!PASSIVE[a]){if(HOLD){toast(L("A carregar o progresso da conta…","Loading account progress…"));return;}ACT=true;}
+ var a=b.dataset.a,d=b.dataset;if(!PASSIVE[a]){if(HOLD||!TOK){toast(waitTx());return;}ACT=true;}
  switch(a){
  case "close":closeModal();render();break;
  case "evento":evSee("bug");openEvento();break;
@@ -4244,11 +4257,11 @@ document.documentElement.lang=EN?"en":"pt-PT";
 function navFix(){var n=document.querySelector(".nv");if(!n)return;n.style.transform="translateZ(0)";void n.offsetHeight;requestAnimationFrame(function(){n.style.transform="";var on=n.querySelector("button.on");if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-(n.clientWidth-on.offsetWidth)/2);});}
 function boot(){G=migrate(lsGet());
 render();
-setInterval(function(){if(!G)return;var wasBusy=!!G.act,ch=tick();if(ch&&!$("modal")&&!DR)render();timers();chkB();tutTick();},1000);
+setInterval(function(){horaTick();if(!G)return;var wasBusy=!!G.act,ch=tick();if(ch&&!$("modal")&&!DR)render();timers();chkB();tutTick();},1000);
 setInterval(function(){if(dirty&&G)save();},20000);
-document.addEventListener("visibilitychange",function(){if(!G)return;if(document.hidden)cloudSave();else{verWake();if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();navFix();setTimeout(navFix,400);}});
+document.addEventListener("visibilitychange",function(){horaTick();if(!G)return;if(document.hidden)cloudSave();else{verWake();if(SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}render();navFix();setTimeout(navFix,400);}});
 window.addEventListener("pageshow",function(){verWake();navFix();setTimeout(navFix,400);});window.addEventListener("resize",function(){clearTimeout(navFix.t);navFix.t=setTimeout(navFix,150);});
-window.addEventListener("focus",function(){verWake();if(G&&SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}});
+window.addEventListener("focus",function(){horaTick();verWake();if(G&&SYNCED){hold();pull().then(function(){HOLD=false;},function(){HOLD=false;});}});
 setTimeout(cloud,0);}
 function gate(off){document.body.setAttribute("data-bg","porto");
  var h='<div class="gate"><img class="gatelogo" src="img/ui/logo.webp" alt="Min Kriger"><p class="gatesub">'+L("Sai da aldeia, entra no bosque e torna-te uma lenda.","Leave the village, enter the woods and become a legend.")+'</p><div class="card gatebox">'

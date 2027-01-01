@@ -242,6 +242,10 @@ const srv = http.createServer((q, r) => {
         /* teto do preço dos atributos (01-01-2027) */
         try{load();tick();G.act=null;PENDB=null;G.pts=0;for(var k_=1;k_<600;k_++)if(trPt(k_)>TR_MAX||trPt(k_+1)<trPt(k_))out.push("atributos: preço errado no ponto "+k_);if(trPt(214)>=TR_MAX||trPt(215)!==TR_MAX||trPt(150)!==5275)out.push("atributos: teto no sítio errado "+[trPt(214),trPt(215)]);
           G.tr={for:400,des:0,vig:0,sab:0};G.ouro=TR_MAX*2+5;PTW=0;atrUp("for");atrUp("for");atrUp("for");if(G.tr.for!==402||G.ouro!==5)out.push("atributos: compra no teto errada "+[G.tr.for,G.ouro]);}catch(e){out.push("teto dos atributos: "+e.message);}
+        /* hora do servidor (01-01-2027) */
+        try{load();var n_=now(),tk=TOK,tm=TM;G.act={k:"mis",m:{},start:n_-1000,end:n_-1};TOK=false;if(tick()||!G.act)out.push("hora: a missão acabou com a hora por acertar");TOK=tk;
+          TM={s:1.8e12,p:performance.now(),d:Date.now()};if(Math.abs(now()-1.8e12)>500)out.push("hora: não usa a do servidor");G.act={k:"mis",m:{},start:1.8e12+9e6,end:1.8e12+9.6e6};horaFix();if(G.act.end-now()>6.1e5||G.act.end-now()<5.9e5)out.push("hora: atividade do futuro mal corrigida");
+          if(wins({pt:1.8e12+9e6,lvl:1},{pt:1.8e12-5,lvl:2}))out.push("hora: gravação do futuro ganhou");TM=tm;}catch(e){out.push("hora: "+e.message);}
         /* gravação de outra conta e nome repetido (01-01-2027) */
         try{load();var A_={own:"a",created:5},B_={created:5};if(alheia(null,null,"a")||alheia(A_,null,"a")||!alheia(A_,A_,"b")||alheia(B_,{created:5},"b")||!alheia(B_,null,"b")||!alheia(B_,{created:6},"b"))out.push("conta: dono da gravação errado");
           closeModal();nameForce();if($("modal"))out.push("nome: janela sem razão");NMDUP=true;nameForce();if(!$("rnf"))out.push("nome: falta a janela");NMDUP=false;closeModal();}catch(e){out.push("nome repetido: "+e.message);}
