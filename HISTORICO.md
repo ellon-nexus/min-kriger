@@ -893,3 +893,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Mercado negro por lingotes: coluna `preco_ling`, `mk_vender_ling` e `mk_comprar_ling` em `supabase/mercado_lingotes.sql` (aplicado a 01-01-2027, migração `mercado_lingotes`). `preco_prata` guarda o valor em prata: o mínimo e a ordem por preço não mudam, e um jogo antigo ainda aberto não consegue comprar nem perde nada. No jogo: `mkCur`, `mkCanPay`, `lingTxt`, `lingGive` (o que não cabe vai para `G.ygq`), `G.mkPend.l`.
 - Anúncio «A bênção do trovão» (`NOTES`, `NOTES_V="2027-01-02"`, imagem `img/ui/thor_forja.webp`): Thor abençoa a bigorna do Hallgrim. «O olho que tudo vê» passou para `NOTES_01`/`NOTES_H`. Guia: «Lingotes de prata?» e «A mesa de criação?».
 - Testes: `simulador/mercado_ling.js`. O `mercado.js` (mudança para só prata, 1-1) já falha desde antes, por causa da data; os itens verdadeiros voltaram todos.
+
+## Olho do Abismo do Ellonson (01-01-2027, pedido do Mestre; publicado sem aviso)
+- `GIFTS` → `colar59` (`olhoBack`): nível 59, +0. Partiu na primeira forja (sabe-se pelo marfim gasto: 10 na mesa e 1 na forja); os bónus não ficaram gravados e saíram de novo.
