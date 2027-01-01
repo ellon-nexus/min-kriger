@@ -4,7 +4,7 @@ create or replace function public.mk_minimo(p_item jsonb)
 returns numeric language plpgsql immutable set search_path = public as $$
 declare t text := p_item ->> 't'; k text := p_item ->> 'k'; l int := greatest(1, coalesce((p_item ->> 'l')::int, 1)); q int := coalesce((p_item ->> 'q')::int, 0); f int := coalesce((p_item ->> 'f')::int, 0); v numeric;
 begin
-  if t = 'chis' then return 1000; elsif t in ('embr','seal') then return 300; elsif t = 'key' then return 2000;
+  if t = 'chis' then return 850; elsif t in ('embr','seal') then return 1500; elsif t = 'key' then return 2000;
   elsif t = 'rune' then v := 15 * power(3::numeric, least(l, 20) - 1);
   elsif t = 'mat' then
     v := case k when 'ferro' then 3 when 'peles' then 2 when 'madeira' then 1 when 'dentes' then 2 when 'ambar' then 25 when 'aco' then 300 when 'couro' then 200 when 'teixo' then 100 when 'marfim' then 200 end;

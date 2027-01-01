@@ -854,6 +854,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 
 ## Mercado negro: preço mínimo e limite por par (01-01-2027, pedido do Mestre; por publicar)
 - Porquê: três contas passaram 379 lotes quase de graça (1 de prata) ao mesmo comprador em 5 dias.
-- `mkMin(it)` = mínimo por unidade, mostrado ao vender (`mkMinTxt`). Sem preço máximo (decisão do Mestre). Equipamento: o valor do Mercador até épico, 2 vezes lendário, 3 vezes mítico (`MKB_Q`); cinzel 1 000; Pedra do Ferreiro e Selo 300; chave 2 000; runas 15·3^(nível−1); recursos o valor do Mercador.
+- `mkMin(it)` = mínimo por unidade, mostrado ao vender (`mkMinTxt`). Sem preço máximo (decisão do Mestre). Equipamento: o valor do Mercador até épico, 2 vezes lendário, 3 vezes mítico (`MKB_Q`); cinzel 850; Pedra do Ferreiro e Selo 1 500; chave 2 000; runas 15·3^(nível−1); recursos o valor do Mercador.
 - Servidor: `supabase/mercado_minimo.sql` (`mk_minimo`, `mk_vender`, `mk_comprar`) recusa abaixo do mínimo (`preco_min`) e mais de 10 negócios em 24 h entre as mesmas duas contas, nos dois sentidos (`par`). **Aplicar ao publicar, depois de o site estar no ar.** Mudar sempre nos dois sítios. Os anúncios que já existem ficam até acabarem.
 - `GIFTS` `pedras1`: o Ellonson devolve ao Joca 10 Pedras do Ferreiro compradas sem querer por 1 de prata (`pedrasDa`, `pedrasRec`).

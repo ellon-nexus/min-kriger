@@ -241,7 +241,7 @@ const srv = http.createServer((q, r) => {
         /* preço mínimo do mercado negro (01-01-2027) */
         try{load();var its=G.bag.filter(mkOk).concat([{t:"rune",k:"uruz",l:1,n:1},{t:"rune",k:"uruz",l:5,n:1},{t:"seal",k:"s",n:1},{t:"embr",k:"e",n:1},{t:"chis",k:"c",n:1},{t:"key",k:"d3",n:1}],Object.keys(MATS).map(function(k){return {t:"mat",k:k,n:1};}));
           its.forEach(function(it){var b=mkMin(it);if(!(b>=1)||b%1)out.push("mercado: mínimo errado "+iname(it)+" "+b);if(/undefined|NaN/.test(mkMinTxt(it)))out.push("mercado: texto do mínimo "+iname(it));});
-          if(mkMin({t:"eq",q:4,l:58,f:0})!==2086||mkMin({t:"embr",k:"e"})!==300)out.push("mercado: mínimo mudou");}catch(e){out.push("mínimo do mercado: "+e.message);}
+          if(mkMin({t:"eq",q:4,l:58,f:0})!==2086||mkMin({t:"embr",k:"e"})!==1500||mkMin({t:"seal",k:"s"})!==1500||mkMin({t:"chis",k:"c"})!==850)out.push("mercado: mínimo mudou");}catch(e){out.push("mínimo do mercado: "+e.message);}
         /* nível do que cai (01-01-2027): -5/+5; do 100, -4/+4; do 200, -2/+2; nunca acima do sítio */
         try{load();var lr0=G.lvl;[[1,5],[3,5],[59,5],[99,5],[100,4],[199,4],[200,2],[350,2]].forEach(function(c){G.lvl=c[0];var mi=1e9,ma=0;for(var n=0;n<400;n++){var d=dropL(c[0]+20),e=dropL(c[0]-1);mi=Math.min(mi,d);ma=Math.max(ma,d);if(e>Math.max(1,c[0]-1)||e<Math.max(1,c[0]-c[1]))out.push("nível do que cai: passou o do sítio a nível "+c[0]+" ("+e+")");}
           if(mi!==Math.max(1,c[0]-c[1])||ma!==c[0]+c[1])out.push("nível do que cai errado a nível "+c[0]+": "+mi+" a "+ma);});G.lvl=lr0;}catch(e){out.push("nível do que cai: "+e.message);}
