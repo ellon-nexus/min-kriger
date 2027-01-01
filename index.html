@@ -2032,7 +2032,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20270101215533";
+var BUILD="20270101221809";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
@@ -2147,7 +2147,7 @@ NOTES_H.push(["28 de dezembro","28 December",NOTES_28]);
 NOTES_H.push(["31 de dezembro","31 December",NOTES_31]);
 NOTES_H.push(["31 de dezembro","31 December",NOTES_31B]);
 NOTES_H.push(["1 de janeiro","1 January",NOTES_01]);
-var NOTES_D=["2 de janeiro","2 January"];
+var NOTES_D=["1 de janeiro","1 January"];
 /* 27-12-2026: ficha com data marcada (abre sozinha a partir de NOTES_N.t). A das Doze Sombras (30-12) passou para NOTES_H a 31-12-2026. Para marcar outra: {t:hora UTC,v:"AAAA-MM-DD",d:["…","…"],n:[…]} */
 var NOTES_N={t:Date.UTC(2027,0,20,18),v:"2027-01-20",e:Date.UTC(2027,0,27,18),d:["20 de janeiro","20 January"],n:[
  ["⛵",["Evento: O Drakkar do Rei","Event: The King's Drakkar"],["Os deuses andam descontentes: os saques têm sido pequenos e os krigers têm tido pouca sorte. Para os acalmar, o Rei Sigvald vai oferecer-lhes o maior drakkar que o Norte já viu, e precisa de todos para o construir. Começa sexta-feira, 22 de janeiro, às 6h, e acaba terça-feira, dia 26, às 21h (hora de Lisboa). Procura a caixa «Evento · Drakkar do Rei» no topo.","The gods are displeased: the raids have been poor and the krigers have had little luck. To appease them, King Sigvald will offer them the greatest drakkar the North has ever seen, and he needs everyone to build it. It starts on Friday 22 January at 6 am and ends on Tuesday the 26th at 9 pm (Lisbon time). Look for the «Event · King's Drakkar» box at the top."]],

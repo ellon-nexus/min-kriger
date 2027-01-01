@@ -1,4 +1,4 @@
--- 01-01-2027 (pedido do Mestre): preços em lingotes de prata no mercado negro. POR APLICAR: aplicar ANTES de publicar o index.html que os usa.
+-- 01-01-2027 (pedido do Mestre): preços em lingotes de prata no mercado negro. Aplicado a 01-01-2027 (migração mercado_lingotes). mk_comprar passa a ser esta (substitui a de mercado_castigos.sql).
 -- preco_ling > 0 = só se paga com lingotes já feitos. preco_prata guarda na mesma o valor em prata (1 lingote = 10 000): serve para o mínimo, para ordenar,
 -- e para um jogo antigo ainda aberto, que mostra a prata, não consegue comprar (recebe «já não está à venda» e fica com a prata) e, se for o vendedor, recebe a prata.
 alter table public.mercado add column if not exists preco_ling integer not null default 0 check (preco_ling >= 0 and preco_ling <= 10000);
