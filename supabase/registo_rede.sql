@@ -1,5 +1,5 @@
 -- 01-01-2027 (pedido do Mestre): não deixar criar uma conta nova numa rede (IP) onde já há uma conta.
--- POR APLICAR. Depois de correr isto, o Mestre tem de ligar a função no painel do Supabase:
+-- Aplicado a 01-01-2027 (migração registo_rede). O Mestre tem de ligar a função no painel do Supabase:
 --   Authentication → Hooks → Before User Created → Postgres → public.registo_rede
 -- Conta como «já há conta»: uma sessão nessa rede nos últimos 30 dias, ou um registo confirmado nos últimos 30 dias, ou 2 registos por confirmar em 24 h
 -- (deixa repetir uma vez quem se enganou no email). Nos IPv6 vale a rede /64, que é a da casa.

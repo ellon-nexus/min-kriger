@@ -1,5 +1,5 @@
 -- 01-01-2027 (pedido do Mestre): cada nome de kriger só pode ter um dono. O jogo já avisava ao criar e ao mudar de nome; agora é o servidor que manda.
--- POR APLICAR: depois de publicar a versão do jogo com nameForce.
+-- Aplicado a 01-01-2027 (migração nomes).
 -- Quem chegou primeiro (conta mais antiga) fica com o nome. Aos outros, a ficha do ranking é recusada («nome_ocupado») e o jogo obriga a escolher outro, de graça.
 -- Maiúsculas, acentos, espaços e sinais não contam: «Papa selos», «papa_selos» e «PapaSelos» são o mesmo nome.
 create or replace function public.nome_chave(p text) returns text
