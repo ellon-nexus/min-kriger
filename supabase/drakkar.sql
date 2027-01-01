@@ -3,7 +3,7 @@
 -- docs 'drakkar/2027' = {t0, f:[casco,mastros,convés,escudos], tot, ft:[hora em que cada fase acabou], k:{<uid>:{nm,d,f:[por fase, e a 5.ª é a lenha],t}}}
 -- Só se escreve por public.drakkar_doar (security definer). Todos leem (política drakkar_ler).
 -- p_tot é o TOTAL que o kriger já juntou no evento, não a diferença: repetir o pedido nunca conta duas vezes.
--- As fases pedem 130 por cada kriger ativo nos últimos 7 dias (mínimo 1500), divididas em 44%, 28%, 16% e 12%. Ficam fixas na primeira visita.
+-- As fases pedem 170 por cada kriger ativo nos últimos 7 dias (mínimo 1500), divididas em 44%, 28%, 16% e 12%. Ficam fixas na primeira visita.
 create or replace function public.drakkar_doar_em(p_uid text, p_tot int, p_nm text, agora timestamptz)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare pth text := 'drakkar/2027'; ini timestamptz := '2027-01-22 06:00+00'; fim timestamptz := '2027-01-26 21:00+00';
@@ -15,7 +15,7 @@ begin
   select data into d from docs where path = pth for update;
   if d is null then
     select count(*) into n from docs where col='ranking' and updated_at > agora - interval '7 days';
-    alvo := greatest(1500, 130*n);
+    alvo := greatest(1500, 170*n);
     d := jsonb_build_object('t0',ms,'tot',0,'ft','[]'::jsonb,'k','{}'::jsonb,
       'f',jsonb_build_array(round(alvo*.44/10)*10, round(alvo*.28/10)*10, round(alvo*.16/10)*10, round(alvo*.12/10)*10));
     insert into docs(path,col,owner,data) values (pth,'drakkar',null,d) on conflict (path) do nothing;
