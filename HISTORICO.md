@@ -906,3 +906,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - `supabase/vigia.sql` (migração `vigia`, já ativa): `select public.vigia();` aponta contas na mesma rede, 8 ou mais negócios em 24 h entre os mesmos, vendas muito caras, atributos ou itens impossíveis e saltos de um dia para o outro. Cada caso só aparece uma vez (`vigia_visto`); nunca castiga nem mostra IP. Uma tarefa agendada da Claude corre-a todos os dias. Item de tipo novo no mercado: pôr em `mk_minimo`.
 - Recomendações (publicado a 01-01-2027 sem aviso): `refTick` trata `ref_rede` (`G.refNo`, uma mensagem) e `supabase/refs_rede.sql` (migração `refs_rede`) recusa o prémio entre contas da mesma rede ou com uma delas bloqueada.
 - Código do navegador: posto de lado no ramo local `codigo-navegador` (dúvida sobre pedir autorização ao jogador).
+
+## Número de ataques no Jötunn (2-1-2027, pedido do Mestre)
+- `vTita`: por baixo de cada nome em «Mais dano», e ao lado de «O teu dano hoje», aparece o número de ataques (`titaN`; campo `n` de `dmg` em `tita/<dia>`, que o servidor já guardava).
