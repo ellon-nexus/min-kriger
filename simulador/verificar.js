@@ -248,7 +248,7 @@ const srv = http.createServer((q, r) => {
           if(wins({pt:1.8e12+9e6,lvl:1},{pt:1.8e12-5,lvl:2}))out.push("hora: gravação do futuro ganhou");TM=tm;}catch(e){out.push("hora: "+e.message);}
         /* gravação de outra conta e nome repetido (01-01-2027) */
         try{load();var A_={own:"a",created:5},B_={created:5};if(alheia(null,null,"a")||alheia(A_,null,"a")||!alheia(A_,A_,"b")||alheia(B_,{created:5},"b")||!alheia(B_,null,"b")||!alheia(B_,{created:6},"b"))out.push("conta: dono da gravação errado");
-          closeModal();nameForce();if($("modal"))out.push("nome: janela sem razão");["ocupado","proibido"].forEach(function(w){NMDUP=w;nameForce();if(!$("rnf")||/undefined/.test($("modal").innerHTML)||/não é permitido/.test($("modal").innerHTML)!==(w==="proibido"&&!EN))out.push("nome: janela errada "+w);NMDUP=false;closeModal();});}catch(e){out.push("nome repetido: "+e.message);}
+          closeModal();nameForce();if($("modal"))out.push("nome: janela sem razão");["ocupado","proibido","deus"].forEach(function(w){NMDUP=w;nameForce();if(!$("rnf")||/undefined/.test($("modal").innerHTML)||/não é permitido/.test($("modal").innerHTML)!==(w==="proibido"&&!EN))out.push("nome: janela errada "+w);NMDUP=false;closeModal();});}catch(e){out.push("nome repetido: "+e.message);}
         /* Leis de Hrafnvik no Guia (01-01-2027) */
         try{load();var oe=EN;[false,true].forEach(function(e){EN=e;FAQOPEN=-2;var h=vSagas();if(/undefined|NaN/.test(h)||(h.match(/class="note"/g)||[]).length<LEIS.length||h.indexOf("registo.html#"+(e?"terms":"termos"))<0)out.push("leis: página errada "+(e?"EN":"PT"));});EN=oe;FAQOPEN=0;}catch(e){out.push("leis: "+e.message);}
         /* preço mínimo do mercado negro (01-01-2027) */

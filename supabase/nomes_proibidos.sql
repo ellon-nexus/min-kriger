@@ -3,6 +3,7 @@
 -- A LISTA NÃO ESTÁ AQUI, de propósito (este repositório é público): vive só na tabela nomes_proibidos.
 --   modo 'tudo' = o nome inteiro; 'palavra' = palavra isolada ou o nome inteiro; 'meio' = em qualquer sítio do nome. k sempre em minúsculas, sem acentos, espaços nem sinais.
 --   Juntar:  insert into public.nomes_proibidos values ('palavra', 'meio', 'insulto');   Tirar:  delete from public.nomes_proibidos where k = '…';
+--   O grupo 'deuses' só vale para krigers, não para clãs, e tem texto próprio no jogo.
 --   Testar:  select public.nome_motivo('Nome a testar');   (nulo = permitido)
 create table if not exists public.nomes_proibidos (k text not null, modo text not null check (modo in ('tudo','palavra','meio')), grupo text not null, primary key (k, modo));
 alter table public.nomes_proibidos enable row level security;
@@ -36,7 +37,7 @@ revoke all on function public.nome_motivo(text) from public, anon, authenticated
 
 create or replace function public.nome_estado(p text) returns text
 language sql stable security definer set search_path = public as $$
-  select case when public.nome_motivo(p) is not null then 'proibido'
+  select case when public.nome_motivo(p) = 'deuses' then 'deus' when public.nome_motivo(p) is not null then 'proibido'
     when exists (select 1 from public.nomes where k = public.nome_chave(p) and uid is distinct from auth.uid()) then 'ocupado' else 'livre' end
 $$;
 revoke all on function public.nome_estado(text) from public, anon;
@@ -44,11 +45,12 @@ grant execute on function public.nome_estado(text) to authenticated;
 
 create or replace function public.docs_nome() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare dono uuid := split_part(new.path, '/', 2)::uuid; c text := public.nome_chave(new.data ->> 'nm'); u uuid;
+declare dono uuid := split_part(new.path, '/', 2)::uuid; c text := public.nome_chave(new.data ->> 'nm'); u uuid; m text;
 begin
   -- mudanças feitas pelo próprio servidor (épocas, prémios) não mexem nos nomes
   if auth.uid() is distinct from dono or c is null then return new; end if;
-  if public.nome_motivo(new.data ->> 'nm') is not null then raise exception 'nome_proibido'; end if;
+  m := public.nome_motivo(new.data ->> 'nm');
+  if m = 'deuses' then raise exception 'nome_deus'; elsif m is not null then raise exception 'nome_proibido'; end if;
   insert into public.nomes (k, uid) values (c, dono) on conflict (k) do nothing;
   select uid into u from public.nomes where k = c;
   if u is distinct from dono then raise exception 'nome_ocupado'; end if;
@@ -61,7 +63,8 @@ language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null then return new; end if;
   if tg_op = 'UPDATE' and new.data ->> 'nm' is not distinct from old.data ->> 'nm' and new.data ->> 'tag' is not distinct from old.data ->> 'tag' then return new; end if;
-  if public.nome_motivo(new.data ->> 'nm') is not null or (coalesce(new.data ->> 'tag', '') <> '' and public.nome_motivo(new.data ->> 'tag') is not null) then raise exception 'nome_proibido'; end if;
+  -- os clãs podem ter nomes de deuses
+  if coalesce(public.nome_motivo(new.data ->> 'nm'), 'deuses') <> 'deuses' or (coalesce(new.data ->> 'tag', '') <> '' and coalesce(public.nome_motivo(new.data ->> 'tag'), 'deuses') <> 'deuses') then raise exception 'nome_proibido'; end if;
   return new;
 end $$;
 revoke all on function public.docs_nome_cla() from public, anon, authenticated;
