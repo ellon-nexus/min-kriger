@@ -916,3 +916,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Mesa `img/ui/rmesa.webp`, covas em `RSP`/`RSC` (% da imagem). Animação em CSS a partir de `RRES.t` (`--e`): se a página se redesenhar a meio, continua onde ia. Sons `rune_go`, `rune_ok`, `rune_ko`; vibra ao falhar.
 - `renderIn` guarda o deslize do cartão no PC (`RCK`), também no Ferreiro.
 - Anúncio «O segredo das Nornas» (`img/ui/nornas.webp`, `NOTES_V="2027-01-02b"`). Testes: `simulador/eremita.js`.
+
+## Conta Papa_cinzeis desbloqueada (02-01-2027, pedido do Mestre)
+- Desbloqueada (é de outra pessoa). Como «Papa selos» pertence a outra conta, o jogo obriga-o a mudar de nome ao entrar. Papa_selos1 e Papacinzeis2 continuam bloqueadas.
+- A recomendação dele vale mesmo na mesma rede: tabela `refs_livre` (migração `refs_livre`, em `supabase/refs_rede.sql`).
