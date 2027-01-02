@@ -1,5 +1,5 @@
 -- 02-01-2027 (pedido do Mestre): nomes que krigers e clãs não podem usar. O servidor decide; o jogo só diz «esse nome não é permitido», sem dizer a palavra.
--- POR APLICAR: depois de publicar a versão do jogo com nome_estado.
+-- Aplicado a 02-01-2027 (migração nomes_proibidos).
 -- A LISTA NÃO ESTÁ AQUI, de propósito (este repositório é público): vive só na tabela nomes_proibidos.
 --   modo 'tudo' = o nome inteiro; 'palavra' = palavra isolada ou o nome inteiro; 'meio' = em qualquer sítio do nome. k sempre em minúsculas, sem acentos, espaços nem sinais.
 --   Juntar:  insert into public.nomes_proibidos values ('palavra', 'meio', 'insulto');   Tirar:  delete from public.nomes_proibidos where k = '…';
