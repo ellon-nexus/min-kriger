@@ -940,3 +940,6 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - No site (`TSV`), `TOK` começa falso e `now()` fica em `G.t` (última gravação) até o servidor responder. Um erro do servidor ou a falta de sessão já não devolvem a hora do aparelho; `horaTick` tenta de 3 em 3 s. `horaFix` acerta também `enT` e relatórios e mensagens do futuro.
 - Teste: `simulador/hora.js` (10 situações, com e sem rede). Correr sempre que se mexer no arranque ou na hora.
 - Bênção a triplicar para o Bejnardo (`relogio1` em `GIFTS`, `bugBless(3,título,texto)`), com a mensagem «O relógio partido» (pedido do Mestre).
+
+## Lista final do Jötunn com todos os nomes (02-01-2027, pedido do Mestre; por publicar)
+- `titaLst`: nas mensagens vão até 20 nomes (antes 10) e, se houver mais, «+ N krigers». Quem ficou abaixo do 20.º continua a ver a sua linha.

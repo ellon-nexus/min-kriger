@@ -1318,9 +1318,9 @@ function titaTop(doc,n){var d=(doc&&doc.dmg)||{};return Object.keys(d).map(funct
 function titaClans(doc,n){var c=(doc&&doc.cl)||{};return Object.keys(c).map(function(k){return {t:k,d:+c[k]||0};}).sort(function(a,b){return b.d-a.d;}).slice(0,n);}
 /* 26-12-2026: enquanto o servidor não responde (sb), a barra não mostra vida nenhuma (antes piscava cheia e só depois passava à vida certa) */
 function titaN(n){return n+(n===1?L(" ataque"," attack"):L(" ataques"," attacks"));}
-/* 2-1-2027, pedido do Mestre: a lista final (10 primeiros e a própria linha) vai nas mensagens da arca e de «Bergrisi resistiu» */
-function titaLst(x){var T=titaTop(x),my=T.map(function(a){return a.u;}).indexOf(RANK.uid),f=function(a,i){return '<tr'+(i===my?' class="eu"':"")+"><td>"+(i+1)+". "+esc(a.nm||"?")+(a.n?" <span class='small muted'>"+titaN(a.n)+"</span>":"")+"</td><td>"+F(a.d)+"</td></tr>";};
- return '<div class="tlst"><b>'+L("Mais dano","Most damage")+"</b><table>"+T.slice(0,10).map(f).join("")+(my>9?f(T[my],my):"")+"</table></div>";}
+/* 2-1-2027, pedido do Mestre: a lista final (até 20 nomes, «+ N krigers» e a própria linha se ficou abaixo) vai nas mensagens da arca e de «Bergrisi resistiu» */
+function titaLst(x){var T=titaTop(x),my=T.map(function(a){return a.u;}).indexOf(RANK.uid),rs=T.length-20-(my>19?1:0),f=function(a,i){return '<tr'+(i===my?' class="eu"':"")+"><td>"+(i+1)+". "+esc(a.nm||"?")+(a.n?" <span class='small muted'>"+titaN(a.n)+"</span>":"")+"</td><td>"+F(a.d)+"</td></tr>";};
+ return '<div class="tlst"><b>'+L("Mais dano","Most damage")+"</b><table>"+T.slice(0,20).map(f).join("")+(my>19?f(T[my],my):"")+"</table>"+(rs>0?"<div class='small muted'>+ "+rs+" "+(rs===1?"kriger":"krigers")+"</div>":"")+"</div>";}
 function vTita(){var dk=titaDk(now()),sb=TT.dk===dk,doc=sb?TT.doc:null;titaLoad();var me=dk?titaMe():{n:0,cd:0},mx=doc&&doc.max?+doc.max:0,hp=doc&&doc.hp!=null?+doc.hp:mx;
  var h='<div class="card tita"><h2>'+L("Bergrisi, o Jötunn da Montanha","Bergrisi, the Mountain Jötunn")+'</h2><div class="titimg"><img src="'+TITA_IMG+'" alt=""></div>';
  if(!dk)return h+'<p style="text-align:center">'+L("Bergrisi dorme debaixo da montanha. Acorda à quarta e ao sábado, às 6h da manhã (hora de Lisboa).","Bergrisi sleeps under the mountain. He wakes on Wednesday and Saturday, at 6 am (Lisbon time).")+"</p></div>";
