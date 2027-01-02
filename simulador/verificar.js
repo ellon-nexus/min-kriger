@@ -75,7 +75,7 @@ const srv = http.createServer((q, r) => {
         }catch(e){out.push(a[0]+(ganha?" ganha":" perde")+": "+e.message);}});});
         fight=F0;
         load();var subs={tumulos:["DGSUB",["dg","ygg"]],cla:["CLSUB",["ini","chat","drak"]],mensagens:["MSUB",["msg","rep"]],forja:["FSUB",["forja","oficina"]]};
-        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","negro","saque","tita","sombras","estaleiro"].forEach(function(t){
+        ["aldeia","kriger","saques","tumulos","holmgang","porto","mensagens","cla","ranking","sagas","forja","eremita","mercador","loja","negro","saque","tita","sombras","estaleiro"].forEach(function(t){
           var vs=subs[t]?subs[t][1]:[null];vs.forEach(function(v){try{TAB=t;if(v)eval(subs[t][0]+"=v");render();}catch(e){out.push("página "+t+(v?"/"+v:"")+": "+e.message);}});});
         (function(){var a=NY_START,b=NY_END;NY_START=0;NY_END=9e15;[1,0].forEach(function(ganha){for(var i=0;i<12;i++){try{load();G.ny26={f:i,cd:0,n:0};PENDB=null;fight=function(A,B,o){var r=F0(A,B,o);r.win=!!ganha;return r;};var nk=nyK;nyK=function(){return .8;};var id=((G.bats||[])[0]||{}).id;nyFight();nyK=nk;fight=F0;
           if(((G.bats||[])[0]||{}).id===id)out.push("sombra "+(i+1)+": sem relatório");if(G.ny26.f!==i+(ganha?1:0))out.push("sombra "+(i+1)+": mês errado");TAB="sombras";render();}catch(e){fight=F0;out.push("sombra "+(i+1)+(ganha?" ganha":" perde")+": "+e.message);}}});NY_START=a;NY_END=b;PENDB=null;})();
@@ -96,6 +96,11 @@ const srv = http.createServer((q, r) => {
           if(its.length!==(fw?1:0))out.push("clã "+g+": peças a mais ou a menos");
           if(fw){var x=its[0],y=clPiece(g);["s","d","a","b","q","l","u","st"].forEach(function(f){if(JSON.stringify(x[f])!==JSON.stringify(y[f]))out.push("clã "+g+": peça com sorte em "+f);});if(x.l!==G.lvl||!canUse(x)||x.q!==Math.min(g>5?5:4,qMax(G.lvl)))out.push("clã "+g+": peça que não se pode usar");}
         }catch(e){out.push("prémio do clã "+g+": "+e.message);}});})();
+        /* Loja (02-01-2027): 5 de cada por dia, paga o certo, só épico para cima, e os três itens fora do mercado negro */
+        try{load();TAB="loja";render();G.lj=null;G.bag=[];G.sol=100;LJQ={};["embr","seal","chis"].forEach(function(k){var o=LJ[k],s0=G.sol,c0=countOf(k,o.k);LJQ[k]=3;ljBuy(k,true);if(countOf(k,o.k)-c0!==3||s0-G.sol!==(BETA?0:3*o.p))out.push("loja "+k+": compra errada");LJQ[k]=9;ljBuy(k,true);ljBuy(k,true);if(countOf(k,o.k)-c0!==5||s0-G.sol!==(BETA?0:5*o.p)||ljLeft(k)!==0)out.push("loja "+k+": passou o limite do dia");if(mkOk({t:k,k:o.k,n:1}))out.push("loja "+k+": ainda se vende no mercado negro");});
+          G.shop=null;solShop();if(ljLeft("embr")!==0)out.push("loja: renovar devolveu o limite");G.lj.d="x";if(ljLeft("embr")!==5)out.push("loja: o limite não volta no dia seguinte");
+          for(var i=0;i<30;i++){G.shop=null;var sp=solShop();if(sp.length<(qMax(G.lvl)>=3?2:0))out.push("loja: peças a menos");sp.forEach(function(x){if(x.q<3||!canUse(x))out.push("loja: peça errada q"+x.q);});}
+          load();G.lj=null;G.sol=100;LJQ={};G.bag=G.bag.filter(function(i){return i.t!=="seal";});var z;while(freeSpot(z={t:"seal",k:"zz",n:1}))bagAdd(z);ljBuy("seal",true);if(G.sol!==100||ljLeft("seal")!==5)out.push("loja: cobrou com o armazém cheio");}catch(e){out.push("loja: "+e.message);}
         /* duelos (29-12-2026): vida igual à da ficha nos dois lados, 10 rondas no máximo, e os números da ficha sempre sem poções */
         try{load();if(G.lvl>=4){var bo=bufOn;[0,1].forEach(function(pot){bufOn=function(k){return pot&&!NOBUF?true:false;};var po=potOn;potOn=function(){return !!pot;};HGCUR=null;G.act=null;G.hgT=0;G.hgv=2;var me=hgMe(),o=hgCards()[0],oh=o.hp,rr=stRows();
           if(rr[0][1].indexOf(F(me.hp))!==0||rr[2][1].indexOf(F(me.arm))!==0||rr[3][1].indexOf(F(power(me)))!==0)out.push("ficha: números diferentes dos do Holmgang");if(!!pot!==rr[0][1].indexOf("potv")>=0)out.push("ficha: parte das poções errada");
