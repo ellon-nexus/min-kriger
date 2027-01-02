@@ -910,7 +910,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Número de ataques no Jötunn (2-1-2027, pedido do Mestre)
 - `vTita`: por baixo de cada nome em «Mais dano», e ao lado de «O teu dano hoje», aparece o número de ataques (`titaN`; campo `n` de `dmg` em `tita/<dia>`, que o servidor já guardava).
 
-## Eremita de Runas refeito (02-01-2027, pedido do Mestre; POR PUBLICAR)
+## Eremita de Runas refeito (02-01-2027, pedido do Mestre; publicado a 02-01-2027 com a ficha «O segredo das Nornas»)
 - Queixas: a página mexia a cada ação, quem começa não conhece as runas, acertar e falhar soavam igual (o som tocava antes do resultado) e a mensagem passava despercebida. Regras iguais: 3 runas → 1 do nível seguinte; falhar custa 1 runa e a prata (`fuseChance`, `fuseCost`, `doFuse` com as mesmas contas).
 - `vEremita` com 3 separadores (`ESUB`): Fundir (`erMesa`, `erInfo`, `erGrid`), Comprar (`erLoja`), Conhecer as runas (`erGuia`). Tamanhos fixos: nada salta. Grelha 6 × 5 com todas as runas; dourado = já dá para fundir. Ações `rpk`, `esub`, `rgo` (da janela da runa direto para a mesa). Sem janela de confirmação. Ao repetir, a mesma runa fica na mesa («Fundir outra vez»); segundo toque antes de 1,5 s não conta.
 - Mesa `img/ui/rmesa.webp`, covas em `RSP`/`RSC` (% da imagem). Animação em CSS a partir de `RRES.t` (`--e`): se a página se redesenhar a meio, continua onde ia. Sons `rune_go`, `rune_ok`, `rune_ko`; vibra ao falhar.
