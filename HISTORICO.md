@@ -934,3 +934,8 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Mercado negro: Pedras do Ferreiro, Selos de Thor e Cinzéis já não se vendem a outros krigers (`mkOk` e `supabase/mercado_sem_forja.sql`, aplicado a 02-01-2027).
 - Os pacotes em euros continuam só no ramo `loja`; quando abrirem, entram nesta página. Testes no `verificar.js`.
 - Anúncio «O cofre de Ketil» (`img/ui/loja_ketil.webp`, `NOTES_V="2027-01-02c"`), publicado a 02-01-2027. Em `noteRows`, o ícone pode ser o caminho de uma imagem.
+
+## Relógio adiantado ao abrir o jogo (02-01-2027, erro achado pelo Bernardo; por publicar)
+- Com o aparelho adiantado, fechar e abrir o jogo acabava a missão e enchia a energia: `boot` desenhava (`render` → `tick`, `energy`) com `TOK` verdadeiro e o relógio do aparelho, antes do `horaSync`. Já vinha de trás; a correção de 01-01 só tratava o jogo aberto.
+- No site (`TSV`), `TOK` começa falso e `now()` fica em `G.t` (última gravação) até o servidor responder. Um erro do servidor ou a falta de sessão já não devolvem a hora do aparelho; `horaTick` tenta de 3 em 3 s. `horaFix` acerta também `enT` e relatórios e mensagens do futuro.
+- Teste: `simulador/hora.js` (10 situações, com e sem rede). Correr sempre que se mexer no arranque ou na hora.

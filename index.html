@@ -783,15 +783,16 @@ function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
 /* 01-01-2027 (Mestre): a hora do jogo é a do servidor (supabase/hora.sql), não a do aparelho: adiantar o relógio acabava missões mais cedo.
    Depois de acertada (horaSync), conta pelo cronómetro do browser, que não muda com o relógio. Se o relógio e o cronómetro se desencontram mais de 4 s (relógio mexido ou aparelho a dormir),
    TOK fica falso até acertar outra vez: nada avança e só funcionam as ações passivas. Fora do Supabase (página da Claude, testes) usa-se a hora do aparelho. */
-var TOK=true,TM=null,TSB=false,TSY=0;
-function now(){return TM?Math.round(TM.s+(performance.now()-TM.p)):Date.now();}
+/* 02-01-2027 (erro achado pelo Bernardo): ao abrir, o primeiro ecrã ainda usava o relógio do aparelho; adiantado, acabava a missão e enchia a energia. No site (TSV), até a hora do servidor chegar, o tempo fica parado na última gravação. */
+var TSV=!window.claude&&!!(window.MKSB&&MKSB.on&&MKSB.mk),TOK=!TSV,TM=null,TSB=false,TSY=0;
+function now(){return TM?Math.round(TM.s+(performance.now()-TM.p)):TSV&&G&&G.t?G.t:Date.now();}
 function horaSync(){if(TSB)return TSB;var p0=performance.now();TSY=p0;
  TSB=new Promise(function(ok){var fim=false,x=function(){if(!fim){fim=true;TSB=false;ok();}};setTimeout(x,8000);
-  MKSB.mk.rpc("hora",{}).then(function(r){r=+r;if(!fim&&r>1.7e12){var p1=performance.now();TM={s:r+(p1-p0)/2,p:p1,d:Date.now()};TOK=true;horaFix();}x();})
-   .catch(function(e){if(!fim&&!TM&&e&&e.code)TOK=true;/* o servidor respondeu, mas sem a função: fica a hora do aparelho */x();});});return TSB;}
+  MKSB.mk.rpc("hora",{}).then(function(r){r=+r;if(!fim&&r>1.7e12){var p1=performance.now(),n1=!TM;TM={s:r+(p1-p0)/2,p:p1,d:Date.now()};TOK=true;horaFix();if(n1&&G&&!DR)softRender();}x();})
+   .catch(function(){x();/* sem hora do servidor, o jogo espera: horaTick volta a tentar de 3 em 3 s */});});return TSB;}
 function horaTick(){if(!window.MKSB||!MKSB.mk||(!TM&&TOK))return;var p=performance.now();if(TM&&TOK&&Math.abs((Date.now()-TM.d)-(p-TM.p))>4000)TOK=false;if(!TSB&&p-TSY>(TOK?300000:3000))horaSync();}
 /* marcas feitas com um relógio adiantado, antes desta correção: a atividade recomeça a contar agora */
-function horaFix(){if(!G)return;var n=now(),a=G.act;if(a&&a.start>n+60000){a.end=n+Math.max(0,a.end-a.start);a.start=n;dirty=true;}if(G.hpT>n)G.hpT=n;if(G.pt>n+60000)G.pt=n;}
+function horaFix(){if(!G)return;var n=now(),a=G.act;if(a&&a.start>n+60000){a.end=n+Math.max(0,a.end-a.start);a.start=n;dirty=true;}if(G.hpT>n)G.hpT=n;if(G.enT>n)G.enT=n;if(G.pt>n+60000)G.pt=n;(G.bats||[]).concat(G.msgs||[]).forEach(function(b){if(b&&b.t>n+60000){b.t=n;dirty=true;}});}
 function waitTx(){return TOK?L("A carregar o progresso da conta…","Loading account progress…"):L("A acertar a hora com o servidor…","Syncing the time with the server…");}
 function F(n){return Math.round(n).toLocaleString(EN?"en-GB":"pt-PT");}
 function L(pt,en){return EN?en:pt;}
@@ -2333,7 +2334,7 @@ function boost20(){if(!G||G.boost2)return;G.boost2=now();G.pts=(G.pts||0)+20;msg
 function boost3(){if(!G||G.boost3)return;G.boost3=now();G.ouro=(G.ouro||0)+5000;msg({k:"gift",ic:"ᛟ",ti:L("+5000 de prata","+5000 silver"),win:true,log:[],rw:[L("O Rei Sigvald abriu o tesouro do salão: recebeste 5000 de prata para os testes.","Rei Sigvald opened the hall's treasury: you received 5000 silver for testing.")]});save();}
 function applyGifts(){/* 30-11-2026: a Bênção de Njörd (20 000 de prata e 100 de cada material) deixou de ser dada */if(G&&G.sagas)G.sagas.forEach(function(x){if(x&&typeof x.x==="string")x.x=x.x.replace(" ganhou o machado lendário "," ganhou o item lendário ").replace(" won the legendary axe "," won the legendary item ");});if(G&&G.msgs)G.msgs.forEach(function(m_){if(m_.rw)m_.rw=m_.rw.map(function(x){return x==="Pode usar-se a partir do nível 45."||x==="Can be worn from level 45."?L("Pulseira especial dos testadores do jogo: pode usar-se em qualquer nível.","Special bracelet for the testers of the game: can be worn at any level."):x;});});/* 30-11-2026: os presentes de nível 15 acabaram; quem cria um kriger recebe a bênção de boas-vindas (boostBeta) */godClaim();var g=RANK.uid&&GIFTS[RANK.uid];if(!g||!G)return;G.gifts=G.gifts||{};var any=false;g.forEach(function(x){if(!G.gifts[x[0]]){if(x[1]()!==false){G.gifts[x[0]]=now();any=true;}}});if(any){ACT=true;save();render();toast("ᚲ "+L("Tens uma mensagem do ferreiro.","You have a message from the smith."));}}
 function cloud(){var CU=window.claude&&claude.use?function(n){return claude.use(n);}:(window.MKSB&&MKSB.on?MKSB.use:null);if(!CU)return;hold();var HS=!window.claude&&window.MKSB&&MKSB.mk&&!TM;if(HS)TOK=false; /* 30-11-2026: fora da Claude, as contas e a base de dados vêm do Supabase (sb.js) */
- Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;if(HS&&!TM)TOK=true;return;}
+ Promise.all([CU("db"),CU("user")]).then(function(r){var db=r[0],user=r[1];if(!db||!user){HOLD=false;return;}
   return (HS?horaSync():Promise.resolve()).then(function(){return user.id();}).then(function(id){RANK.db=db;RANK.uid=id;var ref=db.collection("data/users/"+id).doc("min-kriger");
    return ref.get().then(function(s){var d=s&&s.exists?s.data():null;CLOUD=ref;SYNCT=d?+d.t||0:0;
     var cg=null;if(d&&d.g){try{cg=JSON.parse(d.g);}catch(e){}if(cg&&!window.claude&&cg.season!==SEASON)cg=null;}
