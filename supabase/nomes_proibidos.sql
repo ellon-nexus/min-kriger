@@ -4,6 +4,7 @@
 --   modo 'tudo' = o nome inteiro; 'palavra' = palavra isolada ou o nome inteiro; 'meio' = em qualquer sítio do nome. k sempre em minúsculas, sem acentos, espaços nem sinais.
 --   Juntar:  insert into public.nomes_proibidos values ('palavra', 'meio', 'insulto');   Tirar:  delete from public.nomes_proibidos where k = '…';
 --   O grupo 'deuses' só vale para krigers, não para clãs, e tem texto próprio no jogo.
+--   Depois de mexer na lista:  select * from public.nomes_rever();
 --   Testar:  select public.nome_motivo('Nome a testar');   (nulo = permitido)
 create table if not exists public.nomes_proibidos (k text not null, modo text not null check (modo in ('tudo','palavra','meio')), grupo text not null, primary key (k, modo));
 alter table public.nomes_proibidos enable row level security;
@@ -70,3 +71,14 @@ end $$;
 revoke all on function public.docs_nome_cla() from public, anon, authenticated;
 drop trigger if exists docs_nome_cla on public.docs;
 create trigger docs_nome_cla before insert or update on public.docs for each row when (new.col = 'clans') execute function public.docs_nome_cla();
+
+-- Quem tem um nome em conflito (proibido ou de outra conta) fica escondido do ranking e do Holmgang (data.hid) até mudar. A ficha não se apaga: a honra, as ligas e os prémios contam na mesma.
+-- Ao mudar de nome, o jogo grava a ficha inteira outra vez e o hid desaparece. Correr depois de mexer na lista:  select * from public.nomes_rever();
+create or replace function public.nomes_rever() returns table (kriger text, escondido boolean)
+language sql set search_path = public as $$
+  with e as (select d.path, d.data ->> 'nm' nm, coalesce((d.data ->> 'hid')::boolean, false) era,
+      (public.nome_motivo(d.data ->> 'nm') is not null or exists (select 1 from public.nomes n where n.k = public.nome_chave(d.data ->> 'nm') and n.uid is distinct from split_part(d.path, '/', 2)::uuid)) e
+    from public.docs d where d.col = 'ranking')
+  update public.docs d set data = case when e.e then d.data || '{"hid":true}' else d.data - 'hid' end from e where d.path = e.path and e.e <> e.era returning e.nm, e.e
+$$;
+revoke all on function public.nomes_rever() from public, anon, authenticated;
