@@ -933,4 +933,4 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Peças (`solShop`, `s.lv`=2): só épica para cima, duas épicas por dia e a mesma hipótese de lendária e mítica. As poções por Pedras do Sol acabaram (ficam as da prata). Os lotes raros por prata do Mercador ficam iguais.
 - Mercado negro: Pedras do Ferreiro, Selos de Thor e Cinzéis já não se vendem a outros krigers (`mkOk` e `supabase/mercado_sem_forja.sql`, aplicado a 02-01-2027).
 - Os pacotes em euros continuam só no ramo `loja`; quando abrirem, entram nesta página. Testes no `verificar.js`.
-- Anúncio «O cofre de Ketil» (`img/ui/loja_ketil.webp`, `NOTES_V="2027-01-02c"`), por publicar. Em `noteRows`, o ícone pode ser o caminho de uma imagem.
+- Anúncio «O cofre de Ketil» (`img/ui/loja_ketil.webp`, `NOTES_V="2027-01-02c"`), publicado a 02-01-2027. Em `noteRows`, o ícone pode ser o caminho de uma imagem.
