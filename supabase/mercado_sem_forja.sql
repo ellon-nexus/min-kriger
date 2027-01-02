@@ -1,4 +1,4 @@
--- 02-01-2027 (Mestre): Pedras do Ferreiro, Selos de Thor e Cinzéis do Eremita deixam de se vender a outros krigers. POR APLICAR (só depois de o jogo estar publicado).
+-- 02-01-2027 (Mestre): Pedras do Ferreiro, Selos de Thor e Cinzéis do Eremita deixam de se vender a outros krigers. Aplicado a 02-01-2027 (migração mercado_sem_forja).
 -- Parte da versão que está a correr: só tira os três tipos da lista. Os anúncios destes itens que ainda estiverem ativos acabam já, e os itens voltam sozinhos aos donos.
 do $m$
 declare d text;

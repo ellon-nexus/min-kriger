@@ -2110,7 +2110,7 @@ function avisoHtml(){var d=AVISO.d;if(!d||!(d.pt||d.en)||(d.ate&&now()>d.ate)||(
  return '<div class="aviso"><div class="avtr"><span>📣 '+tx+'</span><span aria-hidden="true">📣 '+tx+'</span></div><button data-a="avisox" title="'+L("Fechar","Close")+'">✕</button></div>';}
 /* ============ ficha da atualização (04-12-2026) ============
    Quem entra pela primeira vez depois de uma versão nova vê esta ficha e tem de carregar em «Li tudo». Para a próxima: mudar NOTES_V e o texto. */
-var NOTES_V="2027-01-02b";
+var NOTES_V="2027-01-02c";
 var NOTES_31B=[
  ["⚔",["Guerra de clãs","Clan war"],["A partir de agora há guerra entre clãs todos os sábados e domingos. Num dia ataca o teu clã, no outro atacam eles. O sorteio diz quem começa.","From now on there is a war between clans every Saturday and Sunday. Your clan attacks on one day, they attack on the other. A draw decides who starts."]],
  ["✋",["Aceita até sexta-feira","Accept by Friday"],["De segunda a sexta, carrega em «Aceitar a guerra» na página do Clã. Só luta quem aceitar, e são precisos pelo menos 10 krigers. Se não puderes, não faças nada: quem fica de fora não prejudica o clã.","From Monday to Friday, press «Accept the war» on the Clan page. Only those who accept will fight, and at least 10 krigers are needed. If you can't, do nothing: staying out does not harm the clan."]],
@@ -2175,18 +2175,29 @@ NOTES_01B.av={ti:["A bênção do trovão","The thunder's blessing"],ic:"⚒",im
   ["Era Thor. Desde essa manhã a bigorna canta sozinha, e das mãos do Hallgrim saem peças dignas dos deuses:","It was Thor. Since that morning the anvil sings on its own, and from Hallgrim's hands come pieces worthy of the gods:"]],
  fim:[["Se ouvires trovões num dia de sol, é só o Hallgrim a trabalhar.","If you hear thunder on a sunny day, it is only Hallgrim at work."],["Aos krigers, já cobra.","Krigers, he does charge."]]};
 /* 02-01-2027 (Mestre): a página do Eremita refeita, com as três Nornas */
-var NOTES=[
+var NOTES_02=[
  ["ᛝ",["Uma mesa nova","A new table"],["Toca numa runa e as três vão para a mesa. Vês logo o que ganhas, quanto custa e o que arriscas, e nada sai do sítio.","Tap a rune and all three go to the table. You see at once what you gain, what it costs and what you risk, and nothing moves around."]],
  ["✦",["Acertar ou falhar","Success or failure"],["Agora vê-se e ouve-se: a runa nova brilha no centro, ou racha à tua frente. Cada uma com o seu som.","Now you see it and hear it: the new rune shines in the centre, or cracks before your eyes. Each with its own sound."]],
  ["ᚱ",["Todas as runas à vista","Every rune in sight"],["As seis runas e os cinco níveis numa só grelha. As que já dão para fundir têm um brilho dourado.","All six runes and five levels in a single grid. Those ready to fuse have a golden glow."]],
  ["📜",["Conhecer as runas","Know the runes"],["Um separador novo mostra o que cada runa dá, onde se arranja e em que peças se encaixa.","A new tab shows what each rune gives, where to find it and which pieces take it."]]
 ];
-NOTES.av={ti:["O segredo das Nornas","The Norns' secret"],ic:"ᛝ",im:"img/ui/nornas.webp",alt:["As três Nornas à mesa do Ørn","The three Norns at Ørn's table"],
+NOTES_02.av={ti:["O segredo das Nornas","The Norns' secret"],ic:"ᛝ",im:"img/ui/nornas.webp",alt:["As três Nornas à mesa do Ørn","The three Norns at Ørn's table"],
  p:[["Numa noite de neve, três mulheres bateram à porta do Ørn: uma velha, outra de meia-idade e a última ainda nova. Ele deu-lhes lume e sopa, e não perguntou nomes.","On a snowy night, three women knocked at Ørn's door: one old, one in middle age and the last still young. He gave them fire and soup, and asked no names."],
   ["Antes de partirem, cada uma pousou uma runa na mesa: a do que foi, a do que é e a do que há de ser. As três juntaram-se numa só, mais forte.","Before leaving, each laid a rune on the table: what was, what is and what shall be. The three became one, and stronger."],
   ["De manhã não havia pegadas na neve, mas a mesa estava gravada de ponta a ponta. E o Ørn arrumou a casa à volta dela:","In the morning there were no footprints in the snow, but the table was carved from edge to edge. And Ørn tidied his home around it:"]],
  fim:[["Quando uma runa racha, é uma das Nornas que fica com ela.","When a rune cracks, it is one of the Norns who keeps it."],["Não vale a pena ir pedi-la de volta.","There is no use asking for it back."]]};
-function noteRows(ns){return ns.map(function(n){return '<div class="note"><span class="nic">'+(n[0]==="ling"?'<img src="img/it/ling_p.webp" alt="" style="width:100%;border-radius:6px">':n[0]==="uivo"?'<img src="img/it/u_lobo_pulseira.webp" alt="" style="width:100%;border-radius:6px">':icoH(n[0]))+'</span><div><b>'+N(n[1])+"</b><br>"+esc(N(n[2]))+"</div></div>";}).join("");}
+var NOTES=[
+ ["img/it/embr_e.webp",["Para a forja","For the forge"],["Pedras do Ferreiro, Selos de Thor e Cinzéis do Eremita, sempre à venda por Pedras do Sol. Até 5 de cada por dia.","Smith's Stones, Thor's Seals and Hermit's Chisels, always on sale for Sun Stones. Up to 5 of each a day."]],
+ ["✦",["Peças do dia","Pieces of the day"],["Só épicas ou melhores, feitas para o teu nível, a partir do nível 21. Mudam à meia-noite.","Epic or better only, made for your level, from level 21. They change at midnight."]],
+ ["img/it/sol.webp",["Onde fica","Where it is"],["No Porto, ou toca nas tuas Pedras do Sol no topo da página. A antiga Banca do Sol do Mercador mudou-se para cá.","In the Harbour, or tap your Sun Stones at the top of the page. The Merchant's old Sun stall has moved here."]],
+ ["⚖",["O mercado negro","The black market"],["As Pedras do Ferreiro, os Selos de Thor e os Cinzéis já não se vendem entre krigers. Os que tens continuam a ser teus.","Smith's Stones, Thor's Seals and Chisels can no longer be sold between krigers. The ones you have are still yours."]]
+];
+NOTES.av={ti:["O cofre de Ketil","Ketil's vault"],ic:"☀",im:"img/ui/loja_ketil.webp",alt:["Ketil, o Tesoureiro, no cofre","Ketil the Treasurer in his vault"],
+ p:[["Durante anos, o Ketil guardou o tesouro do Jarl sem deixar sair uma moeda. Dormia sentado em cima da arca, com um olho aberto.","For years, Ketil guarded the Jarl's treasure without letting out a single coin. He slept sitting on the chest, with one eye open."],
+  ["Até que soube que o Thorfinn andava a vender Selos de Thor às escuras, ao preço que lhe apetecia. Levantou-se, pegou nas chaves e foi ao Porto.","Then he heard that Thorfinn was selling Thor's Seals in the dark, at whatever price he fancied. He stood up, took his keys and went down to the Harbour."],
+  ["Hoje, o cofre abre para todos:","Today, the vault opens to everyone:"]],
+ fim:[["O Ketil conta as Pedras três vezes.","Ketil counts the Stones three times."],["À terceira, olha para ti.","The third time, he looks at you."]]};
+function noteRows(ns){return ns.map(function(n){return '<div class="note"><span class="nic">'+(n[0]==="ling"?'<img src="img/it/ling_p.webp" alt="" style="width:100%;border-radius:6px">':n[0]==="uivo"?'<img src="img/it/u_lobo_pulseira.webp" alt="" style="width:100%;border-radius:6px">':/^img/.test(n[0])?'<img src="'+n[0]+'" alt="" style="width:100%;border-radius:6px">':icoH(n[0]))+'</span><div><b>'+N(n[1])+"</b><br>"+esc(N(n[2]))+"</div></div>";}).join("");}
 function noteBody(ns){var v=ns.av;if(!v)return noteRows(ns);return (v.im?'<img class="avim" src="'+v.im+'" alt="'+N(v.alt)+'">':"")+v.p.map(function(x){return '<p class="avp">'+esc(N(x))+"</p>";}).join("")+noteRows(ns)+'<p class="avp">'+esc(N(v.fim[0]))+" <i>"+esc(N(v.fim[1]))+"</i></p>";}
 function notesHtml(){if(NOTES.av)return '<div class="avbox"><h2>'+(NOTES.av.ic||"👁")+' '+N(NOTES.av.ti)+'</h2>'+noteBody(NOTES)+'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="notesok">'+L("Li tudo","I have read it all")+"</button></div></div>";return '<h2>'+ICO("pergaminho")+' '+L("Novidades de Hrafnvik","News from Hrafnvik")+'</h2><p class="small muted" style="text-align:center;margin-top:-6px">'+L("Atualização de "+NOTES_D[0],"Update of "+NOTES_D[1])+'</p><div class="notes">'+noteBody(NOTES)+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-a="notesok">'+L("Li tudo, vamos lá!","Read it all, let's go!")+"</button></div>";}
 /* 20-12-2026, pedido do Mestre: separador «Atualizações» no fim do Guia com cada ficha de novidades já publicada (NOTES_H, a mais antiga primeiro; a atual é NOTES). Na próxima atualização: passar a ficha atual para o fim de NOTES_H. */
@@ -2212,6 +2223,7 @@ NOTES_H.push(["31 de dezembro","31 December",NOTES_31]);
 NOTES_H.push(["31 de dezembro","31 December",NOTES_31B]);
 NOTES_H.push(["1 de janeiro","1 January",NOTES_01]);
 NOTES_H.push(["1 de janeiro","1 January",NOTES_01B]);
+NOTES_H.push(["2 de janeiro","2 January",NOTES_02]);
 var NOTES_D=["2 de janeiro","2 January"];
 /* 27-12-2026: ficha com data marcada (abre sozinha a partir de NOTES_N.t). A das Doze Sombras (30-12) passou para NOTES_H a 31-12-2026. Para marcar outra: {t:hora UTC,v:"AAAA-MM-DD",d:["…","…"],n:[…]} */
 var NOTES_N={t:Date.UTC(2027,0,20,18),v:"2027-01-20",e:Date.UTC(2027,0,27,18),d:["20 de janeiro","20 January"],n:[
