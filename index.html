@@ -720,7 +720,8 @@ table.clls td:last-child:not([colspan]){display:flex;gap:8px;padding-top:0}table
 .evdk{background:linear-gradient(135deg,#3a1408,#a8481a 55%,#3a1408)!important;border-color:#ffb45a!important}.dkw{color:#e0a860;font-weight:700}
 .dkw_{position:relative;width:100%;max-width:760px;aspect-ratio:3/2;margin:12px auto;border:2px solid var(--gold);border-radius:10px;overflow:hidden;background:#0b0e16;line-height:0}.dkw_ img,.dkw_ canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dkf{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;max-width:760px;margin:10px auto}@media(max-width:600px){.dkf{gap:6px 12px}.dkp .spread{font-size:14px}}.dkp{opacity:.55}.dkp.at,.dkp.ok{opacity:1}.dkp.ok b{color:var(--gold)}.dkp .tbar{height:12px;margin:4px 0 0;max-width:none}.dkp .tbar i{background:linear-gradient(90deg,#7a4a1c,#d08a3a)}.dkp.ok .tbar i{background:linear-gradient(90deg,#8a6a1c,#e8c25a)}
-.dkl{text-align:center;font-size:17px}.dkt{max-width:420px;width:100%;margin:0 auto 10px}.dkt td:last-child,.tita .trt td:last-child{display:table-cell;width:auto;vertical-align:top}.dkt .eu td{color:var(--gold);font-weight:700}
+.dkl{text-align:center;font-size:17px}.dkt{max-width:420px;width:100%;margin:0 auto 10px}.tlst{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);text-align:left}.tlst table{width:100%;max-width:340px;border-collapse:collapse}.tlst td{padding:3px 2px}.tlst td:last-child{text-align:right;white-space:nowrap}.tlst .eu td{color:var(--gold);font-weight:700}
+.dkt td:last-child,.tita .trt td:last-child{display:table-cell;width:auto;vertical-align:top}.dkt .eu td{color:var(--gold);font-weight:700}
 /* 27-12-2026: As Doze Sombras e títulos */
 .nyc{background-size:cover;background-position:center}.nyc .dglore{background:rgba(0,0,0,.5)}
 .nyr{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;max-width:720px;margin:10px auto}@media(max-width:760px){.nyr{grid-template-columns:repeat(6,1fr)}}
@@ -1316,6 +1317,9 @@ function titaTop(doc,n){var d=(doc&&doc.dmg)||{};return Object.keys(d).map(funct
 function titaClans(doc,n){var c=(doc&&doc.cl)||{};return Object.keys(c).map(function(k){return {t:k,d:+c[k]||0};}).sort(function(a,b){return b.d-a.d;}).slice(0,n);}
 /* 26-12-2026: enquanto o servidor não responde (sb), a barra não mostra vida nenhuma (antes piscava cheia e só depois passava à vida certa) */
 function titaN(n){return n+(n===1?L(" ataque"," attack"):L(" ataques"," attacks"));}
+/* 2-1-2027, pedido do Mestre: a lista final (10 primeiros e a própria linha) vai nas mensagens da arca e de «Bergrisi resistiu» */
+function titaLst(x){var T=titaTop(x),my=T.map(function(a){return a.u;}).indexOf(RANK.uid),f=function(a,i){return '<tr'+(i===my?' class="eu"':"")+"><td>"+(i+1)+". "+esc(a.nm||"?")+(a.n?" <span class='small muted'>"+titaN(a.n)+"</span>":"")+"</td><td>"+F(a.d)+"</td></tr>";};
+ return '<div class="tlst"><b>'+L("Mais dano","Most damage")+"</b><table>"+T.slice(0,10).map(f).join("")+(my>9?f(T[my],my):"")+"</table></div>";}
 function vTita(){var dk=titaDk(now()),sb=TT.dk===dk,doc=sb?TT.doc:null;titaLoad();var me=dk?titaMe():{n:0,cd:0},mx=doc&&doc.max?+doc.max:0,hp=doc&&doc.hp!=null?+doc.hp:mx;
  var h='<div class="card tita"><h2>'+L("Bergrisi, o Jötunn da Montanha","Bergrisi, the Mountain Jötunn")+'</h2><div class="titimg"><img src="'+TITA_IMG+'" alt=""></div>';
  if(!dk)return h+'<p style="text-align:center">'+L("Bergrisi dorme debaixo da montanha. Acorda à quarta e ao sábado, às 6h da manhã (hora de Lisboa).","Bergrisi sleeps under the mountain. He wakes on Wednesday and Saturday, at 6 am (Lisbon time).")+"</p></div>";
@@ -1344,9 +1348,9 @@ function titaTick(){if(!RANK.db||!RANK.uid||!G)return;G.titaC=G.titaC||{};if(!G.
    if(past&&!arq){var tc=titaClans(x,1)[0];if(tc&&(!TT.clan||TT.clan.dk<dk))TT.clan={dk:dk,t:tc.t};}
    if(!mine)return;var c=G.titaC[dk]=G.titaC[dk]||{};var ch=false;
    if(x.morto&&!c.a){c.a=1;ch=true;var rw=[giveSol(3)],sl='<span class="q3">+1 '+N(SEAL)+"</span>";rw.push(addStack("seal","s",1)?sl:yuleHold({st:["seal","s",1,0,N(SEAL),"q3"]},sl));var it=tierCap(lootItem(G.lvl,TTW[qBand()]));rw.push(bagAdd(it)?qspan(it):yuleHold({it:it},qspan(it)));rw=rw.concat(keyDrop(KEY_PD)); /* 26-12-2026: com o armazém cheio, a arca fica guardada (antes a peça vendia-se e o Selo perdia-se) */
-    msg({k:"gift",ic:"⛰",ti:L("A arca do Jötunn","The Jötunn's chest"),win:true,log:[],rw:[L("Bergrisi caiu, e tu lutaste. A tua parte do espólio:","Bergrisi fell, and you fought. Your share of the spoils:")].concat(rw)});}
+    msg({k:"gift",ic:"⛰",ti:L("A arca do Jötunn","The Jötunn's chest"),win:true,log:[],rw:[L("Bergrisi caiu, e tu lutaste. A tua parte do espólio:","Bergrisi fell, and you fought. Your share of the spoils:")].concat(rw,[titaLst(x)])});}
    if(past&&!arq&&!x.morto&&!c.a&&titaDia(now()-5*60000)!==dk){var cr=titaCons(x);if(cr){c.a=1;c.nc=1;ch=true; /* c.a=1: este dia fica fechado; 5 min de folga depois da meia-noite */
-    msg({k:"gift",ic:"⛰",ti:L("Bergrisi resistiu","Bergrisi held out"),win:true,log:[],rw:[L("Bergrisi voltou para debaixo da montanha sem cair, mas deixou pedaços para trás. A tua parte, pela ordem do dano:","Bergrisi went back under the mountain without falling, but left pieces behind. Your share, by order of damage:")].concat(cr)});}}
+    msg({k:"gift",ic:"⛰",ti:L("Bergrisi resistiu","Bergrisi held out"),win:true,log:[],rw:[L("Bergrisi voltou para debaixo da montanha sem cair, mas deixou pedaços para trás. A tua parte, pela ordem do dano:","Bergrisi went back under the mountain without falling, but left pieces behind. Your share, by order of damage:")].concat(cr,[titaLst(x)])});}}
    if(past&&!c[tk]){c[tk]=1;ch=true;var top=titaTop(x,1)[0];if(top&&top.u===RANK.uid){var tt=L("Caçador de Bergrisi","Bergrisi Hunter")+" ("+dk.slice(8,10)+"/"+dk.slice(5,7)+")";G.titles=(G.titles||[]).concat([tt]);
      msg({k:"gift",ic:"👑",ti:tt,win:true,log:[],rw:[L("Fizeste mais dano do que todos ao Jötunn. O título fica no teu perfil.","You dealt the most damage to the Jötunn. The title stays on your profile.")]});rankPush();}}
    if(ch){save();if(TAB==="mensagens")softRender();}}).catch(function(){});});}
@@ -2079,7 +2083,7 @@ var GTK=0;/* 2-12-2026: quem deixa o jogo aberto no telemóvel fica com a versã
 var VERK=null,VERT=0;
 /* 20-12-2026: o telemóvel às vezes abria uma cópia velha do index.html guardada pelo browser (e a cada atualização mostrava a ficha de novidades seguinte).
    BUILD muda a cada publicação (igual ao ficheiro version.txt). Ao abrir, se o version.txt do servidor for outro, a página vai buscar a versão nova por um endereço que a cache não tem. */
-var BUILD="20270102092432";
+var BUILD="20270102093431";
 var VEROK=false;
 function buildChk(){if(window.claude||!window.fetch||location.protocol.indexOf("http")!==0||BUILD.indexOf("__")===0){VEROK=true;return;}
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(v){v=(v||"").trim();if(!v||v===BUILD){VEROK=true;return;}
