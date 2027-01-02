@@ -920,3 +920,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 ## Conta Papa_cinzeis desbloqueada (02-01-2027, pedido do Mestre)
 - Desbloqueada (é de outra pessoa). Como «Papa selos» pertence a outra conta, o jogo obriga-o a mudar de nome ao entrar. Papa_selos1 e Papacinzeis2 continuam bloqueadas.
 - A recomendação dele vale mesmo na mesma rede: tabela `refs_livre` (migração `refs_livre`, em `supabase/refs_rede.sql`).
+
+## Nomes proibidos (02-01-2027, pedido do Mestre; por publicar)
+- `supabase/nomes_proibidos.sql` (**por aplicar, depois de publicar**): `nome_motivo(p)` recusa nomes de equipa, personagens do jogo, insultos, ódio, sexo, droga, contactos e nomes sem letras, para krigers (`docs_nome`) e clãs (`docs_nome_cla`, nome e abreviatura). Apanha números a fazer de letras, sinais pelo meio e letras repetidas. **A lista só está na tabela `nomes_proibidos`**, nunca aqui (repositório público). Testar: `select public.nome_motivo('…')`. Os nomes de deuses são livres.
+- Jogo: `nome_estado` («livre», «ocupado», «proibido») em `nameTaken`; `nameNo`, `clNameOk`. Quem já tem um nome proibido é obrigado a mudar ao entrar (`nameForce`, `NMDUP="proibido"`), de graça. Nunca se diz que palavra foi.
