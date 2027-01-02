@@ -927,7 +927,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Jogo: `nome_estado` («livre», «ocupado», «proibido», «deus») em `nameTaken`; `nameNo`, `clNameOk`. Quem já tem um nome proibido é obrigado a mudar ao entrar (`nameForce`, `NMDUP="proibido"`), de graça. Nunca se diz que palavra foi.
 - Enquanto não mudam, ficam escondidos do ranking e do Holmgang: `nomes_rever()` põe `hid` na ficha do ranking e `rankLoad` não os mostra. A ficha continua lá para as ligas, a honra e os prémios; ao mudar de nome o jogo grava-a sem `hid`. Correr `nomes_rever()` depois de mexer na lista.
 
-## Loja e itens de forja fora do mercado negro (02-01-2027, pedido do Mestre; por publicar)
+## Loja e itens de forja fora do mercado negro (02-01-2027, pedido do Mestre; publicado a 02-01-2027, anúncio à parte)
 - Página própria `vLoja` (aba `loja`, no Porto com Ketil `tesoureiro`, e ao tocar nas Pedras do Sol do cabeçalho). A Banca do Sol saiu do Mercador. Abre no nível do Mercador.
 - Sempre à venda (`LJ`): Pedra do Ferreiro 5, Selo de Thor 5, Cinzel 3 Pedras do Sol, até `LJ_DIA`=5 de cada por dia (`G.lj`, `ljLeft`, `ljBuy`; «Outras peças» não devolve o limite). Armazém cheio: só cobra o que entrou.
 - Peças (`solShop`, `s.lv`=2): só épica para cima, duas épicas por dia e a mesma hipótese de lendária e mítica. As poções por Pedras do Sol acabaram (ficam as da prata). Os lotes raros por prata do Mercador ficam iguais.
