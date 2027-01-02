@@ -908,6 +908,7 @@ Para que serve: quando uma destas datas se aproximar (3 semanas antes), lembrar 
 - Código do navegador: posto de lado no ramo local `codigo-navegador` (dúvida sobre pedir autorização ao jogador).
 
 ## Número de ataques no Jötunn (2-1-2027, pedido do Mestre)
+- `titaLst`: a lista final (10 primeiros, com ataques, e a linha do próprio se ficou abaixo) vai também nas mensagens «A arca do Jötunn» e «Bergrisi resistiu».
 - `vTita`: por baixo de cada nome em «Mais dano», e ao lado de «O teu dano hoje», aparece o número de ataques (`titaN`; campo `n` de `dmg` em `tita/<dia>`, que o servidor já guardava).
 
 ## Eremita de Runas refeito (02-01-2027, pedido do Mestre; publicado a 02-01-2027 com a ficha «O segredo das Nornas»)
